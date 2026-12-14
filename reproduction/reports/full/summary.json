@@ -1,0 +1,63 @@
+{
+  "scope": "selected finite checks only; historical archive is not automatically revalidated",
+  "profile": "full",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "sympy": "1.14.0",
+    "python-flint": "0.9.0",
+    "matplotlib": "3.10.8"
+  },
+  "checks": [
+    {
+      "script": "verification/verify_396.py",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.024,
+      "script_sha256": "5dd67ae69dd833ac8bb6e33351ab7244a09bd2896d5f0ab675abdef9eb182372",
+      "output_file": "reproduction/reports/full/verify_396.txt"
+    },
+    {
+      "script": "verification/verify_revision_examples.py",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.417,
+      "script_sha256": "73f08d31e637508d67ebfa9d3859eb78ec5fcf02d38170dbae364ed5fef422cd",
+      "output_file": "reproduction/reports/full/verify_revision_examples.txt"
+    },
+    {
+      "script": "verification/verify_finite_constructions.py",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.049,
+      "script_sha256": "b08d8a1094514d271693c5ffcd9fa333306e7dc3e9f3d4e8f8bf7bed1a692daa",
+      "output_file": "reproduction/reports/full/verify_finite_constructions.txt"
+    },
+    {
+      "script": "verification/equatorial/closure_endpoint_check.py",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.307,
+      "script_sha256": "ca99318c01bf600fe43d222e470624ccd62de86801afd0e323c557870aea5f7c",
+      "output_file": "reproduction/reports/full/equatorial__closure_endpoint_check.txt"
+    },
+    {
+      "script": "verification/verify_cap13.py",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.098,
+      "script_sha256": "9deab5245de9328259fc992d6a659dd03286d67275a8c6f84c395fbd8fad794d",
+      "output_file": "reproduction/reports/full/verify_cap13.txt"
+    },
+    {
+      "script": "verification/verify_m36_masks.py",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.282,
+      "script_sha256": "bc02cd214d12b7d18557df2c51891c480c511b9cdea71c3aa6ae914773ae16eb",
+      "output_file": "reproduction/reports/full/verify_m36_masks.txt"
+    }
+  ],
+  "all_selected_checks_passed": true
+}

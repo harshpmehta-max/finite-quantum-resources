@@ -1,0 +1,124 @@
+{
+  "scope": "Finite source repair and packaging/build checks only; no independent mathematical review or fixture rerun.",
+  "pdf_pages": 76,
+  "baseline_pdf_pages": 75,
+  "duplicate_labels": [],
+  "undefined_source_references": [],
+  "undefined_source_citations": [],
+  "final_log_reference_or_overfull_errors": [],
+  "allocated_result_labels_unchanged": 78,
+  "R20_theorem_and_proof_byte_identical": true,
+  "R20_sha256": "858bf52051625ffaf236c8e7c03e2fe4412c4cd19772fd4192e9e93acab1a1d1",
+  "locations": {
+    "R19": [
+      42
+    ],
+    "R20": [
+      24
+    ],
+    "V05": [
+      63
+    ],
+    "V14": [
+      67
+    ],
+    "proof_appendix": [
+      3,
+      75
+    ],
+    "evidence_appendix": [
+      3,
+      74
+    ]
+  },
+  "text_changed_pdf_pages": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    23,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    64,
+    67,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76
+  ],
+  "fixture_computations_rerun": false,
+  "optimization_or_field_sweeps_run": false,
+  "changed_page_visual_inspection": {
+    "all_text_changed_pages_contact_sheet_inspected": true,
+    "page_scale_inspection": [
+      42,
+      75,
+      76
+    ],
+    "clipping_or_overlap_observed": false,
+    "scope": "Visual build/layout check only.",
+    "final_bibliography_and_downstream_pages": [
+      72,
+      73,
+      74,
+      75,
+      76
+    ]
+  },
+  "supporting_proof_pdf_links": [
+    {
+      "pdf_page": 72,
+      "target": "supporting_proofs/M1_required_proofs.pdf"
+    },
+    {
+      "pdf_page": 72,
+      "target": "supporting_proofs/M1_required_proofs.pdf"
+    },
+    {
+      "pdf_page": 72,
+      "target": "supporting_proofs/M10_required_primary_proofs.pdf"
+    },
+    {
+      "pdf_page": 72,
+      "target": "supporting_proofs/M10_required_primary_proofs.pdf"
+    },
+    {
+      "pdf_page": 76,
+      "target": "supporting_proofs/M1_required_proofs.pdf"
+    },
+    {
+      "pdf_page": 76,
+      "target": "supporting_proofs/M10_required_primary_proofs.pdf"
+    },
+    {
+      "pdf_page": 76,
+      "target": "supporting_proofs/M10_required_primary_proofs.pdf"
+    }
+  ],
+  "final_source_sha256": "0e8936bf6b960c7ecc29aa5d52d69f837a9c7baa75c44d719ba6c52625f6eb12",
+  "baseline_source_sha256": "451d61d3ccb129e2bbf36eca187a5ec3dc6ade101ea6ab5944713081467eccf4",
+  "final_pdf_sha256": "58ea4cfbcb0e2138d0d853a1fcd09502a70a4d8216a0ac53b3b7c5ee5b73bf47"
+}

@@ -1,0 +1,1950 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.35in}\setlength{\oddsidemargin}{.075in}\setlength{\evensidemargin}{.075in}
+\setlength{\textheight}{8.7in}\setlength{\topmargin}{-.38in}
+\setlength{\emergencystretch}{2em}\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open problem}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\id}{\mathrm{id}}
+\newcommand{\Fmat}{\mathcal F_{\rm mat}}\newcommand{\Irr}{\Delta_{\rm irr}}
+\newcommand{\Rseq}{R_{\rm seq}}\newcommand{\dd}{d_\diamond}
+\newcommand{\todo}[1]{\par\smallskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\textbf{Source attachment.} #1}}\par\smallskip}
+\title{Single-Letter Sequential Bath Memory, Irreversibility, and Continuous-Time Limits}
+\author{Harsh Paresh Mehta}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+How large must one initially independent bath be to supply \(t\) independent uses of a quantum channel when each system leaves before the next arrives? For every finite square channel the vanishing-error rate is \((H+\Delta_{\rm irr})/2\) bits per use, for both the diamond distance and adaptive strategy distance. Here \(H\) is the maximum entropy of a complementary output and \(\Delta_{\rm irr}\) is the least worst-input physical bath entropy gain. Two experiments with the same initial bath give the converse. Growing-support compression attains it with the flags, seed and causal workspace counted. The rate persists at each fixed error below \(1/2\), and a tagged replacement channel attains a strict saving at equality. At fixed local depth, optimality is equivalent to finite minimax attainment under the interleaved-compiler hypothesis specified below. Further results distinguish faithful local curvature from the global Werner--Holevo boundary slope, bound nonunital irreversibility by a reverse-Choi variational problem, and separate independent dissipative increments from the bounded-bath one-system endpoint task. For positive-temperature qubit damping the leading stroboscopic coefficient is \(\max(d,u)/2\); at zero up-rate it is \(d\).
+\end{abstract}
+
+\section{The memory task and its main results}
+Let \(\Phi:M_n(\mathbb C)\to M_n(\mathbb C)\) be CPTP in the Schr\"odinger picture. A bath \(B\) of dimension \(b\) starts in a state \(\sigma\) independent of the inputs and the tester. In round \(j\) a predetermined unitary on \(S_jB\) releases \(Y_j\) before \(S_{j+1}\) arrives. Only \(B\) persists; it is traced at the end. A classical mixture of circuits has a physical sector register in \(B\). A static tester may prepare an arbitrary joint input and reference. An adaptive tester may process outputs coherently, preserve its private memory, and choose future inputs. The target makes an independent call to \(\Phi\) in each round. The static error is \(\dd=\tfrac12\|\cdot\|_\diamond\); the adaptive error is half the strategy-norm distance. Let \(b_t,b_t^{\rm ad}\) denote the two minimal bath dimensions at tolerance \(\epsilon\). Our convention is
+\[
+ R_\epsilon=\liminf_{t\to\infty}t^{-1}\log_2 b_t(\Phi,\epsilon),\qquad
+ \Rseq=\lim_{\epsilon\downarrow0}R_\epsilon .
+\]
+Superscript \({\rm ad}\) uses the adaptive tester. Except where stated otherwise, entropy is in bits, trace distance has a factor \(1/2\), and \(J_\Phi=(\id\otimes\Phi)(|\Omega_n\rangle\langle\Omega_n|)\) uses the normalized Bell vector. The variational calculations in Section~\ref{sec:gad} explicitly change to the unnormalized Choi matrix.
+
+For \(K=(U,\sigma)\) write \(\Phi_K(\rho)=\Tr_B U(\rho\otimes\sigma)U^*\), \(N_K(\rho)=\Tr_S U(\rho\otimes\sigma)U^*\) and \(g_K(\rho)=S(N_K(\rho))-S(\sigma)\). Define
+\[
+ h_\rho=S(\Phi^c(\rho)),\quad H=\max_\rho h_\rho,\quad
+ d_e=\sup_\rho\inf_{K:\dd(\Phi_K,\Phi)\le e}g_K(\rho),\quad
+ \Irr=\lim_{e\downarrow0}d_e .
+\]
+The complementary entropy is invariant under Stinespring isometries. A specified Kraus decomposition generally does not give its value by taking the entropy of the coefficient list.
+
+\begin{theorem}[Single-letter sequential memory law]\label{thm:F01}
+For every finite square channel,
+\[
+ \Rseq^{\rm ad}(\Phi)=\Rseq(\Phi)=\tfrac12\bigl(H(\Phi)+\Irr(\Phi)\bigr),\qquad
+ \Irr(\Phi)=\inf_{K:\Phi_K=\Phi}\max_\rho g_K(\rho).
+\]
+The infimum is over finite exact physical dilations of arbitrary spectrum and dimension. Both rates are achievable in the vanishing-error sense with a single physical bath per horizon.
+\end{theorem}
+\begin{theorem}[Sharp universal fixed-error threshold]\label{thm:F02}
+If \(0<\epsilon<1/2\), the ordinary limits of \(t^{-1}\log_2 b_t\) and \(t^{-1}\log_2 b_t^{\rm ad}\) both equal \((H+\Irr)/2\). This holds for every \(0<\epsilon<1\) for Choi-extreme channels, for \(\Irr=0\), and along the entire qutrit Werner--Holevo depolarizing ray. There are finite channels for which the fixed-error rate at \(1/2\) is strictly smaller, even under adaptive testing.
+\end{theorem}
+\begin{theorem}[Finite-depth attainment]\label{thm:F03}
+For a finite square channel, \(\Irr=0\) exactly on the matricial closure by Theorem~\ref{thm:factor}. Assume for the sufficiency direction the general interleaved finite-dilation compiler in the continuous square-grid model with its fixed physical port and counted workspace. Under this hypothesis some fixed finite depth attains \((H+\Irr)/2\) if and only if a finite exact dilation attains the minimax value \(\Irr\). Necessity already holds for static error; sufficiency gives vanishing adaptive error. The latter implication uses the general interleaved finite-dilation compiler.
+\end{theorem}
+\begin{theorem}[Independent increments and one-system endpoints]\label{thm:F05}
+Let \(\mathcal L\) be a finite-dimensional Lindblad generator. If its dissipative part is genuine, \(\Rseq(e^{s\mathcal L})/s\to\infty\) as \(s\downarrow0\). A Hamiltonian generator has zero memory rate. At a prescribed endpoint \(T>0\), with one system and no interventions, \(e^{T\mathcal L}\) has an exact dilation of dimension at most \(n^2\), so the endpoint cost divided by \(T\) tends to zero as \(T\to\infty\). The coefficients for depolarization and qubit damping and the joint depolarizing mesh limit are given in Section~\ref{sec:time}.
+\end{theorem}
+
+\paragraph{What supplies the two terms.}
+A bath with initial entropy \(s_0\) has \(\log_2 b-s_0\) bits of entropy capacity and, when purified, has at most \(\log_2 b+s_0\) bits available to account for entropy exchanged with a reference. The two experiments measuring these quantities may use different inputs. Conditional entropy on a fixed system and reference makes the comparison uniform in \(b\). In the coding direction rectangular bath operators preserve each input's release time and account for the growing occupied support. The fixed-error proof instead splits the initial spectrum and compares the mass surviving two tests.
+
+\paragraph{Sources and cross-manuscript scope.}
+The one-use variational analysis, rectangular compression, fixed-error tests, critical geometry and feedback construction follow \cite{s1,s2,s3,s4}. The finite-dimensional convexification is from \cite{post}; the GAD reverse bound and its exact dual are from \cite{grev}. Paper~1 distinguishes fitting classical transition probabilities from simulating the joint quantum channel. Paper~2 supplies the tracial and icosahedral benchmarks. M3 treats the geometry of attaining the rate at specified local depth. M5 imposes bath return or charges reset resources. M9 requires a Gibbs state and exact energy conservation. The present unrestricted converse imposes none of those additional requirements.
+
+\subsection*{Exact mathematical answers}
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.21\linewidth}p{.245\linewidth}p{.16\linewidth}p{.205\linewidth}p{.115\linewidth}@{}}
+\toprule
+Quantity & Exact optimum & Necessary floor & Certified interval & Feasible relaxation point\\
+\midrule
+Static/adaptive, \(0<\epsilon<1/2\) & \((H+\Irr)/2\) & --- & --- & ---\\
+Extreme rank \(r\) & \(b_t(\Phi,0)=r^t\); \(R_\epsilon=H\), \(\epsilon<1\), \(\epsilon>0\) & --- & --- & ---\\
+Replacer with output \(\tau\) & \(\Irr=\log_2 n-S(\tau)\); \(R=\log_2 n\) & --- & --- & ---\\
+Icosahedral Schur channel & \(b_2=4\) for \(0\le\epsilon\le1/500\); \(R=\frac12\log_2 3\) & --- & --- & ---\\
+Factorization boundary, WH & \(\eta_*=1/9\); faithful local slope \(338/(45\ln2)\) & --- & Global slope between \(4860/(206899\ln2)\) and \(10.565631\) (upper strict) & ---\\
+GAD, \(p=\gamma=1/4\) & --- & \(>0.1128266950\) & Upper \(h_2(7/16)-h_2(1/4)\) & \(G_0\) of \S\ref{sec:gad}\\
+Depolarizing increments & \(\tfrac12(1-n^{-2})T\log_2(1/s)\) to leading order & --- & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here WH abbreviates Werner--Holevo, GAD denotes generalized amplitude damping, and \(h_2\) denotes binary entropy. The point \(G_0\) is feasible in the reverse-trace relaxation. The upper bound in its row is supplied independently by an exact thermal-qubit dilation.
+
+\section{Converse, repair and the factorization boundary}\label{sec:converse}
+\begin{lemma}[Two entropy budgets for one initial spectrum]\label{lem:S04}
+Let \(s_0=S(\sigma_B)\) and suppose a \(t\)-round circuit has full-product error at most \(e\). Then \(td_e\le\log_2 b-s_0\) and, for sufficiently small \(e\),
+\[
+ tH-2te\log_2 n-h_2(e)\le\log_2 b+s_0 .
+\]
+For each fixed \(0<e<1\), the complementary-output experiment alone gives a rate floor \(H/2\).
+\end{lemma}
+\begin{proof}
+Feed product copies of a state approaching the supremum defining \(d_e\). The reduced incoming bath is independent of the new input. Fixing the other inputs and discarding other outputs gives a one-slot channel within \(e\) of \(\Phi\). Its entropy increment therefore telescopes to at most \(\log_2b-s_0\). Separately feed purified copies of an entropy-maximizing input. The reference--output state has entropy \(S(B'F)\le\log_2 b+s_0\), where \(F\) purifies the initial bath. The ideal state has entropy \(tH\) on dimension \((n^2)^t\). Entropy continuity gives the second inequality. Its rank on the actual experiment is at most \(b^2\); typical eigenvalues of the ideal tensor power force this rank to capture mass at least \(1-e\). Adding the first two bounds and taking the prescribed limits proves the converse of Theorem~\ref{thm:F01}.
+\end{proof}
+\begin{lemma}[Purifier conditional-entropy identity]\label{lem:S02}
+Let \(A\) purify the system input, \(F\) purify the independent initial bath, and \(Y\) be the system output. For any exact one-use physical interaction,
+\[
+                   g_K(\rho)=S(AY\mid F).
+\]
+The dimension before the conditioning bar is \(n^2\), independent of the dimension and rank of the bath.
+\end{lemma}
+\begin{proof}
+\(AYB'F\) is pure after the interaction and \(F\) has its initial spectrum. Thus \(S(AYF)=S(B')\) and \(S(F)=S(\sigma)\). In particular, for trace distance \(v\), the change of the conditional entropy is at most \(2v\log_2(n^2)+(1+v)h_2(v/(1+v))\) by \cite{winter}.
+\end{proof}
+\begin{proposition}[Dimension-independent Choi-extension repair and finite-dilation minimax]\label{prop:S03}
+Fix \(\Phi\). A physical extension \(\Omega_{AYF}\) at Choi distance at most \(e\) from \(J_\Phi\), with \(\Omega_{AF}=I_A/n\otimes\sigma_F\), admits a positive normalized extension \(\Omega'\) with \(\Omega'_{AY}=J_\Phi\), \(\Omega'_{AF}=I_A/n\otimes\sigma'_F\), and \(\|\Omega'-\Omega\|_1\le C_\Phi\sqrt e\). It yields an exact finite physical dilation. Uniformly over inputs, the gain changes by \(o_\Phi(1)\) as \(e\downarrow0\), independently of \(\dim F\). Consequently
+\[
+ \Irr=\sup_\rho\inf_{\Phi_K=\Phi}g_K(\rho)
+     =\inf_{\Phi_K=\Phi}\max_\rho g_K(\rho).
+\]
+\end{proposition}
+\begin{proof}
+Set \(J=J_\Phi,\ P=\supp J,\ r=\rank J,\ \lambda=\lambda_{\min}(J|_P)>0\). Projection gives \(Z=(P\otimes I)\Omega(P\otimes I)\) with \(\|Z-\Omega\|_1\le2\sqrt e\). Let \(L=\Tr_Y|_{\mathcal B(P)}\), choose a Hermiticity-preserving right inverse \(M\) on its range and extend it linearly to all of \(\mathcal B(A)\). Its diamond norm \(c\) is fixed. For \(E=Z_{AF}-I_A/n\otimes\sigma_F\), set
+\[
+ Y_0=Z-(M\otimes\id)E,\qquad
+ Y_1=Y_0-((Y_0)_{AY}-J)\otimes\sigma_F .
+\]
+The first subtraction fixes \(AF\) because \(E\) lies in the range of \(L\otimes\id\). The second has zero \(AF\) marginal and fixes \(AY\). For \(H_0=Y_1-Z\) one has \(\|H_0\|_1\le(2+4c)\sqrt e+2e\). Pinching gives \(|H_0|\le rI_P\otimes\Tr_P|H_0|\). With \(u_F=(r/\lambda)\Tr_P|H_0|\), the state
+\[
+ \Omega'=(Y_1+J\otimes u_F)/(1+\Tr u_F)
+\]
+has the required marginals and distance at most \(2\sqrt e+(1+2r/\lambda)\|H_0\|_1\). The purifier marginal may change. Purify \(\Omega'\); its product \(AF\) marginal identifies a system--bath isometry on occupied input columns by Schmidt decomposition. Pad with zero initial weights and complete to a unitary. Filtering \(A\) by \(\sqrt{n\rho^T}\) increases trace distance by at most \(n\). Lemma~\ref{lem:S02} now gives uniform stability.
+Each exact \(g_K\) is continuous and concave in \(\rho\). Direct sums with classical weights realize convex combinations of these functions: the Shannon entropy of the sector weights cancels. Sion's minimax theorem \cite{sion} with compact maximizing state space proves the minimax equality. It guarantees one finite dilation within any prescribed positive slack, with no assertion of exact attainment.
+\end{proof}
+
+\begin{lemma}[Spectral-cut rounding for a mixed bath]\label{lem:S05}
+Let \(a=(g_K(I/n)\ln2/2)^{1/2}\). The channel of \(K\) has half-diamond distance at most \(2\sqrt n\,a^{1/4}\) from the closure of flat-matrix factorizations.
+\end{lemma}
+\begin{proof}
+Write \(p=\sigma,\ q=N_K(I/n)\), \(A=I/n\otimes p\) and \(\omega=UAU^*\). The natural relative entropy \(D(\omega\Vert I/n\otimes q)=(\ln2)g_K(I/n)\). Pinsker and ordered spectral variation permit an output bath rotation after which \(\|\omega-A\|_1\le4a\). In bath eigenbases write \(U_{ij}\) for the system blocks. Powers--St{\o}rmer gives \(n^{-1}\sum_{ij}\|U_{ij}\|_F^2(\sqrt{p_i}-\sqrt{p_j})^2\le4a\). Put \(P_x=1_{[x,\infty)}(p),Q_x=I\otimes P_x,k_x=\rank P_x\). Unitarity equates the two crossing weights at each cut, hence
+\[
+ L_0=n^{-1}\int\|(I-Q_x)UQ_x\|_F^2\,dx
+ = (2n)^{-1}\sum_{ij}\|U_{ij}\|_F^2|p_i-p_j|\le2\sqrt a .
+\]
+The last estimate follows by Cauchy--Schwarz and the row/column norm sums \(n\). Polar completion on a nonempty cut gives \(U_x\) with
+\(\|UQ_x-U_xQ_x\|_F^2\le2\|(I-Q_x)UQ_x\|_F^2\). A purification of the flat cut costs a factor \(1/\sqrt{k_x}\) in its isometry comparison. Average with weights \(k_xdx\), using \(p=\int P_xdx\). Cauchy--Schwarz gives distance at most \(\sqrt{2nL_0}\); rational block replication puts the mixture in the matricial closure.
+\end{proof}
+\begin{theorem}[Zero gain and quantitative distance to matrix factorizations]\label{thm:factor}
+Write \(\Fmat=\overline{\bigcup_s\{\Phi_{U,I_s/s}\}}\) and \(\gamma=\dd(\Phi,\Fmat)\). Then \(\Irr=0\) exactly on \(\Fmat\), and
+\[
+ \Irr\ge \frac{2}{\ln2}\biggl(\frac{\gamma}{2\sqrt n}\biggr)^8 .
+\]
+For arbitrary square channels \(0\le\Irr\le H\), with \(\Irr\ge\log_2n-S(\Phi(I/n))\).
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:S05} to an approximant at error \(e\) with \(\gamma\) replaced by \((\gamma-e)_+\), then let \(e\downarrow0\). Flat approximants have gain at most zero on every input. The maximally mixed input has nonnegative gain by subadditivity for any realization, giving both the characterization and the last lower bound. A pure Stinespring bath gives the upper bound. An exact finite weighted tracial direct sum and a limit of normalized matrix algebras need not give the same attainment statement.
+\end{proof}
+
+
+\section{Achieving the rate with causal blocks}\label{sec:coding}
+The input entropy of the bath must pay for the complementary output, yet leave enough unused dimension for irreversible growth. The proof constructs exactly this allocation. The estimates apply to channels with coherent, noncommuting Kraus histories. All input, output and environment dimensions in a macroblock are fixed while its number of repetitions grows.
+
+\begin{lemma}[Uniform surprise and prefix capture]\label{lem:S08}
+For a finite channel \(N\), let \(q_*\) maximize output entropy \(s\). On the common output support \(C=-\log_2 q_*\) satisfies \(N^*(C)\le sI\). If \(0\le C\le BI\), the effect under \(N^{\otimes j}\) of total surprise exceeding \(js+L\) is bounded by \(\exp[-2L^2/(jB^2)]I\) for \(B>0\). A reference diagonal with a mean bound \(s'\) has at most \(2^{js'+Mu}\) retained length-\(j\) prefixes at threshold \(js'+Mu\), for any prescribed continuation.
+\end{lemma}
+\begin{proof}
+If an output had support beyond \(q_*\), mixing a small weight of it into \(q_*\) would increase entropy by a positive logarithmic first-order term. On the common support the entropy directional derivative at the maximum gives \(\Tr N(\rho)C\le s\). Replacing \(q_*\) by \((1-\nu)q_*+\nu I/\dim E\) allows bounded scores with mean at most \(s'=s-\log_2(1-\nu)\). In its eigenbasis apply scalar Hoeffding's lemma to the tilted distribution for every input. Equivalently the one-round exponential moment effect is bounded in operator order. Tensor that inequality, apply Markov and optimize the tilt to obtain the displayed bound. It therefore holds with entangled inputs. Under feedback, conditioning on measurements of completed, inert environment registers leaves an admissible next input. The predictable-mean version gives the same bound. If \(C\) is constant the assertion follows directly. Each retained prefix has reference probability at least \(2^{-js'-Mu}\); summing those probabilities proves the count.
+\end{proof}
+
+\begin{lemma}[Rectangular Haar histories with growing support]\label{lem:S06}
+Let \(W:A\otimes\mathbb C^p\to Y\otimes\mathbb C^Q\) be a fixed isometry with flat incoming bath, \(Q=\kappa p\), \(\kappa\in\mathbb N\), \(g=\log_2\kappa\). Write \(h\) for the maximum complementary output entropy of the induced channel. Sequential products of this block admit vanishing static error at bath log-dimension rate at most
+\[
+                        g+\tfrac12(h-g)_+ .
+\]
+If the block is internally causal, the individual systems can be released in their original order.
+\end{lemma}
+\begin{proof}
+Use an orthonormal rectangular matrix basis for \(\langle A,B\rangle=\Tr(A^*B)/p\) and write \(W=\sum_a K_a\otimes A_a\). Embed \(A_a\) by tensoring the multiplicity identity at \(b_i=\kappa^i b_0\), with \(p\mid b_0\). Before block \(i+1\) apply an independent Haar \(H_{i+1}\) on \(\mathbb C^{b_i}\). Set \(O_\emptyset=I_{b_0}\), \(O_{av}=A_a H_{i+1}O_v\). Vectorization divided by \(\sqrt{b_0}\) defines \(M|v\rangle\) and \(G=M^*M\); integration of the last Haar at each step gives \(\mathbb E G=I\). The true history map composed with the ideal Stinespring network gives precisely the physical network.
+
+Here are the moment estimates used for the rate. For a fixed word \(w\), at stage \(i\) set \(X_v=O_vO_{w_{1:i}}^*\), \(r_i=b_i/b_0\), \(\tau_i=\Tr/b_i\) and
+\[
+ C_{vv'}=r_i^2\mathbb E[\tau_i(X_v)\overline{\tau_i(X_{v'})}],\quad
+ D_{vv'}=r_i^2\mathbb E\,\tau_i(X_vX_{v'}^*).
+\]
+Then \(0\le C\le D\). For next fixed letter \(j\), let \(P=|j\rangle\langle j|,\ B_a=A_j^*A_a,\ R_{aa'}=\tau_i(B_aB_{a'}^*)\), and \(Q^{(j)}_{aa'}=\tau_i(A_{a'}^*A_aA_j^*A_j)\). With \(L_i=b_i^2-1\) the recursions are
+\begin{align*}
+ C'&=P\otimes C+(R-P)\otimes(D-C)/L_i,\\
+ D'&=\kappa\,[I\otimes D+(Q^{(j)}-I)\otimes(b_i^2 C-D)/L_i].
+\end{align*}
+Indeed conjugation splits matrix space into its scalars and the traceless irreducible subspace of dimension \(L_i\). Orthogonality of its coefficients gives the first formula. For the second twirl \(Z\mapsto HX_vH^*ZHX_{v'}^*H^*\); its scalar eigenvalue is \(\tau_i(X_vX_{v'}^*)\) and its superoperator trace is \(b_i^2\tau_i(X_v)\overline{\tau_i(X_{v'})}\). Substitution of \(Z=A_j^*A_j\), followed by tracing against \(A_{a'}^*A_a\), gives the formula. Moving one normalized rectangular trace across a factor costs \(1/\kappa\), and the moment normalization changes by \(\kappa^2\).
+
+The Gram bounds give \(R-P\ge0,\ Q^{(j)}\ge0,\ \|R\|,\|Q^{(j)}\|\le p\). For \(M_0\) blocks take \(b_0^2-1\ge64(p+1)^2(M_0+1)^2\). While \(c_i=\|C_i\|\le2\), the recursions give
+\[
+ c_{i+1}\le c_i+p\,d_i/L_i,\quad
+ d_{i+1}/r_{i+1}\le(1+p/L_i)d_i/r_i+4p/r_i,\quad d_i=\|D_i\|.
+\]
+Starting at \(1\), \(d_i\le r_i(3+12pi)\); \(r_i/L_i\le2/(b_0b_i)\) makes the total increment of \(c_i\) less than one, closing the bootstrap. Each positive increment at position \(j\) is tensored with the rank-one suffix projector, with norm at most \(30(p+1)^2 j/(b_0 b_{j-1})\). Summing over a prefix-typical space \(P_T\) thus counts up to \(2^{jh'+M_0u}\) prefixes for each fixed suffix (Lemma~\ref{lem:S08}). Up to transpose of the fixed word basis,
+\[
+ \mathbb E[(G-I)P_T(G-I)]
+ \ \le\ \frac{30\kappa(p+1)^2(M_0+1)^2}{b_0^2}
+             2^{M_0((h'-g)_++u)} I ,
+\]
+where \(h'=h\) or its regularized value. Use the smallest admissible multiple \(b_0\ge2^{M_0((h'-g)_++3u)/2}\). The bound tends exponentially to zero up to a polynomial, and \(b_0b_{M_0}\) can hold all retained histories. Polar alignment and finite seeds are detailed below. The active support cost is \(b_{M_0}=\kappa^{M_0}b_0\); send the two slacks to zero. Padding the largest occupied space to a fixed physical bath permits unitary extensions on each occupied step. For fixed internal block size, its intermediate workspace has zero asymptotic rate.
+\end{proof}
+
+\begin{lemma}[Polar comparison and polynomial seed register]\label{lem:S09}
+For ideal Stinespring isometry \(V\), physical history map \(M_r\) and its polar-aligned embedding \(J_r\) on typical histories, the comparison
+\[
+ Z_r=D_r^*D_r,\qquad D_r=(I\otimes(\iota M_r-J_r))V
+\]
+satisfies \(0\le Z_r\le4I\). Polynomially many seeds suffice in the static simulation; the logarithm of the direct-sum seed dimension has zero rate.
+\end{lemma}
+\begin{proof}
+Extend the polar partial isometry of \(M_rP_T\) to an isometry in a comparison padding. On the retained space \((\sqrt{P_T G P_T}-I)^2\le(P_T G P_T-I)^2\). On its complement use the uniform tail estimate and \(\mathbb E G=I\). This controls \(\|\mathbb E Z_r\|\) by twice the rectangular second-moment bound plus eight times the tail probability. Both composed maps acting on the actual full input are isometries, so \(\|D_r\|\le2\), regardless of \(\|M_r\|\). For \(N\) independent draws, the probability of an upper deviation \(a\) in their average is at most \(n^{kM_0}\exp(-Na^2/128)\) at fixed \(k\), by the bounded-operator concentration inequality \cite{tropp}. A uniform mixture of a successful list is a physical direct sum. Choose inverse-polynomial slack and polynomial \(N\); the isometry comparison bounds full diamond error, including references.
+\end{proof}
+
+\begin{lemma}[Flat preparation, visible flags and first overflow]\label{lem:S07}
+Fix an exact dilation with \(s_0=S(\sigma)\), \(s_1=\max_\rho S(N_K(\rho))\), and fixed slack \(v>0\). A causally ordered \(k\)-input block may be prepared on
+\[
+ p=2^{\lfloor k(s_0-v)_+\rfloor},\qquad Q=2^{\lceil k(s_1+v)\rceil}
+\]
+incoming and outgoing active dimensions. Tracing its flag \(C\) gives exactly the independent \(k\)-use process. The flag has a typical coordinate space of size \(m\) with \(\log_2m\le2kv+O(1)\), \(\log_2|C|=O(k)\) and uniformly vanishing atypical probability \(\eta_k\).
+\end{lemma}
+\begin{proof}
+Partition the unit interval into \(p\) equal bins \(I_b\), and separately into intervals \(J_w\) of lengths the spectral weights \(\lambda_w\) of \(\sigma^{\otimes k}\). The typical words have \(2^{-k(s_0+v)}\le\lambda_w\le2^{-k(s_0-v)}\). Each bin meets at most \(2^{k(s_0+v)}/p+2\) typical intervals and every typical interval meets at most two bins (or there is only one bin). Give intersecting edges incident at a common vertex distinct colors \(c(b,w)\); greedy coloring uses at most twice the maximum typical degree. Give atypical edges distinct new colors. The map
+\[
+ |b\rangle\longmapsto\sum_{w:|I_b\cap J_w|>0}
+ \sqrt{p|I_b\cap J_w|}\,|w,c(b,w)\rangle
+\]
+is an isometry. Tracing the color and averaging the bins prepares the exact spectral product. Process the \(k\) inputs individually with their own factors. Relabel the typical output bath into \(Q\) coordinates with one success value of a second flag, and use other labels for the rest. Lemma~\ref{lem:S08} bounds the failure uniformly. Under feedback, after tracing the preparation flag, measurements on previously used bath factors commute with all subsequent tester moves and unused factors stay fresh. This proves the same tail estimate.
+
+With \(C\) the two flags, the entropy bound is \(u_k=\log_2 m+h_2(\eta_k)+\eta_k\log_2|C|\). Purify a tester and compare to \(k\) fresh ideal dilations: \(S(EC)\le kH\) for the environment \(E\) of the flagged block, by subadditivity for the fresh complementary outputs and equality of the tester marginal. Thus \(S(E)\le kH+u_k\). To store flags, choose \(\eta_k<\alpha_k<1/2\); allow at most \(\lfloor\alpha_k M_0\rfloor\) atypical results and freeze the first overflowing child under its own label. A polynomial factor in \(M_0|C|\) suffices for absorbing labels. The additional rate per block is at most
+\[
+ v_k=\log_2m+h_2(\alpha_k)+\alpha_k\log_2|C| .
+\]
+At fixed \(k\) the ideal conditional atypical probability is at most \(\eta_k\), giving an exponential upper tail by exponential Markov. The actual overflow probability is at most the ideal tail plus approximation error for the flagged process. The success branches coincide before and after stopping; their two failure complements have the same effect. This bounds the additional half distance by the overflow probability.
+\end{proof}
+
+\begin{lemma}[Chronological comparison uniform over testers]\label{lem:adaptiveGram}
+A single polynomial seed list at fixed block size achieves the rectangular rate in half strategy distance. The comparison is uniform over the private dimension of the adaptive tester.
+\end{lemma}
+\begin{proof}
+Maximize entropy on the closed convex set of environment marginals of within-block testers, allowing private mixing. Its maximum is at most \(kH+u_k\). Lemma~\ref{lem:S08} at every completed prefix gives bad probability \(\beta_M=M\exp[-2Mu^2/B^2]\) for \(M\) blocks and score range \(B>0\). Let \(M_{r,j}\) and \(J_{r,j}\) denote the true history map and polar comparison of the \(j\)-th prefix. The rectangular recursion and polar comparison give expected squared discrepancy \(a_M=2e_M+8\beta_M\) on any ideal prefix, where \(e_M\) is the exponential second-moment bound in Lemma~\ref{lem:S06}. For one causal block with a purified within-block tester \(T\), the exact tensor identity
+\[
+ U_{r,j,T}M_{r,j-1}=M_{r,j}W_{j,T}
+\]
+holds by expansion on each system input and output. Replacing the \(M\)'s by \(J\)'s has expected squared discrepancy at most \(4a_M\). To make this simultaneous, open just the \(D_k\) external index paths of the current block. Each difference coefficient \(L_z\) has norm at most two since it is a difference of compressed isometries. Then \(X_{r,j}=[L_z^*L_{z'}]_{zz'}\) satisfies \(0\le X_{r,j}\le4D_k I\). For tester coefficients \(T_z\) the discrepancy is its quadratic form on \(\sum_z|z\rangle(I\otimes T_z)\xi_{j-1}\), of squared norm at most \(D_k\). The operator acts as identity on all tester-private space. Matrix concentration and a union bound approximate \(\mathbb E X_{r,j}\) to \(M^{-4}/D_k\) simultaneously for all \(j\); \(O_k(D_k^4M^8[M\log(2\dim E)+\log(2D_k M)])\) seeds suffice. Telescope on ideal prefixes in the coherent direct sum. Future physical steps are isometries, so the vector-distance bound is \(M\sqrt{4a_M+M^{-4}}=o(1)\). Discard the seed and comparison spaces. This proves the strategy estimate without imposing returns on earlier prefixes.
+\end{proof}
+\begin{proof}[Completion of Theorem~\ref{thm:F01}]
+Use Proposition~\ref{prop:S03} to fix one dilation with \(s_1-s_0\le\Irr+v\). The flagged block has \(g/k\le\Irr+3v+2/k\) and \(h/k\le H+u_k/k\). Lemmas~\ref{lem:S06}--\ref{lem:adaptiveGram} (in the order used above) give rate at most
+\[
+             k^{-1}\{\max(g,(h+g)/2)+v_k\}.
+\]
+For each fixed \(k\), send the number of blocks to infinity, then remove the coding slacks. A final incomplete block has fixed dimension cost. Choose \(\alpha_k\downarrow0\) above \(\eta_k\) for large \(k\). Both flag overheads divided by \(k\) have limsup at most \(2v\). Since \(\Irr\le H\), the resulting bound is \((H+\Irr)/2+5v\). Finally let \(v\downarrow0\). Lemma~\ref{lem:S04} applies to either tester model for the lower bound.
+\end{proof}
+
+
+\section{Fixed error, extremality and exact finite blocks}\label{sec:fixed}
+\begin{proposition}[Choi-extreme channels and exact tensor powers]\label{prop:I01}
+If \(\Phi\) is an extreme channel of Choi rank \(r\), then \(\Irr=H\), \(b_t(\Phi,0)=r^t\) and \(R_\epsilon^{\rm ad}=R_\epsilon=H\) for \(0<\epsilon<1\). Before taking limits, the gain in any \(e\)-accurate one-use dilation is uniformly close to \(h_\rho\) for every \(\rho\).
+\end{proposition}
+\begin{proof}
+Partial trace over the output is injective on \(\mathcal B(P)\), \(P=\supp J_\Phi\): a nonzero Hermitian kernel element gives opposite small positive perturbations of \(J_\Phi\) preserving trace preservation, and every nontrivial decomposition gives such a perturbation. A complex kernel element has a Hermitian real or imaginary part. Let \(M\) extend the inverse on the range. Projection of the Choi extension \(\omega\) into \(P\otimes F\) changes it by at most \(2\sqrt e\) in trace norm. Applying \(M\otimes\id_F\) to the difference of the projected \(AF\) marginal and \(I/n\otimes\sigma_F\) gives
+\[
+ \|\omega-J_\Phi\otimes\sigma_F\|_1\le2(1+\|M\|_\diamond)\sqrt e .
+\]
+Filter to \(\rho\) and apply Lemma~\ref{lem:S02}. At zero error the reference--output state factors exactly with \(F\); the nonzero spectrum of the final bath at the flat input is that of \(J_\Phi\otimes\sigma_F\). Injectivity tensors, giving final rank \(r^t\rank\sigma_F\) in the \(t\)-use experiment. Pure Stinespring slots attain \(r^t\). For fixed error use the support-test argument below.
+\end{proof}
+
+\begin{lemma}[Entropy accumulation on the single pass history]\label{lem:pass}
+Under faithful purified product probes for an extreme target, the accepted support-test branch of a simulator at error \(\epsilon<1\) has smooth conditional min-entropy at least \(t(h_\rho-2u)-O(\sqrt t)\) for every \(u>0\) and fixed small positive smoothing. The constant can depend on the probe, the tolerance and the smoothing.
+\end{lemma}
+\begin{proof}
+Let \(D=AY\), \(P_\rho\) be the filtered support, and \(p\) the failure probability on one round with arbitrary incoming bath purification \(F'\). The injectivity argument in Proposition~\ref{prop:I01} gives \(\|\omega_{DF'}-\zeta_D\otimes\omega_{F'}\|_1\le 2(1+\|M_\rho\|_\diamond)\sqrt p\), with \(\zeta_D\) the ideal output. Choose \(p_0>0\) so \(S(D|F')\ge h_\rho-u\) for \(p\le p_0\); pinching can only increase that entropy. For larger \(p\) use \(S(D|F')\ge-\log_2\dim D\). Thus \(h_\rho-u-(h_\rho+\log_2\dim D)p/p_0\) is an affine min-tradeoff. In the entropy accumulation theorem \cite[Thm.~4.4]{eat} the score is projectively read, the side outputs are trivial, the continuing memory is the bath, and the original purifier is untouched. The Markov condition is automatic. The all-pass event has probability at least \(1-\epsilon\); the theorem gives the stated estimate. This event has one Kraus record, so the normalized \(D^tF\) marginal has rank at most \(b\). Its support still has mass at least \(1-2s\) under smoothing \(s<1/4\); a state bounded by \(2^{-v}I\otimes\tau_F\) can put at most \(b2^{-v}\) there. Thus \(v\le\log_2b-\log_2(1-2s)\). Take \(t\to\infty\) before approximating a maximizing input by faithful ones. This gives the fixed-error claim in Proposition~\ref{prop:I01}.
+\end{proof}
+
+\begin{lemma}[Spectral splitting and occasional-tomography test]\label{lem:S10}
+Write \(g_\rho(\Phi)=\inf_{K:\Phi_K=\Phi}g_K(\rho)\). For faithful \(\rho\), choose a top spectral subspace of the initial bath of rank \(q\sim2^{ta}\). If the remaining part has bounded-below joint mass of passing the occasional-tomography test at \(\rho\), then
+\[
+ \liminf t^{-1}\log_2 b\ \ge\ a+g_\rho(\Phi)-3u-c_\vartheta-O(s\log_2\dim O).
+\]
+Here \(u>0\) is a supporting-functional slack, \(\vartheta\) the probability of tomography, \(s\) the smoothing, \(O\) the per-round test output and \(c_\vartheta=h_2(2\vartheta)+2\vartheta\log_2 K\) for \(K\) nontrivial score symbols.
+\end{lemma}
+\begin{proof}
+As a function of the channel, \(g_\rho\) is convex by direct sums and lower semicontinuous by repair. Separation of its closed epigraph gives an affine minorant touching within \(u\) at \(\Phi\). Send purified copies of \(\rho\). Leave \(D=AY\) unchanged except at independent probability \(\vartheta\), when it is pinched in a random basis from a fixed informationally complete family. The affine score law determines the filtered Choi state and, by faithfulness, the unfiltered state. Keeping the setting with the output gives conditional entropy at least \(S(D|F')\ge g_\rho(\Psi)\) for every incoming channel \(\Psi\). The affine score is consequently a valid min-tradeoff in the same entropy accumulation theorem. Accept scores above \(g_\rho(\Phi)-2u\) with at most \(2\vartheta t\) nontrivial symbols. Under the target, acceptance tends to one. At most \(L_t=2^{t(c_\vartheta+o(1))}\) records are accepted, each with a single Kraus operator.
+If \(p_w\) is the tail weight times its acceptance, the accepted tail marginal on \(O^tF\) has rank at most \(bL_t\). The untouched purifier marginal on that branch has operator norm at most \(1/(q p_w)\), by ordering the initial eigenvalues, then conditioning on the acceptance event. Hence \(S(O^t|F)\le\log_2(bL_t)-\log_2(qp_w)\). Entropy accumulation gives a smooth min-entropy lower bound \(t(g_\rho-3u)-O(\sqrt t)\). Normalize a smoothed state and apply fixed-output conditional entropy continuity to bound smooth min-entropy from above by \(S(O^t|F)+O(st\log_2\dim O)+O_s(1)\). Combining proves the assertion.
+\end{proof}
+
+\begin{proof}[Fixed-error converse in Theorem~\ref{thm:F02}]
+Suppose a subsequence has rate \(r<(H+\Irr)/2\); Lemma~\ref{lem:S04} already gives \(r\ge H/2\). In the nontrivial case choose \(0<a<r\) with \(r-\Irr<a<H-r\), and put \(q=\lfloor2^{ta}\rfloor\). The top-\(q\) bath component on an entropy-maximizing purified probe has output rank at most \(bq\); typicality gives its support ideal mass \(o(1)\). Its initial weight is therefore at most \(\epsilon+o(1)\). A faithful probe with \(g_\rho(\Phi)\ge\Irr-u\) exists by concavity and boundedness after mixing a near-maximizer with \(I/n\). In its tomography experiment the accepted tail weight is at least \(1-2\epsilon-o(1)>0\). Lemma~\ref{lem:S10} gives a contradiction by taking \(u,\vartheta,s\) small. The achievability construction bounds the limsup as well.
+
+For every \(\epsilon<1\) a single-test lower bound is
+\[
+ R_\epsilon\ge\tfrac12\sup_\rho\{h_\rho+g_\rho(\Phi)\}.
+\]
+Indeed choose \(r-g_\rho<a<h_\rho-r\) in the contrary case and make \(r+a+c_\vartheta<h_\rho\). In the accepted-score subspace subtract the support of the accepted top-\(q\) component. That support has rank at most \(bqL_t\), and the iid target test output has entropy per use at least \(h_\rho\) by pinching and adjoining the setting. The resulting effect accepts the ideal process with probability \(1-o(1)\) and the top component with probability zero. This time \(p_w\ge1-\epsilon-o(1)\). Covariance supplies the common optimizing input on the Werner--Holevo ray; Lemma~\ref{lem:S04} suffices on \(\Irr=0\). The extreme case was proved above. The converse uses static tests, while the vanishing-error construction is adaptive.
+\end{proof}
+
+\begin{example}[Sharpness at one half: tagged replacement]\label{ex:X01}
+Measure a two-level tag and return it. Replace the \(D\)-level data by \(I_D/D\) at tag zero and by a pure state at tag one. For this channel \(\Lambda\),
+\[
+ H=\log_2(D^2+D),\quad\Irr=\log_2D,\quad
+ R_\epsilon^{\rm ad}\big|_{\epsilon=1/2}\le 1+\tfrac54\log_2D .
+\]
+At \(D=32\) the latter is \(7.25\), strictly below the unrestricted vanishing-error rate \(\frac12\log_2[D(D^2+D)]\).
+\end{example}
+\begin{proof}
+The two Kraus sectors have \(D^2,D\) directions. Put uniform data in both sectors with probabilities \(D/(D+1),1/(D+1)\) to make the complementary spectrum uniform. The pure request on flat data forces gain at least \(\log_2D\). A flat slot, a pure slot and a flat phase bit implementing tag dephasing attain the upper gain bound by the entropy capacity of the initial bath.
+For \(4\mid t\), choose with equal probability \(k=t/2\) or \(k=t\) pure slots among \(5t/4\) slots. The \(F=5t/4-k\) others are flat. There are \(t\) fresh tag record bits and one allocation bit. Each pure request consumes a pure slot. A flat request consumes a flat slot or, if necessary, two pure slots by swapping out half a freshly prepared maximally entangled pair. A word with \(m\) pure requests succeeds if \(m+2(t-m-F)_+\le k\), equivalently \(k-t/2\le m\le k\); prefixes respect these budgets in every order. The recorded word supplies reversible controls and removes cross-word coherences on tracing. At least one equally probable allocation implements the target on each word. In process Choi order the circuit dominates half the ideal comb; the normalized residual is a deterministic comb by positivity and the recursive trace equations. Thus even adaptive error is at most \(1/2\). Extra exact slots handle a remainder of at most three rounds.
+\end{proof}
+
+\begin{proposition}[Charged global herald and the sharp success--accuracy curve]\label{prop:I08}
+For an input-independent success probability \(p\ge1-\delta\), assume \(p\Theta_t\preceq\Psi_t\) in CP order, the normalized success channel has full-product error \(\le e\), and all flag records are charged. Then \(\dd(\Psi_t,\Phi^{\otimes t})\le1-p(1-e)\). The universal static lower rate holds if \((1-\delta)(1-e)>1/2\). The threshold is sharp on its boundary.
+\end{proposition}
+\begin{proof}
+Normalize the failed subchannel when \(p<1\) and apply convexity of trace distance with any reference. Example~\ref{ex:X01} implements an exact good branch of weight \(1/2\): choose one good allocation per recorded tag word, including the overlap at \(m=t/2\). Accept it, and reject failed histories with probability \(2\delta\) if \(0\le\delta\le1/2\). The conditional error is at most \((1/2-\delta)/(1-\delta)\). For \(\delta\ge1/2\) accept just the good histories. This physical flag uses the already counted records and at most a constant-size coin. At \(e=0\) the converse does not assert exact unheralded achievability. Marginal per-round success probabilities alone do not specify the global event.
+\end{proof}
+
+\begin{proposition}[Replacer channels]\label{prop:I02}
+For \(\Phi(X)=\Tr(X)\tau\) on \(M_n\), \(H=\log_2n+S(\tau)\), \(\Irr=\log_2n-S(\tau)\), and \(\Rseq=\Rseq^{\rm ad}=\log_2n\).
+\end{proposition}
+\begin{proof}
+A complement retains the full input and a purifying register for \(\tau\). Its entropy maximum is attained on \(I/n\). On that same input entropy conservation and subadditivity give \(g_K(I/n)\ge\log_2n-S(\tau)\). Swapping with a bath initialized in \(\tau\) attains this maximum gain. Theorem~\ref{thm:F01} gives the rate.
+\end{proof}
+\begin{lemma}[Icosahedral frame, odd determinant and Pauli collisions]\label{lem:S01}
+For the six real unit vectors of the icosahedral Schur multiplier, their rank-one projectors form a basis of \(\operatorname{Sym}_3(\mathbb R)\). A qualifying qutrit simulator at two uses and half error at most \(1/500\) would give a nowhere-zero odd determinant on \(S^2\). In the flat \(m\)-qubit construction two different ternary histories collide with probability at most \(1/(4^m-1)\).
+\end{lemma}
+\begin{proof}
+For real Gram vectors \(f_j\) in the icosahedral example, \(F^TF=2I_3\) and the six projectors \(P_j=f_jf_j^T\) have Gram matrix \(4I_6/5+\mathbf1\mathbf1^T/5\). They form a basis of the real symmetric matrices. The complementary channel outputs \(\sum_j\rho_{jj}P_j\) and the flat input gives \(I_3/3\). Two fresh flat qubits give the two-use upper bound. For a qutrit simulator let \(m\) be the smallest initial eigenvalue. Deleting that eigenvector costs trace distance \(m\) and leaves final Choi rank at most six; the target has nine equal eigenvalues. Thus \(m\ge1/3-\epsilon\). The first gate's diagonal blocks \(D_j\) satisfy \(\|I-D_j^*D_j\|\le\epsilon/m\) and the error of their weighted pairwise Gram entries is at most \(2\epsilon\). Put \(A_a=\tfrac12\sum_j f_{ja}D_j,\ A(u)=\sum_a u_aA_a\). The residual coefficients of \(D_j-A(f_j)\) lie in the Gram kernel with \(\ell^1\)-norm \(\varphi=(1+\sqrt5)/2\). Consequently with \(e=\varphi\sqrt{2\epsilon/m}\), \(\|A(f_j)^*A(f_j)-I\|\le\kappa=\epsilon/m+2e+e^2\). Writing \(uu^T=\sum_j d_jP_j\) for real unit \(u\) gives \(\sum d_j=1,\ \sum d_j^2=1\). Polarization bounds the uniform defect by \(\sqrt6\,\kappa<0.964\) when \(\epsilon\le1/500\). The determinant of \(A(u)\) would be nowhere zero and odd on \(S^2\); its equatorial winding must be odd, whereas extension to a hemisphere forces winding zero. At exact rank saturation \(b=3^{t/2}\) with even \(t\ge2\), the initial bath must be faithful and the same odd determinant obstructs saturation.
+
+For the rate use \(m\) flat bath qubits, with an independent uniformly sampled anticommuting Pauli pair \((P_x,P_y)\) per round. Use the pencil with coefficients \(I,iP_x,iP_y\); it is unitary at each real unit \(f_j\). Two distinct ternary histories have Pauli label collision probability at most \(1/(4^m-1)\) by conditioning at a differing coordinate and transitivity on nonzero symplectic vectors. Each unique-label history contributes an identical CP Choi summand to simulator and target. Thus a fixed word is bad with probability at most \(\eta=(3^t-1)/(4^m-1)\). With \(m=\lceil(t\log_2 3+2\log_2t)/2\rceil\), polynomially many seeds suffice by Hoeffding and a union bound over words, making the empirical bad frequency at most \(\eta+1/t\) for every word. This also bounds the bad probability for any tester by averaging its ideal word probabilities. Count the seed in a flat direct sum. The lower bound is \(b^2\ge(1-\epsilon)3^t\) at the Bell probe.
+\end{proof}
+\begin{proposition}[Two uses and the asymptotic icosahedral rate]\label{prop:I03}
+For \(T_{G_{\rm ico}}\), \(b_2(\epsilon)=4\) for \(0\le\epsilon\le1/500\). For each \(0<\epsilon<1\) its asymptotic log-dimension per independent use is \(\tfrac12\log_2 3\).
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:S01} excludes bath dimension three (and hence all smaller dimensions by padding). Two flat qubits implement the two uses. The collision estimate and the Bell-probe rank lower bound in the same lemma have matching asymptotic exponents.
+\end{proof}
+\begin{example}[Extreme-channel benchmarks]\label{ex:E01}
+For qutrit Werner--Holevo, the rank-two Schur channel \(C_3\) of Paper~2, and qubit amplitude damping \(0<\gamma\le1\), the exact bath dimensions at \(t\) uses are \(3^t,2^t,2^t\). Their respective values of \(H=\Irr=\Rseq\) are \(\log_2 3,1,h_2(\min\{\gamma,1/2\})\).
+\end{example}
+\begin{proof}
+The antisymmetric qutrit Kraus operators have nine independent products \(K_i^*K_j\); the five qubit Gram projectors in the rank-two Schur example span \(\operatorname{Herm}(2)\). For amplitude damping the products of \(\operatorname{diag}(1,\sqrt{1-\gamma})\) and \(\sqrt\gamma|0\rangle\langle1|\) with adjoints are linearly independent, and the complementary excited population is \(\gamma\rho_{11}\). Proposition~\ref{prop:I01} applies.
+\end{proof}
+
+\section{Critical geometry of irreversibility}\label{sec:wh}
+Put \(\Phi_{\rm WH}(X)=(\Tr(X)I-X^T)/2,\ \Phi_\eta=(1-\eta)\Phi_{\rm WH}+\eta\mathcal D_3,\ 0\le\eta\le1\), with \(\mathcal D_3(X)=\Tr(X)I/3\). The following thresholds concern unrestricted bath entropy production. M5 addresses the separate question of returning the bath.
+
+\begin{proposition}[Exact first contact and linear exterior onset]\label{prop:contact}
+For \(x=2\eta/3,\ w=1-x,\ \alpha=25/27\), the antisymmetric and symmetric Choi eigenvalues are \((1-x)/3\) and \(x/6\). Thus \(H=\log_2 3+x+h_2(x)\), and
+\[
+ \dd(\Phi_\eta,\Fmat)=(2/27-x)_+,\qquad
+ \Irr(\Phi_\eta)=0\quad\Longleftrightarrow\quad\eta\ge1/9 .
+\]
+There is a finite strictly positive \(L_*\) with \(\Irr(\Phi_{1/9-h})=L_*h+o(h)\) as \(h\downarrow0\).
+\end{proposition}
+\begin{proof}
+Haagerup--Musat's tracial qutrit result supplies the distance \(4/27\) in unhalved completely bounded norm at the antisymmetric endpoint and a matrix realization at \(x=2/27\) \cite[Thm.~5.6 and Cor.~5.7]{hm}. Duality passes to half diamond distance, and the two extreme Werner states have orthogonal supports. The triangle inequality from the endpoint and comparison with the boundary match on the exterior; convexity covers the interior. Covariance and concavity maximize complementary entropy at \(I/3\). For irreversibility, mix the input Weyl conjugations and corresponding conjugate output rotations in nine bath sectors. The average of the gains at the orbit is at most the original gain at \(I/3\), with equality there. Hence \(\Irr=\inf_K g_K(I/3)\) on this ray. Convexity of the one-use value in the channel gives a one-sided slope, and the lower and upper bounds below make it positive and finite.
+\end{proof}
+
+\begin{lemma}[Weighted skew defect at the Werner boundary]\label{lem:S11}
+For any qutrit unitary dilation, take flat system input, initial and final bath densities \(p,q\), and \(w_i=\Tr[(I\otimes p)A(U)^*A(U)]/3\), where \(A(U)=(U-U^{T_S})/2\). Then
+\[
+ w_i-\alpha\le (206899/7290)(\ln2)[S(q)-S(p)] .
+\]
+\end{lemma}
+\begin{proof}
+We use the weighted fourth-moment estimate in \cite[\S5.1--5.2]{s2} in its doubled representation. With \(Y=\left(\begin{smallmatrix}0&U^*\\ U&0\end{smallmatrix}\right)\), \(D=\operatorname{diag}(\sqrt p,\sqrt q)\), \(X=A(Y)\), \(T=|X|\), put \(c=5/6,\ s=2c,\ r=\|[D,Y]\|_2\). The trace convention is system trace divided by three and the mean of the two bath-copy traces (\(\Tr p=\Tr q=1\)); \(D\) is tensored with the system identity. Write \(w\) for the mean of the incoming and outgoing skew weights and \(w_i=w+z\). The estimate in these variables is
+\[
+ F(w)+L+18c^3K\le20r^2,\quad r^2\le(\ln2)g,\quad
+ F(w)=\tfrac32w^2+4c^2w-8c^4 ,
+\]
+where \(L=\tau D^2(T-c)^2(2c-T)(T+4c)\) and \(K=\tau DTD-\tau DXDY\). Positivity uses \(0\le T\le 2cI\) and \(2K=\|T^{1/2}(A_0D-DY)\|_2^2\) for a self-adjoint unitary sign \(A_0\) of \(X\). The bound \(T\le5I/3\) holds on every amplification. Indeed the unnormalized Choi matrix of the qutrit skew projection is \((3P_0-F)/2\), whose absolute value is \((I+P_0)/2\). Its positive and negative Choi parts define CP maps with scalar values at the identity, whose sum is \(\Tr_S[(I+P_0)/2]=5I/3\). Their completely bounded norms therefore sum to \(5/3\). Here is the weighted fourth-moment calculation. Write \(\tau=\Tr/6\) on the doubled joint space and \(\tau_b=\Tr/2\) on its doubled bath, so \(\tau D^2=1\). In spectral bases the bistochastic matrix \(k_{ab}=\|U_{ab}\|_{\rm HS}^2/3\) transports \(p_b\) to \(q_a\). The relative entropy in nats of the laws \(k_{ab}p_b,k_{ab}q_a\) is \((\ln2)g\) and bounds their squared Hellinger difference \(r^2\), also for zero eigenvalues by continuity. Orthogonal projection onto the system-skew blocks gives \(\|[D,X]\|_2\le r\) and \(w=\Re\tau D^2XY\). Thus the commutator pairing gives
+\(\left|\tau D^2T-w-K\right|\le r^2/2\).
+
+Write \(X_{ij}=\sum_l\epsilon_{ijl}x_l\), \(x_l^*=-x_l\), \(S=\sum_l x_l^*x_l=\sum_l x_lx_l^*\), and \(E_S=\Tr_S/3\). Contracting the two alternating tensors gives \((X^*X)_{ij}=\delta_{ij}S-x_j^*x_i\), whence
+\[
+  3E_S X^2=2S,\qquad 3E_S X^4=S^2+\sum_j x_j^*Sx_j .
+\]
+Let \(b=\tau_bD^2S=3w/2,\ S_0=S-bI,\ v=\|S_0D\|_{2,b}\). In the second term replace \(x_jD\) by \(A_j=Dx_j\), writing \(e_j=x_jD-A_j\). Then
+\(\sum\|e_j\|_{2,b}^2\le 3r^2/2,\ \|S_0A_j\|_{2,b}\le 2cv,\ \|S_0\|_\infty\le3(2c)^2\).
+The centered replacement sum is \(\tau_b DS_0DS_0\ge0\), since it is the trace of the square of \(D^{1/2}S_0D^{1/2}\). The two cross terms and quadratic error in \(e_j\) cost at most \(9rv+14r^2\), by Cauchy--Schwarz. Hence
+\(3\tau D^2X^4\ge 2b^2+v^2-9rv-14r^2\ge 2b^2-36r^2\).
+Expanding \(L\) as \(\tau D^2(-T^4+11c^2T^2-18c^3T+8c^4I)\) and using the commutator estimate proves the displayed bound since \(12+9c^3<20\) and \(18c^3-11c^2=4c^2\).
+
+We specify the transfer from mean to input, since replacing \(z\) by \(O(r)\) would lose the linear law. With \(B=YX,\ G=(B+B^*)/2,\ H_0=(B-B^*)/(2i)\), the two identities
+\[
+ (B-T)D=Y(DA_0-YD)T+Y[X,D]+[D,T],\quad
+ (B^*-T)D=A_0T(DY-A_0D)+X[Y,D]
+\]
+bound \(\|(G-T)D\|_2,\|H_0D\|_2\) by \(\sqrt{2sK}+(2+s)r/2\). For \(Q=T^2-3cG+2c^2I\), average \(Q,YQY\) to \(V\). On \(0\le u\le2c\),
+\((u-c)^2(u-2c)^2\le(u-c)^2(2c-u)(u+4c)/2\). Thus
+\[
+ \|VD\|_2\le\sqrt{L/2}+3c\{\sqrt{2sK}+(2+s)r/2\}
+                    +(s^2+3cs+2c^2)r/2.
+\]
+The grading \(J=\operatorname{diag}(I,-I)\) is reversed by \(Y\) while \(V\) is invariant. Subtracting the conjugate gives \(|\tau JD^2V|\le r\|VD\|_2\). Using \([B^*,B]=2i[G,H_0]\) and \(\|[D,G]\|_2\le(s+1)r\) in the remaining commutator yields
+\[
+ |z|\le r(A_0'\sqrt L+B_0'\sqrt K+C_0'r),\quad
+ (A_0')^2=2/9,\ (B_0')^2=22090/243,\ C_0'=667/54 .
+\]
+These are the transfer coefficients of \cite[\S1.5]{s3}. Now \(F(\alpha)=0\), \(f=F'(\alpha)=50/9\). The tangent lower bound and completing squares in \(\sqrt L,\sqrt K\) give \(w_i-\alpha\le[20/f+C_0'+f(A_0')^2/4+f(B_0')^2/(72c^3)]r^2=(206899/7290)r^2\). This proof has no lower bound on the smallest bath eigenvalue.
+\end{proof}
+
+\begin{proposition}[Local slope at a faithful optimizer and global secant separation]\label{prop:I04}
+Up to incoming and outgoing bath unitaries, each finite faithful realization with \(g_K(I/3)=0\) and \(w_i=25/27\) has \(U=U_0\otimes I_m,\ p=I_3/3\otimes\tau_m\) with \(\tau_m>0,\ U_0=F-2P_0\), \(F\) the qutrit swap and \(P_0=|\Omega_3\rangle\langle\Omega_3|\). At every such fixed realization the infimum of outward local secant slopes is \(338/(45\ln2)\). The unrestricted slope obeys
+\[
+       \frac{4860}{206899\ln2}\le L_* <10.565631 <\frac{338}{45\ln2}.
+\]
+\end{proposition}
+\begin{proof}
+At zero gain the relative entropy to \(I/3\otimes q\) vanishes, so an output gauge splits the gate by equal incoming spectral weights. Every sector in the flat tracial extremizer must saturate. In the tracial quartic bound equality gives \(T\) with spectrum in \(\{5/6,5/3\}\), \(Y=\operatorname{sign}X\), and scalar system partial trace of \(X^2\). In undoubled coordinates \(A(U)=cU(I+P)\) and the projections \(P,UPU^*\) each have unnormalized system partial trace \(I_B/3\). A rank-\(m\) orthonormal basis for the first projection has \(3m\) scaled bath columns forming a square unitary. Apply the same argument to the second projection: by independent bath gauges they both equal \(P_0\otimes I_m\), with \(UP=-P\). Applying the system transpose twice then gives \(U=U_0\otimes I_m\). This proves the faithful-sector form.
+
+In the local calculation \(w_2\) denotes the quadratic coefficient of the incoming weight \(w_i\), whereas \(w\) in Lemma~\ref{lem:S11} denotes the mean of the incoming and outgoing weights. At the basic flat block put \(p(t)=I_3/3+tX\) for traceless Hermitian \(X\) and \(U(t)=U_0e^{tK}\). The bath channel on the traceless subspace acts by \(-4X^T/9\). For \(Q=I\otimes X,\ V=[Q,P_0]\), the second coefficients in \cite[\S1.2]{s3} are
+\[
+ g_2=\frac{65}{54\ln2}\Tr X^2,\qquad
+ w_2=-\tfrac19\langle K,\mathcal HK\rangle-\tfrac c3\langle V,K\rangle ,
+\]
+where \(\langle K,\mathcal HK\rangle=c\Tr[(I+P_0)K^*K]-\|A(U_0K)\|_2^2\ge0\), using unnormalized Hilbert--Schmidt norm here. Matrix multiplication gives \(\mathcal HV=13V/12,\ \|V\|_2^2=2\Tr X^2/3\). Completing the square gives \(K_*=-15V/13\) modulo the kernel and \(\max w_2=(25/234)\Tr X^2\). Consequently \(\inf_{w_2>0}2g_2/(3w_2)=338/(45\ln2)\).
+
+For faithful multiplicities we use the cross-sector pencil identity and normal-Hessian calculation in \cite[\S\S1.3--1.4]{s3}, reproduced with the equality classification, finite pencil and normal-coordinate proof in \texttt{anc/proofs/faithful-hessian.pdf}, pp.~1--4 (mean-to-input transfer on p.~5). The nine integer interpolation checks and the nullity calculation on the 81 matrix units can also be reproduced with \texttt{anc/proofs/wh\_pencil.py}. On a repeated eigenvalue block the entropy and maximal weight terms acquire the same \(1/\lambda_i\) multiplier for each traceless qutrit coefficient. Between distinct weights the off-diagonal tangent \(B\) satisfies
+\[
+ 9w_{2,ij}\le \frac{30}{169}\frac{(\lambda_i-\lambda_j)^2}{\lambda_i+\lambda_j}\|N(B)\|_2^2,
+ \quad 9(\ln2)g_{2,ij}=(\lambda_i-\lambda_j)\ln(\lambda_i/\lambda_j)\|N(B)\|_2^2 ,
+\]
+where \(N\) projects away the bath-gauge tangent. The scalar logarithm bound gives the same slope. The kernel of the qutrit flat Hessian has real dimension seventeen. The tangent count for the zero-gain equality manifold and the kernel of \((2/3)g-\ell(w-\alpha)\) coincide at \(18m^2-1\) for \(0<\ell<338/(45\ln2)\). In normal coordinates positivity of the normal Hessian gives the local lower bound even at higher-order contact. The qutrit tangent embedded in one block attains it. The bath dimension and the faithful base pair are fixed before taking the local limit; both the unitary and the state may vary in its neighbourhood.
+
+Lemma~\ref{lem:S11} gives the global lower coefficient since \(w_i-\alpha=2h/3\). For the strict upper and the difference from every faithful local optimum see Example~\ref{ex:X03}.
+\end{proof}
+
+\begin{example}[A finite secant below all faithful local slopes]\label{ex:X03}
+On \(S,A,C\) of dimension three each, set \(P_{AC}=|\Omega_3\rangle\langle\Omega_3|\) on \(AC\), \(\widehat U_0=(F_{SA}-2P_{SA})\otimes I_C,\ B_0=A(\widehat U_0)\), \(M=I_S\otimes P_{AC}\). Define
+\[
+ \begin{aligned}
+ K&=B_0M\widehat U_0^*-\widehat U_0MB_0^*,&
+ U&=(I-\nu K)^{-1}(I+\nu K)\widehat U_0,\\
+ p&=(1-\lambda)I_{AC}/9+\lambda P_{AC},&
+ (\nu,\lambda)&=(21/125,41/400).
+ \end{aligned}
+\]
+This nine-dimensional bath gives \(g=0.0370081412263\ldots\) and \(2g/[3(w_i-\alpha)]<10.565631\).
+\end{example}
+\begin{proof}
+\(K^*=-K,\ K^3=-(50/729)K\). Substitution in the Cayley transform gives
+\[
+ w_i=\frac{12896556139189}{13893242736600},\quad
+ p=\frac{359}{3600}(I-P_{AC})+\frac{91}{450}P_{AC},\quad
+ q=\frac{522648579143P_{\rm sym}+691358183789P_{\rm alt}}{5209966026225},
+\]
+where the last projections have ranks six and three. Thus only scalar logarithms enter \(S(q)-S(p)\). In \(\ln z=2\sum_{j=0}^{k-1}y^{2j+1}/(2j+1)+R,\ y=(z-1)/(z+1)\), the remainder has modulus at most \(2|y|^{2k+1}/[(2k+1)(1-y^2)]\). The 120-term evaluations in \cite[\S1.6]{s3} certify the strict inequality. By contrast the three-dimensional Householder secant with rational weights \(a=(.31614,.31614,.36772),\ p=(.2862,.2862,.4276)\) gives the weaker upper \(10.747973\). For any twirled competitor take direct-sum weight \(s^2\) against the faithful boundary sector. The gain and the outward witness displacement both scale by \(s^2\), leaving the secant ratio unchanged. Local Hessians at fixed faithful points therefore do not determine the global coefficient.
+\end{proof}
+
+\begin{lemma}[Trace-exponential test for the global slope]\label{lem:slopedual}
+For joint unitary \(u\) write \(\Lambda_u(p)=\Tr_S[u(I/3\otimes p)u^*]\), \(W_u=\Tr_S(A(u)^*A(u))/3\). Then \(L_*=(2/(3\ln2))\sup c'\), where \(c'\ge0\) must satisfy
+\[
+ \Tr\exp\{\Lambda_u^*(\ln v)+c'(W_u-\alpha I)\}\le1
+\]
+for every finite bath, every \(u\) and every faithful density \(v\) on the bath.
+\end{lemma}
+\begin{proof}
+Use \(S_{\rm nat}(\Lambda_up)=\inf_v-\Tr p\Lambda_u^*(\ln v)\) and minimize the difference of bath entropies minus \(c'\Tr p(W_u-\alpha I)\) in \(p\). The Gibbs variational principle gives minus the log of the displayed trace. Below the boundary weight the desired inequality is automatic because \(\Lambda_u\) is unital. Werner twirling and direct sums identify the secant infimum as above.
+\end{proof}
+
+\begin{proposition}[Quadratic onset at linear distance]\label{prop:I05}
+There is an explicit unital Schur family \(\Theta_s\), \(-1<s<1\), with \(\dd(\Theta_s,\Fmat)=\Theta(|s|)\) and \(\Irr(\Theta_s)=\Theta(s^2)\) at \(s=0\).
+\end{proposition}
+\begin{proof}
+Let the six controlled qubit unitaries be \(I,iZ,iX\) and their three normalized pairwise sums. Use initial density \(p_s=(I+sZ)/2\). The bath gain is at most \(1-h_2((1+s)/2)\) and the distance to the flat-program point is at most \(|s|/2\). For an arbitrary exact realization the pure computational-basis outputs force six isometries on the occupied bath, extended to unitaries \(V_j\). Gauge \(V_1=I,\ B=V_2,\ C=V_3,\ S=\sqrt p\). Exact Gram equalities give the normalized-sum relations on \(\supp p\) and \(|\Tr pB|=|s|\). On the flat system input \(q=\sum_j V_jpV_j^*/6\). The Holevo identity and the Hellinger relative entropy inequality give \(e=\max(\|[B,S]\|_2,\|[C,S]\|_2)\le2\sqrt{6(\ln2)g}\). Squaring the three sum relations on the support and commuting \(S\) gives \(\|(BC+CB)S\|_2\le12e\). Also \(\|CpC^*-p\|_1\le2e\). Hence \(2|s|\le14e\), giving \(g\ge s^2/(1176\ln2)\).
+
+For an arbitrary flat comparison use its diagonal blocks \(D_j\) in normalized bath norms. The affine defect
+\[
+ E=\sum_j(1-\|D_j\|_2^2)+\sum_{j<k\le3}\|D_{jk}-(D_j+D_k)/\sqrt2\|_2^2
+\]
+vanishes on the target. Polar completion changes Gram entries by \(O(E)\) and each linear relation by \(O(\sqrt E)\) in 2-norm. After the same gauge the unitaries have \(\|B+B^*\|_2,\|C+C^*\|_2,\|BC+CB\|_2=O(\sqrt E)\). For \(J_0=\operatorname{sign}(\operatorname{Im}B)\), the scalar inequality \(1-|\sin\theta|\le\cos^2\theta\) yields \(|\tau(\operatorname{Im}B-J_0)|=O(E)\) and \(\|J_0C+CJ_0\|_2=O(\sqrt E)\). In the two eigenspaces of \(J_0\) the squared norm is four times the sum of the squared diagonal block norms of \(C\); this sum is at least \(|\tau J_0|\) by unitarity. Consequently \(|\operatorname{Im}\tau(D_1^*D_2)|\le C_0E\), extending to the closure. On the target the left side is \(|s|\). Both functionals are Lipschitz in the fixed system dimension, giving the lower distance. The limiting Choi matrix is rank-deficient.
+\end{proof}
+\begin{remark}[Smooth full-Choi boundary]
+At a positive-definite Choi matrix on a smooth relative boundary of \(\Fmat\) in the unital affine space, convexity and local finiteness give a subdifferential \([0,c]\nu\) on the outward normal ray. The right derivative in direction \(V\) is \(c\langle\nu,V\rangle_+\). Positivity of \(c\) in general, and the exact global \(L_*\) on the Werner ray, remain open \cite{s3}.
+\end{remark}
+
+
+\section{Finite minimax attainment}\label{sec:attain}
+\begin{proposition}[Finite convexification at bounded bath dimension]\label{prop:I11}
+Let \(\mathcal K_d\ne\varnothing\) be the set of exact one-use realizations of \(\Phi\) with bath dimension at most \(d\). Pad to \(d\) using zero input eigenvalues and a unitary on the unused complement. Write \(g_K(\rho)=S(N_K(\rho))-S(\sigma_K)\), where \(N_K\) is the physical bath-output channel. Then
+\[
+ v_d=\max_\rho\min_{K\in\mathcal K_d} g_K(\rho)
+ =\min_{\substack{m\le n^2,\ K_i\in\mathcal K_d\\w\in\mathcal D_m^{\rm cl}}}
+                 \max_\rho\sum_{i=1}^m w_i g_{K_i}(\rho).
+\]
+In particular the right-hand optimum is an exact physical dilation on at most \(n^2d\) bath dimensions. It need not be in \(\mathcal K_d\).
+\end{proposition}
+\begin{proof}
+The gate and state parameter spaces in fixed dimension are compact, and equality of normalized Choi matrices is a closed constraint. Entropy in fixed dimension is continuous including at rank drops. Thus \((K,\rho)\mapsto g_K(\rho)\) is jointly continuous and its minimum over \(K\) is a continuous concave function of the input. First optimize on \(X_a=\{\rho\succeq a I/n,\operatorname{tr}\rho=1\}\), \(0<a<1\), with maximizer \(\rho_a\). In a full-rank input neighborhood the support of \(N_K(\rho)\) for fixed \(K\) equals that of \(N_K(I)\). The gradient pairing on a traceless Hermitian direction \(h\) is
+\[
+             L_K(h)=-\operatorname{tr}\big[N_K(h)\log_2 N_K(\rho_a)\big]
+\]
+on this support. It depends continuously on \(K\), even if the output rank changes. Indeed \(-cN_K(\rho)\preceq N_K(h)\preceq cN_K(\rho)\) with a common \(c\) for bounded \(h\) and \(\rho\succeq a I/(2n)\). Replace \(\log_2 u\) by \(\log_2\max(u,s)\). The error in the trace is bounded by \(cd\max_{0\le u\le s}u\log_2(s/u)\), tending to zero. The truncated pairing is continuous. The same argument gives uniform first-order expansion over \(K\) along each segment using the fundamental theorem of calculus.
+
+Let \(A\) be the compact set of minimizers at \(\rho_a\). In direction \(h=\rho-\rho_a\), \(\rho\in X_a\), the right derivative of \(\min_K g_K\) is \(\min_{K\in A}L_K(h)\): active branches give the upper bound, and a convergent subsequence of minimizing branches at displaced points has active limit, giving the lower bound by the uniform expansion. This derivative is nonpositive at \(\rho_a\). Apply finite-dimensional bilinear minimax to the compact convex sets \(X_a-\rho_a\) and the convex hull of the active tangent gradients. It gives a single convex combination \(L\) with \(\max_{\rho\in X_a}L(\rho-\rho_a)\le0\). Carathéodory's theorem in the \(n^2-1\) dimensional traceless tangent space needs at most \(n^2\) active gradients. Concavity gives a supporting plane for each active \(g_K\) at \(\rho_a\). Hence the weighted function is bounded above by its common active value at \(\rho_a\) throughout \(X_a\), and that value is at most \(v_d\).
+
+As \(a\downarrow0\), pad combinations with zero weights to \(n^2\) slots and extract a convergent subsequence in the compact product of the simplex and \(\mathcal K_d^{n^2}\). Every strictly positive input eventually belongs to \(X_a\). The limiting combination is bounded by \(v_d\) there and, by continuity, on its closure. The reverse inequality follows by evaluating any combination at a maximizing input for \(v_d\). The direct sum with state \(\bigoplus_i w_i\sigma_i\) and block-diagonal gate implements the average gain: the classical entropy of the sector weights cancels. This handles singular adversarial inputs without assuming differentiability at them. The sole minimax exchange used in this proof is on convex sets of finite-dimensional linear functionals.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:F03}]
+Let \(d_D\) be the finite one-use causal-cone dimension at fixed matching depth \(D\). A finite-rate family with vanishing error gives an exact member of \(\mathcal K_{d_D}\) by first-round compactness. The locality converse of M3 yields \(R_D\ge(H+v_{d_D})/2\). For example if \(C\) is the active cone and \(R\) is the rest of the bath, on a fresh independent input the physical entropy change is \(S(C')-S(C)+I(C:R)-I(C':R)\ge S(C')-S(C)\). Compactness at fixed \(d_D\) controls the limiting channel, and the complementary probe uses the same initial entropy with opposite sign. The unrestricted minimax gives \(v_{d_D}\ge\Irr\). Therefore equality of rates forces \(v_{d_D}=\Irr\) and Proposition~\ref{prop:I11} gives a finite optimizer of total dimension at most \(n^2d_D\).
+Conversely the general continuous-gate interleaved compiler applied to a finite optimal dilation achieves the required adaptive rate at a fixed finite depth depending on that dilation. This sufficiency implication assumes the general compiler, not a dimension-to-minimal-depth formula \cite[\S B2]{post}.
+\end{proof}
+\subsection*{The interleaved compiler hypothesis and its resource accounting}
+The sufficiency implication of Theorem~\ref{thm:F03} uses the fixed finite dilation in \cite[\S\S2.1--2.4, 7.2]{local}. Here \(D\) is the depth per released input; \(t\) tends to infinity for the fixed dilation. The two banks and the shared seed are part of the physical bath. The Weyl-specific implementation in Paper~B is a separate application.
+The sufficiency statements through the end of this section are conditional on the following compilation hypothesis: for each fixed finite exact dilation, the stated schedule is realizable with the indicated workspace at bounded per-input depth and with vanishing adaptive error, uniformly along the chosen block-size sequence. The accounting below explains the implication. It does not establish this scheduling and uniform-error hypothesis.
+
+Consider a fixed finite exact dilation
+
+\[
+\Phi(\rho)=
+\operatorname{Tr}_B U(\rho\otimes\sigma)U^\dagger.
+\]
+
+Write
+
+\[
+H=S_{\max}^{\rm env}(\Phi),
+\]
+
+and
+
+\[
+g_U=
+\max_\rho
+S\!\left(\operatorname{Tr}_S U(\rho\otimes\sigma)U^\dagger\right)
+-S(\sigma).
+\]
+
+There exists a two-dimensional nearest-neighbor circuit family, using continuous two-qubit gates, such that
+
+\[
+\boxed{
+\log_2 b_t
+\le \frac{H+g_U}{2}\,t+o(t),
+\qquad
+d_{\rm ad}(\Psi_t,\Phi^{\otimes t})\longrightarrow0.
+}
+\]
+
+The circuit has constant depth per input round and \(O(t^2)\) total elementary gates. Its depth constant may depend on the fixed dilation \(U,\sigma\), but not on \(t\).
+
+All bath registers, routing qubits, random-program registers, flags and workspace are counted.
+
+\smallskip\noindent\textbf{2.1 Divide the physical bath into interleaved groups}\par
+
+Instead of scrambling one bath containing \(\Theta(t)\) qubits, use many independent logical bath groups. Each group simulates a subsequence of the target inputs.
+
+Choose, for example,
+
+\[
+M=\lfloor t^{1/20}\rfloor.
+\]
+
+For the flat-bath case, a group handles \(M\) inputs. There are approximately \(t/M\) groups, divided into two banks.
+
+While one bank supplies individual system interactions, the other bank prepares its next compressed interactions. The banks alternate. No system input waits for the scrambler to finish.
+
+A logical group has \(\Theta(M)\) bath qubits and receives one interaction per bank cycle. Thus it can execute a circuit of polynomial complexity in \(M\) between interactions, even though every physical system input is released within constant depth.
+
+\smallskip\noindent\textbf{2.2 Remove the polynomial-seed lookup bottleneck}\par
+
+The same full random scrambler program can be shared by all logical groups without compromising the adaptive strategy guarantee.
+
+This matters because storing independent random Clifford descriptions for every group would consume too much bath memory.
+
+Use exact Clifford two-designs on the active power-of-two bath spaces. They reproduce the second unitary moments required by the Cycle 1 and Cycle 4 Haar recursions. Efficient exact Clifford synthesis is available on nearest-neighbor paths.
+
+Store one complete sequence of random Clifford circuit descriptions in a classical, diagonal bath register. For each local gate instruction:
+
+1. Copy its classical control bit through a reversible broadcast tree.
+2. Execute the controlled instruction in every inactive group.
+3. Reverse the broadcast, restoring all temporary copies.
+
+The seed register is retained throughout. There is no measurement, external random controller, exponential lookup table or uncounted classical memory.
+
+\smallskip\noindent\textbf{Shared-seed adaptive comparison lemma}\par
+
+Let \(M_{r,j}\) denote the physical history map of a logical group at its \(j\)-th boundary, and let \(J_{r,j}\) be its polar-aligned comparison isometry.
+
+From Cycle 4, for an ideal adaptive prefix vector \(\xi_j\),
+
+\[
+\mathbb E_r
+\left\|(M_{r,j}-J_{r,j})\xi_j\right\|^2
+\le a_M,
+\]
+
+where \(a_M\) is exponentially small in the appropriate typicality slack.
+
+At a global prefix, use the product comparison embedding
+
+\[
+\mathcal J_r=\bigotimes_{\ell}J_{r,j_\ell},
+\]
+
+where \(j_\ell\) counts completed interactions in logical group \(\ell\).
+
+When group \(\ell\) receives its next interaction, all other comparison isometries act on different environment registers. They commute with the tester's operations and preserve norms. The local comparison estimate therefore applies to the same global ideal tester state after removing these spectator isometries.
+
+Crucially, the unembedded ideal tester state is independent of \(r\).
+
+Telescoping in the direct sum over seeds gives
+
+\[
+d_{\rm ad}
+\le
+2N_{\rm int}\sqrt{a_M},
+\]
+
+where \(N_{\rm int}\le t\) counts logical comparison boundaries.
+
+This argument does not assume that the tester cannot learn information about the seed from previous physical outputs. It compares every physical trajectory with the corresponding embedded ideal trajectory before accounting for future physical operations.
+
+For a slack of order \(M^{-1/4}\) per use, the established moment and typicality bounds give
+
+\[
+a_M\le \operatorname{poly}(M)e^{-c\sqrt M}.
+\]
+
+Hence
+
+\[
+t\sqrt{a_M}\longrightarrow0.
+\]
+
+Matrix Hoeffding compression of the seed ensemble is no longer necessary in this architecture. The complete scrambler program is already sublinear because it is shared across the groups.
+
+\smallskip\noindent\textbf{2.3 Geometry, bandwidth and counted workspace}\par
+
+The required layout can be constructed without an extensive routing-memory penalty.
+
+Arrange the groups in strips adjoining folded nearest-neighbor tapes. A group of \(O(M)\) qubits occupies one strip. Fold the tape into runs of length \(O(\sqrt t)\), separated by the group strips.
+
+The resulting occupied architecture has:
+
+\[
+\begin{aligned}
+\text{Logical bath memory}&=O(t),\\
+\text{Tape and group interfaces}&=O(t/M),\\
+\text{Routing connectors}&=O(\sqrt t),\\
+\text{Dummy-round fresh ancillas}&=O(M\sqrt t).
+\end{aligned}
+\]
+
+The last three contributions are \(o(t)\).
+
+A Clifford on \(O(M)\) qubits has a nearest-neighbor description using \(O(M^2)\) elementary gates. A fixed controlled instruction format, obtained by enumerating possible local gate positions and types rather than possible unitaries, requires \(O(M^3)\) binary controls per scrambler.
+
+The shared program for all \(M\) logical stages therefore occupies at most
+
+\[
+O(M^4)=o(t)
+\]
+
+bits.
+
+A sparse broadcast tree running alongside the group columns has \(o(t)\) occupied sites and depth \(O(\sqrt t)\). Broadcasting one instruction, executing it locally and cleaning its copies takes \(O(\sqrt t+M)\) depth.
+
+Thus an inactive-bank scrambler requires at most
+
+\[
+O(M^3\sqrt t+M^4)
+\]
+
+depth, whereas the active bank supplies \(\Theta(t/M)\) rounds.
+
+With \(M=t^{1/20}+O(1)\),
+
+\[
+M^3\sqrt t+M^4=o(t/M).
+\]
+
+There is sufficient depth budget to execute every background operation while the other bank supplies the system interactions.
+
+Because there are \(O(t)\) occupied qubits and \(O(1)\) elementary layers per physical round, total gate count is \(O(t^2)\).
+
+This is the architectural mechanism that avoids requiring a shallow design on the entire physical bath.
+
+\smallskip\noindent\textbf{2.4 General nonflat dilations: growing support and flag storage}\par
+
+The interleaving construction also preserves the growing-support mechanism from Cycles 1--4.
+
+Let
+
+\[
+s_0=S(\sigma),\qquad s_1=\max_\rho S(B'_U(\rho)).
+\]
+
+Thus \(g_U=s_1-s_0\).
+
+Choose a macroblock length \(k\) increasing sufficiently slowly, for example \(k=\lfloor\log_2\log_2 t\rfloor\), and set \(v=k^{-1/4}\).
+
+Use the established exact macroblock preparation with incoming and outgoing active dimensions
+
+\[
+p=2^{\lfloor k(s_0-v)_+\rfloor},
+\qquad
+Q=2^{\lceil k(s_1+v)\rceil}.
+\]
+
+Both dimensions are powers of two. Let
+
+\[
+g=\log_2(Q/p).
+\]
+
+The block preparation and final relabeling are bath-only isometries. Between them, the original fixed one-use unitary \(U\) is applied separately to each of the \(k\) system inputs and its designated bath factor.
+
+Consequently, the system port never has to implement the large macroblock unitary.
+
+The Cycle 1 preparation flags and outgoing typical-space flags obey
+
+\[
+\log_2 m_{\rm typ}\le 2kv+O(1),
+\qquad
+\log_2|C|=O(k),
+\]
+
+with uniformly vanishing atypical probability \(\eta_k\).
+
+The active group memory after \(M\) macroblocks requires
+
+\[
+M g+
+\frac M2(h'_k-g)_+
++o(Mk)
+\]
+
+qubits, where
+
+\[
+h'_k\le kH+o(k),
+\qquad
+g=kg_U+o(k).
+\]
+
+Since \(0\le g_U\le H\), this gives the desired asymptotic rate
+
+\[
+\frac{H+g_U}{2}.
+\]
+
+\smallskip\noindent\textbf{Coherent flag handling}\par
+
+The flags can be stored without an extensive workspace penalty or irreversible reset.
+
+For each logical group, allocate:
+
+\noindent\(\bullet\)\quad \(M\) typical-label slots of \(\lceil\log_2 m_{\rm typ}\rceil\) bits.\par
+\noindent\(\bullet\)\quad \(M\) indicator bits distinguishing typical from atypical flags.\par
+\noindent\(\bullet\)\quad \(\lceil\alpha_k M\rceil\) raw atypical-label slots, with \(\alpha_k>\eta_k\) and \(\alpha_k\to0\).\par
+\noindent\(\bullet\)\quad A reversible counter and one absorbing overflow record.\par
+
+The next atypical flag is moved into the next available slot using controlled reversible swaps. The indicator and counter make this operation invertible.
+
+At first overflow, retain its label and switch that logical group to an absorbing branch. A copied stop bit travels with its later bath factors to the port, controlling the fixed system interaction. The copies are uncomputed after return.
+
+The total flag storage is
+
+\[
+O(Mkv+M+\alpha_k Mk+\log M)=o(Mk).
+\]
+
+The ideal adaptive probability of overflow obeys
+
+\[
+\Pr(\text{overflow})
+\le
+e^{-cM(\alpha_k-\eta_k)^2}.
+\]
+
+The untruncated Haar/Clifford comparison transfers this bound to the physical process, up to its vanishing strategy error. Stopping at overflow therefore incurs vanishing additional error.
+
+\smallskip\noindent\textbf{Scheduling the macroblocks}\par
+
+A group now occupies \(O(Mk)\) bath qubits and supplies \(k\) consecutive system interactions per bank cycle.
+
+All its \(k\) prepared one-use bath factors are moved onto the active tape, used individually at the port and returned. Macroblock preparation, final relabeling, flag bookkeeping and the next scrambler execute during the inactive phase.
+
+For fixed underlying dilation dimension, the preparation and relabeling act on \(O(k)\) qubits. Even a generic exact decomposition into continuous two-qubit gates requires only \(2^{O(k)}\) gates, which is polylogarithmic in \(t\) under the chosen \(k\).
+
+The remaining local routing and flag operations have polynomial complexity in \(Mk\). The inactive phase has order \(t/M\) rounds, and the preceding broadcast budget continues to fit because \(k\) grows only logarithmically in \(\log t\).
+
+Under the compilation hypothesis these budgets give the required mixed-bath rate.
+
+\smallskip\noindent\textbf{7.2 Zero local entropy production forces finite tracial factorization}\par
+
+For a unital channel, take system input \(\pi=I/n\).
+
+If a finite dilation has
+
+\[
+S(B'_U(\pi))-S(\sigma)=0,
+\]
+
+equality in subadditivity forces
+
+\[
+U(\pi\otimes\sigma)U^\dagger
+=\pi\otimes\sigma'.
+\]
+
+Spectral equality implies that \(\sigma'\) and \(\sigma\) have the same eigenvalue list.
+
+After a bath-only change of basis, the joint unitary commutes with \(I\otimes\sigma\). Decomposing the positive spectral eigenspaces of \(\sigma\) gives
+
+\[
+\Phi=\sum_j w_j\Phi_j,\qquad
+\Phi_j\in\mathcal F_{s_j},
+\]
+
+where the \(s_j\) are finite and \(w_j\) are arbitrary probability weights.
+
+This is an exact factorization through a finite-dimensional tracial algebra.
+
+Conversely, such a finite weighted factorization has a mixed-bath dilation whose maximum entropy gain is zero.
+
+Under the compilation hypothesis, within \(\mathcal F_{\rm mat}\) the following equivalence holds.
+
+\smallskip\noindent\textbf{Finite-depth compression dichotomy}\par
+
+\(\Phi\in\mathcal F_{\rm mat}\)
+
+Unrestricted rate \(H/2\)
+
+\textbf{Finite exact tracial realization}
+
+\[
+\exists D<\infty
+\]
+
+\[
+R_D=H/2
+\]
+
+Optimal compression is attained at fixed depth.
+
+\textbf{Only limiting tracial realization}
+
+\[
+\forall D<\infty
+\]
+
+\[
+R_D>H/2
+\]
+
+Every fixed depth incurs a strictly positive memory penalty.
+
+The forward implication follows from finite-dimensional compactness and the local entropy-production bound. The reverse implication uses the stated compilation hypothesis.
+
+
+\section{Nonunital variational bounds and reverse Choi matrices}\label{sec:gad}
+\begin{proposition}[Phase reduction and population bounds for generalized damping]\label{prop:I17}
+For \(0<\gamma<1,\ 0<p<1/2\), let the input excited population be \(x\), the output population \(y=(1-\gamma)x+\gamma p\), and the transverse coherence multiplier \(\sqrt{1-\gamma}\). The unrestricted minimax can be evaluated on diagonal probes after a two-sector phase symmetrization. At underlying dimension \(d\), at most two active scalar sectors together with their \(Z\) conjugates realize the convexified optimum. Moreover
+\[
+ \max_{0\le x\le1}\{h_2(x)-h_2(y)\}\ \le\ \Irr(A_{\gamma,p})
+ \ \le\ h_2(\min\{p+\gamma(1-p),1/2\})-h_2(p).
+\]
+\end{proposition}
+\begin{proof}
+For an exact dilation \(K\), conjugating input and output by \(Z\) preserves the target and sends its gain to \(g_K(Z\rho Z)\). Their equal-weight sum is concave and invariant under conjugation, hence maximized diagonally, with original gain at diagonal inputs. Apply the tangent argument of Proposition~\ref{prop:I11} on an interval, now with at most two active gradients. The lower envelope is itself concave and \(Z\)-invariant so the bounded-dimensional input-wise value has the same reduction. The upper bound uses the thermal qubit with population \(p\) and exchange probability \(\gamma\); its bath population is \(p+\gamma(x-p)\) and diagonal inputs attain the upper entropy permitted by that population. Entropy conservation plus subadditivity gives the lower bound. Its objective is strictly concave since \(y(1-y)>(1-\gamma)^2x(1-x)\); the unique maximizer lies in \((p,1/2)\). At fixed \(\gamma\), the pure-damping endpoint follows from lower semicontinuity and this upper bound; at \(p\uparrow1/2\) the rate of vanishing of \(\Irr\) is quadratic in \(1/2-p\). At fixed \(p\), the limit as \(\gamma\uparrow1\) is \(1-h_2(p)\), and as \(\gamma\downarrow0\) the order is linear using any \(p<x<1/2\). The thermal maximizing-population switch does not identify a transition of the unrestricted optimizer.
+\end{proof}
+
+\begin{lemma}[Coherence gap above system entropy loss]\label{lem:coherence}
+Put \(r=(1-x,x),\ s=(1-y,y),\ b=(1-p)\gamma,\ u=p\gamma\). For \(0<x<1\) every exact dilation satisfies
+\[
+ g_K(x)\ge h_2(x)-h_2(y)+
+ \frac{(1-\gamma)(\sqrt{r_0/s_0}-\sqrt{r_1/s_1})^2}
+ {(\ln2)((1-b)/s_0+(1-u)/s_1)}.
+\]
+\end{lemma}
+\begin{proof}
+The difference from entropy loss is precisely \(I(Y:B)\). Put \(\tau=N_K(\rho)\), \(P=\supp\sigma\), and \(X_i=U_{ii}\sqrt\sigma\). Relative entropy to the product of the two output marginals bounds the squared Hilbert--Schmidt distance between their square roots. Right-multiply the difference by \(U\), keep the diagonal system blocks and restrict to \(P\). For the self-adjoint map \(L(X)=\sqrt\tau X\sigma^{-1/2}\) on \(X=XP\), this gives \(\sum_i s_i\|(L-\sqrt{r_i/s_i})X_i\|_2^2\le(\ln2)I(Y:B)\). Self-adjointness and Cauchy--Schwarz bound the square of \(|\sqrt{r_0/s_0}-\sqrt{r_1/s_1}|\,|\langle X_0,X_1\rangle|\) by the latter sum times \(\|X_1\|_2^2/s_0+\|X_0\|_2^2/s_1\). The exact channel fixes the overlap magnitude at \(\sqrt{1-\gamma}\) and the norms squared at \(1-u,1-b\). No inverse is taken outside the occupied support.
+\end{proof}
+
+\begin{proposition}[Reverse-Choi variational bound and exact trace-exponential dual]\label{prop:I18}
+Use the \emph{unnormalized} Choi matrix \(J=nJ_\Phi\), ordered \((i,j)=(\mathrm{input},\mathrm{output})\), and suppose \(J\succ0\). Fix a faithful diagonal probe \(\rho=\mathrm{diag}(r_i)\), put \(W=J^{1/2}(\rho^T\otimes I)J^{1/2}\), and let \(\sigma,\tau\) be the initial and output physical bath of an exact realization at this probe. Then
+\[
+ (\ln2)\,g_K(\rho)\ \ge\
+ \inf_{\substack{G\succ0\\\mathrm{Tr}_{A}G=I_Y}}
+          -\mathrm{Tr}\big[W\log(J^{-1/2}GJ^{-1/2})\big].                 \tag{R}\label{eq:reverse}
+\]
+All logarithms inside matrix expressions are natural. In (R) the positive comparison variable has the size of the channel Choi matrix, regardless of bath size. Reversed trace preservation is just one constraint shared by the physical comparison matrices; it does not imply that every comparison is physically paired with the prescribed channel.
+With \(F_\rho(J)=\inf_{K:J_K=J}(\ln2)g_K(\rho)\), the exact value at such \(J\) also has the dual
+\[
+ F_\rho(J)=\sup_{Y=Y^*}\{\Tr(YJ)-\ln C_\rho(Y)\},\qquad
+ C_\rho(Y)=\sup_{d,U,B=B^*}\frac{\Tr\exp(N^*_{U,\rho}(B)+\Gamma_U(Y))}{\Tr\exp B}.
+ \tag{D}\label{eq:dual}
+\]
+Here \(N^*_{U,\rho}(B)=\sum_{ij}r_iU_{ji}^*BU_{ji}\) and
+\(\Gamma_U(Y)=\sum_{ij,kl}Y_{(i,j),(k,l)}U_{ji}^*U_{lk}\). The partition-function supremum retains the full physical input/output unitary constraints.
+\end{proposition}
+\begin{proof}
+Choose the two independent eigenbases of \(\sigma,\tau\), with eigenvalues \(\lambda_a,\mu_b\). Define the amplitude vector \(v_{ba,(i,j)}=U_{j b,i a}\). The ordinary and reverse sums are
+\[
+ J=\sum_{ba}\lambda_a v_{ba}v_{ba}^\dagger,\qquad
+ G=\sum_{ba}\mu_b v_{ba}v_{ba}^\dagger .
+\]
+Summing \(G_{(i,j),(i,l)}\) over \(i\) gives \(\delta_{jl}\) by row orthonormality of \(U\) and \(\sum_b\mu_b=1\). Define \(E_{ba}=\lambda_a J^{-1/2}v_{ba}v_{ba}^\dagger J^{-1/2}\) for nonzero vectors with \(\lambda_a>0\). These positive effects sum to \(I\). The numbers \(\mathrm{Tr} W E_{ba}=\lambda_a\sum_{ij}r_i|U_{jb,ia}|^2\) have incoming marginal \(\lambda_a\) and outgoing marginal \(\mu_b\). Faithfulness of \(\rho\) ensures \(\mu_b>0\) on every retained pair. Thus \(t_{ba}=\mu_b/\lambda_a>0\) and
+\[
+ (\ln2)g_K(\rho)=\sum_{ba}(-\ln t_{ba})\,\mathrm{Tr}W E_{ba}.
+\]
+The terms with zero incoming weight only add a positive matrix to \(J^{-1/2}GJ^{-1/2}\) beyond \(\sum t_{ba}E_{ba}\). The latter is strictly positive since the effects sum to identity and dimension is finite. For any positive \(t_k\) and POVM \(E_k\), \(-\log(\sum t_k E_k)\preceq\sum(-\ln t_k)E_k\). For instance, weight the positive scalar two-by-two matrix with diagonal \(t_k+s,(t_k+s)^{-1}\) and off-diagonals 1 by \(E_k\), sum and take its Schur complement to obtain the inverse Jensen inequality. Integrating it in \(s\) using the resolvent formula for \(-\log\) proves the assertion. The same integral proves that \(-\log\) is order reversing. Both facts give \eqref{eq:reverse}. The infimum in the physical variational problem therefore obeys the same bound for this fixed probe. No compactness or ordering of a limit over physical dimensions is needed.
+
+For \(D_\rho=\sqrt{\rho^T}\otimes I\), the unitary \((D_\rho JD_\rho)^{-1/2}D_\rho J^{1/2}\) intertwines the two relative matrices before and after filtering. The filtered reverse comparison need not have trace one. This realizes the operator-Jensen comparison with the specific physical reversed marginal constraint \cite{grev,matsu}.
+
+Direct sums make \(F_\rho\) convex on channel Choi matrices, and pure dilation and entropy conservation bound it between finite constants. At a positive-definite feasible \(J\), finite-dimensional support of its epigraph on the trace-preserving affine space gives the biconjugate formula. Its conjugate is the supremum of \(\Tr(YJ_K)-(\ln2)g_K(\rho)\) over all \(K\). Use \(\Tr(\sigma\Gamma_U(Y))=\Tr(YJ_K)\), the variational representation of \(\Tr(\tau\ln\tau)\) as \(\sup_B(\Tr\tau B-\ln\Tr e^B)\), and the Gibbs variational principle on \(\sigma\). This gives \(\ln C_\rho(Y)\); both optimizations are suprema. Singular \(\tau\) follows by a limit. No biconjugate assertion at all rank-deficient \(J\) is used. Restricting \(U\) to a finite search lowers \(C_\rho(Y)\), so that substitution does not certify a physical lower bound in (D).
+\end{proof}
+
+\begin{example}[Certified generalized amplitude-damping interval]\label{ex:E08}
+At \(p=\gamma=1/4\) and with arbitrary finite mixed bath and arbitrary joint unitary,
+\[
+ 0.1128266950899177<\Irr(A_{1/4,1/4})
+ \le h_2(7/16)-h_2(1/4)<0.177421283830 .
+\]
+Here the Bloch translation has length \(\gamma|1-2p|=1/8\), so Proposition~\ref{prop:I19} gives nearest-unital half-diamond distance \(1/16\). The lower certificate tests a single faithful input; the upper bound controls all inputs.
+\end{example}
+\begin{proof}
+Choose \(r=(1/10,9/10)\). At this target,
+\[
+ J=\begin{pmatrix}
+ 15/16&0&0&\sqrt3/2\\0&1/16&0&0\\0&0&3/16&0\\ \sqrt3/2&0&0&13/16
+ \end{pmatrix}.
+\]
+The off-diagonal equals \(\mathrm{Tr}(U_{00}\sigma U_{11}^\dagger)\). The corner determinant is \(3/256>0\). Take \(G_0\) with rational diagonal \((.8215,.11454,.1785,.88546)\) and the only nonzero off-diagonal \(G_{0,00;11}=G_{0,11;00}=.78456\). Its reverse partial trace is the identity. Set \(M_0=J^{-1/2}G_0 J^{-1/2}\), \(H=D\log_{M_0}[W]\), and \(Z=\mathrm{diag}(.94558,.05463)\). Operator convexity of \(-\log\) gives its supporting tangent at \(M_0\). The derivative \(D\log_{M_0}\) is Hilbert--Schmidt self-adjoint by the integral resolvent formula; \(D\log_{M_0}[M_0]=I\). Consequently if
+\[
+             I_A\otimes Z-J^{-1/2}H J^{-1/2}\succeq0,
+\]
+then every admissible \(G\) gives
+\[
+ (\ln2)g_K(\rho)\ge1-\mathrm{Tr}W\log M_0-\mathrm{Tr}Z.                  \tag{T}\label{eq:tangent}
+\]
+The sign of the tangent is essential. Merely evaluating (R)'s objective at a trial \(G_0\) gives an \emph{upper} bound on the relaxed infimum and cannot certify the physical lower bound.
+
+The interval certificate of \cite{grev} evaluates the two-dimensional diagonal corner by its two spectral projections, using the divided difference \((\log h-\log l)/(h-l)\) for the off-diagonal derivative blocks. The two isolated entries are scalar. The determinant of the nontrivial slack block exceeds \(2.11798582\times10^{-9}\), both its diagonal slacks exceed \(6.0\times10^{-5}\), and both isolated slacks exceed \(6.3\times10^{-5}\). The right side of (T) divided by \(\ln2\) lies between \(0.11282669508991779783\) and \(0.11282669508991779784\). The reported enclosures use outward-rounded 75-digit intervals and positive branch checks. A common lower bound on all dimensions results. The quoted lower endpoint is rounded downward. The scripts \texttt{anc/determinant.py} and \texttt{anc/reverse\_exact.py} check the earlier determinant and the tangent certificates, respectively. The latter prints a directed enclosure in bits.
+\end{proof}
+\begin{remark}[Comparison of feasible and certified quantities]
+At the quarter benchmark the maximum entropy-loss bound is \(0.026345285050\ldots\), attained near \(x=0.389692529481\); inclusion of the coherence gap in \cite{gclosure} gave the earlier certified \(0.027932613057\) lower endpoint. The reverse-Choi tangent strengthens both. At the feasible reverse matrix \(G_0\) its trial objective in bits is affine in \(x\), with endpoint values below \(0.13077801969927\) and \(0.11116873230955\). Optimizing that relaxed lower test over diagonal probes therefore cannot certify \(0.131\) bits. This supplies no new upper bound on the physical infimum.
+\end{remark}
+
+\begin{proposition}[Stability B1: nearest unital qubit channel and pure environment cost]\label{prop:I19}
+Let \(\Lambda\) be a qubit CPTP map taking Bloch vectors \(r\) to \(Mr+s\). Its unique closest unital CPTP channel in half diamond distance is \(\Lambda_0:r\mapsto Mr\), at distance \(|s|/2\). Suppose an installed channel is within \(e_{\rm inst}\) of \(\Lambda\) and within \(e\) of a unital comparator admitting a pure environment of dimension \(d\). For the normalized Choi state and \(T_d(J)=\sum_{j>d}\lambda_j^\downarrow(J)\),
+\[
+ e+e_{\rm inst}\ \ge\ \tfrac12\sqrt{|s|^2+4T_d(J_{\Lambda_0})^2/3}.
+\]
+The extra pure environment dimension required for exact realization of \(\Lambda_0\) from capacity \(d\) is \((\rank J_{\Lambda_0}-d)_+\).
+\end{proposition}
+\begin{proof}
+The map \(j(X)=YX^TY\) reverses Bloch vectors, and \(j\Lambda j\) has Kraus matrices \(Y\overline{K_i}Y\). Its average with \(\Lambda\) is the unital channel \(\Lambda_0\). The difference map is \(X\mapsto\Tr(X)s\cdot\boldsymbol{\sigma}/2\), of diamond norm \(|s|\). For a unital comparator with Bloch matrix \(N\), pair opposite unit vectors in a maximum right singular direction of \(M-N\). The larger squared output difference is at least \(|s|^2+\|M-N\|_{\rm op}^2\). This proves uniqueness, including \(s=0\). Its Choi support has rank at most \(d\) and misses mass at least \(T_d(J_{\Lambda_0})\). With \(J_N\) the comparator's normalized Choi state,
+\[
+ 2T_d(J_{\Lambda_0})\le\|J_{\Lambda_0}-J_N\|_1
+ \le 2\|J_{\Lambda_0}-J_N\|_2=\|M-N\|_F\le\sqrt3\,\|M-N\|_{\rm op}.
+\]
+Combine the two tests with the triangle inequality. Minimal pure Stinespring dimension equals Choi rank. A dimension-\(d\) mixed bath of initial rank \(k\) can instead give Choi rank as large as \(dk\); the stated dimension charge is specific to a pure environment \cite[B1]{stability}.
+\end{proof}
+\begin{proposition}[Finite compatibility conditions for an exact complex dilation]\label{prop:gad-compat}
+Use minimal Kraus operators in this order
+\[
+ A_0=\sqrt{1-p}\,\mathrm{diag}(1,c),\quad A_1=\sqrt b\,|0\rangle\langle1|,
+ \quad A_2=\sqrt p\,\mathrm{diag}(c,1),\quad A_3=\sqrt u\,|1\rangle\langle0|,
+\]
+where \(p=\gamma=1/4,\ b=(1-p)\gamma,\ u=p\gamma,\ c=\sqrt{1-\gamma}\). Define \(T(X)=\sum_{ij}X_{ij}A_i^\dagger A_j\), in particular \(T(I_4)=I_2\).
+
+For \textbf{each} \(d=4,8\), select \(1\le k\le d\), positive eigenvalues \(s_a\) summing to one, and a complex Hermitian \(4k\times4k\) block matrix \(B\), with \(4\times4\) blocks \(B_{ae}\), such that
+\[
+ B\succeq0,\quad \operatorname{rank}B\le d,\quad
+ \sum_a B_{aa}=I_4,\qquad T(B_{ae})=\delta_{ae}s_a I_2.                 \tag{K}\label{eq:K}
+\]
+These conditions characterize existence and the occupied input columns, up to an outgoing bath unitary and a choice of eigenbasis for the initial bath. Once these columns are fixed, the unitary acts by an arbitrary unitary completion on their orthogonal complement. This freedom does not affect the induced channel or the bath state on the specified input. 
+\end{proposition}
+\begin{proof}
+Factor \(B=V^*V,\ V=[V_1\,\dots\,V_k]\) with \(d\) rows. Write \(K_{ba}=\sum_i(V_a)_{bi}A_i\). On bath sector \(a\) the gate has blocks \(K_{ba}/\sqrt{s_a}\); the equations \(T(B_{ae})=\delta_{ae}s_a I\) give orthonormality of these occupied columns. Extend to a unitary, pad the bath state by zeros, and use \(\sum B_{aa}=I\) to identify the exact channel. Conversely the Kraus blocks of any realization expand in the four linearly independent minimal Kraus operators. The isometry of the coefficient representation and orthonormality of the physical columns recover every Gram constraint, including the rank condition. The bath output has entries \(\sum_a\Tr(K_{ba}\rho K_{b'a}^*)\).
+\end{proof}
+\begin{lemma}[Spectator pinching in an exact controlled family]\label{lem:spect}
+For total bath size \(2m\), \(m=2,4\), suppose the spectator diagonal blocks of a faithful bath are \(v_j\tau,\ \tau=\operatorname{diag}(3/4,1/4)\). Each spectator-controlled system--qubit gate \(W_j\) realizes the quarter benchmark with \(\tau\). Exactness persists for any admissible complex off-diagonal blocks of the initial bath. Its gain on every input is at least \(\sum_jv_jg_{W_j,\tau}(\rho)\).
+\end{lemma}
+\begin{proof}
+Bath trace removes off-diagonal spectator blocks. The fixed-input bath-output map commutes with spectator pinching \(\mathcal Z\). The coherence \(S(\mathcal Zs)-S(s)=D(s\Vert\mathcal Zs)\) in bits thus decreases by data processing; subtracting the two pinched entropies proves the inequality. The explicit faithful nonproduct spectra in \cite{grev} have eigenvalues proportional to \(4\pm\sqrt5,6,2\), with the latter two repeated \(m-1\) times and common denominator \(8m\). They do not lower the cost of the controlled thermal gate. A finite-family optimization cannot exclude other physical dilations or prove finite attainment.
+\end{proof}
+\begin{remark}[Purifier support and the reverse-Choi obstruction]\label{rem:X08}
+Even for the full-rank four-Kraus interior GAD channel, feasible purifier coefficients can generate all of \(M_f\) for arbitrarily large \(f\). In normalized Choi convention put \(\ell=\tfrac12\min(u,b,ub/(2-u-b))\), \(D_f=\operatorname{diag}((2j-f+1)/f)_{j=0}^{f-1}\), and let \(L_f\) be half the path adjacency matrix. The extension
+\[
+ f^{-1}\{J_\Phi\otimes I_f+\tfrac{\ell}{4}
+ [(I\otimes X)\otimes D_f+(Z\otimes X)\otimes L_f]\}
+\]
+has the exact marginals and is positive since \(J_\Phi\ge\ell I\). The simple diagonal spectrum and the adjacent path entries generate every matrix unit. This disproves a uniform simultaneous-sector decomposition for all feasible purifiers, without deciding the optimizing dimension. Similarly, a reverse-trace feasible \(G\) alone does not ensure that \(J,G\) come from the same unitary and compatible bath spectra. For the physical pair in Proposition~\ref{prop:I18}, the resolvent decomposition below gives
+\[
+ (\ln 2)g_K(\rho)=F_\rho(J,G)+D_{\rm mix}+D_{\rm empty},
+ \qquad F_\rho(J,G)=-\Tr[W\log(J^{-1/2}GJ^{-1/2})].
+\]
+Here \(F_\rho(J,G)\) is the two-matrix objective in \eqref{eq:reverse}; \(F_\rho(J)\) in \eqref{eq:dual} denotes the infimum over physical dilations. The two nonnegative remainders account for mixing and empty incoming sectors. The same record gives a Gauss--Radau bound and the mixed-replacer additivity counterexample to universal reverse-Choi exactness. The recovered proof of (R) and (D) is given above. The mixed-replacer claim concerns universal exactness; the value of the physical quarter-GAD optimum remains open.
+\end{remark}
+\subsection*{Physical Stieltjes defects and rational certificates}
+We use the unnormalized Choi matrix of Proposition~\ref{prop:I18}. For the actual fixed probe, write \(\sigma=\sum_a\lambda_a|a\rangle\langle a|\) and \(\tau=\sum_b\mu_b|b\rangle\langle b|\) for the incoming and outgoing bath states, and \((v_{ba})_{ij}=\langle b|\langle j|U|i\rangle|a\rangle\). Then \(J=\sum_{ab}\lambda_a v_{ba}v_{ba}^\dagger\) and \(G=\sum_{ab}\mu_b v_{ba}v_{ba}^\dagger\). Faithfulness gives positive outgoing weight for each nonzero occupied amplitude. The symbol \(K\) in the following defect identities denotes the normalized contribution of the empty incoming sectors. The passages below are from \cite[\S\S7--12.2]{recovery-res}.
+
+\smallskip\noindent\textbf{7.1 Exact Stieltjes defect identity}\par
+
+Consider any finite physical dilation and its forward and reverse Choi amplitude vectors.
+
+On the support of \(J\), use the POVM
+
+\[
+E_i=\lambda_aJ^{-1/2}v_{ba}v_{ba}^\dagger J^{-1/2},
+\qquad i=(b,a),
+\]
+
+retaining occupied incoming bath columns.
+
+Write
+
+\[
+r_i=\frac{\mu_b}{\lambda_a}>0,
+\]
+
+and define
+
+\[
+M=\sum_i r_iE_i.
+\]
+
+Let \(K\succeq0\) be the additional contribution from initially empty bath sectors. Then the full physical comparison is
+
+\[
+J^{-1/2}GJ^{-1/2}=M+K.
+\]
+
+For every \(s>0\), introduce the positive matrix
+
+\[
+\mathcal V_s
+=
+\sum_i
+\frac{
+(M-r_iI)E_i(M-r_iI)
+}{r_i+s}.
+\]
+
+There is an exact rational operator identity:
+
+\[
+\boxed{
+\begin{aligned}
+&\sum_i\frac{E_i}{r_i+s}-(M+sI)^{-1}\\
+&\qquad=
+(M+sI)^{-1}
+\mathcal V_s
+(M+sI)^{-1}.
+\end{aligned}
+}
+\]
+
+\smallskip\noindent\textbf{Proof}\par
+
+Multiply the claimed identity on both sides by \(M+sI\).
+
+The left side becomes
+
+\[
+\sum_i
+\frac{(M+sI)E_i(M+sI)}{r_i+s}
+-(M+sI).
+\]
+
+Use
+
+\[
+M+sI=(M-r_iI)+(r_i+s)I.
+\]
+
+Expanding and summing, the two cross terms vanish because
+
+\[
+\sum_i E_i=I,
+\qquad
+\sum_i r_iE_i=M.
+\]
+
+The remaining scalar contribution is exactly \(M+sI\), which cancels.
+
+This leaves precisely \(\mathcal V_s\).
+
+The identity proves positivity without appealing to an unspecified operator Jensen slack.
+
+\smallskip\noindent\textbf{7.2 The exact physical entropy-gain decomposition}\par
+
+Let
+
+\[
+W=J^{1/2}(\rho^T\otimes I)J^{1/2}
+\]
+
+for a faithful input probe.
+
+The physical gain satisfies
+
+\[
+\boxed{
+(\ln2)g_K(\rho)
+=
+F_\rho(J,G)
++\mathcal D_{\rm mix}
++\mathcal D_{\rm empty},
+}
+\]
+
+where
+
+\[
+F_\rho(J,G)
+=
+-\operatorname{Tr}[W\log(M+K)],
+\]
+
+\[
+\begin{aligned}
+\mathcal D_{\rm mix}
+=
+\int_0^\infty
+\operatorname{Tr}\big[
+W(M+sI)^{-1}
+\mathcal V_s
+(M+sI)^{-1}
+\big]\,ds,
+\end{aligned}
+\]
+
+and
+
+\[
+\begin{aligned}
+\mathcal D_{\rm empty}
+=
+\int_0^\infty
+\operatorname{Tr}\big[
+W\big((M+sI)^{-1}
+-(M+K+sI)^{-1}\big)
+\big]\,ds.
+\end{aligned}
+\]
+
+Both defects are nonnegative.
+
+\smallskip\noindent\textbf{Derivation}\par
+
+Use the Stieltjes representation
+
+\[
+-\ln x
+=
+\int_0^\infty
+\left[
+\frac1{x+s}-\frac1{1+s}
+\right]ds.
+\]
+
+The exact physical spectral identity gives
+
+\[
+(\ln2)g_K(\rho)
+=
+-\sum_i\operatorname{Tr}(WE_i)\ln r_i.
+\]
+
+Subtracting \(F_\rho(J,G)\) and using the integral representation yields
+
+\[
+\int_0^\infty
+\operatorname{Tr}
+\left[
+W\left(
+\sum_i\frac{E_i}{r_i+s}
+-(M+K+sI)^{-1}
+\right)
+\right]ds.
+\]
+
+Insert \((M+sI)^{-1}\) between the two terms and apply the preceding exact identity.
+
+The second defect is nonnegative by operator monotonicity of inversion.
+
+This establishes the decomposition.
+
+\smallskip\noindent\textbf{Interpretation}\par
+
+The old reverse-Choi bound retains the barycentric comparison matrix \(M+K\).
+
+It discards two distinct physical defects:
+
+\begin{center}\small\begin{tabular}{@{}p{.27\linewidth}p{.61\linewidth}@{}}\toprule
+Defect & What is discarded\\ \midrule
+\(\mathcal D_{\rm mix}\) & Incompatibility between the physical bath spectral ratios and the Choi amplitude directions\\
+\(\mathcal D_{\rm empty}\) & Contributions to the reverse comparison from initially unoccupied physical bath sectors\\
+\bottomrule\end{tabular}\end{center}
+
+Neither defect is numerical error.
+
+Both arise from the exact physical dilation.
+
+\smallskip\noindent\textbf{8. Equality conditions and quantitative irreversibility variance}\par
+
+\smallskip\noindent\textbf{8.1 Exact equality classification}\par
+
+Suppose \(W\) is strictly positive on the Choi support.
+
+Then equality in the physical reverse-Choi Jensen inequality,
+
+\[
+(\ln2)g_K(\rho)=F_\rho(J,G),
+\]
+
+holds if and only if
+
+\[
+\boxed{
+K=0,
+\qquad
+(M-r_iI)E_i^{1/2}=0
+\quad\text{for every occupied }i.
+}
+\]
+
+Indeed, the two nonnegative defect integrals must both vanish.
+
+For \(\mathcal D_{\rm mix}\), strict positivity of \(W\) and positivity of every summand in \(\mathcal V_s\) force the displayed kernel relations.
+
+For \(\mathcal D_{\rm empty}\), equality of the ordered resolvents forces \(K=0\).
+
+Thus the normalized amplitude vectors with distinct physical likelihood ratios must lie in orthogonal eigenspaces of one common comparison operator.
+
+This supplies an exact characterization of when the reverse-Choi compression of the physical spectral data loses no entropy information.
+
+\smallskip\noindent\textbf{8.2 A quantitative operator variance}\par
+
+Define
+
+\[
+\mathcal V
+=
+\sum_i r_i^2E_i-M^2.
+\]
+
+\[
+\boxed{
+\mathcal V=
+\sum_i(M-r_iI)E_i(M-r_iI)\succeq0.
+}
+\]
+
+This is the noncommutative variance of the physical spectral ratios.
+
+If all ratios satisfy \(r_i\le R\), then
+
+\[
+\boxed{
+\mathcal D_{\rm mix}
+\ge
+\frac{\lambda_{\min}(W)}{2R^2}
+\operatorname{Tr}\mathcal V.
+}
+\]
+
+\smallskip\noindent\textbf{Proof}\par
+
+Because \(r_i+s\le R+s\),
+
+\[
+\mathcal V_s\succeq\frac{\mathcal V}{R+s}.
+\]
+
+Also \(M\preceq RI\), hence
+
+\[
+(M+sI)^{-2}\succeq(R+s)^{-2}I.
+\]
+
+Therefore the integrand in \(\mathcal D_{\rm mix}\) is at least
+
+\[
+\frac{\lambda_{\min}(W)}
+{(R+s)^3}
+\operatorname{Tr}\mathcal V.
+\]
+
+Integrating gives
+
+\[
+\int_0^\infty(R+s)^{-3}ds
+=\frac1{2R^2}.
+\]
+
+This proves the bound.
+
+\textit{Scope.} The unbounded-bath problem does not automatically supply a uniform upper bound on the ratios \(r_i\). It would be invalid to turn this estimate into a dimension-independent positive gap without controlling their spectral tails.
+
+The resolvent identity itself has no such restriction.
+
+This is a direct mathematical connection between the physical irreversibility problem, Thread 2's operator variance machinery, and Thread 3's spectral-tail methodology.
+
+\smallskip\noindent\textbf{9. Exact rational verification of the resolvent defect}\par
+
+I checked the identity on a genuinely noncommuting rational POVM, rather than restricting the test to commuting scalar examples.
+
+Take
+
+\[
+E_1=
+\begin{pmatrix}1/4&0\\0&0\end{pmatrix},
+\]
+
+\[
+E_2=\frac18
+\begin{pmatrix}1&1\\1&1\end{pmatrix},
+\]
+
+\[
+E_3=I-E_1-E_2,
+\]
+
+with
+
+\[
+(r_1,r_2,r_3)=(1/2,1,2).
+\]
+
+Then
+
+\[
+M=
+\begin{pmatrix}
+3/2&-1/8\\
+-1/8&15/8
+\end{pmatrix}.
+\]
+
+The exact variance is
+
+\[
+\mathcal V=
+\frac1{64}
+\begin{pmatrix}
+27&3\\
+3&6
+\end{pmatrix},
+\]
+
+with determinant
+
+\[
+\det\mathcal V=\frac{153}{4096}>0.
+\]
+
+The computed resolvent defects are strictly positive at each tested rational point.
+
+\begin{center}\small\begin{tabular}{@{}p{.27\linewidth}p{.61\linewidth}@{}}\toprule
+Resolvent parameter \(s\) & Exact determinant of the defect\\ \midrule
+\(0\) & \(153/22912\)\\
+\(1\) & \(1/5184\)\\
+\(2\) & \(1/43520\)\\
+\bottomrule\end{tabular}\end{center}
+
+The supplementary file \texttt{resolvent-fixture.py} gives the original symbolic rational check.
+
+This verifies the finite rational fixture. The preceding algebraic proof establishes the identity for arbitrary finite physical dilations.
+
+The fixture is a mathematical POVM example; its realization as a specified physical GAD amplitude decomposition is unproved.
+
+\smallskip\noindent\textbf{10. A systematic Gauss--Radau resolvent SDP}\par
+
+\smallskip\noindent\textbf{10.1 Scalar integral and the direction of the Schur bound}\par
+
+The scalar Stieltjes identity is
+
+\[
+x\ln x
+=
+\int_0^1
+\frac{x(x-1)}{1+u(x-1)}\,du.
+\]
+
+There are two important qualifications.
+
+First, finite Gauss--Radau quadrature provides \textbf{one-sided rational bounds}, not an exact evaluation of the logarithm at a finite number of nodes.
+
+Second, the Schur complement constraint
+
+\[
+\begin{pmatrix}
+A+sI&I\\
+I&R_s
+\end{pmatrix}
+\succeq0
+\]
+
+enforces
+
+\[
+R_s\succeq(A+sI)^{-1},
+\]
+
+not equality by itself.
+
+Equality is attained in an appropriate minimizing objective with positive weights. It cannot simply be assumed in an arbitrary feasibility problem.
+
+These distinctions agree with the established semidefinite matrix-logarithm approximation methodology of Fawzi, Saunderson and Parrilo and its one-sided Gauss--Radau extensions.
+
+\smallskip\noindent\textbf{10.2 Explicit rational one-sided quadrature}\par
+
+Define
+
+\[
+f_u(x)=\frac{1-x}{1+u(x-1)}.
+\]
+
+Then
+
+\[
+-\ln x=\int_0^1f_u(x)\,du.
+\]
+
+The two-node left Gauss--Radau rule gives
+
+\[
+\boxed{
+\frac14f_0(x)+\frac34f_{2/3}(x)
+\le-\ln x.
+}
+\]
+
+The corresponding right rule gives
+
+\[
+\boxed{
+-\ln x
+\le
+\frac34f_{1/3}(x)+\frac14f_1(x).
+}
+\]
+
+All nodes and weights are rational.
+
+Both quadrature rules are exact for polynomials of degree at most two in \(u\).
+
+The sign of the quadrature error follows from
+
+\[
+\frac{\partial^3 f_u(x)}{\partial u^3}
+=
+\frac{6(x-1)^4}{[1+u(x-1)]^4}\ge0.
+\]
+
+Hermite interpolation at the left endpoint and the doubled interior node gives a nonnegative interpolation remainder throughout the interval. The right rule reverses that sign.
+
+I verified the exact polynomial moment identities using rational arithmetic.
+
+\smallskip\noindent\textbf{Composite rational certificate}\par
+
+Divide \([0,1]\) into \(m\) equal subintervals. On each, use the rescaled left Gauss--Radau rule.
+
+This produces
+
+\[
+r_m^-(x)
+=
+\sum_{\ell=0}^{m-1}
+\left[
+\frac1{4m}f_{\ell/m}(x)
++\frac3{4m}f_{(\ell+2/3)/m}(x)
+\right].
+\]
+
+For every \(x>0\),
+
+\[
+r_m^-(x)\le-\ln x.
+\]
+
+On a spectral interval \(0<\alpha\le x\le\beta\), the error obeys the explicit estimate
+
+\[
+\boxed{
+0\le-\ln x-r_m^-(x)
+\le
+\frac1{36m^3}
+\left(
+\frac{\max(|\alpha-1|,|\beta-1|)}
+{\min(1,\alpha)}
+\right)^4.
+}
+\]
+
+The constant follows by integrating the cubic Hermite interpolation remainder on each subinterval.
+
+Functional calculus converts all these scalar inequalities into Loewner-order inequalities for positive matrices.
+
+\smallskip\noindent\textbf{10.3 Dimension-independent SDP construction}\par
+
+Let \(J\) be the target Choi matrix and let \(P\) project onto its support.
+
+All inverse operations below take place on this support. Write
+
+\[
+J_P=PJP,
+\qquad
+C_\rho=P(\rho^T\otimes I)P.
+\]
+
+For a positive quadrature node \(u\), the operator perspective of \(f_u\) is
+
+\[
+\begin{aligned}
+&J_P^{1/2}
+f_u(J_P^{-1/2}PGPJ_P^{-1/2})
+J_P^{1/2}\\
+&\quad=
+\frac1u
+\left[
+J_P((1-u)J_P+uPGP)^{-1}J_P-J_P
+\right].
+\end{aligned}
+\]
+
+Introduce the Schur-complement variable \(Z_u\) through
+
+\[
+\boxed{
+\begin{pmatrix}
+(1-u)J_P+uPGP&J_P\\
+J_P&Z_u
+\end{pmatrix}
+\succeq0.
+}
+\]
+
+For \(u=0\), the perspective is simply
+
+\[
+J_P-PGP.
+\]
+
+Let \((w_r,u_r)\) be the rational left-Radau quadrature weights and nodes, and combine all zero-node weights into \(w_0\).
+
+The following is a genuine SDP:
+
+\[
+\begin{aligned}
+\text{minimize}\quad&
+w_0\operatorname{Tr}[C_\rho(J_P-PGP)]\\
+&+
+\sum_{r:u_r>0}
+\frac{w_r}{u_r}
+\operatorname{Tr}[C_\rho(Z_r-J_P)]\\
+\text{subject to}\quad&
+G\succeq0,\quad \operatorname{Tr}_{A}G=I_Y,\\
+&
+\begin{pmatrix}
+(1-u_r)J_P+u_rPGP&J_P\\
+J_P&Z_r
+\end{pmatrix}
+\succeq0.
+\end{aligned}
+\]
+
+For \(t=1\), the reverse normalization is simply
+
+\[
+\operatorname{Tr}_A G=I_Y.
+\]
+
+Here $G$ acts on $A\otimes Y$ in the same input--output order as the unnormalized $J$ in (R). The physical reverse-amplitude Gram matrix is positive, and unitarity gives its displayed reverse partial trace, as shown in the proof of Proposition~\ref{prop:I18}. Optimizing over the entire positive slice is therefore a relaxation. The left-Radau objective is a pointwise lower approximation in natural logarithm units. Infimizing preserves this inequality, and (R) bounds the physical gain from below after division by $\ln 2$. The SDP and its dual in these two sections concern one use.
+
+Every optimal SDP value is a lower bound on the exact reverse-Choi relaxation. Therefore it supplies a dimension-independent lower certificate for physical entropy gain.
+
+The matrix dimensions depend on the one-use system dimensions, not on the unknown physical bath dimension.
+
+For rational or algebraic input data, the quadrature coefficients are exact. A dual feasible point can be certified using rational arithmetic or rigorous algebraic/interval enclosures.
+
+\smallskip\noindent\textbf{11. Explicit finite-resolvent dual}\par
+
+With the real Hilbert--Schmidt pairing on Hermitian matrices, write $\mathcal L=\operatorname{Tr}_A$, $b=I_Y$ and $\mathcal L^*(y)=I_A\otimes y$. Indeed $\operatorname{Tr}(y\operatorname{Tr}_A G)=\operatorname{Tr}((I_A\otimes y)G)$. The constraints are
+
+\[
+\mathcal L(G)=b,
+\qquad G\succeq0.
+\]
+
+Let \(\iota\) denote embedding of matrices on the support \(P\) into the original Choi space.
+
+Define the constant
+
+\[
+c_0=
+\left(w_0-\sum_r\frac{w_r}{u_r}\right)
+\operatorname{Tr}(C_\rho J_P),
+\]
+
+where the sum runs over positive nodes.
+
+For each such node, introduce the positive dual block
+
+\[
+S_r=
+\begin{pmatrix}
+X_r&Y_r\\
+Y_r^\dagger&T_r
+\end{pmatrix}
+\succeq0.
+\]
+
+The finite-resolvent dual is
+
+\[
+\begin{aligned}
+\text{maximize}\quad&
+c_0-\langle y,b\rangle\\
+&-\sum_r
+\left[
+(1-u_r)\operatorname{Tr}(X_rJ_P)
++2\Re\operatorname{Tr}(Y_r^\dagger J_P)
+\right]\\
+\text{subject to}\quad&
+T_r=\frac{w_r}{u_r}C_\rho,\\
+&
+S_r\succeq0,\\
+&
+\mathcal L^*(y)
+\succeq
+\iota\left(
+w_0C_\rho+\sum_ru_rX_r
+\right).
+\end{aligned}
+\]
+
+This follows directly by forming the Lagrangian and eliminating the free Hermitian \(Z_r\) variables.
+
+The remaining coefficient of \(G\) must be positive semidefinite.
+
+Every feasible dual point provides an explicit rigorous lower bound.
+
+\smallskip\noindent\textbf{11.1 Compressed-cone qualification}\par
+
+The one-use reverse-trace normalization fixes the trace:
+
+\[
+\operatorname{Tr}G=\dim Y.
+\]
+
+Consequently its positive feasible set is bounded and closed in fixed external dimension.
+
+This is the identity-class trace bound for positive Gram matrices. It permits exact separation of closed projected feasible sets without presuming an arbitrary positive linear image is closed.
+
+For the basic resolvent SDP, the choice \(G=I_A\otimes I_Y/\dim A\) is strictly feasible for the reverse-trace slice. All positive quadrature nodes are strictly below one, so the top-left Schur blocks are positive definite on \(P\).
+
+Choosing \(Z_r\) strictly above its Schur complement supplies strict block feasibility.
+
+Thus ordinary SDP strong duality applies after redundant affine equations are removed.
+
+More restrictive physical support constraints may require additional facial reduction. They are not silently included in this assertion.
+
+\smallskip\noindent\textbf{11.2 Convergence to the exact relaxed value}\par
+
+Increasing the rational quadrature resolution recovers the exact reverse-Choi variational relaxation.
+
+A convenient rigorous implementation uses the pointwise maximum of the first \(m\) scalar quadrature objectives, represented by additional epigraph inequalities. These approximations increase monotonically and remain valid lower bounds.
+
+For positive spectrum they converge to the logarithmic objective.
+
+At zero eigenvalues, the left-Radau approximations to \(-\ln x\) diverge to \(+\infty\), with the appropriate support-weight interpretation.
+
+Compactness of the one-use reverse-trace feasible set and the nested sublevel-set argument then give convergence of the minimum values.
+
+The conclusion is convergence to
+
+\[
+\boxed{
+\mathcal B_1(J,\rho):=\inf_{G\succeq0,\,\operatorname{Tr}_A G=I_Y} F_\rho(J,G),
+}
+\]
+
+in nats, with the support convention above. Division by $\ln 2$ converts this bound to bits. Attainment in the physical dilation class is a separate question.
+
+That distinction is decisive.
+
+\smallskip\noindent\textbf{12. A strict non-unital counterexample to exactness of the reverse-Choi relaxation}\par
+
+The proposed exact general convex dual based only on the reverse comparison matrix and its resolvents is false.
+
+This can be demonstrated without a numerical GAD search.
+
+\smallskip\noindent\textbf{12.1 A general replacer-additivity theorem}\par
+
+Let \(P_\tau\) be the \(m\)-dimensional replacer channel
+
+\[
+P_\tau(X)=\operatorname{Tr}(X)\tau.
+\]
+
+For every finite-dimensional square channel \(\Psi\) and every density matrix \(\tau\),
+
+\[
+\boxed{
+\Delta_{\rm irr}(\Psi\otimes P_\tau)
+=
+\Delta_{\rm irr}(\Psi)+\log_2m-S(\tau).
+}
+\]
+
+Finite minimax attainment is also preserved in both directions.
+
+This extends the earlier pure-replacer result to arbitrary mixed replacers.
+
+\smallskip\noindent\textbf{Upper bound}\par
+
+Tensor a near-optimal finite realization of \(\Psi\) with a SWAP realization of \(P_\tau\).
+
+The latter starts its bath in \(\tau\) and has worst entropy gain
+
+\[
+\log_2m-S(\tau).
+\]
+
+For an arbitrary joint input, subadditivity bounds the combined outgoing bath entropy by the sum of the two marginal bath entropies.
+
+Thus
+
+\[
+\Delta_{\rm irr}(\Psi\otimes P_\tau)
+\le
+\Delta_{\rm irr}(\Psi)+\log_2m-S(\tau).
+\]
+
+\smallskip\noindent\textbf{Lower bound}\par
+
+Take any exact finite dilation \(K\) of the product channel.
+
+Feed the input
+
+\[
+\rho\otimes I_m/m.
+\]
+
+Reclassify the \(m\)-dimensional auxiliary system as part of the physical bath, initially in its flat state.
+
+This produces an exact dilation \(K'\) of \(\Psi\).
+
+The extra bath output register has marginal \(\tau\). It need not be independent of the original physical bath.
+
+Nevertheless, subadditivity gives
+
+\[
+g_{K'}(\rho)
+\le
+g_K(\rho\otimes I_m/m)
++S(\tau)-\log_2m.
+\]
+
+Taking worst-input gains,
+
+\[
+\Delta_{\rm irr}(\Psi)
+\le
+\max_\rho g_{K'}(\rho)
+\le
+g(K)+S(\tau)-\log_2m.
+\]
+
+Taking the infimum over \(K\) proves the reverse inequality.
+
+If a finite optimizer exists for the product, the reclassified finite dilation attains the optimum for \(\Psi\). Conversely, tensoring a finite optimizer of \(\Psi\) with SWAP attains the product optimum.
+
+This proves both assertions.
+
+\smallskip\noindent\textbf{12.2 Full-rank non-unital strict gap}\par
+
+Choose a full-Choi-rank unital channel \(\Psi\) with
+
+\[
+\Delta_{\rm irr}(\Psi)>0.
+\]
+
+For example, take the locked Werner--Holevo ray at
+
+\[
+0<\eta<1/9.
+\]
+
+Choose a full-rank nonflat qubit density \(\tau\), and define
+
+\[
+\Phi=\Psi\otimes P_\tau.
+\]
+
+Then \(\Phi\) is full-Choi-rank and non-unital.
+
+The exact physical irreversibility is
+
+\[
+\Delta_{\rm irr}(\Phi)
+=
+\Delta_{\rm irr}(\Psi)+1-S(\tau).
+\]
+
+Now use the reverse-feasible comparison
+
+\[
+G_*=
+J_\Psi\otimes
+\left(\frac{I_A}{2}\otimes I_Y\right).
+\]
+
+Since
+
+\[
+J_\Phi=
+J_\Psi\otimes(I_A\otimes\tau),
+\]
+
+we obtain
+
+\[
+J_\Phi^{-1/2}G_*J_\Phi^{-1/2}
+=
+I\otimes
+\left(I_A\otimes\frac{\tau^{-1}}2\right).
+\]
+
+For every input probe \(\rho\), including entangled probes between the two system components,
+
+\[
+F_\rho(J_\Phi,G_*)
+=
+\ln2-S_{\rm nat}(\tau).
+\]
+
+The equality follows by evaluating the logarithm and tracing the output factors, using the trace-preserving marginal of \(J_\Psi\).
+
+Consequently,
+
+\[
+\sup_\rho\frac{\mathcal B_1(J_\Phi,\rho)}{\ln2}
+\le1-S(\tau).
+\]
+
+But
+
+\[
+\Delta_{\rm irr}(\Phi)
+=
+\Delta_{\rm irr}(\Psi)+1-S(\tau)
+>
+1-S(\tau).
+\]
+
+Therefore
+
+\[
+\boxed{
+\Delta_{\rm irr}(\Phi)
+-
+\sup_\rho\frac{\mathcal B_1(J_\Phi,\rho)}{\ln2}
+\ge
+\Delta_{\rm irr}(\Psi)>0.
+}
+\]
+
+\smallskip\noindent\textbf{Disposition}\par
+
+\textit{Scope.} The reverse-Choi relaxation is not universally exact, even when restricted to full-rank non-unital channels.
+
+Adding arbitrarily many exact or convergent resolvent constraints for the same comparison matrix does not remove this counterexample.
+
+The obstruction is the missing physical amplitude compatibility and its positive resolvent defects, not inaccurate evaluation of the matrix logarithm.
+
+\begin{openproblem}[Interior GAD attainment]
+Does any finite dilation attain the unrestricted minimax on the interior generalized damping family, and what is its exact value? The thermal-qubit upper bound, the exact dual and the tested feasible families leave these questions open.
+\end{openproblem}
+
+
+\section[Independent increments, trajectories and the zero-temperature limit]{Independent increments, trajectories and the\texorpdfstring{\\}{ }zero-temperature limit}\label{sec:time}
+Fix the generator and system dimension. For a mesh \(s>0\), an increment call has channel \(e^{s\mathcal L}\). Applying this channel to \(N\) freely chosen, separately released inputs differs operationally from observing the unperturbed system at a single terminal time.
+
+\begin{lemma}[Lindblad variance controls complementary surprise]\label{lem:lindblad}
+For any finite GKLS representation with jump operators \(L_j\), put
+\[
+ v(\rho)=\sum_j\{\Tr(\rho L_j^*L_j)-|\Tr(\rho L_j)|^2\},\qquad
+ v_*=\max_\rho v(\rho).
+\]
+Uniformly in the input, \(S((e^{s\mathcal L})^c(\rho))=v(\rho)s\log_2(1/s)+O(s)\); hence the same expansion with \(v_*\) holds for \(H(e^{s\mathcal L})\).
+\end{lemma}
+\begin{proof}
+Purify \(\rho\) with an \(n\)-dimensional reference. At \(s=0\) the reference--output projector has an isolated largest eigenvalue of one and gap one. First-order perturbation gives largest eigenvalue \(1-sv(\rho)+O(s^2)\): the derivative is the expectation of the channel generator on this projector, whose Hamiltonian terms cancel. The gap and the finite-dimensional channel Taylor remainder are uniform. If \(z\) is the remaining mass, the entropy lies between \(h_2(z)\) and \(h_2(z)+z\log_2(n^2-1)\) for \(n\ge2\). Since \(z=O(s)\), the term \(z\log_2(z/s)\) is \(O(s)\) uniformly, including \(v(\rho)=0\). The one-dimensional case is immediate.
+\end{proof}
+\begin{proposition}[Depolarization, damping and the zero-temperature coefficient]\label{prop:coeff}
+For \(\mathcal L_{\rm dep}=\mathcal D_n-\id,\ a=1-n^{-2},\ x=a(1-e^{-s})\),
+\[
+ \Rseq(e^{s\mathcal L_{\rm dep}})=
+ \tfrac12[h_2(x)+x\log_2(n^2-1)] .
+\]
+At downward damping rate \(d>0\) and up rate \(u>0\), the leading coefficient of \(\Rseq(e^{s\mathcal L})/s\) in front of \(\log_2(1/s)\) is \(\max(d,u)/2\). At \(u=0\) it is \(d\), and the exact one-increment rate is \(h_2(\min\{1-e^{-ds},1/2\})\).
+\end{proposition}
+\begin{proof}
+The Weyl law has identity mass \(1-x\) and mass \(x/(n^2-1)\) per nonidentity. Pinching gives a complementary entropy upper attained at \(I/n\); its mixed-unitary realization gives \(\Irr=0\). In the positive-temperature interaction picture use an exchange on a bath qubit with population \(p=u/(d+u)\), \(\cos^2\theta=e^{-(d+u)s}\). On a system of population \(y\), the output bath population is \(p'=p+(1-\cos^2\theta)(y-p)\). Relative entropy against the original faithful qubit bounds \(g_K(\rho)\le(p'-p)\log_2((1-p)/p)\), so \(0\le\Irr=O(s)\) at fixed \(u,d>0\). The variance maximum is \(\max(d,u)\), attained on a diagonal pure state; use Lemma~\ref{lem:lindblad}. The endpoint \(u=0\) instead uses Choi extremality and Example~\ref{ex:E01}. This coefficient comparison takes \(s\downarrow0\) at each fixed pair of rates.
+\end{proof}
+\begin{proposition}[Partial-swap trajectory and joint-mesh depolarizing limit]\label{prop:S13}
+The complete unintervened depolarizing path at time \(T\) has a realization with the flat \(n\)-dimensional bath and \(e^{-i\theta(T)F}\), \(\cos\theta(T)=e^{-T/2}\), where \(F\) swaps system and bath. For independent increments, at each fixed \(0<\epsilon<1\), for \(T=Ns\) along every joint limit \(s\downarrow0,\ T\to\infty\), one has, both statically and adaptively,
+\[
+ \log_2 b_N(e^{s\mathcal L_{\rm dep}},\epsilon)
+  =\bigl[\tfrac12(1-n^{-2})+o(1)\bigr]T\log_2(1/s).
+\]
+\end{proposition}
+\begin{proof}
+Expanding the partial swap gives \(\cos^2\theta\,\rho+\sin^2\theta\, I/n\) after the bath trace, since the commutator with \(I/n\) vanishes. For independent increments the product Choi spectrum is the iid Weyl error law with mean jump count \(Nx\sim aT\). Except on mass \(o(1)\) there are at least \((1-(Nx)^{-1/4})Nx\) jumps. Each such eigenvalue is at most \([x/(n^2-1)]^{(1-o(1))Nx}\); rank at most \(b^2\) must capture mass \(1-\epsilon\). This proves the lower coefficient without interchanging two asymptotic limits.
+
+Split the rounds into halves of length \(k=\lfloor N/2\rfloor\) and \(N-k\). In a half of length \(k'\) retain at most \(J=\lceil(1+(k'x)^{-1/4})k'x\rceil\) jumps; the discarded mass tends to zero. Its number of words is at most \((J+1)[ek'(n^2-1)/J]^J\), so the larger half-count \(M\) has \(\log_2M\le(1+o(1))(aT/2)\log_2(1/s)\). Use a flat bath of size \(\lceil M(T+1)\rceil\), rounding each normalized half-law to counts of labels with total variation \(O(M/b)\). Use the first word as a sequence of bath-label controls; apply one bath Fourier transform between halves, then use the second word analogously. Final bath dephasing in the second control basis may be moved back just after the transform. Conditional on each first label and the tester state that it generated, the second label is then uniform. The two half-laws are independent even under feedback. Their truncation and rounding errors tend to zero. This construction uses a fixed bath per horizon.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:F05} and the endpoint realizations]
+At \(I/n\) the Lindblad variance vanishes only if every \(L_j\) is scalar. For a dissipative generator the rate floor \(H/2\) and Lemma~\ref{lem:lindblad} prove the divergence. A unitary channel has \(H=\Irr=0\). For the prescribed endpoint choose a pure Stinespring bath of Choi rank at most \(n^2\), complete the isometry to a unitary, and use its Hermitian logarithm at time \(T\).
+
+There are stronger, simultaneous paths for two examples without interventions. For depolarization take the flat \(n\)-dimensional bath, swap \(F\), and \(U(s)=\exp[-i\theta(s)F]\), \(\cos\theta(s)=e^{-s/2}\). The cross term vanishes and tracing gives the desired channel. At positive time Choi rank \(n^2\) requires \(b\ge n\). For damping use an initially pure ground-state qubit and a single-excitation rotation with \(\cos\theta(s)=e^{-ds/2}\); dimension two is minimal at positive time. The generator of each path is \(O(s^{-1/2})\) at onset and locally integrable. If a finite-dimensional Hamiltonian were bounded there, \(U(s)=I+O(s)\) would give escape probability \(O(s^2)\) from a purified input support. The dissipative derivative yields \(sv(\rho)+O(s^2)\) for some input. This excludes bounded-onset exact simultaneous reproduction of a genuinely dissipative path. It leaves the fixed-endpoint construction intact.
+\end{proof}
+
+\section{Structural counterexamples, limitations and manuscript bridges}
+Example~\ref{ex:X01} disproves the all-channel fixed-error claim at \(1/2\). Its successful branch depends on the tag word. A fixed positive iid substitution of a distinct channel cannot reproduce this behavior: different Choi states have root fidelity \(f<1\), giving product half-distance at least \(1-f^t\). For extreme targets a distinct TP substitution must also leak outside the Choi support, by injectivity of partial trace. Example~\ref{ex:X03} separates the local faithful optimizer from the unrestricted finite secant; Proposition~\ref{prop:I05} disproves a universal linear onset even in intrinsic distance. Neither example determines a generic exponent at full-rank smooth boundaries.
+
+Remark~\ref{rem:X08} records the physical compatibility lost by minimizing over reverse-Choi matrices. The conditional-entropy formula in Lemma~\ref{lem:S02} allows a bath-size-independent estimate precisely because \(AY\) is finite dimensional. Applying continuity directly to two large, close bath marginals may cost \(e\log_2 b\). Likewise a maximizer of Choi entropy at the flat input need not maximize complementary entropy. Generalized amplitude damping illustrates why a convenient mixed environment and its worst-input gain supply only a feasible upper bound.
+
+The single-letter theorem concerns the full product channel under unrestricted interactions. The noncommuting finite-block example comes from Paper~2, Proposition~6.4 (M2, E06); its fixed-depth implementations belong to M3. A realization of a classical tensor transition table in M1 does not by itself implement a fixed coherent product channel. M5 treats strict and approximate catalytic return with its own bath marginal test; the factorization threshold \(1/9\) and the universal return threshold \(1/2\) answer different questions. In M9 the initial spectrum must be Gibbs and each gate conserve total energy; the unrestricted replacer and increment constructions here do not imply its thermal rates. These cross-references preserve the source ownership of the companion theorems.
+
+\begin{thebibliography}{99}
+\bibitem{stability} H.~P.~Mehta, \emph{Thread 1: Source lock, joint stability and finite-horizon frontiers}, Proposition B1.
+\bibitem{s1} \emph{Sequential bath memory and irreversibility: A single-letter rate for a reused finite bath}, Thread~1, proof supplement S1, \S\S1--8.
+\bibitem{s2} \emph{Fixed-error bath memory and the Werner--Holevo boundary: Referee checks and proofs for the sequential simulation model}, proof supplement S2, \S\S1--5.
+\bibitem{s3} \emph{Critical slopes, strict catalysts and continuous-time bath memory}, proof supplement S3, \S\S1--2, 5--5.1.
+\bibitem{s4} \emph{Adaptive quantum memory, approximate catalysts and energy-shell transitions}, proof supplement S4, \S\S1--3.
+\bibitem{post} \emph{Thread 1 Post-Cycle 5 Research Report}, part B, finite variational attainment and generalized amplitude damping.
+\bibitem{local} \emph{Thread 1, local-circuit operational record}, interleaved finite-dilation compiler and bounded-cone converse. See also \emph{Locality and Arithmetic in Sequential Quantum Memory}, M3.
+\bibitem{gclosure} \emph{Thread 1 final closure report}, Frontier G and its supporting proof for the coherence gap.
+\bibitem{grev} \emph{GAD benchmark: dimension-independent certificate and exact finite-dimension search}, with \emph{Exact four- and eight-dimensional GAD realizations} and \emph{Faithful complex bath families in dimensions four and eight}; Thread~1 continuation, G.reverse.
+\bibitem{paper2} H.~P.~Mehta, \emph{Quantitative Finite-Ancilla Factorizability of Quantum Channels: Spectral Floors, Graph-Dimension Exponents, and Nonuniform Environments}, Thm.~5.2(ii), Prop.~6.4.
+\bibitem{hm} U.~Haagerup and M.~Musat, \emph{An asymptotic property of factorizable completely positive maps and the Connes embedding problem}, \href{https://arxiv.org/abs/1408.6476}{arXiv:1408.6476}.
+\bibitem{eat} F.~Dupuis, O.~Fawzi and R.~Renner, \emph{Entropy accumulation}, Theorem~4.4.
+\bibitem{winter} A.~Winter, \emph{Tight uniform continuity bounds for quantum entropies: conditional entropy, relative entropy distance and energy constraints}.
+\bibitem{tropp} J.~A.~Tropp, \emph{User-friendly tail bounds for sums of random matrices}.
+\bibitem{sion} M.~Sion, \emph{On general minimax theorems}.
+\bibitem{matsu} K.~Matsumoto, reverse tests and maximal quantum \(f\)-divergence, \href{https://arxiv.org/abs/1010.1030}{arXiv:1010.1030} and \href{https://arxiv.org/abs/1311.4722}{arXiv:1311.4722}.
+\bibitem{recovery-res} H.~P. Mehta, \emph{Causal reverse-Choi duality, resolvent certificates and arithmetic depth}, \S\S1.1--1.3, 7--12.2, Thread~1 proof record.
+\end{thebibliography}
+
+\appendix
+\end{document}
+

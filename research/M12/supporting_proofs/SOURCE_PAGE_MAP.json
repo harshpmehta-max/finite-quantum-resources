@@ -1,0 +1,94 @@
+[
+  {
+    "file": "supporting_proofs/M1_required_proofs.pdf",
+    "sha256": "a828421e277d622c918241350d674174ecc690a7c8583496e74553fc7fe18225",
+    "page_map": [
+      {
+        "excerpt_page": 1,
+        "source": "provenance/dependencies/Paper_1_Final.pdf",
+        "source_pdf_page": 3,
+        "source_sha256": "181aefdfa3774baa707cc05e582d00398791b95aa13c92365fa9e8e4a5f79420"
+      },
+      {
+        "excerpt_page": 2,
+        "source": "provenance/dependencies/Paper_1_Final.pdf",
+        "source_pdf_page": 4,
+        "source_sha256": "181aefdfa3774baa707cc05e582d00398791b95aa13c92365fa9e8e4a5f79420"
+      },
+      {
+        "excerpt_page": 3,
+        "source": "provenance/dependencies/Paper_1_Final.pdf",
+        "source_pdf_page": 13,
+        "source_sha256": "181aefdfa3774baa707cc05e582d00398791b95aa13c92365fa9e8e4a5f79420"
+      },
+      {
+        "excerpt_page": 4,
+        "source": "provenance/dependencies/Paper_1_Final.pdf",
+        "source_pdf_page": 14,
+        "source_sha256": "181aefdfa3774baa707cc05e582d00398791b95aa13c92365fa9e8e4a5f79420"
+      },
+      {
+        "excerpt_page": 5,
+        "source": "provenance/dependencies/Paper_1_Final.pdf",
+        "source_pdf_page": 15,
+        "source_sha256": "181aefdfa3774baa707cc05e582d00398791b95aa13c92365fa9e8e4a5f79420"
+      },
+      {
+        "excerpt_page": 6,
+        "source": "provenance/dependencies/Paper_1_Final.pdf",
+        "source_pdf_page": 16,
+        "source_sha256": "181aefdfa3774baa707cc05e582d00398791b95aa13c92365fa9e8e4a5f79420"
+      },
+      {
+        "excerpt_page": 7,
+        "source": "provenance/dependencies/Paper_1_Final.pdf",
+        "source_pdf_page": 19,
+        "source_sha256": "181aefdfa3774baa707cc05e582d00398791b95aa13c92365fa9e8e4a5f79420"
+      }
+    ],
+    "text_matches_source_pages": true
+  },
+  {
+    "file": "supporting_proofs/M10_required_primary_proofs.pdf",
+    "sha256": "a65f09eeef0bc345e771440ef1327aeedd3f370c388002ad8831e4697e64abe1",
+    "page_map": [
+      {
+        "excerpt_page": 1,
+        "source": "provenance/primary_reports/R2_Rectangular_Coherification_Cycle_2.pdf",
+        "source_pdf_page": 3,
+        "source_sha256": "623bd1845a036123ac13465ea0a9bc3f6435cf9ea9fcedf066bf98f83ed7966e"
+      },
+      {
+        "excerpt_page": 2,
+        "source": "provenance/primary_reports/R2_Rectangular_Coherification_Cycle_2.pdf",
+        "source_pdf_page": 4,
+        "source_sha256": "623bd1845a036123ac13465ea0a9bc3f6435cf9ea9fcedf066bf98f83ed7966e"
+      },
+      {
+        "excerpt_page": 3,
+        "source": "provenance/primary_reports/R2_Rectangular_Coherification_Cycle_2.pdf",
+        "source_pdf_page": 5,
+        "source_sha256": "623bd1845a036123ac13465ea0a9bc3f6435cf9ea9fcedf066bf98f83ed7966e"
+      },
+      {
+        "excerpt_page": 4,
+        "source": "provenance/primary_reports/R2_Rectangular_Coherification_Cycle_2.pdf",
+        "source_pdf_page": 9,
+        "source_sha256": "623bd1845a036123ac13465ea0a9bc3f6435cf9ea9fcedf066bf98f83ed7966e"
+      },
+      {
+        "excerpt_page": 5,
+        "source": "provenance/primary_reports/R2_Rectangular_Coherification_Cycle_2.pdf",
+        "source_pdf_page": 10,
+        "source_sha256": "623bd1845a036123ac13465ea0a9bc3f6435cf9ea9fcedf066bf98f83ed7966e"
+      },
+      {
+        "excerpt_page": 6,
+        "source": "provenance/primary_reports/R3_Rectangular_Simplex_Cycle_3.pdf",
+        "source_pdf_page": 7,
+        "source_sha256": "5798ac6f87759aa1161a66c83e0585390d1d9ac6277a2bcdd484232b1eef00fd"
+      }
+    ],
+    "text_matches_source_pages": true
+  }
+]

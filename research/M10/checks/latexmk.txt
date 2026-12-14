@@ -1,0 +1,2133 @@
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 11 Dec. 2024. Version 4.86.
+Force everything to be remade.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Category 'other':
+  Rerun of 'pdflatex' forced or previously required:
+    Reason or flag: 'go_mode'
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -file-line-error -recorder -output-directory="build"  "M10_v2_repaired.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./M10_v2_repaired.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/share/texmf/tex/latex/lm/lmodern.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/bookmark/bookmark.sty
+(/usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def))
+(/usr/share/texmf/tex/latex/lm/t1lmr.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(build/M10_v2_repaired.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/share/texmf/tex/latex/lm/ot1lmr.fd)
+(/usr/share/texmf/tex/latex/lm/omllmm.fd)
+(/usr/share/texmf/tex/latex/lm/omslmsy.fd)
+(/usr/share/texmf/tex/latex/lm/omxlmex.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(build/M10_v2_repaired.toc)
+
+LaTeX Warning: Reference `res:R02' on page 1 undefined on input line 88.
+
+
+LaTeX Warning: Reference `res:R03' on page 1 undefined on input line 89.
+
+
+LaTeX Warning: Reference `res:R09' on page 1 undefined on input line 91.
+
+
+LaTeX Warning: Reference `res:R10' on page 1 undefined on input line 92.
+
+
+LaTeX Warning: Reference `res:R11' on page 1 undefined on input line 93.
+
+
+LaTeX Warning: Reference `res:R17' on page 1 undefined on input line 97.
+
+
+LaTeX Warning: Reference `res:F15' on page 1 undefined on input line 99.
+
+
+LaTeX Warning: Reference `res:F10' on page 1 undefined on input line 100.
+
+
+LaTeX Warning: Reference `res:F09' on page 1 undefined on input line 100.
+
+
+LaTeX Warning: Reference `res:F09' on page 1 undefined on input line 106.
+
+
+LaTeX Warning: Reference `res:F16' on page 1 undefined on input line 107.
+
+
+LaTeX Warning: Reference `res:F17' on page 1 undefined on input line 107.
+
+
+LaTeX Warning: Reference `res:F13' on page 1 undefined on input line 109.
+
+
+LaTeX Warning: Reference `res:F19' on page 1 undefined on input line 110.
+
+
+LaTeX Warning: Reference `res:F20' on page 1 undefined on input line 110.
+
+
+[1{/workspace/scratch/0e2e41e3cd8b/thread3_v2_repairs_20261212/runtime/texmf/fo
+nts/map/pdftex/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/
+share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/l
+m-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
+
+LaTeX Warning: Reference `res:F01' on page 2 undefined on input line 114.
+
+
+LaTeX Warning: Reference `res:F07' on page 2 undefined on input line 114.
+
+
+LaTeX Warning: Reference `res:F18' on page 2 undefined on input line 116.
+
+
+LaTeX Warning: Reference `res:F21' on page 2 undefined on input line 118.
+
+
+LaTeX Warning: Reference `res:F22' on page 2 undefined on input line 118.
+
+
+LaTeX Warning: Reference `res:F23' on page 2 undefined on input line 119.
+
+
+LaTeX Warning: Reference `res:ER17' on page 2 undefined on input line 120.
+
+
+LaTeX Warning: Reference `res:ER21' on page 2 undefined on input line 121.
+
+
+LaTeX Warning: Reference `rec:M10:UL4' on page 2 undefined on input line 125.
+
+
+LaTeX Warning: Reference `rec:M10:A7' on page 2 undefined on input line 126.
+
+
+LaTeX Warning: Reference `rec:M10:A10' on page 2 undefined on input line 127.
+
+
+LaTeX Warning: Reference `rec:M10:logfree' on page 2 undefined on input line 12
+9.
+
+
+LaTeX Warning: Reference `rec:M10:floor' on page 2 undefined on input line 129.
+
+
+
+LaTeX Warning: Reference `rec:M10:multiplier' on page 2 undefined on input line
+ 131.
+
+
+LaTeX Warning: Reference `rec:M10:fourcycle' on page 2 undefined on input line 
+131.
+
+
+LaTeX Warning: Reference `app:traceability' on page 2 undefined on input line 1
+34.
+
+
+LaTeX Warning: Reference `sec:source-guards' on page 2 undefined on input line 
+135.
+
+
+LaTeX Warning: Reference `app:recovered-proofs' on page 2 undefined on input li
+ne 136.
+
+
+LaTeX Warning: Citation `M12' on page 2 undefined on input line 177.
+
+
+[2{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
+
+LaTeX Warning: Reference `rec:M10:floor-threshold' on page 3 undefined on input
+ line 196.
+
+
+LaTeX Warning: Citation `ER' on page 3 undefined on input line 227.
+
+(/usr/share/texmf/tex/latex/lm/t1lmss.fd)
+
+LaTeX Warning: Reference `res:F24' on page 3 undefined on input line 340.
+
+
+[3] [4]
+
+LaTeX Warning: Citation `M12' on page 5 undefined on input line 398.
+
+
+[5]
+
+LaTeX Warning: Citation `R3' on page 6 undefined on input line 450.
+
+
+[6]
+
+LaTeX Warning: Reference `res:R17' on page 7 undefined on input line 500.
+
+
+[7]
+
+LaTeX Warning: Citation `R2' on page 8 undefined on input line 576.
+
+
+LaTeX Warning: Citation `R2' on page 8 undefined on input line 629.
+
+
+[8]
+
+LaTeX Warning: Citation `R2' on page 9 undefined on input line 696.
+
+
+[9]
+
+LaTeX Warning: Citation `M12' on page 10 undefined on input line 747.
+
+
+LaTeX Warning: Citation `R2' on page 10 undefined on input line 772.
+
+
+LaTeX Warning: Citation `R2' on page 10 undefined on input line 789.
+
+
+LaTeX Warning: Reference `res:R02' on page 10 undefined on input line 797.
+
+
+[10]
+
+LaTeX Warning: Reference `res:R09' on page 11 undefined on input line 816.
+
+
+LaTeX Warning: Reference `res:R02' on page 11 undefined on input line 818.
+
+
+LaTeX Warning: Reference `res:R17' on page 11 undefined on input line 826.
+
+
+LaTeX Warning: Citation `R2' on page 11 undefined on input line 827.
+
+
+LaTeX Warning: Citation `R3' on page 11 undefined on input line 837.
+
+
+LaTeX Warning: Reference `res:R02' on page 11 undefined on input line 874.
+
+
+[11]
+
+LaTeX Warning: Citation `R2' on page 12 undefined on input line 917.
+
+
+[12]
+
+LaTeX Warning: Reference `res:F15' on page 13 undefined on input line 989.
+
+
+LaTeX Warning: Citation `C8' on page 13 undefined on input line 1002.
+
+
+LaTeX Warning: Citation `C8Cert' on page 13 undefined on input line 1002.
+
+
+[13] (/usr/share/texmf/tex/latex/lm/ot1lmss.fd)
+
+LaTeX Warning: Citation `C8' on page 14 undefined on input line 1064.
+
+
+LaTeX Warning: Reference `res:F09' on page 14 undefined on input line 1072.
+
+
+LaTeX Warning: Reference `res:F08' on page 14 undefined on input line 1080.
+
+
+LaTeX Warning: Reference `res:F09' on page 14 undefined on input line 1081.
+
+
+LaTeX Warning: Reference `res:F15' on page 14 undefined on input line 1083.
+
+
+LaTeX Warning: Citation `C8' on page 14 undefined on input line 1084.
+
+
+LaTeX Warning: Reference `res:F09' on page 14 undefined on input line 1090.
+
+
+LaTeX Warning: Reference `rec:M10:UL4' on page 14 undefined on input line 1109.
+
+
+
+[14]
+
+LaTeX Warning: Reference `res:F09' on page 15 undefined on input line 1117.
+
+
+LaTeX Warning: Citation `C8' on page 15 undefined on input line 1128.
+
+
+LaTeX Warning: Reference `res:F15' on page 15 undefined on input line 1150.
+
+
+LaTeX Warning: Citation `C8' on page 15 undefined on input line 1151.
+
+
+LaTeX Warning: Reference `res:F12' on page 15 undefined on input line 1158.
+
+(/usr/share/texmf/tex/latex/lm/t1lmtt.fd)
+
+LaTeX Warning: Reference `sec:reader-certificates' on page 15 undefined on inpu
+t line 1165.
+
+
+[15]
+
+LaTeX Warning: Citation `C8' on page 16 undefined on input line 1254.
+
+
+LaTeX Warning: Citation `C8Cert' on page 16 undefined on input line 1254.
+
+
+[16]
+
+LaTeX Warning: Citation `C8' on page 17 undefined on input line 1307.
+
+
+LaTeX Warning: Citation `C8Cert' on page 17 undefined on input line 1307.
+
+
+LaTeX Warning: Reference `res:R17' on page 17 undefined on input line 1318.
+
+
+LaTeX Warning: Reference `res:R17' on page 17 undefined on input line 1334.
+
+
+[17]
+
+LaTeX Warning: Reference `res:R17' on page 18 undefined on input line 1351.
+
+
+LaTeX Warning: Citation `C8' on page 18 undefined on input line 1352.
+
+
+LaTeX Warning: Reference `res:F08' on page 18 undefined on input line 1367.
+
+
+LaTeX Warning: Reference `res:F15' on page 18 undefined on input line 1368.
+
+
+LaTeX Warning: Citation `C8' on page 18 undefined on input line 1382.
+
+
+LaTeX Warning: Reference `res:F08' on page 18 undefined on input line 1389.
+
+
+LaTeX Warning: Reference `res:F15' on page 18 undefined on input line 1399.
+
+
+[18]
+
+LaTeX Warning: Reference `res:F14' on page 19 undefined on input line 1453.
+
+
+LaTeX Warning: Citation `C8' on page 19 undefined on input line 1460.
+
+
+[19]
+
+LaTeX Warning: Citation `C8' on page 20 undefined on input line 1511.
+
+
+LaTeX Warning: Citation `C7' on page 20 undefined on input line 1518.
+
+
+[20]
+
+LaTeX Warning: Citation `C7' on page 21 undefined on input line 1571.
+
+
+Underfull \hbox (badness 2285) in paragraph at lines 1567--1572
+\T1/lmr/m/n/10.95 (+20) Summing and ap-ply-ing Cauchy--Schwarz to the $\OML/lmm
+/m/it/10.95 m$ \T1/lmr/m/n/10.95 (+20) row traces yield-s $[][] [] \OML/lmm/m/i
+t/10.95 A[] \OMS/lmsy/m/n/10.95 ^^U
+
+LaTeX Warning: Citation `C7' on page 21 undefined on input line 1617.
+
+
+LaTeX Warning: Reference `res:F02' on page 21 undefined on input line 1623.
+
+
+[21]
+
+LaTeX Warning: Citation `C7' on page 22 undefined on input line 1661.
+
+
+LaTeX Warning: Citation `C7' on page 22 undefined on input line 1686.
+
+
+LaTeX Warning: Reference `res:F15' on page 22 undefined on input line 1687.
+
+
+LaTeX Warning: Reference `res:F03' on page 22 undefined on input line 1716.
+
+
+LaTeX Warning: Citation `C7' on page 22 undefined on input line 1719.
+
+
+[22]
+
+LaTeX Warning: Citation `C7' on page 23 undefined on input line 1739.
+
+
+LaTeX Warning: Reference `res:F03' on page 23 undefined on input line 1760.
+
+
+LaTeX Warning: Reference `res:F04' on page 23 undefined on input line 1762.
+
+
+LaTeX Warning: Citation `C7' on page 23 undefined on input line 1763.
+
+
+LaTeX Warning: Reference `res:F05' on page 23 undefined on input line 1799.
+
+
+LaTeX Warning: Reference `res:F06' on page 23 undefined on input line 1800.
+
+
+LaTeX Warning: Citation `C7' on page 23 undefined on input line 1802.
+
+
+[23]
+
+LaTeX Warning: Citation `C8' on page 24 undefined on input line 1821.
+
+
+LaTeX Warning: Citation `C8Cert' on page 24 undefined on input line 1821.
+
+
+LaTeX Warning: Citation `C8' on page 24 undefined on input line 1869.
+
+
+[24]
+
+LaTeX Warning: Citation `C8Cert' on page 25 undefined on input line 1903.
+
+
+LaTeX Warning: Reference `res:F18' on page 25 undefined on input line 1905.
+
+
+LaTeX Warning: Citation `C8' on page 25 undefined on input line 1910.
+
+
+LaTeX Warning: Reference `sec:reader-certificates' on page 25 undefined on inpu
+t line 1916.
+
+
+LaTeX Warning: Reference `res:F19' on page 25 undefined on input line 1926.
+
+
+LaTeX Warning: Citation `C8Cert' on page 25 undefined on input line 1958.
+
+
+LaTeX Warning: Citation `C8' on page 25 undefined on input line 1975.
+
+
+[25]
+
+LaTeX Warning: Citation `C8' on page 26 undefined on input line 1982.
+
+
+LaTeX Warning: Citation `C8' on page 26 undefined on input line 2035.
+
+
+LaTeX Warning: Reference `res:R17' on page 26 undefined on input line 2042.
+
+
+LaTeX Warning: Reference `res:F21' on page 26 undefined on input line 2043.
+
+
+[26]
+
+LaTeX Warning: Citation `C8' on page 27 undefined on input line 2104.
+
+
+LaTeX Warning: Citation `C8Cert' on page 27 undefined on input line 2105.
+
+
+LaTeX Warning: Reference `res:F22' on page 27 undefined on input line 2136.
+
+
+[27]
+
+LaTeX Warning: Citation `C8' on page 28 undefined on input line 2153.
+
+
+LaTeX Warning: Reference `res:F23' on page 28 undefined on input line 2190.
+
+
+LaTeX Warning: Citation `C8' on page 28 undefined on input line 2195.
+
+
+LaTeX Warning: Reference `res:F19' on page 28 undefined on input line 2198.
+
+
+LaTeX Warning: Citation `C8Cert' on page 28 undefined on input line 2200.
+
+
+LaTeX Warning: Reference `res:R02' on page 28 undefined on input line 2215.
+
+
+[28]
+
+LaTeX Warning: Reference `res:R10' on page 29 undefined on input line 2228.
+
+
+LaTeX Warning: Reference `res:R17' on page 29 undefined on input line 2235.
+
+
+LaTeX Warning: Reference `res:R02' on page 29 undefined on input line 2235.
+
+
+LaTeX Warning: Reference `res:R02' on page 29 undefined on input line 2252.
+
+
+LaTeX Warning: Citation `ER' on page 29 undefined on input line 2271.
+
+
+[29]
+
+LaTeX Warning: Reference `sec:introduction' on page 30 undefined on input line 
+2325.
+
+
+LaTeX Warning: Citation `M12' on page 30 undefined on input line 2339.
+
+
+LaTeX Warning: Reference `res:ER17' on page 30 undefined on input line 2342.
+
+
+LaTeX Warning: Citation `ER' on page 30 undefined on input line 2348.
+
+
+LaTeX Warning: Reference `res:ER18' on page 30 undefined on input line 2356.
+
+
+LaTeX Warning: Citation `ER' on page 30 undefined on input line 2374.
+
+
+[30]
+[31]
+
+LaTeX Warning: Reference `res:ER17' on page 32 undefined on input line 2459.
+
+
+LaTeX Warning: Citation `ER' on page 32 undefined on input line 2461.
+
+
+LaTeX Warning: Reference `sec:source-guards' on page 32 undefined on input line
+ 2470.
+
+
+LaTeX Warning: Reference `app:recovered-proofs' on page 32 undefined on input l
+ine 2471.
+
+
+LaTeX Warning: Reference `app:recovered-proofs' on page 32 undefined on input l
+ine 2478.
+
+
+LaTeX Warning: Citation `Arcaudit' on page 32 undefined on input line 2488.
+
+
+[32]
+
+LaTeX Warning: Reference `eq:recovered-charge' on page 33 undefined on input li
+ne 2552.
+
+
+LaTeX Warning: Citation `Arclift' on page 33 undefined on input line 2557.
+
+
+LaTeX Warning: Reference `proofsrc:M10:UL4' on page 33 undefined on input line 
+2558.
+
+
+LaTeX Warning: Reference `eq:recovered-charge' on page 33 undefined on input li
+ne 2570.
+
+
+LaTeX Warning: Reference `proofsrc:M10:UL4' on page 33 undefined on input line 
+2574.
+
+
+[33]
+
+LaTeX Warning: Reference `res:F21' on page 34 undefined on input line 2583.
+
+
+LaTeX Warning: Reference `proofsrc:M10:PSD' on page 34 undefined on input line 
+2605.
+
+
+LaTeX Warning: Reference `proofsrc:M10:SING' on page 34 undefined on input line
+ 2606.
+
+
+LaTeX Warning: Reference `proofsrc:M10:ENDLOW' on page 34 undefined on input li
+ne 2637.
+
+
+LaTeX Warning: Citation `ArcDEF' on page 34 undefined on input line 2637.
+
+
+LaTeX Warning: Citation `Arcaudit' on page 34 undefined on input line 2640.
+
+
+LaTeX Warning: Reference `rec:M10:A7' on page 34 undefined on input line 2641.
+
+
+LaTeX Warning: Reference `rec:M10:logfree' on page 34 undefined on input line 2
+645.
+
+
+[34]
+
+LaTeX Warning: Reference `proofsrc:M10:TAIL' on page 35 undefined on input line
+ 2680.
+
+
+LaTeX Warning: Reference `proofsrc:M10:TAILAUD' on page 35 undefined on input l
+ine 2681.
+
+
+LaTeX Warning: Reference `proofsrc:M10:PSD' on page 35 undefined on input line 
+2682.
+
+
+LaTeX Warning: Reference `proofsrc:M10:SING' on page 35 undefined on input line
+ 2685.
+
+
+LaTeX Warning: Reference `proofsrc:M10:TAILAUD' on page 35 undefined on input l
+ine 2705.
+
+
+LaTeX Warning: Reference `proofsrc:M10:PSD' on page 35 undefined on input line 
+2710.
+
+
+LaTeX Warning: Reference `proofsrc:M10:SIGNBASE' on page 35 undefined on input 
+line 2735.
+
+
+LaTeX Warning: Reference `proofsrc:M10:LOGFREE' on page 35 undefined on input l
+ine 2736.
+
+
+LaTeX Warning: Citation `ArcGHI' on page 35 undefined on input line 2741.
+
+
+[35]
+
+LaTeX Warning: Reference `proofsrc:M10:FLOOR' on page 36 undefined on input lin
+e 2762.
+
+
+LaTeX Warning: Citation `ArcPQ' on page 36 undefined on input line 2766.
+
+
+LaTeX Warning: Citation `ArcRS' on page 36 undefined on input line 2778.
+
+
+LaTeX Warning: Reference `proofsrc:M10:RANGE' on page 36 undefined on input lin
+e 2779.
+
+
+LaTeX Warning: Reference `rec:M10:floor' on page 36 undefined on input line 278
+0.
+
+
+LaTeX Warning: Reference `proofsrc:M10:SPIKE' on page 36 undefined on input lin
+e 2817.
+
+
+LaTeX Warning: Reference `proofsrc:M10:LOC' on page 36 undefined on input line 
+2818.
+
+
+LaTeX Warning: Reference `proofsrc:M10:LOCAUD' on page 36 undefined on input li
+ne 2820.
+
+
+[36]
+
+LaTeX Warning: Reference `proofsrc:M10:LOGFREE' on page 37 undefined on input l
+ine 2847.
+
+
+LaTeX Warning: Reference `proofsrc:M10:NEWTON' on page 37 undefined on input li
+ne 2849.
+
+
+LaTeX Warning: Reference `proofsrc:M10:NEWTONAUD' on page 37 undefined on input
+ line 2850.
+
+
+LaTeX Warning: Reference `proofsrc:M10:RANGE' on page 37 undefined on input lin
+e 2870.
+
+
+LaTeX Warning: Reference `proofsrc:M10:PARTNER' on page 37 undefined on input l
+ine 2872.
+
+
+LaTeX Warning: Reference `proofsrc:M10:RANGE' on page 37 undefined on input lin
+e 2875.
+
+
+LaTeX Warning: Reference `proofsrc:M10:MASK' on page 37 undefined on input line
+ 2901.
+
+
+LaTeX Warning: Reference `proofsrc:M10:PSDMASK' on page 37 undefined on input l
+ine 2903.
+
+
+[37]
+
+LaTeX Warning: Reference `proofsrc:M10:PSD' on page 38 undefined on input line 
+2930.
+
+
+LaTeX Warning: Reference `proofsrc:M10:FOUR' on page 38 undefined on input line
+ 2931.
+
+
+LaTeX Warning: Reference `proofsrc:M10:RES' on page 38 undefined on input line 
+2966.
+
+
+LaTeX Warning: Reference `proofsrc:M10:FIXED' on page 38 undefined on input lin
+e 2968.
+
+
+LaTeX Warning: Reference `res:F10' on page 38 undefined on input line 2980.
+
+
+LaTeX Warning: Reference `res:F09' on page 38 undefined on input line 2983.
+
+
+LaTeX Warning: Reference `res:R17' on page 38 undefined on input line 2985.
+
+
+LaTeX Warning: Reference `res:F15' on page 38 undefined on input line 2985.
+
+
+[38]
+
+LaTeX Warning: Reference `res:R10' on page 39 undefined on input line 2992.
+
+(/usr/share/texmf/tex/latex/lm/ts1lmr.fd)
+
+LaTeX Warning: Reference `res:R03' on page 39 undefined on input line 2999.
+
+
+LaTeX Warning: Reference `res:R09' on page 39 undefined on input line 3003.
+
+
+LaTeX Warning: Reference `res:F02' on page 39 undefined on input line 3005.
+
+
+LaTeX Warning: Reference `res:F03' on page 39 undefined on input line 3007.
+
+
+LaTeX Warning: Reference `res:F04' on page 39 undefined on input line 3010.
+
+
+LaTeX Warning: Reference `res:F05' on page 39 undefined on input line 3013.
+
+
+LaTeX Warning: Reference `res:F07' on page 39 undefined on input line 3014.
+
+
+LaTeX Warning: Reference `res:F25' on page 39 undefined on input line 3018.
+
+
+LaTeX Warning: Reference `res:F20' on page 39 undefined on input line 3020.
+
+
+LaTeX Warning: Reference `res:ER17' on page 39 undefined on input line 3021.
+
+
+LaTeX Warning: Reference `res:ER21' on page 39 undefined on input line 3022.
+
+
+LaTeX Warning: Reference `res:F24' on page 39 undefined on input line 3038.
+
+
+LaTeX Warning: Reference `res:F13' on page 39 undefined on input line 3043.
+
+
+[39{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
+
+LaTeX Warning: Reference `res:F19' on page 40 undefined on input line 3052.
+
+
+LaTeX Warning: Reference `res:F20' on page 40 undefined on input line 3052.
+
+
+LaTeX Warning: Reference `res:F24' on page 40 undefined on input line 3073.
+
+
+LaTeX Warning: Reference `res:F19' on page 40 undefined on input line 3074.
+
+
+LaTeX Warning: Citation `P1' on page 40 undefined on input line 3094.
+
+
+LaTeX Warning: Reference `res:F15' on page 40 undefined on input line 3099.
+
+
+LaTeX Warning: Reference `res:F17' on page 40 undefined on input line 3100.
+
+
+LaTeX Warning: Citation `M12' on page 40 undefined on input line 3107.
+
+
+[40]
+
+LaTeX Warning: Reference `res:ER18' on page 41 undefined on input line 3121.
+
+
+LaTeX Warning: Citation `P2' on page 41 undefined on input line 3122.
+
+
+LaTeX Warning: Reference `res:ER19' on page 41 undefined on input line 3123.
+
+
+LaTeX Warning: Citation `M13' on page 41 undefined on input line 3132.
+
+
+LaTeX Warning: Reference `res:ER21' on page 41 undefined on input line 3137.
+
+
+[41]
+Underfull \hbox (badness 10000) in paragraph at lines 3224--3228
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3224--3228
+\T1/lmtt/m/n/10.95 48464bcb-[]8bcc-[]45eb-[]9cd0-[]13828321c51b$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 ABC _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3230--3234
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3230--3234
+\T1/lmtt/m/n/10.95 cec00868-[]e7cb-[]470d-[]bc9a-[]75b9a2012667$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 DEF _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3236--3240
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3236--3240
+\T1/lmtt/m/n/10.95 61759443-[]ac40-[]415c-[]a003-[]c4de59f7a504$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 GHI _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3236--3240
+\T1/lmtt/m/n/10.95 61759443-[]ac40-[]415c-[]a003-[]c4de59f7a504 . txt$\T1/lmr/m
+/n/10.95 (+20) , 3G.4--3G.5; 3G.1--3G.3. Source
+
+Underfull \hbox (badness 10000) in paragraph at lines 3242--3246
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3242--3246
+\T1/lmtt/m/n/10.95 eda03386-[]640d-[]46dc-[]b58b-[]4d0f9c274e39$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 JKL _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3248--3252
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3248--3252
+\T1/lmtt/m/n/10.95 afd2f13a-[]4b27-[]4ba5-[]bdd8-[]f817e274c3c9$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 MNO _
+
+Underfull \hbox (badness 1789) in paragraph at lines 3248--3252
+\T1/lmtt/m/n/10.95 afd2f13a-[]4b27-[]4ba5-[]bdd8-[]f817e274c3c9 . txt$\T1/lmr/m
+/n/10.95 (+20) , 3O.1--3O.2; 3O.3. Source archive:
+
+Underfull \hbox (badness 10000) in paragraph at lines 3254--3258
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3254--3258
+\T1/lmtt/m/n/10.95 f6b799af-[]92c1-[]4b1b-[]a37c-[]e2bd3dd4b76d$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 PQ _
+
+Underfull \hbox (badness 1789) in paragraph at lines 3254--3258
+\T1/lmtt/m/n/10.95 f6b799af-[]92c1-[]4b1b-[]a37c-[]e2bd3dd4b76d . txt$\T1/lmr/m
+/n/10.95 (+20) , 3Q.5; 3Q.3--3Q.4. Source archive:
+
+Underfull \hbox (badness 10000) in paragraph at lines 3260--3264
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3260--3264
+\T1/lmtt/m/n/10.95 f68dc1f5-[]6e99-[]4cd1-[]9bbc-[]d36f565580b9$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 RS _
+
+[42]
+Underfull \hbox (badness 10000) in paragraph at lines 3266--3270
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3266--3270
+\T1/lmtt/m/n/10.95 d87e9cee-[]b664-[]5f8f-[]ae5b-[]3c7d09a1ea57$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 airy _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3272--3276
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3272--3276
+\T1/lmtt/m/n/10.95 847c3420-[]b6a9-[]4af8-[]a130-[]508e47b11639$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 audit _
+
+Underfull \hbox (badness 1824) in paragraph at lines 3272--3276
+\T1/lmtt/m/n/10.95 847c3420-[]b6a9-[]4af8-[]a130-[]508e47b11639 . txt$\T1/lmr/m
+/n/10.95 (+20) , ref-er-ee au-dit 3.5--3.6; ref-er-ee au-
+
+Underfull \hbox (badness 10000) in paragraph at lines 3278--3282
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3278--3282
+\T1/lmtt/m/n/10.95 f41ff876-[]37a1-[]5d32-[]8694-[]7617c67b3132$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 c4 _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3284--3288
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3284--3288
+\T1/lmtt/m/n/10.95 80c7ced9-[]7086-[]5cbd-[]9e67-[]1daabb743eea$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 cycle _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3290--3294
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3290--3294
+\T1/lmtt/m/n/10.95 c03d4129-[]8364-[]5fcb-[]b23f-[]754b81061c0c$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 dual _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3296--3300
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3296--3300
+\T1/lmtt/m/n/10.95 d4b1f9a2-[]c55d-[]5abd-[]b4e4-[]2281a7846ede$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 lift _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3296--3300
+\T1/lmtt/m/n/10.95 d4b1f9a2-[]c55d-[]5abd-[]b4e4-[]2281a7846ede . txt$\T1/lmr/m
+/n/10.95 (+20) , B1.1--B1.5; A1.1--A1.3. Source
+
+Underfull \hbox (badness 10000) in paragraph at lines 3302--3306
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3302--3306
+\T1/lmtt/m/n/10.95 448388ef-[]b7c6-[]591d-[]b90e-[]d6ba1e1c9924$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 matrix _
+
+Underfull \hbox (badness 7168) in paragraph at lines 3302--3306
+\T1/lmtt/m/n/10.95 448388ef-[]b7c6-[]591d-[]b90e-[]d6ba1e1c9924 . txt$\T1/lmr/m
+/n/10.95 (+20) , A4, e-qua-tion-s A9--A10. Source
+
+LaTeX Warning: Reference `res:R02' on page 43 undefined on input line 3332.
+
+
+LaTeX Warning: Reference `res:R03' on page 43 undefined on input line 3333.
+
+
+LaTeX Warning: Reference `res:R09' on page 43 undefined on input line 3334.
+
+
+LaTeX Warning: Reference `res:R10' on page 43 undefined on input line 3335.
+
+
+LaTeX Warning: Reference `res:R11' on page 43 undefined on input line 3336.
+
+
+LaTeX Warning: Reference `res:R17' on page 43 undefined on input line 3337.
+
+
+LaTeX Warning: Reference `res:F01' on page 43 undefined on input line 3338.
+
+
+LaTeX Warning: Reference `res:F02' on page 43 undefined on input line 3339.
+
+
+LaTeX Warning: Reference `res:F03' on page 43 undefined on input line 3340.
+
+
+LaTeX Warning: Reference `res:F04' on page 43 undefined on input line 3341.
+
+
+LaTeX Warning: Reference `res:F05' on page 43 undefined on input line 3342.
+
+
+LaTeX Warning: Reference `res:F06' on page 43 undefined on input line 3343.
+
+
+LaTeX Warning: Reference `res:F07' on page 43 undefined on input line 3344.
+
+
+LaTeX Warning: Reference `res:F08' on page 43 undefined on input line 3345.
+
+
+LaTeX Warning: Reference `res:F09' on page 43 undefined on input line 3346.
+
+
+LaTeX Warning: Reference `res:F10' on page 43 undefined on input line 3347.
+
+
+LaTeX Warning: Reference `res:F11' on page 43 undefined on input line 3348.
+
+
+LaTeX Warning: Reference `res:F12' on page 43 undefined on input line 3349.
+
+
+LaTeX Warning: Reference `res:F13' on page 43 undefined on input line 3350.
+
+
+LaTeX Warning: Reference `res:F14' on page 43 undefined on input line 3351.
+
+
+LaTeX Warning: Reference `res:F15' on page 43 undefined on input line 3352.
+
+
+LaTeX Warning: Reference `res:F16' on page 43 undefined on input line 3353.
+
+
+LaTeX Warning: Reference `res:F17' on page 43 undefined on input line 3354.
+
+
+LaTeX Warning: Reference `res:F18' on page 43 undefined on input line 3355.
+
+
+LaTeX Warning: Reference `res:F19' on page 43 undefined on input line 3356.
+
+
+LaTeX Warning: Reference `res:F20' on page 43 undefined on input line 3357.
+
+
+LaTeX Warning: Reference `res:F21' on page 43 undefined on input line 3358.
+
+
+LaTeX Warning: Reference `res:F22' on page 43 undefined on input line 3359.
+
+
+LaTeX Warning: Reference `res:F23' on page 43 undefined on input line 3360.
+
+
+LaTeX Warning: Reference `res:F24' on page 43 undefined on input line 3361.
+
+
+LaTeX Warning: Reference `res:F25' on page 43 undefined on input line 3362.
+
+
+LaTeX Warning: Reference `res:ER17' on page 43 undefined on input line 3363.
+
+
+LaTeX Warning: Reference `res:ER18' on page 43 undefined on input line 3364.
+
+
+LaTeX Warning: Reference `res:ER19' on page 43 undefined on input line 3365.
+
+
+LaTeX Warning: Reference `res:ER21' on page 43 undefined on input line 3366.
+
+[43]
+
+LaTeX Warning: Reference `sec:source-guards' on page 44 undefined on input line
+ 3386.
+
+
+LaTeX Warning: Citation `Arclift' on page 44 undefined on input line 3392.
+
+
+[44]
+[45]
+[46]
+[47]
+
+LaTeX Warning: Citation `Arcc4' on page 48 undefined on input line 3604.
+
+
+[48]
+[49]
+[50]
+
+LaTeX Warning: Citation `Arcdual' on page 51 undefined on input line 3791.
+
+
+[51]
+[52]
+[53]
+[54]
+
+LaTeX Warning: Citation `ArcRS' on page 55 undefined on input line 4028.
+
+
+[55]
+[56]
+Underfull \hbox (badness 1122) in paragraph at lines 4132--4133
+ []\T1/lmr/bx/n/10.95 (+20) 3S.3 A stronger nec-es-sary con-di-tion on hy-po-th
+et-i-cal rank-saving de-vices
+
+[57]
+
+LaTeX Warning: Citation `Arcaudit' on page 58 undefined on input line 4249.
+
+
+[58]
+[59]
+[60]
+
+LaTeX Warning: Citation `ArcDEF' on page 61 undefined on input line 4464.
+
+
+[61]
+[62]
+[63]
+
+LaTeX Warning: Citation `ArcDEF' on page 64 undefined on input line 4729.
+
+
+[64]
+
+LaTeX Warning: Citation `ArcGHI' on page 65 undefined on input line 4774.
+
+
+[65]
+[66]
+[67]
+
+LaTeX Warning: Citation `ArcPQ' on page 68 undefined on input line 4988.
+
+
+[68]
+[69]
+
+LaTeX Warning: Citation `ArcGHI' on page 70 undefined on input line 5137.
+
+
+[70]
+[71]
+[72]
+[73]
+
+LaTeX Warning: Citation `ArcPQ' on page 74 undefined on input line 5429.
+
+
+[74]
+[75]
+[76]
+
+LaTeX Warning: Citation `ArcJKL' on page 77 undefined on input line 5625.
+
+
+[77]
+[78]
+[79]
+[80]
+
+LaTeX Warning: Citation `ArcMNO' on page 81 undefined on input line 5938.
+
+
+[81]
+[82]
+[83]
+[84]
+[85]
+
+LaTeX Warning: Citation `Arcaudit' on page 86 undefined on input line 6281.
+
+
+[86]
+
+LaTeX Warning: Citation `ArcMNO' on page 87 undefined on input line 6379.
+
+
+[87]
+[88]
+[89]
+
+LaTeX Warning: Citation `Arcaudit' on page 90 undefined on input line 6632.
+
+
+[90]
+
+LaTeX Warning: Citation `ArcRS' on page 91 undefined on input line 6688.
+
+
+[91]
+
+LaTeX Warning: Citation `ArcRS' on page 92 undefined on input line 6730.
+
+
+[92] (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/ueuf.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-euf.cfg)
+[93]
+[94]
+[95]
+[96]
+[97]
+
+LaTeX Warning: Citation `Arclift' on page 98 undefined on input line 7199.
+
+
+[98]
+[99]
+[100]
+
+LaTeX Warning: Citation `Arcairy' on page 101 undefined on input line 7323.
+
+
+[101]
+[102]
+
+LaTeX Warning: Citation `Arcmatrix' on page 103 undefined on input line 7497.
+
+
+[103]
+
+LaTeX Warning: Citation `Arccycle' on page 104 undefined on input line 7548.
+
+
+[104]
+[105]
+[106]
+[107]
+[108]
+
+LaTeX Warning: Citation `ArcABC' on page 109 undefined on input line 7829.
+
+
+[109]
+Underfull \hbox (badness 1675) in paragraph at lines 7867--7868
+ []\T1/lmr/bx/n/10.95 (+20) 3A.2 A ra-tio-nal soft-tail func-tion-al with a dim
+ension-independent er-ror
+
+[110]
+[111]
+[112]
+
+LaTeX Warning: Citation `ArcDEF' on page 113 undefined on input line 8076.
+
+
+[113]
+[114]
+[115] (build/M10_v2_repaired.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)</usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/euler/eufm10.pfb></usr/share/texmf/fonts/type1/
+public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/s
+hare/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/publi
+c/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/share/t
+exmf/fonts/type1/public/lm/lmmi7.pfb></usr/share/texmf/fonts/type1/public/lm/lm
+mi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fon
+ts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr17.pfb>
+</usr/share/texmf/fonts/type1/public/lm/lmr5.pfb></usr/share/texmf/fonts/type1/
+public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share
+/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/l
+mri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmss8.pfb></usr/share/texmf/f
+onts/type1/public/lm/lmss9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.p
+fb></usr/share/texmf/fonts/type1/public/lm/lmsy6.pfb></usr/share/texmf/fonts/ty
+pe1/public/lm/lmsy7.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr
+/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/pub
+lic/lm/lmtti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/s
+ymbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/sy
+mbols/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/sym
+bols/msbm7.pfb>
+Output written on build/M10_v2_repaired.pdf (115 pages, 917962 bytes).
+Transcript written on build/M10_v2_repaired.log.
+Latexmk: Getting log file 'build/M10_v2_repaired.log'
+Latexmk: Examining 'build/M10_v2_repaired.fls'
+Latexmk: Examining 'build/M10_v2_repaired.log'
+Latexmk: References changed.
+Latexmk: Log file says output to 'build/M10_v2_repaired.pdf'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  build/M10_v2_repaired.aux
+  build/M10_v2_repaired.toc
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -file-line-error -recorder -output-directory="build"  "M10_v2_repaired.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./M10_v2_repaired.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/share/texmf/tex/latex/lm/lmodern.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/bookmark/bookmark.sty
+(/usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def))
+(/usr/share/texmf/tex/latex/lm/t1lmr.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(build/M10_v2_repaired.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/share/texmf/tex/latex/lm/ot1lmr.fd)
+(/usr/share/texmf/tex/latex/lm/omllmm.fd)
+(/usr/share/texmf/tex/latex/lm/omslmsy.fd)
+(/usr/share/texmf/tex/latex/lm/omxlmex.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(build/M10_v2_repaired.toc
+[1{/workspace/scratch/0e2e41e3cd8b/thread3_v2_repairs_20261212/runtime/texmf/fo
+nts/map/pdftex/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/
+share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/l
+m-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
+[2])
+[3]
+[4{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
+(/usr/share/texmf/tex/latex/lm/t1lmss.fd) [5]
+[6]
+[7]
+[8]
+[9]
+[10]
+[11]
+[12]
+[13]
+[14] (/usr/share/texmf/tex/latex/lm/ot1lmss.fd)
+[15]
+[16] (/usr/share/texmf/tex/latex/lm/t1lmtt.fd)
+[17]
+[18]
+[19]
+[20]
+[21]
+Underfull \hbox (badness 2285) in paragraph at lines 1567--1572
+\T1/lmr/m/n/10.95 (+20) Summing and ap-ply-ing Cauchy--Schwarz to the $\OML/lmm
+/m/it/10.95 m$ \T1/lmr/m/n/10.95 (+20) row traces yield-s $[][] [] \OML/lmm/m/i
+t/10.95 A[] \OMS/lmsy/m/n/10.95 ^^U
+
+[22]
+[23]
+[24]
+[25]
+[26]
+[27]
+[28]
+[29]
+[30]
+[31]
+[32]
+[33]
+[34]
+[35]
+[36]
+[37]
+[38]
+[39] (/usr/share/texmf/tex/latex/lm/ts1lmr.fd)
+[40{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
+[41]
+[42]
+Underfull \hbox (badness 10000) in paragraph at lines 3224--3228
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3224--3228
+\T1/lmtt/m/n/10.95 48464bcb-[]8bcc-[]45eb-[]9cd0-[]13828321c51b$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 ABC _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3230--3234
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3230--3234
+\T1/lmtt/m/n/10.95 cec00868-[]e7cb-[]470d-[]bc9a-[]75b9a2012667$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 DEF _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3236--3240
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3236--3240
+\T1/lmtt/m/n/10.95 61759443-[]ac40-[]415c-[]a003-[]c4de59f7a504$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 GHI _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3236--3240
+\T1/lmtt/m/n/10.95 61759443-[]ac40-[]415c-[]a003-[]c4de59f7a504 . txt$\T1/lmr/m
+/n/10.95 (+20) , 3G.4--3G.5; 3G.1--3G.3. Source
+
+Underfull \hbox (badness 10000) in paragraph at lines 3242--3246
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3242--3246
+\T1/lmtt/m/n/10.95 eda03386-[]640d-[]46dc-[]b58b-[]4d0f9c274e39$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 JKL _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3248--3252
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3248--3252
+\T1/lmtt/m/n/10.95 afd2f13a-[]4b27-[]4ba5-[]bdd8-[]f817e274c3c9$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 MNO _
+
+Underfull \hbox (badness 1789) in paragraph at lines 3248--3252
+\T1/lmtt/m/n/10.95 afd2f13a-[]4b27-[]4ba5-[]bdd8-[]f817e274c3c9 . txt$\T1/lmr/m
+/n/10.95 (+20) , 3O.1--3O.2; 3O.3. Source archive:
+
+[43]
+Underfull \hbox (badness 10000) in paragraph at lines 3254--3258
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3254--3258
+\T1/lmtt/m/n/10.95 f6b799af-[]92c1-[]4b1b-[]a37c-[]e2bd3dd4b76d$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 PQ _
+
+Underfull \hbox (badness 1789) in paragraph at lines 3254--3258
+\T1/lmtt/m/n/10.95 f6b799af-[]92c1-[]4b1b-[]a37c-[]e2bd3dd4b76d . txt$\T1/lmr/m
+/n/10.95 (+20) , 3Q.5; 3Q.3--3Q.4. Source archive:
+
+Underfull \hbox (badness 10000) in paragraph at lines 3260--3264
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3260--3264
+\T1/lmtt/m/n/10.95 f68dc1f5-[]6e99-[]4cd1-[]9bbc-[]d36f565580b9$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 RS _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3266--3270
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3266--3270
+\T1/lmtt/m/n/10.95 d87e9cee-[]b664-[]5f8f-[]ae5b-[]3c7d09a1ea57$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 airy _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3272--3276
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3272--3276
+\T1/lmtt/m/n/10.95 847c3420-[]b6a9-[]4af8-[]a130-[]508e47b11639$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 audit _
+
+Underfull \hbox (badness 1824) in paragraph at lines 3272--3276
+\T1/lmtt/m/n/10.95 847c3420-[]b6a9-[]4af8-[]a130-[]508e47b11639 . txt$\T1/lmr/m
+/n/10.95 (+20) , ref-er-ee au-dit 3.5--3.6; ref-er-ee au-
+
+Underfull \hbox (badness 10000) in paragraph at lines 3278--3282
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3278--3282
+\T1/lmtt/m/n/10.95 f41ff876-[]37a1-[]5d32-[]8694-[]7617c67b3132$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 c4 _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3284--3288
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3284--3288
+\T1/lmtt/m/n/10.95 80c7ced9-[]7086-[]5cbd-[]9e67-[]1daabb743eea$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 cycle _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3290--3294
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3290--3294
+\T1/lmtt/m/n/10.95 c03d4129-[]8364-[]5fcb-[]b23f-[]754b81061c0c$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 dual _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3296--3300
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3296--3300
+\T1/lmtt/m/n/10.95 d4b1f9a2-[]c55d-[]5abd-[]b4e4-[]2281a7846ede$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 lift _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3296--3300
+\T1/lmtt/m/n/10.95 d4b1f9a2-[]c55d-[]5abd-[]b4e4-[]2281a7846ede . txt$\T1/lmr/m
+/n/10.95 (+20) , B1.1--B1.5; A1.1--A1.3. Source
+
+Underfull \hbox (badness 10000) in paragraph at lines 3302--3306
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3302--3306
+\T1/lmtt/m/n/10.95 448388ef-[]b7c6-[]591d-[]b90e-[]d6ba1e1c9924$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 matrix _
+
+Underfull \hbox (badness 7168) in paragraph at lines 3302--3306
+\T1/lmtt/m/n/10.95 448388ef-[]b7c6-[]591d-[]b90e-[]d6ba1e1c9924 . txt$\T1/lmr/m
+/n/10.95 (+20) , A4, e-qua-tion-s A9--A10. Source
+
+[44]
+[45]
+[46] [47]
+[48]
+[49]
+[50]
+[51]
+[52]
+[53]
+[54]
+[55]
+[56]
+[57]
+Underfull \hbox (badness 1122) in paragraph at lines 4132--4133
+ []\T1/lmr/bx/n/10.95 (+20) 3S.3 A stronger nec-es-sary con-di-tion on hy-po-th
+et-i-cal rank-saving de-vices
+
+[58]
+[59]
+[60]
+[61]
+[62]
+[63]
+[64]
+[65]
+[66]
+[67]
+[68]
+[69]
+[70] [71]
+[72]
+[73]
+[74]
+[75]
+[76]
+[77]
+[78]
+[79]
+[80]
+[81]
+[82]
+[83]
+[84]
+[85]
+[86]
+[87]
+[88]
+[89]
+[90]
+[91]
+[92]
+[93]
+[94] (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/ueuf.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-euf.cfg)
+[95]
+[96]
+[97]
+[98] [99]
+[100]
+[101]
+[102]
+[103]
+[104]
+[105]
+[106]
+[107]
+[108]
+[109]
+[110]
+Underfull \hbox (badness 1675) in paragraph at lines 7867--7868
+ []\T1/lmr/bx/n/10.95 (+20) 3A.2 A ra-tio-nal soft-tail func-tion-al with a dim
+ension-independent er-ror
+
+[111]
+[112]
+[113]
+[114]
+[115]
+[116] (build/M10_v2_repaired.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)</usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/euler/eufm10.pfb></usr/share/texmf/fonts/type1/
+public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/s
+hare/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/publi
+c/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/share/t
+exmf/fonts/type1/public/lm/lmmi7.pfb></usr/share/texmf/fonts/type1/public/lm/lm
+mi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fon
+ts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr17.pfb>
+</usr/share/texmf/fonts/type1/public/lm/lmr5.pfb></usr/share/texmf/fonts/type1/
+public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share
+/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/l
+mri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmss8.pfb></usr/share/texmf/f
+onts/type1/public/lm/lmss9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.p
+fb></usr/share/texmf/fonts/type1/public/lm/lmsy6.pfb></usr/share/texmf/fonts/ty
+pe1/public/lm/lmsy7.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr
+/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/pub
+lic/lm/lmtti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/s
+ymbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/sy
+mbols/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/sym
+bols/msbm7.pfb>
+Output written on build/M10_v2_repaired.pdf (116 pages, 933491 bytes).
+Transcript written on build/M10_v2_repaired.log.
+Latexmk: Getting log file 'build/M10_v2_repaired.log'
+Latexmk: Examining 'build/M10_v2_repaired.fls'
+Latexmk: Examining 'build/M10_v2_repaired.log'
+Latexmk: References changed.
+Latexmk: Log file says output to 'build/M10_v2_repaired.pdf'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  build/M10_v2_repaired.aux
+  build/M10_v2_repaired.toc
+
+------------
+Run number 3 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -file-line-error -recorder -output-directory="build"  "M10_v2_repaired.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./M10_v2_repaired.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/share/texmf/tex/latex/lm/lmodern.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/bookmark/bookmark.sty
+(/usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def))
+(/usr/share/texmf/tex/latex/lm/t1lmr.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(build/M10_v2_repaired.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/share/texmf/tex/latex/lm/ot1lmr.fd)
+(/usr/share/texmf/tex/latex/lm/omllmm.fd)
+(/usr/share/texmf/tex/latex/lm/omslmsy.fd)
+(/usr/share/texmf/tex/latex/lm/omxlmex.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(build/M10_v2_repaired.toc
+[1{/workspace/scratch/0e2e41e3cd8b/thread3_v2_repairs_20261212/runtime/texmf/fo
+nts/map/pdftex/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/
+share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/l
+m-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
+[2])
+[3]
+[4{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
+(/usr/share/texmf/tex/latex/lm/t1lmss.fd) [5]
+[6]
+[7]
+[8]
+[9]
+[10]
+[11]
+[12]
+[13]
+[14] (/usr/share/texmf/tex/latex/lm/ot1lmss.fd)
+[15]
+[16] (/usr/share/texmf/tex/latex/lm/t1lmtt.fd)
+[17]
+[18]
+[19]
+[20]
+[21]
+Underfull \hbox (badness 2285) in paragraph at lines 1567--1572
+\T1/lmr/m/n/10.95 (+20) Summing and ap-ply-ing Cauchy--Schwarz to the $\OML/lmm
+/m/it/10.95 m$ \T1/lmr/m/n/10.95 (+20) row traces yield-s $[][] [] \OML/lmm/m/i
+t/10.95 A[] \OMS/lmsy/m/n/10.95 ^^U
+
+[22]
+[23]
+[24]
+[25]
+[26]
+[27]
+[28]
+[29]
+[30]
+[31]
+[32]
+[33]
+[34]
+[35]
+[36]
+[37]
+[38]
+[39] (/usr/share/texmf/tex/latex/lm/ts1lmr.fd)
+[40{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
+[41]
+[42]
+Underfull \hbox (badness 10000) in paragraph at lines 3224--3228
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3224--3228
+\T1/lmtt/m/n/10.95 48464bcb-[]8bcc-[]45eb-[]9cd0-[]13828321c51b$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 ABC _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3230--3234
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3230--3234
+\T1/lmtt/m/n/10.95 cec00868-[]e7cb-[]470d-[]bc9a-[]75b9a2012667$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 DEF _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3236--3240
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3236--3240
+\T1/lmtt/m/n/10.95 61759443-[]ac40-[]415c-[]a003-[]c4de59f7a504$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 GHI _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3236--3240
+\T1/lmtt/m/n/10.95 61759443-[]ac40-[]415c-[]a003-[]c4de59f7a504 . txt$\T1/lmr/m
+/n/10.95 (+20) , 3G.4--3G.5; 3G.1--3G.3. Source
+
+Underfull \hbox (badness 10000) in paragraph at lines 3242--3246
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3242--3246
+\T1/lmtt/m/n/10.95 eda03386-[]640d-[]46dc-[]b58b-[]4d0f9c274e39$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 JKL _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3248--3252
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3248--3252
+\T1/lmtt/m/n/10.95 afd2f13a-[]4b27-[]4ba5-[]bdd8-[]f817e274c3c9$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 MNO _
+
+Underfull \hbox (badness 1789) in paragraph at lines 3248--3252
+\T1/lmtt/m/n/10.95 afd2f13a-[]4b27-[]4ba5-[]bdd8-[]f817e274c3c9 . txt$\T1/lmr/m
+/n/10.95 (+20) , 3O.1--3O.2; 3O.3. Source archive:
+
+[43]
+Underfull \hbox (badness 10000) in paragraph at lines 3254--3258
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3254--3258
+\T1/lmtt/m/n/10.95 f6b799af-[]92c1-[]4b1b-[]a37c-[]e2bd3dd4b76d$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 PQ _
+
+Underfull \hbox (badness 1789) in paragraph at lines 3254--3258
+\T1/lmtt/m/n/10.95 f6b799af-[]92c1-[]4b1b-[]a37c-[]e2bd3dd4b76d . txt$\T1/lmr/m
+/n/10.95 (+20) , 3Q.5; 3Q.3--3Q.4. Source archive:
+
+Underfull \hbox (badness 10000) in paragraph at lines 3260--3264
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3260--3264
+\T1/lmtt/m/n/10.95 f68dc1f5-[]6e99-[]4cd1-[]9bbc-[]d36f565580b9$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 RS _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3266--3270
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3266--3270
+\T1/lmtt/m/n/10.95 d87e9cee-[]b664-[]5f8f-[]ae5b-[]3c7d09a1ea57$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 airy _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3272--3276
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3272--3276
+\T1/lmtt/m/n/10.95 847c3420-[]b6a9-[]4af8-[]a130-[]508e47b11639$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 audit _
+
+Underfull \hbox (badness 1824) in paragraph at lines 3272--3276
+\T1/lmtt/m/n/10.95 847c3420-[]b6a9-[]4af8-[]a130-[]508e47b11639 . txt$\T1/lmr/m
+/n/10.95 (+20) , ref-er-ee au-dit 3.5--3.6; ref-er-ee au-
+
+Underfull \hbox (badness 10000) in paragraph at lines 3278--3282
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3278--3282
+\T1/lmtt/m/n/10.95 f41ff876-[]37a1-[]5d32-[]8694-[]7617c67b3132$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 c4 _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3284--3288
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3284--3288
+\T1/lmtt/m/n/10.95 80c7ced9-[]7086-[]5cbd-[]9e67-[]1daabb743eea$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 cycle _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3290--3294
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3290--3294
+\T1/lmtt/m/n/10.95 c03d4129-[]8364-[]5fcb-[]b23f-[]754b81061c0c$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 dual _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3296--3300
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3296--3300
+\T1/lmtt/m/n/10.95 d4b1f9a2-[]c55d-[]5abd-[]b4e4-[]2281a7846ede$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 lift _
+
+Underfull \hbox (badness 10000) in paragraph at lines 3296--3300
+\T1/lmtt/m/n/10.95 d4b1f9a2-[]c55d-[]5abd-[]b4e4-[]2281a7846ede . txt$\T1/lmr/m
+/n/10.95 (+20) , B1.1--B1.5; A1.1--A1.3. Source
+
+Underfull \hbox (badness 10000) in paragraph at lines 3302--3306
+[]\T1/lmr/m/n/10.95 (+20) Harsh Paresh Mehta, Thread 3 pri-ma-ry proof re-port,
+ mes-sage
+
+Underfull \hbox (badness 10000) in paragraph at lines 3302--3306
+\T1/lmtt/m/n/10.95 448388ef-[]b7c6-[]591d-[]b90e-[]d6ba1e1c9924$\T1/lmr/m/n/10.
+95 (+20) . Re-cov-ered ex-ac-t source $\T1/lmtt/m/n/10.95 matrix _
+
+Underfull \hbox (badness 7168) in paragraph at lines 3302--3306
+\T1/lmtt/m/n/10.95 448388ef-[]b7c6-[]591d-[]b90e-[]d6ba1e1c9924 . txt$\T1/lmr/m
+/n/10.95 (+20) , A4, e-qua-tion-s A9--A10. Source
+
+[44]
+[45]
+[46] [47]
+[48]
+[49]
+[50]
+[51]
+[52]
+[53]
+[54]
+[55]
+[56]
+[57]
+Underfull \hbox (badness 1122) in paragraph at lines 4132--4133
+ []\T1/lmr/bx/n/10.95 (+20) 3S.3 A stronger nec-es-sary con-di-tion on hy-po-th
+et-i-cal rank-saving de-vices
+
+[58]
+[59]
+[60]
+[61]
+[62]
+[63]
+[64]
+[65]
+[66]
+[67]
+[68]
+[69]
+[70] [71]
+[72]
+[73]
+[74]
+[75]
+[76]
+[77]
+[78]
+[79]
+[80]
+[81]
+[82]
+[83]
+[84]
+[85]
+[86]
+[87]
+[88]
+[89]
+[90]
+[91]
+[92]
+[93]
+[94] (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/ueuf.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-euf.cfg)
+[95]
+[96]
+[97]
+[98] [99]
+[100]
+[101]
+[102]
+[103]
+[104]
+[105]
+[106]
+[107]
+[108]
+[109]
+[110]
+Underfull \hbox (badness 1675) in paragraph at lines 7867--7868
+ []\T1/lmr/bx/n/10.95 (+20) 3A.2 A ra-tio-nal soft-tail func-tion-al with a dim
+ension-independent er-ror
+
+[111]
+[112]
+[113]
+[114]
+[115]
+[116] (build/M10_v2_repaired.aux) )
+(see the transcript file for additional information)</usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/euler/eufm10.pfb></usr/share/texmf/fonts/type1/
+public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/s
+hare/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/publi
+c/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/share/t
+exmf/fonts/type1/public/lm/lmmi7.pfb></usr/share/texmf/fonts/type1/public/lm/lm
+mi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fon
+ts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr17.pfb>
+</usr/share/texmf/fonts/type1/public/lm/lmr5.pfb></usr/share/texmf/fonts/type1/
+public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share
+/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/l
+mri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmss8.pfb></usr/share/texmf/f
+onts/type1/public/lm/lmss9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.p
+fb></usr/share/texmf/fonts/type1/public/lm/lmsy6.pfb></usr/share/texmf/fonts/ty
+pe1/public/lm/lmsy7.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr
+/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/pub
+lic/lm/lmtti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/s
+ymbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/sy
+mbols/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/sym
+bols/msbm7.pfb>
+Output written on build/M10_v2_repaired.pdf (116 pages, 933494 bytes).
+Transcript written on build/M10_v2_repaired.log.
+Latexmk: Getting log file 'build/M10_v2_repaired.log'
+Latexmk: Examining 'build/M10_v2_repaired.fls'
+Latexmk: Examining 'build/M10_v2_repaired.log'
+Latexmk: Log file says output to 'build/M10_v2_repaired.pdf'
+Latexmk: All targets (build/M10_v2_repaired.pdf) are up-to-date
+

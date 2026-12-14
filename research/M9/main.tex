@@ -1,0 +1,716 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.4in}\setlength{\oddsidemargin}{.05in}\setlength{\evensidemargin}{.05in}
+\setlength{\textheight}{8.8in}\setlength{\topmargin}{-.4in}
+\setlength{\emergencystretch}{3em}\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}\newtheorem{openproblem}[theorem]{Open problem}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TV}{\operatorname{TV}}\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\Bin}{\operatorname{Bin}}\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathcal R_\beta}\newcommand{\Rad}{\mathcal R_\beta^{\mathrm{ad}}}
+\newcommand{\one}{\mathbf1}\newcommand{\ad}{\mathrm{ad}}
+\title{Sequential Finite-Bath Thermal Memory, Band-Exchange Scaling, and Shrinking-Intensity Limits}
+\author{Harsh Paresh Mehta}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+What Gibbs bath can reproduce independent energy exchanges when each input must be released before the next arrives? For a ground level coupled to a \(D\)-fold excited band of the same Gibbs weight, deterministic exchange costs asymptotically \((\log_2D)/\epsilon\) bits of bath dimension per use at small error. Every fixed switching probability below one has bounded vanishing-error rate. Along \(a_t\to1\), bounded rate with vanishing error is achievable exactly when \(t(1-a_t)\to\infty\). At fixed finite Poisson intensity \(\lambda>0\), let \(q=\ln(1/\epsilon)\). A signed likelihood test gives a static lower bound with coefficient \((\log_2D)/2\) at scale \((\ln q)^2\); an adaptive construction gives an upper coefficient \((\log_2D)/\lambda\) at scale \(q/\ln q\). The unrestricted order between these scales remains open. If \(\lambda\asymp\epsilon^\alpha\), both rates have order \(\log_2D\,\epsilon^{-\min(\alpha,1)}\) in the horizon-first limit. We also give exact finite-horizon energy spans and a common-shell tracial constraint that separates physical records from scalar causal tables.
+\end{abstract}
+
+\section{Main contributions and model}\label{sec:overview}
+A finite bath \(B\) has Hamiltonian \(H_B\) and initial state
+\(\sigma_B=e^{-\beta H_B}/Z_B\), \(Z_B=\Tr e^{-\beta H_B}\), with \(0<\beta<\infty\).
+The bath starts independently of the system and of every tester. The predetermined unitary \(U_j\) on the present input and the same bath satisfies
+\([U_j,H_S\otimes I+I\otimes H_B]=0\). The system leaves after its round. Baths that contain several registers are counted as one bath of the full joint dimension. Classical controls, digits, phase registers and any finite seed are included. The bath may be discarded after the final use. Time-dependent gates and arbitrary finite spectra are allowed.
+
+Let \(P_0=|0\rangle\langle0|\), \(P=I-P_0\), \(\rank P=D\ge2\) (integer), \(E=(\ln D)/\beta\), \(H_S=EP\). Define
+\[
+ \Phi(X)=\langle0|X|0\rangle P/D+\Tr(PX)P_0,\qquad
+ \mathcal M(X)=PXP+P_0XP_0,\qquad \Phi_a=a\Phi+(1-a)\mathcal M .
+\]
+We take \(0\le a\le1\). At equilibrium the two bands have mass \(1/2\) each. The exchange flux on each ground--excited edge for \(\Phi_a\) is \(a/(2D)\). In the energy basis the off-diagonal matrix units are killed by \(\Phi\); \(\mathcal M\) is the Gibbs-orthogonal band pinching. Hence the whole segment satisfies detailed balance. Our target at horizon \(t\) is the independent product \(\Phi_{a_t}^{\otimes t}\), including its action within the excited band.
+
+Write \(b_{\beta,t}(a,\epsilon)\) for the minimum dimension achieving static half-diamond error \(\epsilon=\epsilon_{\rm mem}\), with arbitrary joint inputs and references. Its adaptive counterpart uses half strategy-norm error with a coherent causal tester. For each triangular row,
+\[
+ \R(\{a_t\},\epsilon)=\liminf_{t\to\infty}t^{-1}\log_2 b_{\beta,t}(a_t,\epsilon)
+\]
+and analogously \(\Rad\). Write \(R_\beta(\Phi_a,\epsilon)\) for the fixed-target rate and \(R_\beta(\Phi_a)=\lim_{\epsilon\downarrow0}R_\beta(\Phi_a,\epsilon)\); use the same convention for adaptive rates. The dimension cost is in bits; \(\ln\) denotes a natural logarithm. The minimum span \(\Delta_{\min}\) minimizes \(\max H_B-\min H_B\) in spectral notation. Degenerate levels can increase dimension at fixed span. In formulas with \(\lambda\) the estimates apply to each row with the indicated intensity limit.
+
+\begin{theorem}[Crossover and fixed-intensity band]\label{thm:F06}
+Let \(a_t\to1\). There is a sequence of vanishing full-process errors with uniformly bounded asymptotic dimension rate if and only if \(t(1-a_t)\to\infty\), in both the static and the adaptive models. If instead \(t(1-a_t)\to\lambda\in(0,\infty)\), every vanishing-error sequence has divergent rate, whereas every fixed positive tolerance admits finite rate. With \(q=\ln(1/\epsilon)\),
+\begin{align*}
+ \liminf_{\epsilon\downarrow0}\frac{\R(\lambda,\epsilon)}{(\ln q)^2}
+ &\ge \tfrac12\log_2 D,\\
+ \R(\lambda,\epsilon)&\le\Rad(\lambda,\epsilon),&
+ \limsup_{\epsilon\downarrow0}\frac{\Rad(\lambda,\epsilon)}{q/\ln q}
+ &\le \lambda^{-1}\log_2 D.
+\end{align*}
+Uniform boundedness here concerns a family for all sufficiently large horizons; a liminf on a favorable subsequence of an oscillating intensity does not establish that property.
+\end{theorem}
+\begin{theorem}[Shrinking intensity {\cite[Shrinking intensity]{oneM}}]\label{thm:F07}
+Fix \(\alpha=\alpha_{\rm Pois}>0\), \(0<c_-\le c_+<\infty\). For each fixed tolerance assume \(t(1-a_{t,\epsilon})\to\lambda_\epsilon\), where \(c_-\epsilon^\alpha\le\lambda_\epsilon\le c_+\epsilon^\alpha\). As \(\epsilon\downarrow0\), each of the static and adaptive rates is
+\[
+ \Theta_{\alpha,c_-,c_+}\!\left(\log_2 D\,\epsilon^{-\min(\alpha,1)}\right).
+\]
+The horizon limit is taken separately on each row. The order constants can be chosen independently of \(D\ge2\) after the displayed factor. Lemma~\ref{lem:translate} proves the endpoint converse used here. The separate adaptive upper bound is the finite-register construction of Lemma~\ref{lem:finiteL}.
+\end{theorem}
+
+Proposition~\ref{prop:I09} gives the endpoint discontinuity, and Proposition~\ref{prop:I10} exhibits a strict gap even with exact finite one-use thermal implementation. The sector lifting theorem (Proposition~\ref{prop:I20}) explains why band observations give strong converses while quantum information within a surviving band still matters to constructions. Lemmas~\ref{lem:S17} and \ref{lem:S18} provide the two converse tools: signed Poisson testing and positivity on a common causal cut. The finite constructions in Examples~\ref{ex:E10}, \ref{ex:E11} and~\ref{ex:E12} distinguish exact energy span, conditional quantum data and compatibility on the entire history tree.
+
+\subsection*{Exact mathematical answers}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{.29\linewidth}p{.31\linewidth}p{.33\linewidth}@{}}
+\toprule
+Model or test & Status of answer & Value or location\\ \midrule
+Deterministic band exchange & Exact optimum, leading coefficient of \(\epsilon R_\beta\) & \(\log_2 D\); unrestricted rate \(\log_2D+1/2\)\\
+Fixed Poisson intensity & Necessary floor / achievable upper scale & \((\log_2D)(\ln q)^2/2\) in liminf; \((\log_2D)q/(\lambda\ln q)\) in limsup\\
+Shrinking intensity & Exact small-error order & \(\log_2D\,\epsilon^{-\min(\alpha,1)}\)\\
+Reciprocal all-switch maps & Necessary floor, coefficient of \(\epsilon^{-1/2}\) & \(e^{-\lambda/2}\log_2 D/4\)\\
+Calibrated finite-register class & Exact optimum, leading coefficient on \(q/\ln q\) & \((\log_2D)/\lambda\)\\
+Minimum spans, \(a=3/4,\ 4/5\) & Exact optima, \(t=2,3,4\) & \(E(6,9,12)\), \(E(8,11,15)\)\\
+Three-use spans, \(a=4/7,\ 2/3\) & Exact optima over finite Gibbs baths & \(5E\) for \(0\le\epsilon<10/1029\); \(6E\) for \(0\le\epsilon<7/297\)\\
+
+Positive errors preserving spans & Certified intervals & Tables in Examples~\ref{ex:E10}--\ref{ex:E11}\\
+Eight-height two-use table & Feasible relaxation point / physical ceiling & CHSH \(=3\); physical ceiling \(2\sqrt2\)\\
+\bottomrule
+\end{tabular}\end{center}
+
+\section{Energy-shell ranks and the endpoint}\label{sec:end}
+Shift the bath ground energy to zero. Write \(g(h)=\dim B_h\), set it to zero at absent energies, and put \(p_h=g(h)e^{-\beta h}/Z_B\).
+\begin{lemma}[Shell-rank test for excitation counts]\label{lem:shell}
+On the all-ground input, a measured final excitation count in \(K\subseteq\{0,\ldots,t\}\) has probability at most
+\[
+ \sum_h\min\left\{p_h,\sum_{j\in K}\binom tj p_{h-jE}\right\}.
+\]
+On a prescribed word \(x\) of flat incident bands, a prescribed output word \(y\) has probability at most \(\sum_h\min\{p_h,p_{h+(|x|-|y|)E}\}\). A word's weight \(|x|\) counts its excited positions.
+\end{lemma}
+\begin{proof}
+Within a shell \(h\) on the ground input the incoming subspace has rank \(g(h)\), and the accepted subspace has rank \(\sum_{j\in K}\binom tj D^j g(h-jE)\). The overlap trace of two projections is bounded by their smaller rank. The initial microstates have common weight \(e^{-\beta h}/Z_B\); \(D e^{-\beta E}=1\) gives the stated probabilities. For the exact word the initial rank is \(D^{|x|}g(h)\), the final rank \(D^{|y|}g(h+(|x|-|y|)E)\); divide by the input band rank as well. This argument uses the whole conserving unitary, hence also applies to a causal simulator.
+\end{proof}
+\begin{lemma}[Equal-Gibbs-weight deterministic transfer {\cite[\S4]{s4}}]\label{lem:translate}
+If an energy subspace is transferred with certainty into another of equal Gibbs weight and distinct energy, then at tolerance \(0<\epsilon<1\)
+\[
+ R_\beta(\epsilon)\ \ge\ (\lceil1/\epsilon\rceil-1)\,
+ \frac{\beta|E_{\rm out}-E_{\rm in}|}{\ln2}.
+\]
+Arbitrary energy residue classes and degeneracies are allowed. This equal-weight transfer estimate is the endpoint input in the shrinking-intensity comparison.
+\end{lemma}
+\begin{proof}
+Write $g_A,g_B$ for the two system degeneracies and $g(h)$ for the bath degeneracy at energy $h$, extended by zero off its finite support. Shift the bath ground to zero. On the uniform $A^{\otimes t}$ input let $w(h)=g(h)e^{-\beta h}/Z_B$ and $\Delta=t(E_B-E_A)$. In the shell with incident bath energy $h$ the normalized input is flat on a space of dimension $g_A^t g(h)$. Success requires occupation of the subspace of dimension $g_B^t g(h-\Delta)$. A unitary can place at most the smaller of these two ranks in the successful subspace. Multiplication by the common per-vector input weight and $g_Ae^{-\beta E_A}=g_Be^{-\beta E_B}$ give a total success bound
+\[
+ \sum_h\min\{w(h),w(h-\Delta)\}
+ =1-\operatorname{TV}(w,w(\cdot-\Delta)).
+\]
+The sum is over the union of the two supports. A static success test with endpoint error at most $u$ has probability at least $1-u$. Hence the displayed total variation is at most $u$. Testing half-lines for the positive shift $|\Delta|$ (translation and sign leave TV unchanged) bounds the mass of every half-open interval of that length by $u$. The first $k$ such intervals from zero have total mass at most $ku$. At energy at least $k|\Delta|$ each microstate has probability at most $e^{-\beta k|\Delta|}$ since $Z_B\ge1$. Thus
+\[
+ b\ge(1-ku)\exp(\beta k|\Delta|)\quad(ku<1).
+\]
+Take $t\to\infty$ at fixed $u$ and fixed admissible integer $k$, then use $k=\lceil1/u\rceil-1$. This proof uses a single static input and one output event.
+\end{proof}
+
+\begin{proposition}[Band-exchange endpoint and the open segment]\label{prop:I09}
+At \(a=1\), \(H(\Phi)=\log_2(2D)\), \(\Delta_{\rm irr}(\Phi)=\log_2D\), and \(R_{\rm seq}(\Phi)=\log_2D+1/2\). Both thermal error models have \(\lim_{\epsilon\downarrow0}\epsilon R_\beta(\Phi,\epsilon)=\log_2D\). Every \(a<1\) admits an exact finite thermal realization and
+\[
+ \sup_{0\le a<1}R_\beta^{\ad}(\Phi_a)\le 2\log_2D+2,\qquad R_\beta(\Phi)=\infty .
+\]
+\end{proposition}
+\begin{proof}
+The \(2D\) Kraus labels are \(|j\rangle\langle0|/\sqrt D,\ |0\rangle\langle j|\); the Gibbs input gives a flat complementary state. The flat excited input loses \(\log_2D\) bits. Conversely a bath of dimension \(D^2\), initially flat on \(D\) vectors \(|x,0\rangle\), sends \(|0\rangle|x,0\rangle\) to \(|x\rangle_{\rm exc}|v\rangle\) and \(|j\rangle_{\rm exc}|x,0\rangle\) to \(|0\rangle|j,x\rangle\). The orthonormal images extend to a unitary. A flat phase bit pinches the input bands and adds equal initial entropy and capacity. The ordinary memory law \cite{m4} gives the stated rate.
+
+For the thermal endpoint use Lemma~\ref{lem:translate} and the finite exchange construction of \cite[\S4]{s4}: heights \(0,\ldots,N\) have multiplicity \(D^h\), hence the initial height is uniform. For a prescribed pattern with \(u\) ground inputs, every height \(u\le h\le N-(t-u)\) implements that entire pattern, with independent flat emissions and coherent disposal of absorbed data. Sector pinching costs \(t\) phase bits. The resulting comb dominates \((1-t/(N+1))\Phi^{\otimes t}\) in positive process order, also after a feedback tester is inserted. Thus \(N=\lceil t/\epsilon\rceil\) suffices with \(2^t\sum_{h=0}^ND^h\) bath states. Combined with the lower bound, this gives the endpoint coefficient. One such slot implements exactly the switch probability \(N/(N+1)\); an energy-offset binary Gibbs control mixes it with pinching to obtain every smaller probability.
+
+The multiplicities, paired label counts, Gibbs tail and rounding estimates are reproduced in \texttt{anc/proofs/open-segment.pdf}, pp.~1--2. For the adaptive seed reduction fix an incident word and flip record. The sampled good-height coefficient lies in \([0,1]\), with mean and variance at most \(p^+(w)=(a+d_t)^{\#\mathrm{switch}}(1-a+d_t)^{\#\mathrm{failure}}\). Let \(S=\sum_w p^+(w)=(1+2d_t)^t\). Deviations of at most \(t^{-1/4}\sqrt{p^+(w)/(2^tS)}+t^{-1/2}2^{-t}\) sum to \(o(1)\) by Cauchy--Schwarz. With \(N\ge 2^t S(t+1)^3\) independent seeds Bernstein's inequality bounds the probability of exceeding these tolerances on any of the at most \(4^t\) pairs by \(o(1)\): \(N\) times the first term squared divided by \(p^+\), and \(N\) times the second term, both grow faster than \(t\). The tolerance is uniform in the incident word for each flip record; the normalized record instruments of Lemma~\ref{lem:dom} sum these errors for adaptive testers. The uniform rate uses the following height law. For \(0<a<1\), \cite[\S4.1]{s4} uses \(K=t+s\), \(s=\lceil t^{5/6}\rceil\), \(v=t^{-2/3}\), and label multiplicities \(\lceil t^2 e^{v(K-|k-K|)}\rceil\) at heights \(0\le k\le2K\), in addition to \(D^k\) data states. The Gibbs mass outside \(|k-K|\le s\) tends to zero. From a retained height every pattern has room for all \(t\) transfers. Adjacent relative multiplicity errors and rounding give conditional flip probabilities within \(d_t=O(v+t^{-2})\) of \(a\), uniformly over measured pasts, with identical conditional data actions. The relative entropy in nats of the flip records is at most \(t d_t^2/[a(1-a)]\) by the Bernoulli chi-squared bound and the chain rule, including feedback. Pinsker's inequality gives convergence. The uniform record estimate above needs at most \(\lceil2^t(1+2d_t)^t(t+1)^3\rceil\) indices: variance of each forced-history coefficient is bounded by its mean envelope, whose sum over flip strings is at most \((1+2d_t)^t\). Bernstein's inequality and a union bound over at most \(4^t\) word pairs give vanishing total discrepancy. For each forced flip string the conditional data maps summed over incident words form a normalized tester instrument. Thus the same estimate covers adaptive error. The seed and \(t\) phase bits give the additive two bits in the bound. At \(a=0\) pinching alone suffices.
+
+If \(h_t=t(1-a_t)\to\infty\), \(a_t\to1\), use \(v=h_t^{1/4}/t,\ s=\lceil t h_t^{-1/8}\rceil\). Then \(vs\to\infty,\ s=o(t)\), and \(tv^2/(1-a_t)\to0\). The same Gibbs-tail, error and resource estimates apply. This supplies the achievability implication of Theorem~\ref{thm:F06}.
+\end{proof}
+\begin{proposition}[A strict rate gap for an exact one-use thermal operation]\label{prop:I10}
+Measure and return a classical tag and replace a \(D\)-dimensional data system by \(\tau_0=I_D/D\) or by \(\tau_1=e^{-\beta H_1}/Z_1\) according to its tag. Take \(H_S=|1\rangle\langle1|\otimes H_1\), and \(u=\log_2D-S(\tau_1)\). Then
+\begin{align*}
+ R_\beta&\ge \log_2D+u+\tfrac12\log_2(1+2^{-2u}),\\
+ R_{\rm seq}&=\log_2D+\tfrac12[u+\log_2(1+2^{-u})].
+\end{align*}
+The gap is strictly positive for \(u>0\), including when the thermal map is implemented exactly at one use.
+\end{proposition}
+\begin{proof}
+Separate zero- and \(H_1\)-Hamiltonian data slots provide the two controlled swaps; a flat bit pinches the tag. On the selected tag block the swap conserves energy. The entropy exchange of a source with tag probabilities \(c_i\) and conditional data \(\rho_i\) is \(H(c)+\sum_i c_i[S(\rho_i)+S(\tau_i)]\). Orthogonal output tags remove the cross terms for all inputs. Maximizing gives \(H=2\log_2D+\log_2(1+2^{-u})\). The swap's available bath entropy capacity and the entropy loss of uniform tag-one data both equal \(u\).
+
+For the Gibbs converse take a purified probe with conditional data \(\tau_i\) and tag weights maximizing \(H(c)+2\sum c_i S(\tau_i)\), equal to \(h_*=\log_2(D^2+2^{2S(\tau_1)})\). Its ideal mean energy change is zero. At error \(\epsilon\), conservation bounds the actual mean bath energy change by \(O(\epsilon t\,\mathrm{osc}(H_S))\). Gibbs relative entropy bounds bath entropy by its initial entropy \(s_B+O(\epsilon t\beta\,\mathrm{osc}(H_S))\), with the log-base conversion in the constant. Purification and output entropy continuity give \(t h_*\le2s_B+O(\epsilon t(\log D+\beta\,\mathrm{osc}(H_S))+h_2(\epsilon))\). On the separate uniform tag-one probe, \(\log_2 b\ge s_B+tu-O(\epsilon t\log D+h_2(\epsilon))\). Eliminate \(s_B\), take the horizon and then vanishing-error limit. The difference of the displayed rates is bounded below by \(\frac12\log_2[(2^u+2^{-u})/(1+2^{-u})]\).
+\end{proof}
+
+\section{Matching sector probes to quantum process accuracy}\label{sec:lift}
+\begin{proposition}[Physical sector-to-channel reduction]\label{prop:I20}
+Use identical Gibbs and conservation constraints for the sector and full tasks. A sector tester supplies either \(P_0\) or \(P/D\) and measures the output band. Match static probes to static diamond accuracy and classical feedback to quantum strategy accuracy. At every \(t,a,\epsilon\),
+\[
+ b^{\rm sec}_{\beta,t}\le b^{\rm full}_{\beta,t}\le (4D)^t b^{\rm sec}_{\beta,t}.
+\]
+The two minimum energy spans agree. The excitation-count and exact-word inequalities in Lemma~\ref{lem:shell} are necessary on both tasks.
+\end{proposition}
+\begin{proof}
+One direction restricts testers. For the other, provide two independent zero-energy flat bits and one zero-energy flat digit per round. Pinch the incident band; on the excited band swap its digit with the auxiliary digit. Run the core with the prescribed flat sector state, pinch the output band, and swap back on the excited band. Each conditional swap preserves total energy. On an excited no-switch the input digit, with its entanglement, is returned; on ground-to-excited emission the returned digit is independent and flat. A ground output has just one state. The spent registers are counted and retained. Conditional on any sector history the data operation therefore agrees with the target's; only the sector probabilities can differ. For a fixed initial joint input the pinched input word is a mixture independent of the core, and worst fixed-word variation bounds static error. Under feedback the normalized tester state on a fixed history is common to the two processes; the subsequent choice of band defines a common causal policy. Consequently transcript variation bounds final half trace distance for every tester. The added registers multiply dimension by \((4D)^t\) with no change in span \cite{sector}.
+\end{proof}
+\begin{lemma}[Common unitary within a shell]\label{lem:core}
+Let \(d_0=1,\ d_1=D\). For an incident band \(x\), outgoing band \(y\), and positive unnormalized bath block \(X\) at energy \(h\), the physical update at \(h+(x-y)E\) is
+\[
+ \mathcal K^{(j)}_{y|x,h}(X)=d_x^{-1}
+ \sum_{\alpha=1}^{d_x}\sum_{\nu=1}^{d_y}
+ (U_j^{h+xE})_{y\nu,x\alpha}\,X\,(U_j^{h+xE})_{y\nu,x\alpha}^* .
+\]
+All blocks at fixed round and total energy are submatrices of one unitary.
+\end{lemma}
+\begin{proof}
+Insert the flat incident state, project on the outgoing band and trace its digits. Conversely, direct summation of unitary shell matrices gives a conserving gate. This representation permits noncommuting conditional densities at degenerate levels; the exact Gibbs initializer itself is scalar on each level.
+\end{proof}
+
+\section{Poisson testing with two failed-switch counts}\label{sec:lower}
+Let \(p\in(0,1/2)\) be the incident excited-band probability and retain \(q=\ln(1/\epsilon)\). Excited digits are uniform. The classical input labels and terminal band observations may be retained by a static tester.
+\begin{lemma}[Signed Poisson testing and extremal CDF iteration]\label{lem:S17}
+Fix \(p\in(0,1/2)\), \(r=(1-p)/p\), \(A=\ln r\) and \(0<d<1-2p\). For the biased independent input, let \(k,l\) count failed switches on ground and excited inputs. Write \(P\) for the product of Poisson laws of parameters \(\lambda(1-p),\lambda p\). Write \(Q(k,l)=r^{l-k}P(k,l)=P(l,k)\). Define the ordinary binary hypothesis-testing power curve
+\[
+ G(f)=\max\{P\phi:0\le\phi\le1,\ Q\phi\le f\}.
+\]
+With Gibbs energy CDF \(F_t(s)=\Pr(h/(tE)<s)\), every simulator of half-diamond error at most \(\epsilon\) satisfies
+\[
+ F_t(s+d)\le \epsilon+G(F_t(s))+o_t(1).
+\]
+The remainder can be chosen independent of \(s\) and of bath dimensions and spectra.
+
+For fixed \(p,d,\lambda\), the exact extremal iteration for this CDF test is \(f_0=0,\ f_{j+1}=\min(1,\epsilon+G(f_j))\). The first index \(N_\epsilon\) with \(f_{N_\epsilon}=1\) satisfies
+\[
+ N_\epsilon\sim\frac{[\ln\ln(1/\epsilon)]^2}{\ln r}.
+\]
+This is an extremizer for the single fixed-bias scalar inequality. Proposition~\ref{prop:bias} gives a different energy law meeting all fixed-bias marginal tests simultaneously. Neither scalar construction supplies the required sequential unitary realization.
+
+
+\end{lemma}
+\begin{proof}
+At each microscopic energy-conserving transition the exact forward-to-reference probability-weight ratio is \(r^{k-l}\). Here the reference is an output word with bias \(1-p\) and an independent copy of the initial Gibbs bath. Summing the squared global unitary entries over the incoming microstates gives the exact identity \(\mathbb E_{\rm real}[r^{l-k}1_{\{h'/(tE)<s\}}]=F_t(s)\). This is a change of weights independent of whether the reverse channel is accurate. The real distribution of the labelled input/output words has variation distance at most \(\epsilon\) from the ideal one. Keep their componentwise minimum and lift that subprobability measure to physical energy histories using the real conditional kernel. This drops at most \(\epsilon\), and the resulting word marginal is dominated by the ideal one. Under the ideal law the input excitation density tends in probability to \(p\), and \(k+l\) is tight, so displacement \((h-h')/(tE)=(|y|-|x|)/t\) is at least \(d\) except on mass \(o_t(1)\). The retained event \(h/(tE)<s+d\) then ends below \(s\). Its count masses \(u_{kl}\) obey \(\sum r^{l-k}u_{kl}\le F_t(s)\). They are dominated by the ideal count law, the rare-cell multinomial with two marked outcomes. This law tends in variation to \(P\): pointwise convergence follows by the multinomial formula, and the first moment of \(k+l\) is bounded, giving tightness. Replacing \(u_{kl}\) by \(\min(u_{kl},P(k,l))\) removes \(o_t(1)\) mass and can only lower its testing cost, even for unbounded likelihood ratios. This proves the claim by setting \(\phi_{kl}=u_{kl}/P(k,l)\).
+
+The testing power is increasing, continuous and strictly increasing from zero to one. Maxima exist by coordinatewise subsequence convergence and dominated convergence in the two probability measures. Each interior optimum exhausts its budget, and adding a fraction of its complement strictly increases its power. Continuity at zero follows by absolute continuity of \(P\) with respect to \(Q\), at one by feasible constant tests, and in the interior by concavity. Test complementation and exchange of the two coordinates give \(G^{-1}(u)=1-G(1-u)\), since minimizing \(Q\phi\) at power at least \(u\) is equivalent to maximizing \(Q(1-\phi)\) at \(P(1-\phi)\le1-u\). Also \(G(f)>f\) in the interior: perturb the constant \(f\) along a bounded, \(Q\)-centered function with positive \(P\)-mean (e.g. a centered indicator on \(P>Q\)).
+
+For \(m\to\infty\),
+\[
+ \ln G(e^{-m})=-m+(A+o(1))\,m/\ln m.
+\]
+The upper bound follows from \(G(f)\le r^L f+\Pr(\mathrm{Pois}(\lambda)>L)\), choosing \(L=\lceil(1+\nu)m/\ln m\rceil\), \(\nu>0\), and using the exponential Markov tail bound \((e\lambda/(L+1))^{L+1}\). For the lower bound choose \(k=\lfloor(1-\nu)m/\ln m\rfloor\) and \(l=0\). The count mass \(e^{-\lambda}[\lambda(1-p)]^k/k!\ge e^{-(1-\nu/2)m}\) for sufficiently large \(m\), since \(k!\le k^k\). A fractional test on that cell achieves mass \(r^k e^{-m}\) at cost \(e^{-m}\). Send \(\nu\downarrow0\). This also sandwiches the optimized hard-truncation map between the same two leading estimates.
+
+Let \(V(m)=(\ln m)^2\), \(M=\ln(1/\epsilon)\). Starting from \(f_1=\epsilon\), if \(f=e^{-m}\ge\epsilon\) is small then a single iteration changes \(m\) by \(-(A+o(1))m/\ln m\), uniformly for \(m\le M\) as \(m\to\infty\). Indeed adding \(\epsilon\le f\) changes the log by at most \(\ln2\). Thus \(V\) decreases by \(2A+o(1)\) per step. For any \(\delta>0\), choose a sufficiently large fixed \(m_0\) so every such decrement is in \((2A-\delta,2A+\delta)\) for \(m\ge m_0\). Telescoping up to the first \(f\ge e^{-m_0}\) and then sending \(\delta\downarrow0\) gives \(V(M)/(2A)(1+o(1))\) steps. The optimized hard-truncation map has the same lower-tail decrement.
+
+The scalar interval away from the endpoints is traversed in a bounded number of steps by strict positivity and continuity of \(G(f)-f\). For the upper tail put \(g=1-f\), \(H=G^{-1}\). Then \(g'=(H(g)-\epsilon)_+\). Inverting the small-\(f\) asymptotic gives \(-\ln H(e^{-m})=m+(A+o(1))m/\ln m\): the input and output log-surprises have ratio tending to one. As long as \(g\ge\sqrt{\epsilon}\) and \(g\) is sufficiently small, \(H(g)\ge g^{3/2}\) and \(\epsilon/H(g)\le\epsilon^{1/4}\). Subtracting \(\epsilon\) changes the log-surprise by \(o(1)\) uniformly there. Thus \(V\) increases by \(2A+o(1)\) per step until \(g\le\sqrt{\epsilon}\). The first entrance into a fixed upper-tail interval has \(g\) bounded below by a strictly positive constant as \(\epsilon\to0\), by monotonicity of \(H\). Crossing the threshold \(M/2\) in log-surprise overshoots \(V(M/2)\) by a bounded amount, by the increment estimate. Since \(V(M/2)\sim V(M)\), this traversal takes at least \(V(M)/(2A)(1-o(1))\) steps. Conversely \(g'\le H(g)\), so at most \(V(M)/(2A)(1+o(1))\) steps suffice to reach \(g\le\epsilon\) by comparison to exact inverse iteration up to \(m\ge M\); then one more step gives zero.
+
+For each fixed \(\epsilon\) a distribution with atoms \(f_{j+1}-f_j\) at positions \(jd\) satisfies the scalar inequality at every real threshold, with its CDF zero on \(s\le0\). On \(s\in(jd,(j+1)d]\) its strict CDF is \(f_{j+1}\). Negative \(s\) crossing zero cost at most \(f_1=\epsilon\). Its support reaches exactly \((N_\epsilon-1)d\), so the single-bias testing recurrence alone cannot force a larger asymptotic order. This demonstrates the obstruction to obtaining matching physical asymptotics solely by counting failures more carefully.
+\end{proof}
+\begin{corollary}[Dimension consequence of the signed test]\label{cor:lower}
+For the actual Gibbs cost the resulting bound is
+\[
+ \liminf_{\epsilon\downarrow0}\frac{\mathcal R_\beta(\lambda,\epsilon)}
+               {[\ln\ln(1/\epsilon)]^2}\ge\tfrac12\log_2D .
+\]
+
+\end{corollary}
+\begin{proof}
+Indeed for fixed \(\epsilon\), \(N_\epsilon\) is finite. Continuity and monotonicity of \(G\) imply \(\limsup_t F_t(jd)\le f_j\) by induction. At \(j=N_\epsilon-1\) the limiting upper bound is strictly below one, although its deficit may depend on \(\epsilon\). With the ground bath energy set to zero and \(Z\ge1\), the Gibbs tail is at most \(bD^{-jdt}\). Thus the rate is at least \(jd\log_2 D\). Let \(d\uparrow1-2p\) and then \(p\uparrow1/2\), using \((1-2p)/\ln r\to1/2\). The testing argument refines the energy-CDF estimate of \cite{post} as in \cite{closure}. The lower tail alone gives coefficient \(1/4\). The additional coefficient arises from the second tail of the signed testing curve.
+\end{proof}
+\begin{proposition}[All-bias energy marginals]\label{prop:bias}
+For fixed positive \(\lambda\), there is one energy law of width \(O_\lambda((\ln q)^2)\) in units of \(tE\), meeting every fixed-bias signed Poisson final-energy marginal test in both directions up to additive \(\epsilon\). It also meets the two monotone all-switch overlap constraints. This is a statement about a common initial distribution.
+\end{proposition}
+\begin{proof}
+Here are the estimates giving the simultaneous quantifier \cite[Simultaneous-bias testing]{sector}. For \(c=1-2p\), compare the two Poisson product experiments with swapped means \(\lambda(1\pm c)/2\), and denote their power curve by \(G_c\). Set \(\psi(m)=1+m/\ln(e+m)\). Their mark-thinning bound reads \(\ln(G_c(f)/f)\ge \kappa_\lambda c\,\psi(-\ln f)\) for \(0<f\le1/2,\ 0<c\le1\). Indeed randomizing each mark with crossover \(1/4\) produces bias \(c/2\), bounded away from the singular limit. At small \(f=e^{-m}\) a fractional test on the cell \((\lfloor m/(2\ln m)\rfloor,0)\) has enough null mass and a likelihood ratio growing exponentially in \(c m/\ln m\). On compact size intervals a bounded perturbation of the constant test gives the linear gain in \(c\). This yields one positive constant for all biases.
+
+Define \(F(0)=1/2,\ F'=\kappa F\psi(-\ln F)\) on the lower half and \(F(s)=1-F(-s)\) on the upper half, with \(\kappa\) sufficiently small. The inverse lower-tail coordinate is
+\[
+ -s(m)=\kappa^{-1}\int_{\ln2}^m du/\psi(u)\sim(2\kappa)^{-1}(\ln m)^2 .
+\]
+The logarithmic CDF increment over length \(c\) is at most \(\kappa c\,\psi(-\ln F(s))\) on the lower half; test complementation gives the upper half. Log concavity of the density makes half-lines optimal tests of its translates. Reducing \(\kappa\) bounds TV for displacement \(b\le1\) by \(b F'(0)\le1-e^{-\lambda b}\). Clamp the two tails of total mass \(O(\epsilon)\), leaving the announced width. Rounding to mesh \(1/t\) commutes with lattice displacement. Multiplicities \(D^h\max(1,\lceil t^3 p_h\rceil)\) add \(O_\epsilon(t^{-2})\) mixture error. The resulting Gibbs law has no specified common family of conserving gates.
+\end{proof}
+\begin{proof}[Necessity in Theorem~\ref{thm:F06}]
+If a subsequence has \(t(1-a_t)\to\lambda\in(0,\infty)\), then each fixed tolerance is eventually met on that subsequence by any vanishing-error simulators. Corollary~\ref{cor:lower}, applied on the same subsequence with arbitrarily small fixed tolerance, forces divergence there. For a zero-intensity subsequence, the target's distance to the endpoint is at most \(1-a_t^t\to0\); apply Lemma~\ref{lem:translate}. Failure of \(t(1-a_t)\to\infty\) gives a bounded-count subsequence and then a convergent one. This contradicts uniform boundedness. The adaptive achievability on the divergent-count side was proved in Proposition~\ref{prop:I09}. The finite-intensity upper bound is proved below.
+\end{proof}
+
+\section{Fixed intensity: constructions and restricted converses}\label{sec:construction}
+A coefficient estimate for one forced sector path has an operational consequence only if it holds with compatible conditional data maps. We use the following form repeatedly.
+\begin{lemma}[Recordwise domination under feedback]\label{lem:dom}
+Suppose that the sector data operations agree on a specified record with those of the independent target. If for every input word the core probability of each retained flip word \(w\) is at least \((1-\gamma)p(w)\), where \(p\) is its ideal law, the dressed process has adaptive half error at most \(1-(1-\gamma)\sum_{w\ {\rm retained}}p(w)\).
+\end{lemma}
+\begin{proof}
+With \(w\) forced, the pinched incident sectors and the corresponding conditional data operations form a trace-preserving instrument for every tester. The positive final tester operators over incident words therefore have traces summing to one. Multiply by the common coefficient lower bound, then sum over retained \(w\). Both final states dominate the resulting positive substate; their half trace distance is bounded by its missing mass. This reasoning also covers a good initial event of input-independent probability.
+\end{proof}
+
+\begin{proposition}[Stationary reciprocal switch maps]\label{prop:I21}
+Assume the forced energy-increasing and energy-decreasing switch maps have a common stationary representation \(S,S^*\) in the Gibbs Hilbert space of a counted core, including possibly noncommuting intra-shell blocks. Let \(m=\lfloor t/2\rfloor,\ p=a^m\), and let \(\sigma_H\) be the core's initial energy standard deviation. Then
+\[
+ 2\sqrt{\epsilon}\,\sigma_H\ge mE(p-\epsilon)_+,\qquad
+ \liminf_{\epsilon\downarrow0}\sqrt{\epsilon}\,\mathcal R_{\beta,\rm rec}
+       (\lambda,\epsilon)\ge\tfrac14 e^{-\lambda/2}\log_2D .
+\]
+At fixed \(D\ge2,\lambda>0\) the lower bound assumes reciprocity on the counted core. A reflected construction achieves adaptive order \(O_\lambda(\epsilon^{-1/2})\) with reciprocal transfers on its averaged height records. For a geometric-mean pairing of a fixed spline of order \(\ell\ge3\) the translation deficit has a strictly positive quadratic coefficient.
+\end{proposition}
+\begin{proof}
+Use relative bath density matrices with scalar product
+\(\sum_h e^{-\beta h}\Tr(X_h^*Y_h)/Z_B\), initial vector \(v=I\), and energy multiplication operator \(\mathcal H\). Write \(A=S^m\); then \([\mathcal H,A]=m E A\). On the words \(+^m-^m,\,-^m+^m,\,+^{2m}\), all-switch probabilities are \(\|Av\|^2,\|A^*v\|^2,\operatorname{Re}\langle A^*v,Av\rangle\), each within \(\epsilon\) of \(a^{2m}\). Hence \(\|(A-A^*)v\|\le2\sqrt\epsilon\). The shorter word gives \(\langle v,Av\rangle\ge p-\epsilon\). Center \(\mathcal H\) in the commutator pairing with \(v\) and use Cauchy--Schwarz. If the core dimension is \(b\), \(\Pr(\beta h>z)\le\min(1,b e^{-z})\). Integrating its second moment gives \(\beta\sigma_H\le\ln b+2\). The horizon limit and then the tolerance limit give the coefficient with \(m/t\to1/2\).
+
+For achievability \cite[Quantitative Poisson bound]{closure} uses level weights proportional to \(v_h^2\), \(v_h=(h+1)(N+1-h)\). The number paired across \(h-1,h\) is \(n_h=\min(m_h,m_{h-1},\lfloor a_t v_hv_{h-1}\rfloor)\), \(m_h=v_h^2\). After averaging the label permutations, the opposite switch probabilities are \(n_h/m_h,n_h/m_{h-1}\). They are adjoints on scalar height functions weighted by \(m_h\). This record identity does not imply adjointness on every operator of the physical seed and core. The complete counted construction and reflected-history estimates are in \texttt{anc/proofs/reflected.md}. At reflected levels the first-order perturbations of the conditional instrument have opposite signs. At height \(h\), put \(u=1+\min(h,N-h)\). For \(u>C_\lambda t\) coupling to the instrument with frozen probabilities costs \(O(t^2/u^2)\) and the even part of its tester expansion is bounded by \((2t/u)^2 e^{2t/u}\) up to an absolute factor. Since \(\sum v_h^2\asymp N^5\), averaging gives \(O((t/N)^2)\); excluded boundary levels contribute \(O_\lambda((t/N)^3)\). There are at most \(2\cdot4^t+1\) charged seed choices by finite convex representation of the good and total record coefficients. Phase bits cost \(2^t\), and remaining dimension is \(\sum_{h=0}^N D^h v_h^2\). Taking \(N/t=C_\lambda/\sqrt\epsilon\) gives the upper order. Reciprocity here applies to the sector records.
+
+For geometric-mean pairing the monotone all-switch mass is at most \(a^t\sum_h\sqrt{p_hp_{h-t}}\) in integer height units. Splitting into paths modulo \(t\) bounds the overlap above by \(\cos(\pi/(\lfloor N/t\rfloor+2))\), by the largest eigenvalue of the symmetrized shift with zero endpoint data. For \(\ell\)-fold discrete uniform convolution on \(\{0,\ldots,K\}\), let \(t/K\to z\), then \(z\downarrow0\), and let \(f_\ell\) be the continuous uniform-sum density. The limiting overlap deficit is
+\[
+ \tfrac12 z^2\!\int_{\mathbb R}|(\sqrt{f_\ell})'|^2+o(z^2).
+\]
+The discrete step densities converge to \(f_\ell\), and the square-root translation difference quotient converges in \(L^2\). At an endpoint \(f_\ell(x)=x^{\ell-1}/(\ell-1)!\); this ensures square integrability for \(\ell>2\). At \(\ell=3\) the coefficient is \(\sqrt3\,\operatorname{artanh}(1/\sqrt3)/2\). A triangular probability density at \(\ell=2\) instead gives order \(z^2\ln(1/z)\). Reflection of slopes in the averaged-height construction uses squared quadratic weights \cite{common}.
+\end{proof}
+
+\begin{proposition}[Nonreciprocal and nonstationary upper bounds]\label{prop:I22}
+For fixed finite \(\lambda>0\), a four-fold spline construction attains
+\(\Rad\le4+\log_2D+C_\lambda\log_2(D)\epsilon^{-1/3}\).
+On its monotone probe, writing \(z=t/K\) for the dilation of the height scale, its one-failure deficit is
+\[
+ \frac{e^{-\lambda}}{12}\,z^3
+ \int_0^4(f_4')_+\,(f_4'/f_4)^2\,dx+o(z^3)
+\]
+in the horizon-first scaling limit. The coefficient is at least \(3e^{-\lambda}/8\).
+A separate nonstationary construction achieves
+\(\Rad\le 2+\log_2D+O_\lambda(\log_2(D)\,q^2/\ln q)\).
+\end{proposition}
+\begin{proof}
+The finite shell tables, signed comparison and one-failure expansion are in \nolinkurl{anc/proofs/two-class.md}; the spline conventions and boundary estimates are in \nolinkurl{anc/proofs/alternating.md}. The distinct nonstationary construction, its integer shell equations and uniform record domination are in \nolinkurl{anc/proofs/crossing.md}. In the first, height \(h\) has two equal multiplicity sectors with \(D^h t^3m_h\) microscopic states each, \(\sum_h m_h=(K+1)^4\). The deviation of a history coefficient from its signed comparison is charged only at failures. Each insertion has a scalar endpoint cancellation at each of its two ends. With \(d_h=1+\min(h,4K-h)\), \(v_h=t/d_h\) and \(J\) failures, the relative discrepancy on good levels is bounded by
+\[
+ C_\lambda J(1+J)^2 v_h^3 \exp(C_\lambda(1+J)v_h).
+\]
+In particular the two endpoint cancellations are needed in addition to the first power in the insertion itself. The exponential moments of \(J\sim\Bin(t,1-a_t)\) stay bounded at every fixed argument. Since \(m_h\le C d_h^3\), \(\sum (m_h/\sum m_h)d_h^{-3}=O(K^{-3})\). The boundary loss is \(O(z^4)\); integer rounding contributes \(O(t^{-2})\). The record estimate and Lemma~\ref{lem:dom} (or summing the absolute coefficient discrepancies) bound adaptive error by \(C_\lambda(z^3+z^4)+O(t^{-2})\). Take \(K\) of order \(t\epsilon^{-1/3}\) with strict slack. The zero-energy digit, pinches and finite averaging program are included in the displayed rate.
+
+On a single-failure word with \(j\) switches before the failure and \(k=t-1-j\) afterwards, the leading integrand is \((j/K)(k/K)(f'_4)_+(f'_4/f_4)^2\). Boundary terms have order \(z^4\), and the integral has no endpoint divergence since \(f_4=x^3/6\) near zero, with its reflection at four. Summing over positions using \(\sum_{j=0}^{t-1}j(t-1-j)=t(t-1)(t-2)/6\) gives the stated coefficient. The first unit interval contributes \(9/2\) to the integral.
+
+For the nonstationary construction the record domination inequality of \cite[Record accuracy]{oneI} holds uniformly for all prescribed input words and all \(J\le L\). In the notation of that estimate its relative loss is \(C(\delta_L+\theta)+o_t(1)\), where \(\delta_L=(1+\Lambda)(e\Lambda/L)^L,\ tb_t\le\Lambda\), \(b_t=1-a_t\), and
+\(\theta=(1+\kappa)^{-(N/2-2t-4)}\), with \(\kappa^{-1}=O_\lambda(t(L+1))\). All incident words use the same predetermined shell unitaries. Lemma~\ref{lem:dom} charges the remaining binomial tail. Take \(L=O_\lambda(q/\ln q)\) and \(N/t=O_\lambda((L+1)q)\) with constants giving strict slack. The counted dimension is \((4D)^t\sum_{h=0}^ND^h n_h\); the multiplicity labels have \(\ln\max n_h=o(t)\) for fixed tolerance. This proves the second rate without an independent quantum data register supplied between uses.
+\end{proof}
+
+\begin{lemma}[Finite-register approximation estimate {\cite{oneK}}]\label{lem:finiteL}
+For fixed integer \(L\ge1\) and \(t(1-a_t)\to\lambda>0\), there exists a single finite Gibbs bath and a predetermined conserving comb with
+\begin{align}
+ \limsup_t d_{\ad}&\le\big[(2\lambda)^L+(4\lambda)^L\big]/L!,\label{eq:tail}\\
+ \limsup_t t^{-1}\log_2 b&\le 2+\log_2D+(L/\lambda)\log_2D .\label{eq:cost}
+\end{align}
+The constants in \eqref{eq:tail} are literal. No horizon-uniform convergence as \(\lambda\) varies is required.
+\end{lemma}
+\begin{proof}
+Choose $M$ nearest to $1/(1-a_t)$, eventually at least three. A label consists of $t$ letters from $\{R,0,1\}$ with $k\le L$ endpoint letters and an ordered list of $L-k$ integers from $1,\ldots,M-2$. A $0$ contributes height zero, a $1$ contributes $M-1$, and the list contributes its sum. Give a height-$h$ label $D^h$ microstates of energy $hE$. Each label has equal Gibbs mass. The induced letter distribution is the product law $(1-2/M,1/M,1/M)$ conditioned on $k\le L$, because a fixed word has $(M-2)^{L-k}$ lists. The maximum height is $L(M-1)$; the number of labels $\sum_{k\le L}\binom tk2^k(M-2)^{L-k}$ grows polynomially for fixed $L,\lambda$.
+
+At round $j$ read its endpoint height $z$ from letter $0$ or $1$, or take the head of the list on $R$. If the letter is $R$ with no head, act identically. Otherwise pair $(x,z)=(1,z)$ with $(0,z+1)$ for $0\le z<M-1$ and fix the two boundary states. Write the resulting endpoint letter at $j$ if the new height is an endpoint; otherwise write $R$ and prepend the new height to the list. Deleting position $j$ and the extracted height leaves the same residual configuration on both sides, so this involution is a bijection even at depletion. The equal digit counts $D^{h+x}=D^{h'+y}$ allow lexicographic matching in each energy shell. No additional selector or clean stack is used. Until depletion an original $R$ flips the sector, while each endpoint letter gives its named output on either input. Earlier gates do not edit position $j$. The two phase bits and one data digit per use in Proposition~\ref{prop:I20} complete this sector process to the quantum channel, charging $(4D)^t$ in dimension.
+
+For the error estimate take a mark count \(K_0\sim\Bin(t,2/M)\). On the event \(K_0=k\le L\) the \(L-k\) unmarked distances to the nearest endpoint are independent; each positive distance has probability at most \(2/(M-2)\). Loss of the common ideal subcomb requires the sum of these distances to be at most \(t\), on every possible input history. This certificate is uniform even for input choices conditioned on preceding observations. With \(n=L-k\) the number of ordered positive tuples of sum at most \(t\) is \(\binom tn\), including the empty tuple for \(n=0\). Coupling to the unconditioned marks, the lost mass is bounded above by
+\[
+ \frac{(2t/M)^L}{L!}+
+ \sum_{k=0}^L\frac{(2t/M)^k}{k!}
+               \frac{(2t/(M-2))^{L-k}}{(L-k)!}.
+\]
+The first term bounds \(\Pr(K_0>L)\) by its factorial moment. The common subcomb agrees on the branch data with every adaptive tester; the distance between the requested and rounded switch laws costs at most \(t|(1-a_t)-1/M|\to0\). With \(t/M\to\lambda\), the binomial formula gives \eqref{eq:tail} and the maximum height gives \eqref{eq:cost}.
+\end{proof}
+
+\begin{proposition}[Sharp coefficient for the calibrated class]\label{prop:I23}
+At fixed finite intensity the coefficient \(1/\lambda\) on \(q/\ln q\), in units of \(\log_2D\), is attainable and optimal within the calibrated finite-register Gibbs spectra of \cite{oneK,oneM}. The lower bound permits arbitrary conserving gates and recycling on these spectra. For the uncalibrated version with bounded maximum-to-mean length ratio \(K\), every such simulator costs \(\Omega_{\lambda,K}(\log_2 D\sqrt{q/\ln q})\).
+\end{proposition}
+\begin{proof}
+For the upper bound choose \(L=\lceil(1+\delta)q/\ln q\rceil\). Since \(L!\ge(L/e)^L\), the bound in \eqref{eq:tail} is strictly below \(\epsilon\) for sufficiently large \(q\). Take the horizon limit first, then \(\epsilon\downarrow0,\delta\downarrow0\). This proves the upper inequality in Theorem~\ref{thm:F06} as well.
+
+To specify the class, let the \(L\) labelled lengths obey \(M_i/t\to c_i>0\), with \(L\) fixed along a row. In the Gibbs label law of \cite[Multiscale pools]{oneM}, an unmarked register is uniform on its interior and a marked one is at one of its equiprobable endpoints. For \(k\) specified oriented marks the relative weight is \(e_k(r_1,\ldots,r_L)/\binom Lk\), with \(r_i=1/(M_i-2)\) and \(e_k\) elementary symmetric. Thus the empty-mark probability has liminf at least \(e^{-2\Lambda}\), \(\Lambda=L^{-1}\sum_i c_i^{-1}\), by the elementary symmetric mean inequality. Write \(W=\sum_i c_i\). Conditional on empty marks, every register can start within \(t/(2L)\) of its top. On the all-excited input this forces at least half the exchanges to fail, by conservation alone. Its target probability vanishes. Hence
+\[
+ \epsilon\ge e^{-2\Lambda}\prod_i\min(1,(2Lc_i)^{-1})
+ \ge e^{-2\Lambda}(1+2W)^{-L},\qquad L\le W\Lambda .
+\]
+Consequently \(q\le2\Lambda+\Lambda W\ln(1+2W)\). Calibration means \(\Lambda=\lambda+o_\epsilon(1)\). The top energy multiplicity charges at least \(W\log_2D\) in rate. Inverting the inequality proves the claimed leading coefficient.
+
+Without calibration the same near-top event, conditional on an arbitrary marking, gives \(q\le L\ln[2(1+2W)]\). The initial height variance is at most \(\sum_i(M_i-1)^2/4\), since each conditional mean is its own midpoint. The all-ground event and Chebyshev on the translate of the height law give \(\sum c_i^2\ge(e^{-\lambda}-\epsilon)/2\). Thus if \(\max c_i\le KW/L\), then \(q\le 2KW^2\ln[2(1+2W)]/(e^{-\lambda}-\epsilon)\). This proves the restricted lower bound at small tolerance.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F07}]
+This is the result of \cite[Shrinking intensity]{oneM}, with the horizon-first formulation in \cite{audit}. At tolerance \(\epsilon\), the independent target has its all-switch endpoint comb as a positive branch of mass \(a_{t,\epsilon}^{\,t}\). Its distance to that endpoint is at most \(1-a_{t,\epsilon}^{\,t}\). For every \(u>\epsilon+1-e^{-\lambda_\epsilon}\) a simulator for this row therefore simulates the endpoint at tolerance \(u\) for all sufficiently large \(t\). Apply the static all-ground test of Lemma~\ref{lem:translate} to this endpoint comparison. The slightly weaker continuous lower bound from Lemma~\ref{lem:translate}, followed by \(u\downarrow\epsilon+1-e^{-\lambda_\epsilon}\), yields
+\[
+ \R(\lambda_\epsilon,\epsilon)\ge
+ \left((\epsilon+1-e^{-\lambda_\epsilon})^{-1}-1\right)\log_2 D .
+\]
+This limit argument covers an integer reciprocal tolerance. Since \(1-e^{-v}\le v\), it gives the required lower order.
+
+Set \(z=\max(\lambda_\epsilon,\epsilon/4)\) and choose one integer \(L>1/\min(\alpha,1)\). Use Lemma~\ref{lem:finiteL} at switching parameter \(1-z/t\). Its limiting adaptive error is \(O_L(z^L)=o(\epsilon)\). Coupling independent branches costs additionally at most \(t|1-a_{t,\epsilon}-z/t|\to|\lambda_\epsilon-z|\le\epsilon/4\). This leaves strict slack at each sufficiently small fixed tolerance. Formula~\eqref{eq:cost} with \(z\) in place of \(\lambda\) proves the upper order. At \(\alpha=1\) the same clipping argument applies; at \(D=2\) the additive constants are absorbed since \(\log_2D=1\). Neither a ratio-one coefficient nor a rate uniform as \(\alpha\downarrow0\) enters the conclusion.
+\end{proof}
+
+\section{Alternative spectra and common causal cuts}
+\begin{proposition}[Block indicators and two nonuniform spectral classes]\label{prop:I24}
+Fix \(0<\lambda<\infty\). For each specified partition into \(m\) positive-length blocks, a conserving comb reproduces exactly the joint all-switch indicators of all constant-sign block probes, including later signs chosen from earlier indicators. At fixed \(m\) its rate is at most \((1+m/\lambda)\log_2D\). Two spectrum-specific lower bounds hold even for arbitrary gates:
+\begin{enumerate}
+\item In the labelled spectral class of Proposition~\ref{prop:I23} with \(c_0=C,\ c_i\le Cr^{-i}\), \(0\le i<L\), fixed \(r>1\), vanishing tolerance requires \(C\ge\exp[(\sqrt{2\ln r}-o(1))\sqrt q]\).
+\item On an integer ladder with \(N/t\to W\), whose limiting normalized energy density is proportional to \(\exp[-(|z-W/2|/s)^p]\) on \([0,W]\), fixed \(p>0\) and \(s>0\) possibly tolerance dependent, \(W=\Omega_{\lambda,p}(q^{1/p})\). For the counted multiplicities of \cite{oneO} this costs at least \(W\log_2D\) per use. The Gaussian case has \(p=2\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In a block of length \(n\), a uniform-height exchange with \(K\) heights has survival probability \((1-n/K)_+\) in either direction. For \(0<a<1\), use adjacent integer values around \(K_*=n/(1-a^n)>n\), interpolating their survival probabilities. An integral \(K_*\) uses one summand. The offset \(\beta^{-1}\ln(Z_i/p_i)\) gives any positive branch weight \(p_i\) to a summand of partition function \(Z_i\); omit zero-weight branches. For \(a=0\) use \(K=n\). The endpoint \(a=1\) is outside the interpolation and cannot occur eventually along a finite positive intensity row. The \(m\) independent block registers have a joint Gibbs state for the sum Hamiltonian. Since \((1-b)^n\le(1+nb)^{-1}\), \(K_*\le n+1/b\), \(b=1-a\). Counting both possible summands per block gives the stated dimension rate. The test discards failure locations, and the partition is fixed when the circuit is chosen.
+
+For the first converse put \(k=\min\{L,\max(1,\lceil\log_r(4C/(1-1/r))\rceil)\}\). Beyond those \(k\) registers the whole remaining span is at most \(t/4+o(t)\). Conditional on any marking, the event that the first \(k\) registers have at most \(t/(8k)\) headroom each has limiting probability at least \(\prod_{i<k}\min(1/2,1/(8kc_i))\). All-excited inputs then force order \(t\) failures. Their target probability tends to zero. It follows that
+\[
+ q\le\sum_{i<k}\ln\max(2,8kCr^{-i})
+ \le\frac{(\ln C)^2}{2\ln r}+O_r(\ln C\ln\ln C).
+\]
+Bounded \(C\) already gives a positive error floor. The occupied top level contributes at least \(C\log_2D\) to the rate.
+
+For the second converse let the rescaled height have variance \(v\). The monotone all-switch test requires translate overlap at least \(e^{-\lambda}-\epsilon\). Chebyshev at the midpoint of the two means bounds this by \(8v\). Centered truncation gives \(v\le s^2\Gamma(3/p)/\Gamma(1/p)\), hence \(s\) stays bounded below at small error. The last half-unit strip has mass at least \((2W)^{-1}\exp[-(W/(2s))^p]\) when \(W\ge1/2\), and forces at least half the rounds to fail on the opposite monotone probe. The case \(W<1/2\) puts the entire distribution in that strip. Consequently \(q\le\ln(2W)+O_{\lambda,p}(W^p)\). Actual multiplicities \(D^h\lceil t\exp[-(|h/t-N/(2t)|/s)^p]\rceil\) give the stated initial density by Riemann summation; this last dimension assertion is for that realization.
+\end{proof}
+
+\begin{lemma}[Common-shell tracial factorization]\label{lem:S18}
+Split an ordered circuit at any time. Let \(s,r\) be its past output and future input sector words, and \(a,b\) its past input and future output words. At a middle energy \(u\) of positive Gibbs mass \(p_u\), their weighted table satisfies
+\[
+ f_u(a,b\mid s,r)=p_u\,\tr_{g_u}(A^u_{a|s}B^u_{b|r}),\qquad
+ \sum_a A^u_{a|s}=\sum_b B^u_{b|r}=I_{g_u}.
+\]
+Here \(A,B\succeq0\), \(g_u=g(u)\), and \(\tr_{g_u}=\Tr/g_u\). The two families are shared for all pairs of settings. The rectangular factorization has ordinary rank at most \(g_u^2\).
+\end{lemma}
+\begin{proof}
+Let \(K\) run over prefix products of system-index bath blocks from initial energy \(h\) to \(u\), and \(T\) over suffix products from \(u\) to the final energy. Sum over within-band digit indices. The forward contributions are \(\Tr(TKK^*T^*)e^{-\beta h}/(Z_BD^{|a|+|r|})\). Conservation gives \(u=h+(|a|-|s|)E\), making the prefactor \(p_u/(g_uD^{|s|+|r|})\). Thus take \(A^u_{a|s}=D^{-|s|}\sum KK^*\), \(B^u_{b|r}=D^{-|r|}\sum T^*T\). The first sums to identity by completeness of the adjointed prefix, read in reverse with prescribed flat inputs \(s\) in reverse order. The second sums to identity by forward completeness. No performance assumption on a reverse simulator enters. The proof includes spectral edges and gaps; zero-mass shells contribute zero \cite{common,oneO}.
+\end{proof}
+\begin{corollary}[Disagreement and CHSH inequalities]\label{cor:chsh}
+For two binary settings on each side with signed contractions \(A_i,B_j\), the shell CHSH score has absolute value at most \(2\sqrt2\). The conditional disagreements obey \(e_{11}\le3(e_{10}+e_{00}+e_{01})\).
+\end{corollary}
+\begin{proof}
+For the score, apply Cauchy--Schwarz to \(\langle A_0,B_0+B_1\rangle+\langle A_1,B_0-B_1\rangle\); the parallelogram identity bounds it by \(2\sqrt2\) with the normalized Hilbert--Schmidt product. For disagreements, extend each contraction to a unit vector with separate extra orthogonal coordinates, preserving all cross inner products. Then \(\|A_i-B_j\|^2=4e_{ij}\). Apply the triangle inequality along \(A_1,B_0,A_0,B_1\) and square. Weighting by \(p_u\) and summing preserves both inequalities.
+\end{proof}
+\begin{example}[An eight-height table separated on visible records]\label{ex:E12}
+An exact two-slot table with heights \(0,\ldots,7\), \(g_h=D^h,\ p_h=1/8\), satisfies separate forward and reverse causal conditions and has CHSH \(=3\). Its worst fixed-input sector-record TV distance from every physical circuit is at least \((3-2\sqrt2)/8\).
+\end{example}
+\begin{proof}
+At the six interior heights assign mass \(1/2\) to each of the two outcomes obeying \(a\oplus b=sr\) for each setting pair. At zero use independent outcomes, with \(a=0\) surely if \(s=0\), else fair; the same rule relates \(b\) to \(r\). At seven take \(a\) fair for \(s=0\) and \(a=1\) surely for \(s=1\), independently of \(b\) which follows the same rule for \(r\). Each conditional table sums to one. Its marginals coincide with a conserving half exchange on paired levels and identity at the unpaired boundary; they depend only on the setting on their own side. Assign initial and final heights \(u-a+s\) and \(u+r-b\). Those marginal transitions preserve the joint equilibrium, so the prefix and reversed-suffix parent sums recover the same uniform Gibbs roots. The four signed correlations have CHSH value four on each interior shell; the bottom and top have scores \(1,-1\), respectively. The average is three. Regroup the linear score by its four forward inputs; coefficients have absolute value one so a worst-word TV perturbation \(\delta\) changes the score by at most \(8\delta\). Apply Corollary~\ref{cor:chsh}. This witnesses a nonphysical table; the unconditional product target itself has a scalar factorization.
+\end{proof}
+
+\begin{example}[An exact product record with a forbidden shell refinement {\cite{common}}]\label{ex:productcut}
+Let \(n=3,4\), \(a=n/(n+1)\), \(b=1-a\). Two independent height-\(n\) exchange registers and an idle height-\(3n\) register give a physical two-use product. On middle heights \(2n,\ldots,3n\), all active height pairs have one compatible idle height. These cut masses are equal and the conditional failure bits have law \(Q_0=\operatorname{Bern}(b)^{\otimes2}\) at every pair of settings. On one plateau level replace \(Q_0\) by
+\[
+ Q_*=(1-2b)\delta_{00}+2b Q_{\mathrm{PR}},\qquad
+ Q_{\mathrm{PR}}(A,B\mid s,r)=\tfrac12\one_{\{A\oplus B=sr\}} .
+\]
+Use \(Q_c=((n+1)Q_0-Q_*)/n\) on the remaining \(n\) levels. Each law has the original one-party marginals. Nonnegativity of \(Q_c\) follows from \(Q_*(A,B)\le\min\{Q_0(A),Q_0(B)\}\le Q_0(A,B)/b\). The unchanged marginals preserve every one-sided prefix sum. The corrections cancel upon summing over the equally weighted cut levels, preserving the exact product output. But the disagreement tuple at the exceptional level is \((0,0,0,2b)\), violating Corollary~\ref{cor:chsh}. Thus the error is in the proposed energy-resolved realization, even though a different realization gives this same product.
+\end{example}
+
+\section{Exact finite-horizon spans and certified errors}
+\begin{example}[Correlated sectors at \(4/7\) and \(2/3\)]\label{ex:E10}
+At \(a=4/7\) the minimum span is \(3E\) for two uses at \(0\le\epsilon<1/14\), and \(5E\) for three uses at \(0\le\epsilon<10/1029\). At \(a=2/3\) it is \(6E\) for three uses at \(0\le\epsilon<7/297\). Here \(D\ge2\). These optima concern span, with arbitrary finite multiplicities.
+\end{example}
+\begin{proof}[Two-use witness and certificate scope]
+If the span is \(<3E\), two ground-input switches must end below \(E\), with success mass at most the initial Gibbs mass of \([0,E)\) by Lemma~\ref{lem:shell}. That mass cannot emit even once. Thus \(a^2-\epsilon\le(1-a)^2+\epsilon\), giving \(\epsilon\ge1/14\). Conversely use the one-use exchange maps of heights one and two in both orders, and one idle sector. Four copies of each active sector have total Gibbs weights \((24,24,1)/49\) with the idle sector. Each slot switches with probability \(4/7\) and the joint switch probability is \(16/49\). The four branch data maps consequently give the product under feedback. The full dimension including phase bits is \(4[8(D+1)(D^2+D+1)+1]\), or 676 at \(D=2\). Independent one-use realizations each require at least \(2E\), giving \(4E\) in total. The three-use lower and upper bounds are proved immediately below from the bidirectional causal span record \cite{spanledger}. The two-use inequality above alone gives neither three-use optimality claim.
+\end{proof}
+\subsection*{Proof of the two three-use span optima}
+Use the path variables of Lemma~\ref{lem:trees}, grouped by the integer part of the initial energy in units of \(E\). In the following argument \(h,h'\) are integer energy-group indices and \(p_h\) is their Gibbs law. The two witnesses and their accuracy intervals are those of \cite[\S\S2.1--2.2]{spanledger}.
+\smallskip\noindent\textbf{2.1 Three uses at switching probability \(4/7\)}\par
+
+For every excited-band degeneracy \(D\ge2\),
+
+\[
+\boxed{
+\Delta E_{\min}(3,4/7,\epsilon)=5E
+\quad\text{for}\quad
+0\le\epsilon<\frac{10}{1029}.
+}
+\]
+
+This result includes unrestricted coherent bath dynamics and adaptive achievability.
+
+\textbf{Lower bound.} Suppose the bath span is less than \(5E\). Then \(N\le4\).
+
+The all-ground, all-switch path \(000\to111\) can begin only in energy groups 3 or 4.
+
+The part beginning in group 3 ends in group 0. Reverse normalization bounds its probability by \(p_0\).
+
+The part beginning in group 4 has probability at most \(p_4\).
+
+But every system input remaining in the ground band is forced not to switch on the lowest energy group. Likewise, all excited inputs are forced not to switch on the highest group. Therefore
+
+\[
+P(111\mid000)
+\le p_0+p_4
+\le P(000\mid000)+P(111\mid111).
+\]
+
+At the independent target,
+
+\[
+a^3\le2(1-a)^3+3\epsilon.
+\]
+
+For \(a=4/7\), this requires
+
+\[
+\epsilon\ge\frac{64-54}{3\cdot343}
+=\frac{10}{1029}.
+\]
+
+This excludes every smaller span at the stated tolerance.
+
+\textbf{Exact upper construction.} Use Gibbs direct-sum sectors containing three independent one-use ladders, with integer lengths \(n_1,n_2,n_3\) and switch probabilities
+
+\[
+a_i=\frac{n_i}{n_i+1}.
+\]
+
+Within each type, uniformly mix all distinct permutations of the lengths.
+
+The following rational mixture works:
+
+\begin{center}\small\begin{tabular}{@{}p{.27\linewidth}p{.61\linewidth}@{}}\toprule
+Ladder lengths & Total Gibbs weight\\ \midrule
+\((0,0,5)\) & \(5/343\)\\
+\((0,1,1)\) & \(36/343\)\\
+\((0,2,3)\) & \(14/343\)\\
+\((1,2,2)\) & \(288/343\)\\
+\bottomrule\end{tabular}\end{center}
+
+Every sector has total energy span at most \(5E\). The exact moment check is \nolinkurl{anc/span-four-sevenths.py}. The separate \nolinkurl{anc/span-two-thirds.py} checks the causal dual for the $2/3$ lower bound; its upper realization uses three length-two ladders.
+
+Exact rational calculation verifies
+
+\[
+\mathbb E a_i=\frac47,
+\]
+
+\[
+\mathbb E(a_i a_j)=\frac{16}{49}
+\quad(i\ne j),
+\]
+
+and
+
+\[
+\mathbb E(a_1a_2a_3)=\frac{64}{343}.
+\]
+
+These seven subset moments determine the full distribution of the three binary switch indicators. That distribution is exactly independent Bernoulli-\(4/7\).
+
+All sector weights can be realized using integer multiplicities and a common ground-energy origin. Include three flat, zero-energy phase-control bits to implement the band pinches.
+
+Conditioned on the switch pattern, the data maps agree with the independent target, including preservation of coherent unflipped excited-band data.
+
+Consequently the construction is exact against adaptive testers.
+
+For comparison, three independent fresh baths each realizing \(\Phi_{4/7}\) exactly require combined energy span at least \(6E\). The correlated Gibbs-sector construction reduces this to \(5E\).
+
+\textit{Scope.} This is an energy-span advantage, not a demonstrated bath-dimension advantage. The explicit integer-sector realization is not optimized for dimension.
+
+\smallskip\noindent\textbf{2.2 Three uses at switching probability \(2/3\)}\par
+
+For every \(D\ge2\),
+
+\[
+\boxed{
+\Delta E_{\min}(3,2/3,\epsilon)=6E
+\quad\text{for}\quad
+0\le\epsilon<\frac7{297}.
+}
+\]
+
+The upper bound follows from three independent exact length-two ladders.
+
+The lower bound is more informative: it uses both forward and reverse causal prefix constraints, not merely initial and terminal energy masses.
+
+For every bath of span below \(6E\), the following linear path inequality holds:
+
+\[
+\begin{aligned}
+\mathcal I(P)
+={}&4P(000\mid000)
++\sum_{|y|=1}P(y\mid000)\\
+&+3P(111\mid111)
+-\sum_{|x|\le1}P(111\mid x)
+\ge0.
+\end{aligned}
+\]
+
+At the independent Bernoulli-\(a\) target its value is
+
+\[
+\mathcal I(P_a)
+=
+7(1-a)^3+3a(1-a)^2-a^3-3a^2(1-a).
+\]
+
+At \(a=2/3\),
+
+\[
+\mathcal I(P_{2/3})=-\frac7{27}.
+\]
+
+The sum of the oscillations of the five coefficient functions, taken separately over their forced input words, is 11. Thus half-diamond error at most \(\epsilon\) permits an increase of \(\mathcal I\) by at most \(11\epsilon\).
+
+The inequality forces
+
+\[
+\epsilon\ge\frac7{297}.
+\]
+
+\smallskip\noindent\textbf{Exact dual certificate}\par
+
+The certificate can be expressed using the zero-valued normalization functionals
+
+\[
+N_F(h,x)=\sum_yq_h(x,y)-p_h,
+\]
+
+\[
+N_R(h,y)=\sum_xq_{h-|x|+|y|}(x,y)-p_h.
+\]
+
+Add the forward-prefix equality
+
+\[
+F=\sum_{y:y_1=1}
+[q_5(100,y)-q_5(111,y)]
+\]
+
+and the reverse-prefix equality
+
+\[
+R=\sum_{x:x_3=0}
+[q_{-|x|}(x,000)-q_{2-|x|}(x,110)].
+\]
+
+Both vanish by their respective causality conditions.
+
+The expression
+
+\[
+\begin{aligned}
+\mathcal I
+&-3N_F(0,000)-N_F(1,000)-N_F(2,000)\\
+&+N_F(5,001)+N_F(5,010)-2N_F(5,111)+F\\
+&+N_R(0,011)+N_R(0,101)+N_R(0,111)\\
+&-R+N_R(1,111)+N_R(2,111)
+\end{aligned}
+\]
+
+has nonnegative coefficients on all admissible path variables and zero coefficients on every \(p_h\).
+
+The exact coefficient test gives this identity. Among the nonzero path coefficients, 46 equal 1, four equal 3, and six equal 4. No coefficient is negative.
+
+
+
+The supplementary file \nolinkurl{anc/span-two-thirds.py} contains the original exact coefficient test.
+
+\begin{lemma}[Bidirectional causal span certificates]\label{lem:trees}
+At span \(<(N+1)E\) the Gibbs-weighted forced-word transcript masses embed in a nonnegative forward and reversed pair of history trees on \(0,\ldots,N\). The initial roots of both trees are \(p_h\). A terminal forward leaf for \(x,y,h\) equals the reversed leaf at \(h'=h+(|x|-|y|)E\), with settings \(y\) and outcomes \(x\) read in reverse.
+\end{lemma}
+\begin{proof}
+The squared Hilbert--Schmidt norm of an ordered product equals that of its adjoint in reverse order. Its incident Gibbs and flat-digit prefactor \(e^{-\beta h}/(Z_BD^{|x|})\) equals \(e^{-\beta h'}/(Z_BD^{|y|})\). Unitarity in each direction gives nonnegative children summing to the parent for every next setting. Forbidden levels get zero. Translating each residue class modulo \(E\) and adding the trees eliminates the off-grid energies without lengthening the span. To lower-bound worst fixed-word TV minimize \(\epsilon\) subject also to \(d_{xy}\ge [p_a(y|x)-\sum_h f(h,x,y)]_+\), \(\sum_y d_{xy}\le\epsilon\), where \(p_a(y|x)=a^{d_H(x,y)}(1-a)^{t-d_H(x,y)}\). These are necessary linear constraints.
+\end{proof}
+\begin{example}[Six span plateaus and positive-error optima]\label{ex:E11}
+For \(D\ge2\), the static converse and the exact adaptive construction yield the same minimum span on each indicated interval.
+\begin{center}\small
+\begin{tabular}{@{}cccc@{}}\toprule
+Uses & \(a\) & Exact optimum, span/\(E\) & Certified tolerance interval\\ \midrule
+2 & \(3/4\)&6&\([0,3/112)\)\\ 3&\(3/4\)&9&\([0,11/1696)\)\\
+4&\(3/4\)&12&\([0,19/28928)\)\\
+2&\(4/5\)&8&\([0,1/100)\)\\ 3&\(4/5\)&11&\([0,4/775)\)\\
+4&\(4/5\)&15&\([0,117/595000)\)\\ \bottomrule
+\end{tabular}\end{center}
+At \(t=3\) the following positive-error entries are exact for the full \emph{static} task:
+\[
+\begin{array}{c|ccccc}
+ a=3/4,\ N&4&6&7&8&9\\
+ \epsilon_{\min}&237/1312&13/256&13/576&11/1696&0\\ \hline
+ a=4/5,\ N&8&10&11&12&\\
+ \epsilon_{\min}&88/2875&4/775&0&0&
+\end{array}
+\]
+At span \(E\), both static and adaptive optimum errors are \(\Pr(\Bin(t,a)\ge2)\) for \(a=3/4,4/5,\ t=2,3,4\).
+\end{example}
+\begin{proof}
+All rational duals, middle-flow witnesses, the shell-permutation check and model builders for this example are supplied in \texttt{anc/span-certificates/}; run \texttt{python -B verify.py} there. For the span lower bounds the rational duals apply Lemma~\ref{lem:trees} one level below the claimed span. For the finite program \(\min c^Tv:\ Av=b,\ D'v\le e',\ v\ge0\), the displayed cutoffs are certified by \(z\le0,\ A^Ty+D'^Tz\le c\) and objective \(b^Ty+e'^Tz\). The strict right endpoint of each tolerance interval follows from this direction of the inequality. One independent height-\(n\) exchange for \(a=n/(n+1)\) attains \(ntE\). At \(a=4/5,t=3\) the correlated certificate instead uses height counts proportional to
+\[
+ (8,24,68,96,151,151,153,151,96,70,24,8).
+\]
+These 1,000 label counts support 99 nonzero rational middle flows. Multiplying each flow by the common microscopic capacity \(1000D^H\) on a total-energy shell \(HE\) clears denominators and matches both its incident and outgoing cells. The exact first and last marginal conditions give compatible assignments of the cells to the allowed edges, so whole-shell bijections exist. Uniform incoming first cells and prescribed outgoing last cells give the exact 64 transcript probabilities. The core uses 138,840 dimensions at \(D=2\), or 71,086,080 dressed; one further independent height-four slot yields span \(15E\). The finite flow certificates in the same directory attain the nine static errors in the second table. Their positive-error static guarantees alone do not determine adaptive optima.
+
+At span \(E\), two emissions are impossible on the all-ground input. The matching construction uses a single active time chosen uniformly, a two-level bath of multiplicities \(1,D\), and \(t\) phase bits. In the paired shell its unitary has blocks \(5I/13,-12I/13,12I/13,5I/13\) in row order. Either incident band switches with probability \(s=72/169\) at the active time, other slots only pinch. The empty and specified singleton switch records have probabilities \(1-s,s/t\), respectively; these dominate \((1-a)^t,a(1-a)^{t-1}\) for all six parameters. On each record the branch data maps agree with the ideal. The common subcomb has precisely the target mass of at most one switch. The full dimension is \((D+1)t2^t\).
+\end{proof}
+
+\section{Structural counterexamples and limitations}\label{sec:counter}
+\begin{example}[Reciprocity and single-record tests can both fail]\label{ex:X09}
+Energy conservation need not make opposite switches Gibbs adjoints. In the period-two example of \cite{oneG}, all forced all-switch records have a higher-order error although a static one-failure event still detects a quadratic deficit. Failure-only coherent refinements of the two-class construction in Proposition~\ref{prop:I22} have a separate, restricted cubic obstruction.
+\end{example}
+\begin{proof}
+Consider a total-energy shell with two ground and two excited coordinates. Swap the first ground coordinate with the first excited one and then swap the outgoing ground coordinates. For the block unitary \(U=\left(\begin{smallmatrix}A&B\\ C&D_0\end{smallmatrix}\right)\) this gives
+\(C^*C=\operatorname{diag}(1,0)\), \(BB^*=\operatorname{diag}(0,1)\) in the ground space. This shell occurs at \(D=2,\ \dim B_0=1,\ \dim B_E=2\). Unitarity forces these two positive matrices to have equal spectra, but the paired adjoint transfer would require matching actions on incoming matrices. The three words in the proof of Proposition~\ref{prop:I21} then need not test one operator and its adjoint. With different gates in two blocks the four observed probabilities have the form \(\langle B_j^*I,A_iI\rangle\); their checkerboard combination is a cross inner product, not a squared difference.
+
+For the odd and even phase maps and one-failure calculation see \nolinkurl{anc/proofs/alternating.md}. The failure-only quantum variant is in \texttt{anc/proofs/failure-operations.md}. In the two-phase example at spline order \(\ell\ge3\), take \(z=t/K\) as above. The two contributions of the bulk to an all-switch word are translated height masses; missing strips have mass \(O(z^\ell)\) in the horizon limit. A monotone probe retaining exactly one failure instead has target minus physical mass
+\[
+ (\lambda e^{-\lambda}/12)\, I_\ell z^2+o(z^2),\qquad
+ I_\ell=\int_0^\ell (f_\ell')^2/f_\ell>0 .
+\]
+For a failure between \(j\) and \(k=t-1-j\) switches the mixed Taylor term is \(-jk I_\ell/K^2\). The first derivative and the integrated second derivative vanish at the two boundaries; summing positions produces the stated coefficient. In the two-class comparison the flat incoming class and the class-scalar suffix effect reduce any admissible failure operation to nonnegative traces of its class transitions. With both capacity margins prescribed, the one-failure correction has sign controlled by \((m_{g-j}-m_g)(m_g-m_{g+k})\) off the peak. It persists under the specified failure buffers and midpoint sign reversal \cite{oneI}. None of these tests imposes class-scalar propagation on a general quantum core.
+\end{proof}
+
+\begin{example}[Gibbs clipping, prefix trees and rate extrapolation]\label{ex:X10}
+Summing one-step Gibbs clipping losses or imposing every individual ordered prefix shell-rank inequality does not provide a growing unrestricted floor beyond Theorem~\ref{thm:F06}. Exact common block-indicator laws can also have bounded rate. In particular a universal \(\Omega(q)\) lower bound, or any lower bound proportional to a positive inverse power of \(\epsilon\), is false at fixed positive intensity.
+\end{example}
+\begin{proof}
+A two-level example already separates a conditioned state from its initial Gibbs height law. Let \(D=2\) with label counts \(2,1\) at the two heights and \(D^h\) digits per label. One lower label is paired for exchange; the other is unpaired. Starting at equilibrium, a first ground input observed to switch selects the paired lower label. A next excited input then switches with probability one although the initial upward Gibbs mass ratio is \(1/2\). In the realizations of Lemma~\ref{lem:finiteL} the horizon times the sum of the positive one-step clipping excesses can exceed the full adaptive error by an exponentially increasing factor in \(L\) \cite[Clipping]{oneK}.
+
+For the scalar prefix constraints let \(s_\nu=\sum(x_j-y_j)\) on prefix \(\nu\) and \(m_\nu(h)\) be its joint probability with initial height \(h\). The root mass is \(p_h\), every parent's children sum to it for either next input, and
+\(0\le m_\nu(h)\le p_{h+s_\nu}\). Projecting the ordered amplitude onto the specified record proves these inequalities. The following law in \cite[Ordered energy measurements]{oneM} tests their strength. Fix an integer \(C>\max(4,8e^\lambda/\lambda)\), \(N=(C+4)t,\ \delta=\epsilon/10\). Take
+\[
+ n_h=\lceil\delta t\rceil+\min\{t,(h-t)_+,(N-t-h)_+\},
+ \qquad p_h=n_h/\sum_{i=0}^N n_i .
+\]
+The height-\(h\) multiplicity \(D^h n_h\) gives a genuine Gibbs initializer; the history law is only a scalar relaxation. Initial heights \(t\le h\le N-t\) have mass \(P>1-\epsilon\) for large \(t\). The variation loss of moving the capacity profile one step on an all-switch prefix is at most \(\max p_h\le2/(Ct)\). This is below \(P(1-a_t)a_t^j\) uniformly for \(j<t\). Clip and proportionally trim the successful child to mass \(P a_t^{j+1}\); put the rest into the first-failure child. Its mass at each good height is \(O_{\lambda,C}(t^{-2})\), using the per-site Lipschitz bound on \(p_h\). The minimum occupied capacity is at least \(c_{\epsilon,C}/t\), so all later children can be split in ideal proportions for either incident sector. Bad heights can always fail. Every scalar prefix test therefore holds, even if the next sign depends on earlier outputs. The rate of the spectrum alone tends to \((C+4)\log_2D\). A common reversible shell implementation for this law is not implied. The two-monotone-word global rank test has a similar bounded-span relaxation \cite[Clipping]{oneK}. Proposition~\ref{prop:I24} treats genuine circuits but only the stated coarse indicators. The physical upper bound of Theorem~\ref{thm:F06} rules out the two universal lower extrapolations.
+\end{proof}
+
+\begin{example}[A common burst changes the shrinking-intensity law]\label{ex:X11}
+Equal one-use marginals and equal mean failure counts need not preserve the independent triangular-process rate. On the all-ground input, if the sum of marginal failure probabilities is at most \(\lambda_\epsilon+o_t(1)\), the single-event endpoint test still gives a lower rate \([(\lambda_\epsilon+e)^{-1}-1]\log_2D\) when \(e+\lambda_\epsilon<1\). Matching the upper side needs more information about the process.
+\end{example}
+\begin{proof}
+The union bound gives all switches with probability at least \(1-\lambda_\epsilon-o_t(1)\); process error \(e\) costs at most \(e\) on this event. Apply the translation estimate of Lemma~\ref{lem:translate} on that test. For the counterexample put \(b_t=1-a_t\), \(tb_t\to\lambda_\epsilon\), and take a single common choice for the entire process:
+\[
+ (1-b_t)\Phi^{\otimes t}+b_t\mathcal M^{\otimes t}.
+\]
+For predetermined inputs it has the same unconditioned one-use marginals as the independent model and the same all-ground expected failure count. Its adaptive distance from the endpoint is at most \(b_t\), which vanishes on each fixed-tolerance row. For large \(t\) compare with endpoint tolerances \(\epsilon/2\) and \(2\epsilon\). Its rate is therefore of order \((\log_2D)/\epsilon\), strictly different from the independent order when \(0<\alpha_{\rm Pois}<1\). Equality of local marginals alone supplies no conditional feedback law.
+
+For a global herald of failure probability \(\delta_H\) with a uniform conditional process guarantee and a thermally admissible counted deterministic completion, the unconditional bound is \(e_{\rm eff}=\delta_H+(1-\delta_H)e_{\rm cond}\). Under the permitted failure cap \(\delta_H=O(\lambda_\epsilon+\epsilon)\) and \(e_{\rm cond}\le\epsilon\), the same shrinking exponent follows from the one-event lower bound and the deterministic independent-target construction. This qualification in \cite[U2-T1]{stab} uses a global herald and its counted completion.
+\end{proof}
+
+\section{Cross-manuscript bridges and the open boundary}
+\paragraph{Unrestricted sequential memory (M4, Paper C1).}
+The companion law \cite{m4} \(R_{\rm seq}=R_{\rm seq}^{\ad}=(H+\Delta_{\rm irr})/2\) minimizes dimension over arbitrary independent initial baths and unrestricted sequential interactions. Proposition~\ref{prop:I09} uses that law for its ordinary rate; its singular Gibbs rate comes from the energy translation test. Proposition~\ref{prop:I10} retains a strict rate difference even for a channel with an exact finite thermal realization.
+
+\paragraph{Catalytic and open-cycle memory (M5, Paper C2).}
+The catalytic problem in \cite{m5} tests the returned bath, with different strengths for repeated-input and universal return. Open-cycle bounds charge fresh supplies and resets. Here the thermal bath is initialized once and may be discarded at the end. Every constituent register is counted from the start. Detailed balance of the target and full-process accuracy do not assert a return property.
+
+\paragraph{Single-use energy-conserving shells (Thread 3 M8, Paper E1).}
+The Full-Bohr shell problem resolves coherent energy differences in a single use. For the two eigenspaces in this paper the endpoint comparison is proved in Lemma~\ref{lem:translate} and applied in Theorem~\ref{thm:F07}. The new obligation in E2 is chronological compatibility on one bath for independent inputs. Lemma~\ref{lem:S18} enforces a common middle-shell representation across histories. Spline profiles in Proposition~\ref{prop:I21} do not transfer a moment-contrast exponent from a single-use cut to a sequential record.
+
+\begin{openproblem}[Unrestricted fixed-intensity thermal order]\label{op:fixed}
+\textbf{[OPEN]} For fixed \(0<\lambda<\infty\), the unrestricted static and adaptive small-error orders lie between the lower scale \(\log_2(D)(\ln q)^2\) and the upper scale \(\log_2(D)q/\ln q\). The leading constants in Theorem~\ref{thm:F06} refer to different scales. The calibrated-spectrum optimum, the exact finite-horizon spans, and the shrinking-intensity theorem leave the unrestricted fixed-intensity order undetermined.
+\end{openproblem}
+
+
+\begin{thebibliography}{T3.3P}
+\bibitem[S4]{s4} H.~P. Mehta, \emph{Sequential Bath Cycle 4}, band-exchange channel and thermal memory, \S4 and addendum.
+\bibitem[Post]{post} H.~P. Mehta, \emph{Thread 1 post-Cycle 5 research report}, D2, triangular band exchange and the Poisson obstruction.
+\bibitem[Closure]{closure} H.~P. Mehta, \emph{Thread 1 final closure report}, thermal proofs and certificates T.lower, T.upper, T.class.
+\bibitem[Sector]{sector} H.~P. Mehta, Thread 1 continuation, thermal-sector reduction and finite causal span, T.sector and T.span.
+\bibitem[Span]{spanledger} H.~P. Mehta, Thread 1 bidirectional causal thermal span record, results 2.1--2.2.
+\bibitem[1D]{common} H.~P. Mehta, Thread 1, mandate 1D, common shells, time cuts, finite causal spans and fixed-span positive errors.
+\bibitem[1G]{oneG} H.~P. Mehta, Thread 1, mandate 1G, nonreciprocal thermal histories and reciprocal switch converse.
+\bibitem[1I]{oneI} H.~P. Mehta, Thread 1, mandate 1I, nonstationary thermal histories and failure-count cutoff.
+\bibitem[1K]{oneK} H.~P. Mehta, Thread 1, mandate 1K, finite-register Gibbs construction, clipping and Poisson estimates.
+\bibitem[1M]{oneM} H.~P. Mehta, Thread 1, mandate 1M, \emph{Shrinking intensity}, ordered energy measurements and calibrated-spectrum bounds.
+\bibitem[1O]{oneO} H.~P. Mehta, Thread 1, mandate 1O, shared-unitary cut, shell spectra and the eight-height separation.
+\bibitem[Audit]{audit} H.~P. Mehta, Thread 1 referee report on 1G--1P, thermal conventions and scope qualifications.
+\bibitem[Stability]{stab} H.~P. Mehta, Thread 1 stability report, U2-T1, correlated bursts and global heralds.
+\bibitem[T3.3K.5]{threeK} H.~P. Mehta, Thread~3, \S3K.5, sequential thermal contrast for a nearly saturated balanced cut.
+\bibitem[T3.3P.1]{threeP} H.~P. Mehta, Thread 3, 3P.1, shrinking-intensity endpoint comparison.
+\bibitem[M4]{m4} H.~P. Mehta, \emph{Single-Letter Sequential Bath Memory, Irreversibility, and Continuous-Time Limits}, Paper~C1.
+\bibitem[M5]{m5} H.~P. Mehta, \emph{Finite-Bath Quantum Catalysis, Reset Bounds, and Ordered Moment Walls}, Paper~C2.
+\bibitem[T3.3C.6]{threeC} H.~P. Mehta, Thread~3, \S3C.6, causal-comb extension of the saturated balanced-cut converse.
+\end{thebibliography}
+
+\appendix
+\end{document}

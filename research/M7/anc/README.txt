@@ -1,0 +1,27 @@
+Exact finite checks. Run from archive root with Python 3.13, NumPy 2.3.4, SymPy 1.14.0. Extension-mask check also uses python-flint 0.9.0, SciPy and SCS import support. Leave assertions enabled. No network, optimization or higher field enumeration is required.
+python -B anc/picard/check_counts.py : direct character sums over Fp, Fp2 at 11,53,59,73. At 59 the first two resolved H2 traces are 162 and 43944; at 73 they are 771 and 46941.
+python -B anc/picard/check_traces.py : six fixed traces at 59 and 73 imply two rank-12 reductions, normalized factors and signed squareclasses -15,-85; includes all possible cyclotomic orders and printed polynomial coefficients.
+python -B anc/picard/check_subgroups.py : compares all three generated tables with the distributed data; counts 2/2, 8/8, 25/19 (total/stable) in the script order res,whole,full.
+python -B anc/picard/check_roots.py : divisors, good reductions, invariant classes and seven vertical roots, including the literal TeX rows of Lemma 5.2.
+python -B anc/support/check_support.py : 460/584 cyclic loss dimensions and sixteen rank-five exact ten-word Gram identities. The support lists, cyclic equations and PSD checks do not alone prove enumeration completeness.
+python -B anc/support/extension/c7_rank_check.py : fixed certificates for 57 one-row extensions of the eight-word parent; 22 eliminations, 25 maskless cases and 528 integer exclusions on ten remaining supports. No new optimizer starts.
+The historical deletion routine's broad exception does not prove an absent coefficient. Inspect the folded word classes directly. Require separately PSD and a strict score with a supplied moment vector; propagate any failed assertion. The historical strict deletion vectors have not all been located. The finite-support partition files are supplied separately in support/extension. Summaries of earlier checks are not substitute inputs.
+The printed higher traces are outputs of the same coefficient algorithm, not independent brute-force counts. c6_frob.py provides its derivation algorithm and is not part of the quick checklist. Build with pdflatex from the archive root, three passes, inline bibliography. The author must confirm redistribution terms before public use.
+Additional fixed checks (no support search). From anc/support/extension run python -B push_check_counts.py and python -B push_verify_sparse.py. The first checks row counts and the listed terminal data. The second checks the supplied late-stage exclusions and mask partitions; it requires SCS on the import path even though it does not request a new SDP solve. The generating enumeration and sieve source are supplied for inspection; their exhaustive regeneration is outside these fixed-check commands. push_cycle_cert.py's original entry writes its output proposal, so use the nonmutating check_support.py one directory above to verify the sixteen exact Gram identities. push_mod.py defines the modular coefficient rank test; check_unique.py evaluates it on the stored supports without a search.
+
+For the six- and seven-exponent lists run python -B anc/support/extension/check_six_seven.py. This checks the fixed witnesses individually without regenerating the census. The optional original universal_verify.py additionally regenerates the independent subset partition. For the transitive eight-word upper factor run python -B anc/support/extension/closure_trans_exact.py: expected 29-dimensional interval Newton inverse and correction < 1e-7, with ten omitted jet constraints. These programs use the same Python and flint stack as the extension-mask check.
+
+For Proposition 3.1 run python -B anc/support/extension/c4_extend.py, c4_pencil_interval.py and c7_laurent.py (each under that same directory). The first partitions the fixed 856 and 1485 extensions; the second checks the nine exceptional rank pencils. The third re-evaluates 33 exponent extensions and writes c7_laurent.json in its scratch directory. Compare the resulting parsed table to the supplied input and verify no surviving mask. These checks have distinct quantifiers.
+
+The exact first-stage generation, canonicalization, row filtering and equality to the terminal input tables are documented in support/extension/COVERAGE.txt. The separate fixed full-Gram and contact check is python -B anc/support/extension/check_contacts.py. The branch supplement now forms part of this archive: see branch/README.txt for the four fixed checks and their scope. Run all generation commands only in a new extraction.
+
+Proposition 3.1 has separate full-list and proper-subset checks. From a
+scratch unpack in anc/support/extension run python -B c7_laurent_sub.py.
+It writes c7_laurent_sub.json: compare the parsed JSON with the archived
+copy, requiring 8331 missing frequency, 290 graph, 49 farkas tested, and
+an empty pending list. The full nine-exponent check alone does not prove
+this assertion about all 8670 distinct proper nonempty subsets.
+
+Sharp scalar multipliers (Proposition 1.A). Run python -B anc/support/extension/check_sharp_multipliers.py from the archive root. SymPy verifies the real-root isolation and exact remainders; the stored cyclic Grams certify nonnegativity on the contact complement. Expected: both corrected margins exceed 1/2000000. No optimizer is requested.
+
+The largest fixed census table is bundled as push_cyc10.csv.gz. See support/extension/COVERAGE.txt for the lossless restoration command and digest before running census comparisons.

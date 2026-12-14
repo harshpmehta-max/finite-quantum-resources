@@ -1,0 +1,243 @@
+{
+  "scope": "Packaged immutable original payloads and pre-existing recovery evidence only. Fixture computations were not rerun for this repair.",
+  "files": [
+    {
+      "file": "evidence/original/Cycle_6_Spectra_and_Certificates.zip",
+      "sha256": "b0328da43a060da1fdc1dcefbb0e8f07d07f5bcb9f7d47122c398f2255e711f7",
+      "bytes": 3744482,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/prime_and_moments.json",
+      "sha256": "a9fe8c1153c41cde0964ca9957dabf1d4494d25846b28d73c1185e73eb8ed9ce",
+      "bytes": 4940,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/prime_and_moments.py",
+      "sha256": "7d1c539e35b6534721fff33fc5e2cd9f0eb6e081532bc667231c0f38d7208160",
+      "bytes": 2707,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/cert_3_211.json",
+      "sha256": "40598454123d05feb96bbdcf2c952745d8c263cc3960f4ea9c8881c2a765318b",
+      "bytes": 533,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/cert_3_809.json",
+      "sha256": "8cbb84c2f802e9fa79720c3d7d6499a5e7bf41bbc4ca011f1f709c7af3e73864",
+      "bytes": 533,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/cert_4_211.json",
+      "sha256": "09c0a466d2f2c700dfae0a26686e5513d633ad39c05270ebbfe5050e87dbfe8c",
+      "bytes": 537,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/cert_4_809.json",
+      "sha256": "96c831543dcf0fc4166b1ca097a6a3820bc153404c3a5413fa564028b7fbdd85",
+      "bytes": 536,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/cert_5_211.json",
+      "sha256": "01f7d57fe626df82f1898f0b5f673590e9308d842e0060076e3fdac59b62a931",
+      "bytes": 542,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/cert_5_809.json",
+      "sha256": "ea5888ca110eb8359a9610b87d6ec830faa3a057a18b9d3f0672053846d9f4ff",
+      "bytes": 542,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/certify_rect.py",
+      "sha256": "8878fdf118b2487967a6ceb17844ca4d053b877f410c2291b8d1caff8d0b53ff",
+      "bytes": 6923,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/grams_3_211.npz",
+      "sha256": "53913a1a2ce3c0f9c7702b3a114fde2e851f7f62c0c37cadcc5cc2c26ade99e0",
+      "bytes": 5668,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/grams_3_809.npz",
+      "sha256": "885309e80b8134b0d8461aa55fdb4c3dfac70cd627fced08e3653015aaf2d9fe",
+      "bytes": 9915,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/grams_4_211.npz",
+      "sha256": "d8c4eecfc67dceb95b4ee86d578ca235b58b2e82d21ee993c35e73ccb76f42b1",
+      "bytes": 116909,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/grams_4_809.npz",
+      "sha256": "9ac6f3a22feccc74cb259ed3f3856e9217deb08831f2ba706727f770ad4284a7",
+      "bytes": 113171,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/grams_5_211.npz",
+      "sha256": "03fda5da627b72533fb89cb40545c2e83c36b97924fd41ef76d822546c9c84ed",
+      "bytes": 718814,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/grams_5_809.npz",
+      "sha256": "6082ece61d1bc9d6c502aedec68c0bee2c25b74dc023e07d423191aa29b20143",
+      "bytes": 719878,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/rect_opt.py",
+      "sha256": "1c88a85b6e813c64951b9e80ed7a088f55ddc81ad67e387d74e2965b6ae0830a",
+      "bytes": 5998,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/spectra_3_211.npz",
+      "sha256": "a9e79ef99f444f07d3cd1b5c828018daf908c8ae58175058d5632c0da565b13c",
+      "bytes": 5265,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/spectra_3_809.npz",
+      "sha256": "29c0ae2828c1a7872d716ef66c0d92e06b8bfb0cda4cd5bd0f14f24dc2481ea5",
+      "bytes": 5257,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/spectra_4_211.npz",
+      "sha256": "be19c67938243d0b183d7800472012f23bdfbc7661721333449c4abb40694e04",
+      "bytes": 17942,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/spectra_4_809.npz",
+      "sha256": "755535419f272c8990b2c15a01a5079b1e56d7e35a15b4fb4581e60b2c722fd6",
+      "bytes": 17699,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/spectra_5_211.npz",
+      "sha256": "b496c7364fccc1cc1f036b230defc9f863944e5f471229afaf790eebce0626e5",
+      "bytes": 49130,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/original/rectangular/spectra_5_809.npz",
+      "sha256": "9ebb60574f774cfd2318f7ed5cdd5060402a4304049ee88d555a0223717ab773",
+      "bytes": 49286,
+      "provenance": "original archive/member",
+      "baseline_file": null
+    },
+    {
+      "file": "evidence/recovered/M12-V14-directed-enclosures.json",
+      "sha256": "a50b60a176ea24d1f867cb831baf00aecbcc1d9087364be85437460afc0be4ff",
+      "bytes": 297,
+      "provenance": "pre-existing recovery or integration output; not regenerated in this repair",
+      "baseline_file": "evidence/M12/M12-V14-directed-enclosures.json"
+    },
+    {
+      "file": "evidence/recovered/M12-rounded-eigenvectors-3-211.npz",
+      "sha256": "c50080932f664834e9628bdeb9ca6483b68e14c2fbd461182316f6687997222e",
+      "bytes": 23018,
+      "provenance": "pre-existing recovery or integration output; not regenerated in this repair",
+      "baseline_file": "evidence/M12/M12-rounded-eigenvectors-3-211.npz"
+    },
+    {
+      "file": "evidence/recovered/M12-rounded-eigenvectors-3-809.npz",
+      "sha256": "ef729b41af8514a30c61d24c01db19b044933fb019460008e0337b0a26955b56",
+      "bytes": 40698,
+      "provenance": "pre-existing recovery or integration output; not regenerated in this repair",
+      "baseline_file": "evidence/M12/M12-rounded-eigenvectors-3-809.npz"
+    },
+    {
+      "file": "evidence/recovered/M12-rounded-eigenvectors-4-211.npz",
+      "sha256": "b5b3983f8ce9167008fd86bd91bc94bb2762720a2fdc6521135392415e6699f6",
+      "bytes": 453060,
+      "provenance": "pre-existing recovery or integration output; not regenerated in this repair",
+      "baseline_file": "evidence/M12/M12-rounded-eigenvectors-4-211.npz"
+    },
+    {
+      "file": "evidence/recovered/M12-rounded-eigenvectors-4-809.npz",
+      "sha256": "5ffa2b55826b7d0851727bcacbf644ab7bd290ad13175818b6f7127fcc84c51c",
+      "bytes": 449764,
+      "provenance": "pre-existing recovery or integration output; not regenerated in this repair",
+      "baseline_file": "evidence/M12/M12-rounded-eigenvectors-4-809.npz"
+    },
+    {
+      "file": "evidence/recovered/M12-rounded-eigenvectors-5-211.npz",
+      "sha256": "565346d6f766b712f87128d0b55196210aa4de25f47cea852b308fdf14853a61",
+      "bytes": 2661726,
+      "provenance": "pre-existing recovery or integration output; not regenerated in this repair",
+      "baseline_file": "evidence/M12/M12-rounded-eigenvectors-5-211.npz"
+    },
+    {
+      "file": "evidence/recovered/M12-rounded-eigenvectors-5-809.npz",
+      "sha256": "434cd92526bbc5a990974cd12b43eed1b6dc80e410509935e27df872604b0385",
+      "bytes": 2661503,
+      "provenance": "pre-existing recovery or integration output; not regenerated in this repair",
+      "baseline_file": "evidence/M12/M12-rounded-eigenvectors-5-809.npz"
+    },
+    {
+      "file": "evidence/recovered/M12-six-gram-replay.jsonl",
+      "sha256": "2c6cb7b780bd1315e0ff541a27590c691c1fc27245153993568e156c02f5b438",
+      "bytes": 3362,
+      "provenance": "pre-existing recovery or integration output; not regenerated in this repair",
+      "baseline_file": "evidence/M12/M12-six-gram-replay.jsonl"
+    },
+    {
+      "file": "evidence/recovered/V14_prior_original_symbolic_acceptance.json",
+      "sha256": "b1b67242d111b729d6dd2d1c0c957c50a2a886b4c11bde5d7c7296c6a9e95e49",
+      "bytes": 2943,
+      "provenance": "pre-existing recovery or integration output; not regenerated in this repair",
+      "baseline_file": "evidence/M12/V14_prior_original_symbolic_acceptance.json"
+    },
+    {
+      "file": "evidence/recovered/check-V14-directed.py",
+      "sha256": "09a9a4231cf3bba35caa7cd9ee949ce9256c250466ffe8dec9871245e973f7ff",
+      "bytes": 1925,
+      "provenance": "pre-existing recovery or integration output; not regenerated in this repair",
+      "baseline_file": "evidence/M12/check-V14-directed.py"
+    },
+    {
+      "file": "evidence/recovered/replay-six-grams.py",
+      "sha256": "fbef53fa8806b91521eac5010c28c77d4a312920f3ebfb0a714ebd7174b6fc5f",
+      "bytes": 3029,
+      "provenance": "pre-existing recovery or integration output; not regenerated in this repair",
+      "baseline_file": "evidence/M12/replay-six-grams.py"
+    }
+  ]
+}

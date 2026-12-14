@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the relevant paper for scientific claims and this version of the research package for reused code, data or source material."
+type: dataset
+title: "Finite Quantum Resources: Construction, Verification and Sustained Processing"
+version: "1.0.0"
+authors:
+  - family-names: "Mehta"
+    given-names: "Harsh Paresh"
+    orcid: "https://orcid.org/0009-0002-6027-9982"
+license:
+  - MIT
+  - CC-BY-4.0

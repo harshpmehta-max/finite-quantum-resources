@@ -1,0 +1,2 @@
+All 36 entries: explicit eight-atom law. Ordered bound r* < 7/8 < cos(pi/8).
+Two 31-row blocks, 13 invariant real coefficients, invertible 12x12 system, both Q+I-P > I/25. Constant fixed by octahedral contact orbit.

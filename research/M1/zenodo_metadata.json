@@ -1,0 +1,112 @@
+{
+  "title": "Extremal Coherification Geometry of Doubly Stochastic Processes: Choi Entropy, Purity, Kraus Rank, and Unitality",
+  "creators": [
+    {
+      "name": "Harsh Paresh Mehta",
+      "given_name": "Harsh Paresh",
+      "family_name": "Mehta"
+    }
+  ],
+  "publication_date": "2026-12",
+  "resource_type": "preprint",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": null,
+  "abstract": "\r\nGiven a doubly stochastic table of basis transitions, we optimize coherence and\r\nenvironment size over the compatible quantum channels. The worst minimum Choi entropy\r\nis $\\frac12\\log_2 n+O(1)$ for unrestricted and for unital channels. At R\\'enyi order\r\n$1/3$ the unrestricted upper remainder is $\\log_2\\ln n+O(1)$ and is sharp for the\r\nscalar moment relaxation. The worst minimum unital Kraus ranks in dimensions $3$ to\r\n$6$ are $2,3,4,5$. Every fixed table admits exact collective real unital realizations\r\nof its tensor powers with logarithmic Choi entropy. Qutrit Schr\\\"odinger\r\nbridges with a unique maximizing assignment have an exact unistochastic threshold and a real two-mode exterior\r\ncollar. The repulsive Potts bridge has an explicit majorization-optimal spectrum.\r\nAn explicit qubit table uses zero bath qubits at all tensor powers, while\r\nits channel $\\Phi^{\\otimes t}$ needs bath dimension $2^t$ exactly and\r\n$H(p)/2$ bath qubits per use at any fixed half-diamond tolerance in\r\n$(0,1)$, where $p$ is its one-use Choi spectrum.\r\n\r\nThe normalized Choi tail of one compatible unital channel is bounded by\r\n$\\min\\{1,Cn/k^2\\}$ beyond dimension $k$. On rectangle-free supports a bipartite flow in the unital fibre\r\ncomputes each extremal Ky Fan sum, and simultaneous attainment first fails in dimension\r\nfive. A separate singular-value reduction gives an order-$22$ table with exact\r\nnearest-unitary half-diamond distances $71/80$ in the full fibre and $9/10$ in the\r\nunital fibre.\r\nAt seven ports every bistochastic table with at most 32 positive cells has a unital realization of Kraus rank at most six. An extreme-row-Gram reduction leads to a three-frame completion problem for a general table.\r\n",
+  "description": "\r\nGiven a doubly stochastic table of basis transitions, we optimize coherence and\r\nenvironment size over the compatible quantum channels. The worst minimum Choi entropy\r\nis $\\frac12\\log_2 n+O(1)$ for unrestricted and for unital channels. At R\\'enyi order\r\n$1/3$ the unrestricted upper remainder is $\\log_2\\ln n+O(1)$ and is sharp for the\r\nscalar moment relaxation. The worst minimum unital Kraus ranks in dimensions $3$ to\r\n$6$ are $2,3,4,5$. Every fixed table admits exact collective real unital realizations\r\nof its tensor powers with logarithmic Choi entropy. Qutrit Schr\\\"odinger\r\nbridges with a unique maximizing assignment have an exact unistochastic threshold and a real two-mode exterior\r\ncollar. The repulsive Potts bridge has an explicit majorization-optimal spectrum.\r\nAn explicit qubit table uses zero bath qubits at all tensor powers, while\r\nits channel $\\Phi^{\\otimes t}$ needs bath dimension $2^t$ exactly and\r\n$H(p)/2$ bath qubits per use at any fixed half-diamond tolerance in\r\n$(0,1)$, where $p$ is its one-use Choi spectrum.\r\n\r\nThe normalized Choi tail of one compatible unital channel is bounded by\r\n$\\min\\{1,Cn/k^2\\}$ beyond dimension $k$. On rectangle-free supports a bipartite flow in the unital fibre\r\ncomputes each extremal Ky Fan sum, and simultaneous attainment first fails in dimension\r\nfive. A separate singular-value reduction gives an order-$22$ table with exact\r\nnearest-unitary half-diamond distances $71/80$ in the full fibre and $9/10$ in the\r\nunital fibre.\r\nAt seven ports every bistochastic table with at most 32 positive cells has a unital realization of Kraus rank at most six. An extreme-row-Gram reduction leads to a three-frame completion problem for a general table.\r\n",
+  "keywords": [
+    "doubly stochastic matrices",
+    "unital channels",
+    "Kraus rank",
+    "Choi entropy",
+    "seven-port realization"
+  ],
+  "subjects": [
+    {
+      "scheme": "arXiv",
+      "identifier": "quant-ph"
+    },
+    {
+      "scheme": "MSC2020",
+      "identifier": "15B51"
+    },
+    {
+      "scheme": "MSC2020",
+      "identifier": "81P45"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M2",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M3",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M4",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M5",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M6",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M7",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M8",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M9",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M10",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M11",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M12",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M13",
+      "scheme": "doi",
+      "relation": "references"
+    }
+  ],
+  "source": {
+    "edition": "Thread1_Final_Release_Review_v3",
+    "manuscript": "M1",
+    "tex_sha256": "45c8ceacfa94c09c7780b80f773f9bbed38dc09c35d1c766cffaebcb16c8db16",
+    "pdf_sha256": "7622648a497b825fc21d23451f6987c9ed601f96d891f2fad7248510a63a1717"
+  },
+  "deposit_status": {
+    "license": "Pending author selection and redistribution confirmation.",
+    "related_identifiers": "The twelve tokens are placeholders for companion Concept DOIs.",
+    "publication_date": "Month supplied by the author. Supply the confirmed day if the deposit form requires one.",
+    "subjects": "Suggested deposit tags."
+  }
+}

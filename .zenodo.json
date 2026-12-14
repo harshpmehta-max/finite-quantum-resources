@@ -1,0 +1,15 @@
+{
+  "title": "Finite Quantum Resources: Construction, Verification and Sustained Processing",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "Mehta, Harsh Paresh",
+      "orcid": "0009-0002-6027-9982"
+    }
+  ],
+  "description": "Research papers, complete supplied mathematical source volumes, a 55-family/457-ID compendium, and finite verification code. Source qualifications and unresolved branches are preserved. Original code is MIT licensed; papers, documentation and original data are CC BY 4.0. Third-party notices remain applicable. No laboratory measurements are claimed.",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "notes": "Mixed-license record: original software MIT; original papers, documentation and data CC BY 4.0. See LICENSE and THIRD_PARTY_NOTICES.md."
+}

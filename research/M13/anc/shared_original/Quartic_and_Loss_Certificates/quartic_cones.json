@@ -1,0 +1,127 @@
+[
+  {
+    "q": 4,
+    "odd_subfield": 2,
+    "sign_mask": 1,
+    "slope_pairs_with_all_offsets_checked": 18,
+    "output_projection_character_sums_checked": 0,
+    "compressed_rank_upper": 52,
+    "base_rank": 64,
+    "row_frame_eigenvalue_multiplicities": {
+      "0": {
+        "1": 40,
+        "2": 12
+      },
+      "1": {
+        "1": 36,
+        "2": 8,
+        "3": 4
+      }
+    },
+    "noncube_for_even_scalar_obstruction": 2
+  },
+  {
+    "q": 8,
+    "odd_subfield": 8,
+    "sign_mask": 1,
+    "slope_pairs_with_all_offsets_checked": 196,
+    "output_projection_character_sums_checked": 64,
+    "compressed_rank_upper": 176,
+    "base_rank": 512,
+    "row_frame_eigenvalue_multiplicities": {
+      "0": {
+        "1": 120,
+        "7": 56
+      },
+      "1": {
+        "1": 120,
+        "7": 56
+      }
+    },
+    "noncube_for_even_scalar_obstruction": null
+  },
+  {
+    "q": 16,
+    "odd_subfield": 2,
+    "sign_mask": 1,
+    "slope_pairs_with_all_offsets_checked": 1800,
+    "output_projection_character_sums_checked": 0,
+    "compressed_rank_upper": 2416,
+    "base_rank": 4096,
+    "row_frame_eigenvalue_multiplicities": {
+      "0": {
+        "1": 736,
+        "2": 1680
+      },
+      "1": {
+        "1": 720,
+        "2": 1568,
+        "15": 16
+      }
+    },
+    "noncube_for_even_scalar_obstruction": 2
+  },
+  {
+    "q": 32,
+    "odd_subfield": 32,
+    "sign_mask": 9,
+    "slope_pairs_with_all_offsets_checked": 1488,
+    "output_projection_character_sums_checked": 1024,
+    "compressed_rank_upper": 3008,
+    "base_rank": 32768,
+    "row_frame_eigenvalue_multiplicities": {
+      "0": {
+        "1": 2016,
+        "31": 992
+      },
+      "1": {
+        "1": 2016,
+        "31": 992
+      }
+    },
+    "noncube_for_even_scalar_obstruction": null
+  },
+  {
+    "q": 64,
+    "odd_subfield": 8,
+    "sign_mask": 11,
+    "slope_pairs_with_all_offsets_checked": 6048,
+    "output_projection_character_sums_checked": 0,
+    "compressed_rank_upper": 40384,
+    "base_rank": 262144,
+    "row_frame_eigenvalue_multiplicities": {
+      "0": {
+        "1": 8128,
+        "7": 4032,
+        "8": 28224
+      },
+      "1": {
+        "1": 8128,
+        "7": 3968,
+        "8": 27776,
+        "63": 64
+      }
+    },
+    "noncube_for_even_scalar_obstruction": 2
+  },
+  {
+    "q": 128,
+    "odd_subfield": 128,
+    "sign_mask": 1,
+    "slope_pairs_with_all_offsets_checked": 24384,
+    "output_projection_character_sums_checked": 0,
+    "compressed_rank_upper": 48896,
+    "base_rank": 2097152,
+    "row_frame_eigenvalue_multiplicities": {
+      "0": {
+        "1": 32640,
+        "127": 16256
+      },
+      "1": {
+        "1": 32640,
+        "127": 16256
+      }
+    },
+    "noncube_for_even_scalar_obstruction": null
+  }
+]

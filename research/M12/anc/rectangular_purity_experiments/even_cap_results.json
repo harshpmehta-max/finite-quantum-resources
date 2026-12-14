@@ -1,0 +1,76 @@
+[
+  {
+    "q": 2,
+    "m": 16,
+    "k": 256,
+    "d": 2,
+    "D": 32,
+    "s": 1,
+    "positive_cells": 512,
+    "environment_labels": 16,
+    "rectangles": 128,
+    "entries_per_label": 32,
+    "local_checks": [
+      {
+        "x": 0,
+        "incident_columns": 32,
+        "edges": 48,
+        "local_triangles": 32,
+        "second_row_clique_triangles": 32
+      },
+      {
+        "x": 1,
+        "incident_columns": 32,
+        "edges": 48,
+        "local_triangles": 32,
+        "second_row_clique_triangles": 32
+      }
+    ],
+    "purity": "1/16",
+    "entropy_bits": 4
+  },
+  {
+    "q": 4,
+    "m": 256,
+    "k": 65536,
+    "d": 4,
+    "D": 1024,
+    "s": 2,
+    "positive_cells": 262144,
+    "environment_labels": 512,
+    "rectangles": 65536,
+    "entries_per_label": 512,
+    "local_checks": [
+      {
+        "x": 0,
+        "incident_columns": 1024,
+        "edges": 23040,
+        "local_triangles": 107520,
+        "second_row_clique_triangles": 107520
+      },
+      {
+        "x": 1,
+        "incident_columns": 1024,
+        "edges": 23040,
+        "local_triangles": 107520,
+        "second_row_clique_triangles": 107520
+      },
+      {
+        "x": 2,
+        "incident_columns": 1024,
+        "edges": 23040,
+        "local_triangles": 107520,
+        "second_row_clique_triangles": 107520
+      },
+      {
+        "x": 3,
+        "incident_columns": 1024,
+        "edges": 23040,
+        "local_triangles": 107520,
+        "second_row_clique_triangles": 107520
+      }
+    ],
+    "purity": "1/512",
+    "entropy_bits": 9
+  }
+]

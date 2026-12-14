@@ -1,0 +1,2 @@
+M45: 22 two-by-two blocks, 89 occupied entries, 19 nonempty disjoint masks
+45 row and 45 column masses equal one; all row and column inner products cancel exactly

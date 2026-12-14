@@ -1,0 +1,1261 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.4in}\setlength{\oddsidemargin}{.05in}\setlength{\evensidemargin}{.05in}
+\setlength{\textheight}{8.8in}\setlength{\topmargin}{-.4in}
+\setlength{\emergencystretch}{3em}\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open problem}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathrm{id}}\newcommand{\Av}{\operatorname{Av}}\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\dd}{d_\diamond}\newcommand{\Irr}{\Delta_{\rm irr}}\newcommand{\Fmat}{\mathcal F_{\rm mat}}
+\title{Finite-Bath Quantum Catalysis, Reset Bounds, and Ordered Moment Walls}
+\author{Harsh Paresh Mehta}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a retained quantum bath subject to a marginal return test and a full product-channel accuracy test. On the qutrit Werner--Holevo depolarizing ray, zero irreversibility begins at noise \(1/9\), whereas universal catalytic return begins at \(1/2\) and achieves half the maximum complementary entropy per use. Testing the terminal bath only on identical inputs gives a different ordered moment problem. At two uses a rational dual excludes every finite bath below a root in \((0.3750509407,0.3750509408)\). The strengthened contraction-column relaxation admits an exact rational point at \(1889/5000\). Positive-error exclusion boxes hold on aligned sectors. The all-bath three-round necessary floor is \(0.22119398705374139\ldots\). At every finite horizon a stationary interaction with a faithful bath restores the universal threshold, and quantitative estimates bound the gate separation required of nonstationary realizations. We also give finite-horizon fresh-supply and reset-charge inequalities, and state the finite-mode energy hypothesis under which physical exclusions persist.
+\end{abstract}
+\section{Return tests, physical resources and main results}
+A simulator consists of an initially independent finite bath \(B\) of dimension \(b\) in state \(\sigma\), and ordered unitaries \(U_j\) on the current \(n\)-dimensional system and \(B\). Each system leaves before the next enters. The gates may depend on the round; the counted bath carries the memory. For input \(x\) and program \(h\), write \(Q_h(x)=\Tr_B U(x\otimes h)U^*\) and \(T_x(h)=\Tr_S U(x\otimes h)U^*\), with a subscript \(j\) when needed. The target is \(\Phi^{\otimes t}\). Product half-diamond error \(e\) permits entangled inputs and a reference. Half strategy-norm error also permits testers with coherent feedback. All necessary bounds obtained by static tests apply under the latter guarantee.
+The repeated-input disturbance is measured in \emph{full} trace norm:
+\[
+ \delta_{\rm ret}=\sup_\rho\|T_{t,\rho}\cdots T_{1,\rho}(\sigma)-\sigma\|_1 .
+\]
+Universal tests permit independent choices of all inputs, or arbitrary joint inputs when specified. Exact constancy on all product states extends by linearity to joint states. A prefix promise imposes return along the same circuit before its last round. Marginal return permits correlations between the returned bath and released outputs. The separate system test is always a test of the full channel.
+
+On \(M_3\), put \(\pi=I/3,\ \mathcal D(X)=\Tr(X)\pi\), and
+\[
+ \Phi_\eta(X)=(1-\eta)(\Tr(X)I-X^T)/2+\eta\mathcal D(X),\quad 0\le\eta=\eta_{\rm cat}\le1 .
+\]
+The normalized Choi state \(J_\eta\), in output--reference order, has eigenvalues \(w/3\) on the antisymmetric subspace and \((1-w)/6\) on the symmetric subspace, \(w=1-2\eta/3\). Write \(H(\Phi)=\max_\rho S(\Phi^c(\rho))\). For a finite initialized dilation $(U,\sigma)$ let $g_U(\rho)=S(\operatorname{Tr}_S U(\rho\otimes\sigma)U^*)-S(\sigma)$. We write $\Delta_{\rm irr}(\Phi)=\inf_{U,\sigma:\Phi_{U,\sigma}=\Phi}\max_\rho g_U(\rho)$ with the infimum over finite exact dilations. Entropies and memory rates are in bits. Natural logarithms are used in determinant estimates. Put \(\Tr I_d=d,\ \tr_d=\Tr/d\); in aligned sectors \(\tau=\sum_\nu p_\nu\tr_{3^td_\nu}\), with the physical sector probabilities. Identities on unused system legs are implicit.
+\begin{theorem}[Three phases on the Werner--Holevo ray]\label{thm:F04}
+The irreversibility \(\Irr\) is positive for \(\eta<1/9\) and vanishes for \(\eta\ge1/9\). Universal strict return is excluded for \(\eta<1/2\). For \(\eta\ge1/2\) strict catalysis achieves \(H/2\) per independent use with exact prefix marginal return. Universal approximate return with tolerance tending to zero retains the \(1/2\) boundary.
+\end{theorem}
+\begin{theorem}[Two ordered uses, arbitrary finite bath]\label{thm:F10}
+Let \(\rho_7\) be the positive root in Example~\ref{ex:E14}. Exact product simulation and exact terminal return on every \(\rho^{\otimes2}\) are impossible when \(0\le\eta<\rho_7\), including \(\eta=1/3\). The first feasible parameters (infima) of the native and contraction-column relaxations obey
+\[
+ 0.3750509407<\rho_7\le\theta_6\le\theta_{\rm arrow}\le1889/5000=0.3778 .
+\]
+The upper endpoint is certified by pseudomoments. The known physical upper construction begins at \(1/2\).
+\end{theorem}
+\begin{theorem}[Stationary faithful return at every finite horizon]\label{thm:F11}
+Fix any \(t\ge1\). If the same finite-dimensional unitary is used at every round, \(\sigma>0\), and \(T_\rho^t(\sigma)=\sigma\) for every system density, then the prefix bath marginal is independent of all independently selectable inputs and universal terminal return holds. The stationary faithful catalytic threshold on the ray is \(1/2\).
+\end{theorem}
+Section~\ref{sec:universal} gives the spectral alignment and antisymmetry tests behind universal return. Sections~\ref{sec:sectors}--\ref{sec:ordered} retain the order of the gates for repeated-input return. Sections~\ref{sec:dual} and \ref{sec:arrow} distinguish the physical dual exclusion, the positive-error boxes on aligned sectors and the relaxation witnesses. Section~\ref{sec:stationary} treats stationarity as a hypothesis on the physical gates. Sections~\ref{sec:stability} and \ref{sec:reset} give the leakage and reset inequalities.
+\subsection*{Exact mathematical answers}
+\begin{center}\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.18\linewidth}p{.16\linewidth}p{.18\linewidth}p{.20\linewidth}p{.18\linewidth}@{}}
+\toprule
+Task & Exact optimum & Necessary floor & Certified interval & Feasible relaxation point\\
+\midrule
+Universal return & First noise \(1/2\), rate \(H/2\) & --- & --- & ---\\
+Flat-reference return & First noise \(1/9\) & --- & --- & ---\\
+Two uses, terminal & --- & \(\eta\ge\rho_7\) & \(0.3750509407<\rho_7<0.3750509408\) & \(1889/5000\), full arrow\\
+Three and four uses & --- & \(0.2211939870\ldots\), \((3-\sqrt6)/4\) & \(0.986195<V<0.986196\) (three-use cap) & ---\\
+Faithful stationary gate & First noise \(1/2\) & Gate separation in Proposition~\ref{prop:I30} & --- & ---\\
+Qutrit teleportation & Coefficient \(36\) on specified measurement & --- & Permutation liminf and limsup in \([18,36]\) & ---\\
+Pure replacer, live return & Fresh deficit \(t\log_2n\) & --- & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Example~\ref{ex:E16} lists the six aligned joint-error squares. Example~\ref{ex:E15} gives all eight strengthened relaxation certificates.
+
+\section{Universal return and the tracial boundary}\label{sec:universal}
+\begin{lemma}[Spectral-sector alignment and the partial-transpose criterion]\label{lem:S12}
+Exact terminal return on the flat reference aligns the occupied spectral sectors by intermediate bath unitaries. With universal return the system partial transpose of each aligned gate is unitary there. On a flat qutrit sector its antisymmetric mass is at most \(2/3\). The corresponding bound for ordinary flat-reference factorizations is \(25/27\).
+\end{lemma}
+\begin{proof}
+Let \(p_j\) be the successive bath states for flat inputs. Each bath update on this path is bistochastic. More precisely the relative entropy of \(U_j(\pi\otimes p_{j-1})U_j^*\) with respect to \(\pi\otimes p_j\) is \(S(p_j)-S(p_{j-1})\), using the same log base. The sum is zero. Equality gives identical joint states and hence equal bath spectra. Insert bath-only unitaries aligning the spectra at each interface with the endpoint gauges fixed. On the occupied support the gates now commute with \(I\otimes\sigma\).
+
+Write \(L=(U_t\cdots U_1)^{T_{S^t}}=V_t\cdots V_1,\ V_j=U_j^{T_{S_j}}\). The equality respects chronology because the system legs are distinct. Universal terminal constancy is the block identity \(L(I\otimes\sigma)L^*=I\otimes\sigma\). Faithfulness within each occupied sector gives unitarity of \(L\). Every \(V_j\) has mean squared singular value one. Multiplicativity of determinant and arithmetic--geometric mean force all its singular values to be one. Conversely these local conditions give the block identity at every prefix.
+
+Put \(b=(U-U^{T_S})/2\). When both gates are unitary, \(\|b\|\le1\). In a doubled bath grading form the self-adjoint skew matrix \(X=\left(\begin{smallmatrix}0&b^*\\b&0\end{smallmatrix}\right)\). Write \(X_{ij}=\sum_k\epsilon_{ijk}x_k\), \(x_k^*=-x_k\), and \(S=\sum_k x_k^*x_k\). Block multiplication and traciality give \(3\tau X^2=2\tau_B S\) and \(3\tau X^4=2\tau_B S^2\). Thus \(3w^2/2\le\tau X^4\le w=\tau X^2\). The ordinary tracial bound \(25/27\) is the qutrit Haagerup--Musat estimate in Paper C1 \cite{s2,hm}.
+
+For successive antisymmetry measurements on Bell probes put \(T(h)=\tr_S U(I\otimes h)U^*\), \(P(h)=\tr_S b(I\otimes h)b^*\). The generating function of the count \(N\) is \(\tau_B[(T_t+uP_t)\cdots(T_1+uP_1)(I)]\). For \(0\le u\le1/24\), each \(2\to2\) norm is at most \(1+u\beta\), with \(\beta=2/3\) for strict gates and \(25/27\) for flat-reference gates. Positive \(L^2\)-unit vectors \(x,y\) suffice for a CP map by positive/negative part decomposition. The doubled commutator square is \(r^2=2-2\langle y,Tx\rangle\); \(\langle y,Px\rangle\le w_D\), the skew weight for the doubled density. The weighted fourth-moment estimate of \cite[\S4]{s3} gives \(w_D\le25/27+(18/5)r^2\), or \(w_D\le2/3+12r^2\) in the strict case. Here are the weighted estimates in this normalization. Set \(D=\operatorname{diag}(x,y)\), \(\tau=\tr_3\otimes\tr_{2b}\), \(\tau D^2=1\), \(r=\|[D,Y]\|_2\), and \(T_0=|X|\) for the doubled skew part of the doubled unitary \(Y\). Then \(w_D=\tau D^2X^2\). Write \(X_{ij}=\sum_l\epsilon_{ijl}x_l\); skew-adjointness of the \(x_l\) gives \(S=\sum x_l^*x_l=\sum x_lx_l^*\), \(3E_SX^2=2S\) and \(3E_SX^4=S^2+\sum x_l^*Sx_l\) by block multiplication. Put \(b_0=3w_D/2,\ S_0=S-b_0I,\ v=\|S_0D\|_{2,B}\). In the last sum compare \(x_lD\) with \(Dx_l\). Their squared differences sum to at most \(3r^2/2\) by orthogonal projection onto skew blocks. The centered replacement sum is \(\tau_B DS_0DS_0\ge0\). The two cross terms cost at most \(2(5/3)v\sqrt{3}\sqrt{3/2}\,r\le9vr\), using \(\|x_l\|\le5/3\); the quadratic errors cost at most \(3(5/3)^2(3/2)r^2\le14r^2\). Hence \(3\tau D^2X^4\ge2b_0^2+v^2-9vr-14r^2\ge2b_0^2-36r^2\). For a strict gate \(T_0\le I\), giving \(3w_D^2/2-w_D\le12r^2\), which implies \(w_D\le2/3+12r^2\).
+For the general gate \(T_0\le 5I/3\): the absolute value of the Choi matrix of the skew projection is \((I+P_\Omega)/2\); both Choi signs have scalar output marginal, so the CP norm bound is \(5/3\). Put \(c=5/6\), \(L_0=\tau D^2(T_0-c)^2(2c-T_0)(T_0+4c)\ge0\), and \(K_0=\tau DT_0D-\tau DXDY\ge0\), the latter by the sign of \(X\) and Cauchy--Schwarz, or the corresponding square \(\|T_0^{1/2}(\operatorname{sign}(X)D-DY)\|_2^2/2\) with any unitary sign extension. The commutator pairing gives \(|\tau D^2T_0-w_D-K_0|\le r^2/2\), since \(w_D=\Re\tau D^2XY\) and \(\|[D,X]\|_2\le r\). Expand \(L_0\) and insert the quartic bound to get \(F(w_D)\le (12+9c^3)r^2\le20r^2\) for \(F(u)=3u^2/2+4c^2u-8c^4\). Its tangent at \(25/27\) has slope \(50/9\) and zero value. This proves the claimed \(18/5\) coefficient. Substitution gives the norm bounds. At a threshold strictly between \(\beta\) and the ideal mass, Markov's inequality with sufficiently small fixed \(u>0\) gives an exponentially small simulated upper tail. The target has an iid binomial count.
+\end{proof}
+\begin{proposition}[Universal terminal and prefix return; catalytic rate]\label{prop:I06}
+Up to interface bath gauges exact universal terminal and per-prefix return have the same attainable bath costs and system channels. A finite exact strict one-use catalyst gives rate \(H/2\), with exact prefix marginal return and vanishing product error.
+\end{proposition}
+\begin{proof}
+The local criterion in Lemma~\ref{lem:S12} gives the equivalence. For a purified entropy-maximizing product probe, a dimension-\(b\) simulator has output rank at most \(b^2\); subspaces of dimension \(2^{t(H-\zeta)}\) capture vanishing ideal mass at each \(\zeta>0\). For achievability amplify a flat catalyst with the square-bath history code detailed below. Partial-transpose unitarity survives ampliation, bath-only rotations and flat sums of seeds. Thus every coded gate preserves exact prefix return. For a nonflat finite catalyst with block dimensions \(d_j\) and masses \(c_j\), take \(\lfloor t^3c_j/d_j\rfloor\) copies of each block. The one-use channel changes by \(O(t^{-3})\), hence its tensor power by \(O(t^{-2})\). Its complementary maximum tends to \(H\) by fixed-dimensional continuity of the reference--output entropy. The square-bath code's prefactor \(12(s_t+1)^2(t+1)^2\) for flat dimension \(s_t=O(t^3)\) is absorbed by any positive exponential slack. Diagonal selection gives vanishing error \cite[\S3.2]{s3}.
+
+For the construction, write \(W=\sum_a K_a\otimes A_a\) in a basis orthonormal for normalized bath trace. At dimension \(b\) divisible by \(s_t\), amplify \(W\) by an identity; before each use multiply by an independent bath Haar unitary \(H_i\). For a word \(v\), put \(O_{av}=A_aH_{i+1}O_v,\ O_\emptyset=I\). Map the abstract history \(|v\rangle\) to \(O_v\) in normalized Hilbert--Schmidt space by \(M\). Expanding the gate sequence identifies the physical purified isometry with \(MV\), for \(V\) the exact product Stinespring isometry (system identities suppressed). Its Gram \(G=M^*M\) has \(\mathbb EG=I\).
+
+Fix a word \(w\) and its next letter \(j\). For equal-length prefixes set \(X_v=O_vO_{w_{\rm pref}}^*\),
+\(C_{vv'}=\mathbb E\tr_b(X_v)\overline{\tr_b(X_{v'})}\), \(D_{vv'}=\mathbb E\tr_b(X_vX_{v'}^*)\), so \(0\le C\le D\). With \(P=|j\rangle\langle j|\), \(B_a=A_j^*A_a\), \(R_{aa'}=\tr_b(B_aB_{a'}^*)\), \(Q_{aa'}=\tr_b(A_{a'}^*A_aA_j^*A_j)\), and \(L=b^2-1\), the one-Haar recursions are
+\[
+ C'=P\otimes C+(R-P)\otimes(D-C)/L,\qquad
+ D'=I\otimes D+(Q-I)\otimes(b^2 C-D)/L .
+\]
+Indeed the scalar and traceless subspaces have dimensions 1 and \(L\). Matrix-coefficient orthogonality on the traceless part gives the first formula. Twirling \(Y\mapsto HX_vH^*YHX_{v'}^*H^*\) gives scalar eigenvalue \(\tr_b(X_vX_{v'}^*)\) and superoperator trace \(b^2\tr_b(X_v)\overline{\tr_b(X_{v'})}\), yielding the second. Multiplication by \(A_j\) has norm at most \(\sqrt{s_t}\), so \(0\le R-P\le s_tI\) and \(\|Q-I\|\le s_t\). Start from \(C=D=1\). While \(\|C\|\le2\), iteration gives \(\|D_i\|\le3+12s_t i\) when \(L\ge32(s_t+1)^2(t+1)^2\). Summing the positive increments of \(C\) bounds \(\|C_t-|w\rangle\langle w|\|\) by \(12(s_t+1)^2(t+1)^2/L<1\); this also closes the bootstrap. Summing over a set \(T\) of words bounds \(\|\mathbb E(G-I)P_T(G-I)\|\) by the same factor times \(|T|\), since each fixed-word matrix is the transpose of the centered \(C_t\).
+
+Use a complementary-entropy maximizer diagonalized on the joint support of dimension at most \(n^2\); the maximum has no kernel on that support, by the positive \(-z\log z\) entropy term of a mixture entering the kernel. First variation bounds the mean of its negative log score on every input by \(H_t\). Smoothing its eigenvalue law with uniform weight \(\zeta\) bounds the scores by \(\log_2(n^2/\zeta)\) at an increase in mean of at most \(-\log_2(1-\zeta)\). Choose this increase less than \(u/2\). Even conditional on earlier environment letters the next input is a density matrix. Bounded martingale differences give \(V^*(I-P_T)V\le\epsilon_t I\) with \(\epsilon_t\to0\) for the set of words scoring at most \(t(H_t+u)\); \(|T|\le2^{t(H_t+u)}\). Choose the smallest multiple of \(s_t\) at least \(2^{t(H_t+2u)/2}\). Extend the polar factor of \(MP_T\) isometrically on \(T\) and pad the comparison environment off \(T\), calling the extension \(J\). The scalar inequality \((\sqrt x-1)^2\le(x-1)^2\), the Gram bound and \(\mathbb EG=I\) give
+\[
+ 0\le Z=V^*(M-J)^*(M-J)V\le4I,\quad
+ \|\mathbb E Z\|\le24(s_t+1)^2(t+1)^2|T|/L+8\epsilon_t .
+\]
+The two tail terms are bounded using \(V^*(I-P_T)V\) for both maps. For fixed accuracy, matrix Hoeffding on input dimension \(n^t\) selects polynomially many seeds with average \(Z\) close in operator norm to its mean. The flat direct sum charges their logarithmic multiplicity and preserves the bath marginal. The squared distance of the two flagged Stinespring isometries is bounded by that average norm, also for reference-entangled inputs. Take the horizon first, then let accuracy and rate slack tend to zero. The case \(H=0\) uses the unitary channel directly. The sector rounding, basis changes and tilted test are reproduced in \texttt{anc/proofs/catalytic-compression-and-tilt.pdf}, pp.~1--5.
+
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:F04}]
+Paper C1 gives zero irreversibility precisely from first matricial contact at \(1/9\). The tilted test excludes \(w>2/3\) for strict return. Werner twirls of \(I\) and the real unitary \(\left(\begin{smallmatrix}0&1&0\\-1&0&0\\0&0&1\end{smallmatrix}\right)\) attain \(w=0,2/3\). Finite convex decompositions give mixed-unitary catalysts at every intermediate weight. Proposition~\ref{prop:I06} supplies the rate. Approximate return is addressed next.
+\end{proof}
+\begin{proposition}[Approximate universal return, prefix tests and the endpoint]\label{prop:I07}
+For \(\eta<1/2\), vanishing terminal disturbance on independently selectable product inputs forces full-product error to one as \(t\to\infty\). Identical-input tests at every prefix retain the \(1/2\) wall. At \(\eta=1/9\), exact product simulation and exact bath return on \(\pi^{\otimes t}\) force full trace-norm disturbance at least \(20/27\) on identical inputs, for any finite initial spectrum.
+\end{proposition}
+\begin{proof}
+If a bath output map with normalized Choi state \(J_{AB}\) is uniformly \(\delta\)-close in trace norm to a constant, with flat-reference output \(q\), matrix-unit polarization gives \(\gamma=\|J_{AB}-I/n\otimes q\|_1\le(2n+1)\delta\). For incoming bath \(p\), operator Jensen for \(x\ln x\) and pinching give \(0\le(\ln2)[S(q)-S(p)]\le I_{\rm nat}(A:B)\le\gamma n^2\ln(n^2)/(2(n^2-1))\) \cite[\S2.1]{s4}. At fixed suffix length \(k\), independently varied product inputs polarize to a privacy bound with constant depending only on \(n,k\). All nonnegative individual flat-path gains tend to zero. Ordered-eigenvalue alignment makes commutators of every fixed bath word with the square root of the incoming state small in Hilbert--Schmidt norm. A subsequential limit of the word moments is tracial. The privacy estimate of \cite[\S2.2]{s4} makes the full transposed suffix unitary in its faithful finite von Neumann algebra. Multiplicativity of the Fuglede--Kadison determinant and the unit \(L^2\) norms of the local factors give unitarity of each local transpose. Apply the tilted test at fixed \(k\), then send \(k\) to infinity. The full privacy inequalities, eigenvalue transport, tracial limit, determinant argument and order of limits are given in \texttt{anc/proofs/approximate-return.pdf}, pp.~1--4; the flat-reference endpoint proof continues on pp.~4--6. Its equality classification is reproduced in \texttt{anc/proofs/equality-sectors.pdf}. No rate of convergence of \(\delta_t\) is required. With identical-input tests at every prefix, the incoming bath for each preceding identical prefix is already close to its initial state. Testing the next input gives the one-use privacy obstruction \cite{s4}.
+
+At \(\eta=1/9\), flat-path alignment forces every occupied final sector to attain \(25/27\). The equality classification gives \(U_0=F-2|\Omega_3\rangle\langle\Omega_3|\) times spectator identities up to bath gauges. Its nine entries span \(M_3\) and their products span \(M_3\). Varying the final system input independently forces the weighted active incoming marginal to be \(\pi\) for every fixed past. At last input \(\rho\) the reduced outgoing bath is \(5\rho/9+4I/27\). Apply the same trace-preserving bath reduction to the return target \(\pi\) and take a pure \(\rho\); the trace-norm difference is \(20/27\).
+\end{proof}
+\begin{lemma}[Visibility of reachable last programs]\label{lem:S19}
+Let \(q_w\) be the bath after a product prefix \(w\), with earlier outputs traced. For \(h=q_w-q_{x^{t-1}}\), let \(Q_t(h)\) be the normalized system Choi matrix of the last gate with program difference \(h\). Define
+\[
+ \omega_t(s)=\sup_{w,x:\ \|Q_t(h)\|_1\le s}\|T_{t,x}(h)\|_1 .
+\]
+Then \(\delta_{\rm universal}\le\delta_{\rm repeat}+\omega_t(4e)\) for independent product inputs. A vanishing modulus transfers the universal obstruction.
+\end{lemma}
+\begin{proof}
+Test the last system map after either prefix with a Bell probe. Each resulting Choi state is within full norm \(2e\) of \(J_\eta\), so \(\|Q_t(h)\|_1\le4e\). With the same last input \(x\), the two terminal states differ by \(T_{t,x}(h)\). The repeated branch is within full norm \(\delta_{\rm repeat}\) of \(\sigma\). Take the supremum. Example~\ref{ex:X05} exhibits an exact product comb with invisible histories.
+\end{proof}
+
+\section{Repeated inputs and active last-gate algebras}\label{sec:sectors}
+The active algebra has the representation \(\bigoplus_\nu M_{d_\nu}\otimes I_{m_\nu}\) between allowed input and output bath gauges. Its complex dimension is \(\sum d_\nu^2\); the represented Hilbert dimension is \(\sum d_\nu m_\nu\). A reducing block can be compressed on the output bath even when the first gate does not preserve the last gate's central decomposition.
+\begin{proposition}[Permutation identity and extensive determinant deficit]\label{prop:I25}
+For an exact repeated-terminal anomalous catalyst, with \(V_j=U_j^{T_{S_j}}, L=V_t\cdots V_1,\ Z=LL^*\), the aligned permutation identity is \(\operatorname{Av}_{S_t}Z=I\), yet \(-\tau\ln Z\ge t(1-2\eta)^2/96\). In particular \(\lambda_{\min}(Z)\le e^{-t(1-2\eta)^2/96}\).
+\end{proposition}
+\begin{proof}
+On the occupied aligned sectors, the matrix entries of the last bath on \(\rho^{\otimes t}\) are the pairings of \(Z=LL^*\) against \((\rho^T)^{\otimes t}\). Homogeneity followed by polarization on the real Hermitian space gives the permutation average, rather than constancy on all independently chosen inputs. Determinants multiply on each finite sector. In particular \(-\tau\ln Z=\sum_j[-\tau\ln(V_jV_j^*)]\), with value \(+\infty\) for a singular occupied factor. On flat surrounding inputs the exact product target fixes the physical one-use skew weights. Applying the trace-log skew-deficit estimate of \cite[\S\S5.2--5.3]{oneE} gives the displayed additive lower bound. Finally \(-\ln\lambda_{\min}(Z)\ge-\tau\ln Z\). This invokes the one-use estimate with the physical tracial weights; permutation positivity by itself gives no such lower bound.
+\end{proof}
+\subsection*{The one-use trace-log estimate and its ordered product}
+We give the spectral-sector estimate used in Proposition~\ref{prop:I25}, with the notation of \cite[\S\S5.2--5.3]{oneE}. Here \(X_j\) denotes the one-use skew part; \(Z-I\) is the global permutation defect.
+Consider an exact sequential realization of the Werner--Holevo ray that has exact flat-reference return.
+
+In the spectral-commutant gauge from the locked catalytic proof, write
+
+\[
+V_j=U_j^{T_{S_j}},
+\]
+
+and let \(\tau\) denote the normalized system trace combined with the weighted tracial bath-sector state.
+
+Define the local antisymmetric operator and its weight by
+
+\[
+X_j=\frac{U_j-V_j}{2},
+\qquad
+w_j=\tau(X_j^\dagger X_j).
+\]
+
+Introduce the local determinant deficit
+
+\[
+d_j=-\tau\ln(V_j^\dagger V_j),
+\]
+
+with \(d_j=+\infty\) when a positive-weight sector is singular.
+
+Then
+
+\[
+\boxed{
+d_j\ge
+\frac3{32}(w_j-2/3)_+^2.
+}
+\]
+
+\smallskip\noindent\textbf{Proof}\par
+
+For a qutrit skew operator matrix \(X\), write
+
+\[
+X_{ij}=\sum_k\varepsilon_{ijk}x_k.
+\]
+
+Direct block multiplication gives
+
+\[
+\tau[(X^\dagger X)^2]
+\ge\frac32\big[\tau(X^\dagger X)\big]^2.
+\]
+
+This is the skew fourth-moment inequality underlying the earlier Werner--Holevo results.
+
+Let \(O\) be a unitary completion of the polar factor of \(V\), and set
+
+\[
+e=\|V-O\|_{2,\tau}.
+\]
+
+Since \(\tau(V^\dagger V)=1\),
+
+\[
+e^2=2-2\tau|V|.
+\]
+
+The scalar inequality \(-\ln x\ge2(1-\sqrt x)\) implies
+
+\[
+d\ge e^2.
+\]
+
+Now put
+
+\[
+X_0=\frac{U-O}{2}.
+\]
+
+It is a contraction. Also \(\|V\|_\infty\le3\), so \(\|X\|_\infty\le2\).
+
+Hence
+
+\[
+\begin{aligned}
+\|X^\dagger X\|_2
+&\le
+\|X_0^\dagger X_0\|_2
++\frac32e\\
+&\le\sqrt w+2e.
+\end{aligned}
+\]
+
+Combining the bounds gives
+
+\[
+\sqrt{\frac32}\,w\le\sqrt w+2e.
+\]
+
+On \(w\ge2/3\), the function
+
+\[
+\sqrt{\frac32}\,w-\sqrt w
+\]
+
+has derivative at least \(\frac12\sqrt{3/2}\).
+
+Therefore
+
+\[
+e\ge\frac14\sqrt{\frac32}(w-2/3),
+\]
+
+which proves the result.
+
+The weighted spectral-sector version follows by convexity of the squared positive-part function.
+
+\smallskip\noindent\textbf{5.3 The global invariant under terminal-only return}\par
+
+Let
+
+\[
+L=\mathsf U^{T_{S^t}}
+=V_t\cdots V_1,
+\qquad
+Z=LL^\dagger.
+\]
+
+The determinant identity gives
+
+\[
+-\tau\ln Z=\sum_{j=1}^t d_j.
+\]
+
+For exact product simulation on the Werner--Holevo ray,
+
+\[
+w_j=w_*=1-\frac{2\eta}{3}.
+\]
+
+Consequently,
+
+\[
+\boxed{
+-\tau\ln Z
+\ge
+\frac{3t}{32}
+\left(1-\frac{2\eta}{3}-\frac23\right)^2
+}
+\]
+
+throughout the anomalous region \(1/9<\eta<1/2\).
+
+Equivalently,
+
+\[
+\boxed{
+-\tau\ln Z
+\ge
+\frac{t}{96}(1-2\eta)^2.
+}
+\]
+
+Now impose exact terminal repeated-input return on the same circuit. As established in the continuation report, this gives
+
+\[
+\mathsf P_{\rm in}(Z)=I,
+\]
+
+where \(\mathsf P_{\rm in}\) averages the system tensor permutations.
+
+The new invariant is therefore
+
+\[
+\boxed{
+D_\tau(I\Vert Z)
+\ge\frac{t}{96}(1-2\eta)^2,
+\qquad
+\mathsf P_{\rm in}(Z)=I,
+}
+\]
+
+where \(D_\tau(I\Vert Z)=-\tau\ln Z\).
+
+Any hypothetical exact terminal-only catalyst inside the anomalous phase must carry an \textbf{extensive determinant deficit in operator components erased by permutation averaging}.
+
+In particular,
+
+\[
+\lambda_{\min}(Z)
+\le
+\exp\left[-\frac{t}{96}(1-2\eta)^2\right].
+\]
+
+A subexponentially conditioned sequence of global partially transposed operators cannot realize such an exact catalyst.
+
+
+\begin{lemma}[Invisible programs and the exterior-square response]\label{lem:S20}
+The maximal ambient real dimension of a traceless Hermitian rank-two \((1,1)\)-inertia subspace in \(M_4\) is six. The Choi-rank-nine program equations restrict the relevant reached directions to at most three on a fixed three-space; rank one is excluded. At two rounds the quadratic response factors through \(\bigwedge^2\operatorname{ran}H\). These reductions feed I26.
+\end{lemma}
+\begin{proof}
+The largest real dimension of a subspace of traceless Hermitian \(4\times4\) matrices whose nonzero members have rank two is six. This maximum also occurs as the exact program kernel of a rank-nine qutrit channel implementation. For any \emph{surviving anomalous} single active \(M_4\), the Hermitian program kernel instead has real dimension at most three, and is supported on one fixed subspace of dimension at most three. In particular all programs invisible relative to the flat reference have a common vector on which they act as \(I_4/4\).
+
+Here are the linear algebra details. Let \(\mathcal H\) be such a nonzero real subspace and diagonally normalize one member to \(J\oplus0_2\), \(J=\operatorname{diag}(1,-1)\). For another member write \(H=\left(\begin{smallmatrix}A&B\\ B^\dagger&C\end{smallmatrix}\right)\). The Schur complement of \(J+sA\) in \(J\oplus0+sH\) vanishes for every sufficiently small real \(s\). The first two coefficients give \(C=0,\ B^\dagger J B=0\). In particular \(A\) is traceless and \(B\) has rank at most one. All nonzero \(B\)'s have a common complex image line or a common row line: if two share neither, their sum has rank two; if two have distinct images, every third must share their row line. If every \(B=0\), all members are supported on the first two coordinates.
+
+In the common-image case use an orthonormal basis \(p,q\) of the top plane with \(p\) on that line. For a member with \(B\ne0\), compress to \(p,q\) and a bottom direction with nonzero coupling to \(p\). The determinant is a nonzero negative multiple of \(A_{qq}\), hence \(A_{qq}=0\). By perturbing any member by one with nonzero \(B\), the condition holds for the entire space. Tracelessness gives \(A_{pp}=0\). Thus the space has the form
+\[
+ H=pz^\dagger+zp^\dagger,\qquad z\in Z_{\mathbb R}\subset p^\perp.
+\]
+Its dimension is at most six. In the common-row case there is a common bottom kernel vector, so compress to dimension three. There \(B\) is a column of two complex numbers lying in a real subspace isotropic for the real form \(v^\dagger Jv\), of signature \((2,2)\). The column image has real dimension at most two, by injectivity of projection onto its first complex coordinate. If these columns share a complex line the preceding common-image argument applies. Otherwise their lightlike directions have at least three distinct ratios \(v_2/v_1\) on the unit circle, as is seen by varying a real linear combination of two noncollinear columns. For any top-only member \(A_0\), the rank-two determinant of \(\left(\begin{smallmatrix}A+sA_0&v\\v^\dagger&0\end{smallmatrix}\right)\) gives \(v^\dagger A_0v=0\), using \(\operatorname{adj}(A_0)=-A_0\). For traceless Hermitian \(A_0\) and at least three unit-circle ratios, its off-diagonal entry must vanish. Thus the top-only kernel has real dimension at most one. The whole non-common-image space in this case has dimension at most three. The unrestricted value six is attained by taking \(Z_{\mathbb R}=p^\perp\). For a physical example take the identity system gate on one bath line and the system/qutrit swap on its orthogonal three-space. Its program map is \(X\mapsto h_{pp}X+\operatorname{Tr}(X)h_{3\times3}\); its kernel is exactly the six-dimensional off-diagonal space, and a flat program gives Choi rank nine. This example is reducible.
+
+For the physical restriction let \(\mathcal H=\ker Q\cap\operatorname{Herm}(4)\). Its members automatically have trace zero; the maximal-isotropic argument applies to every such member and forces rank two when nonzero. It remains to restrict the common-image case. For a pure program vector \(z\), form the \(9\times4\) matrix \(K_z\) whose columns are the vectorized system Kraus operators indexed by output bath basis. The dimension of the joint column span for a basis of all input vectors is nine by Choi rank. Invisibility for \(pz^\dagger+zp^\dagger\) is exactly
+\[
+ K_zK_p^\dagger+K_pK_z^\dagger=0 .
+\]
+Set \(r=\operatorname{rank} K_p\) and \(E=\mathrm{ran}(K_p^\dagger)\). Then \(K_z E\subseteq\mathrm{ran}(K_p)\), first for \(z\in Z_{\mathbb R}\) and then for its complex span. Conjugating the column-index space if needed translates \(E\) into the occupied output bath directions of the \(p\)-column. If this complex span has dimension three, the total Kraus span is at most \(r+3(4-r)=12-2r\). Rank nine forces \(r=1\). The pure-program column then fills a single entire system/output-bath-line summand through a unitary; the remaining input columns fill its orthocomplement. Independent bath gauges split \(W\) as \(1+3\), already excluded.
+
+The remaining common-image spaces live on \(p\) plus at most two complex directions. If the real dimension reaches four, it fills a complex two-plane. For each \(z\) in that plane both \(z\) and \(iz\) give invisible variations. Thus \(K_zK_p^\dagger=0\); the two program columns land entirely in output directions complementary to the occupied \(p\)-directions. Their six-dimensional joint isometric image forces \(4-r\ge2\). For \(r=2\) they fill that whole output summand, splitting the gate as \(2+2\), also excluded. For \(r=1\) use the previous split. This proves the physical claim. It does not assume the map of eight input coordinates into program differences is injective.
+
+At any finite horizon, differentiate the reached program along \(\rho=\pi+s x\), \(\pi=I_3/3\), at \(s=0\). The prefix response is a polynomial of degree at most \(t-1\), and its derivative \(H(x)\) is real linear in the traceless Hermitian \(x\). The flat \(M_4\) reference and the coupled equations give
+\[
+      T_x(I_4/4)=-T_\pi(H(x)),\qquad H(x)\in\mathcal H .
+\]
+Consequently the one-use bath-response map on traceless inputs has rank at most three and a kernel of dimension at least five. At two rounds \(H\) is the entire linear variation, and for each \(x\in\ker H\) the quadratic polarization gives \(T_x(H(y))=0\) for all \(y\). For example, take \(H(y)=r(pp^\dagger-qq^\dagger)\ne0\) with \(p,q\) orthonormal. Their pure-program Stinespring isometries give the same system channel and hence differ by an output bath unitary \(L\), by uniqueness of a purification of the common Choi matrix with zero padding. The complementary output for program \(p\) on every \(x\in\ker H\) must commute with \(L\). If \(L\) has simple spectrum, at most three traceless output directions commute with it. The complementary response of that pure program thus has rank at most \(3+\operatorname{rank}H\le6\) on traceless inputs. This test uses the same program difference in the system and bath equations.
+
+Suppose the reached programs are \(I_4/4+f(x)H_0\) for \(\rho=\pi+x\) in a neighborhood of \(\pi\), with \(H_0=r(pp^\dagger-qq^\dagger)\ne0\). The scalar \(f\) is a real polynomial in eight coordinates, \(f(0)=0\). If identically zero, the final program already gives a strict catalyst. Otherwise the highest-degree terms of
+\[
+ T_x(I_4/4)+ f(x)\,[T_\pi(H_0)+T_x(H_0)]=0
+\]
+give \(T_x(H_0)=0\) identically: the leading homogeneous polynomial of \(f\) times each linear coordinate of \(T_x(H_0)\) vanishes. If \(T_\pi(H_0)=0\) as well, the flat program gives constant residue on all inputs and is strict, again excluded.
+
+It remains to rule out nonzero \(T_\pi(H_0)\). Use the aligned columns for \(p,q\) as above; in an eigenbasis of \(L\) write \(V_p=\sum_i K_i\otimes|i\rangle\) and \(V_q=\sum_i\lambda_i K_i\otimes|i\rangle\). For indices in different eigenvalue groups, \(K_i^\dagger K_j\) must be scalar, because \(T_x(H_0)=0\) on every traceless input. Some cross-group scalar is nonzero, since otherwise the complementary outputs for \(p,q\) would coincide even on \(\pi\). Pick such a pair \(i,j\). Both operators are invertible, since they are square and their product with one adjoint is a nonzero scalar identity. Comparison to \(K_j\) makes each nonzero Kraus operator in group \(i\) proportional to \(K_i\), and conversely in group \(j\). A nonzero Kraus operator in a third group must be proportional to both, by these same scalar comparisons. If there is a third occupied group, all Kraus operators are therefore proportional. If there are only two, their group effects \(E_1,E_2\) satisfy \(E_1+E_2=I,\ \lambda_1 E_1+\lambda_2 E_2=0\) by column orthogonality. The two phases must be antipodal and \(E_1=E_2=I/2\). Both representatives are thus proportional to unitaries, and their scalar cross product again makes them proportional. In every case the \(p\)-program column has Kraus rank one, forcing the excluded \(1+3\) bath split. The neighborhood identity extends to the entire repeated-input polynomial by uniqueness.
+
+In the two-round case let \(E_0=\mathrm{ran}_{\mathbb R} H\), with \(k=\dim E_0\). There is a linear map \(A:\bigwedge^2 E_0\to\operatorname{Herm}_0(4)\) such that \(T_x(H(y))=A(H(x)\wedge H(y))\) on traceless inputs. Indeed the left side vanishes for \(x\in\ker H\) by quadratic polarization, and for \(y\in\ker H\) by linearity. The induced bilinear map on the quotient is alternating. For each fixed variation \(H(y)\) the rank of this complementary-channel difference on traceless inputs is at most \(k-1\). At \(k=2\) all such differences take values in one common real line, and for a fixed nonzero variation all cross-eigenphase Kraus products from the preceding column argument lie in the complex span of \(I\) and one Hermitian input observable. This follows by pairing their real and imaginary parts with traceless \(x\); both pairings are multiples of the same real functional \(x\mapsto H(x)\wedge H(y)\).
+\end{proof}
+\begin{proposition}[Exclusions by active matrix algebra]\label{prop:I26}
+Active dimension at most nine is excluded in the anomalous phase at all horizons, including the stated vanishing-error sequences. The subsequent exact all-horizon bound requires dimension at least 13 and excludes \(M_3\oplus M_2\). At two exact rounds all sums of scalars and qubit factors with at most one qutrit factor are excluded. A single active \(M_4\) is excluded throughout \(1/9<\eta<1/2\) at every finite horizon.
+\end{proposition}
+\begin{proof}
+For the dimension-nine exclusion, reduce the incoming program and return target to the direct sum of active matrices by the two bath gauges. Spectator traces and central compression are trace preserving. On any converging sequence with vanishing errors, compactness in the reduced dimensions gives exact forward and return constraints for the last gate, including its program at the flat reference. At a rank-nine target the nine last-gate entries span the entire coefficient algebra if its dimension is at most nine. Their products determine the program; the only reachable reduced program is then the flat-reference program. Its return for every input supplies the strict one-use obstruction. Dimensions below nine fail the preceding rank test. This compactness only uses bounded active dimension \cite{oneH}.
+
+More generally, in the Hilbert space of reduced matrix coefficients, the span of the nine entries is totally isotropic for the Hermitian form furnished by any invisible program difference. The positive and negative indices of this form are obtained by counting block eigenvalue multiplicities with the factor \(d_\nu\). The largest index cannot exceed \(\sum d_\nu^2-9\). Through dimension twelve this confines variation to one block of size two or three; adding two differences supported on independent blocks would violate the same inequality. The qubit and qutrit program lemmas of \cite{oneJ,oneP} either give strict return in each block or split a qutrit block as \(1+2\), reducing its active dimension by four. This also excludes \(M_3\oplus M_2\). At two exact rounds central compression gives an affine program separately in each block. The qubit block calculation in \cite{oneP} forces its attained antisymmetric mass at most \(2/3\); with at most one qutrit block the remaining qutrit alternatives give the same contradiction. These are statements about active matrix degrees, independent of spectator multiplicities.
+
+For a single \(M_4\), Lemma~\ref{lem:S20} and the two-group Kraus lemma in \cite{oneN} exclude both two-round possibilities. For longer horizons write the repeated-prefix program as \(I_4/4+\sum_{m=1}^d H_m(x)\) about \(\pi\). Its highest-degree terminal equation is \(T_x H_d(x)=0\). All maximal minors of \(h\mapsto T_xh\) on the reached space vanish. The fixed-support and common-kernel argument of \cite[\S B]{push} reduces the remaining cases to two orthogonal pure programs with two-dimensional outgoing bath ranges. Here is the final joint test \cite[\S B]{c4}.
+
+Two orthogonal pure bath programs have disjoint two-dimensional outgoing bath ranges. Their system output planes meet on a common ray \(w\) and have orthogonal complementary rays \(a,b\). For the first program, the plane \(p_0^\perp\) is carried isometrically onto \(a\otimes\mathbb C^2\). Its orthogonal input vector \(p_0\) must map to \(w\) times a bath vector. Choose the output bath basis to make this the first Kraus direction. Do the same in the independent second range. Absorbing phases, the four Kraus matrices are
+\[
+ P_1=|w\rangle\langle p_0|+|a\rangle\langle p_1|,\quad P_2=|a\rangle\langle p_2|,
+ \qquad J_1=|w\rangle\langle j_0|+|b\rangle\langle j_1|,\quad J_2=|b\rangle\langle j_2|.
+\]
+Each of the two input triples is orthonormal; they need not have the same basis. By simultaneous unitary congruence we may use \(w,a,b\) as real coordinate vectors, since the Werner Choi state commutes with \(g\otimes g\). The flat \(M_4\) program contributes weight \(1/4\) to each pure program and normalized Choi vectorization contributes \(1/3\). Therefore \(12J_\eta\succeq\sum_K|K\rangle\!\rangle\langle\!\langle K|\) for these four matrices together.
+
+For \(r=\|K\|_{\rm HS}^2\) and \(S(K)=\|\Pi_+|K\rangle\!\rangle\|^2\), individual rank-one domination gives
+\[
+ 9\left[S(K)/\eta+(r-S(K))/(3-2\eta)\right]\le12,\qquad
+ S(K)\le f_r(\eta)=\frac{\eta[12(3-2\eta)-9r]}{27(1-\eta)} .
+\]
+On \(0<\eta\le1/2\), \(5/9-f_1=(1-2\eta)(5-4\eta)/(9(1-\eta))\) and \(2/9-f_2=2(1-2\eta)^2/(9(1-\eta))\). Write \(p_{ia}=\langle a,p_i\rangle\) and likewise for other coordinates. From \(S(P_2)=(1+|p_{2a}|^2)/2\) we get \(|p_{2a}|^2\le1/9\). The \(aa\) and symmetric \(wb\) entries of \(P_1\) give \(S(P_1)\ge |p_{1a}|^2+|p_{0b}|^2/2\). Completeness of the input triple yields
+\[
+ |p_{0b}|^2\le1-|p_{0a}|^2=|p_{1a}|^2+|p_{2a}|^2
+ \le1/3-|p_{0b}|^2/2 .
+\]
+Hence \(|p_{0b}|^2\le2/9\), and the exchanged calculation gives \(|j_{0a}|^2\le2/9\). Test the \emph{joint} domination on \(l=(a\otimes b+b\otimes a)/\sqrt2\). The four squared overlaps sum to
+\[
+ \tfrac12(|p_{1b}|^2+|p_{2b}|^2+|j_{1a}|^2+|j_{2a}|^2)
+ =1-\tfrac12(|p_{0b}|^2+|j_{0a}|^2)\ \ge\ 7/9.
+\]
+But \(12\langle l,J_\eta l\rangle=4\eta/3\le2/3\). The contradiction holds even at the earlier root, for complex input frames, and without identifying a single gate before the last one. Combining with the earlier alternatives in the reduction excludes single active \(M_4\) at every finite horizon \(t\ge3\) in the entire open anomalous interval. Two rounds are already excluded there. At \(\eta=1/2\) this calculation excludes the displayed four-Kraus configuration only. At \(\eta=1/9\) we do not invoke the open-interval reduction.
+\end{proof}
+\begin{proposition}[Output-sector compression and the residual rank-eight branch]\label{prop:I27}
+\(M_4\oplus\mathbb C\) is excluded across multiplicities at two rounds on \((1/9,27/80]\). At \(\eta=1/3\), among dimensions 18–24, sector arguments leave only \(2M_3\oplus bM_2\oplus\mathbb C^{n-18-4b}\), \(0\le b\le\lfloor(n-18)/4\rfloor\). The all-bath certificate subsequently excludes these too.
+\end{proposition}
+\begin{proof}
+In an aligned occupied trace sector, the exact terminal identity is \({\rm Av}_{S_2}Z=I,\ Z\ge0\), and \({\rm tr}_1 Z=V_2 V_2^\dagger\), \(V_2=U_2^{T_{S_2}}\). Compress \(Z\) on the output bath only to the last gate's central \(M_4\) summand. Normalize the trace on that summand and renormalize the weights of occupied spectral sectors by their residual masses. The central projection is available inside the aligned sectors: flat-trajectory alignment splits the square last gate by its bath eigenvalues; the multiplicity decomposition there is \(M_4\otimes I_m\) plus scalar copies. The corresponding output projection intertwines the last gate with the matching input summand. It commutes with slot permutations and private-slot traces. Thus the compressed \(Y\) is positive, \((Y+F_{12}YF_{12})/2=I\) on its range, and its last marginal is the residual gate's \(VV^\dagger\). This uses no commutation with \(U_1\).
+
+For completeness write \(L=Y-I\), \(D={\rm tr}_1 L=VV^\dagger-I\). Positivity and swap antisymmetry give \(\|L\|\le1\). It is off diagonal between the symmetric and exterior qutrit squares, so \(\tau L^2\le2\cdot3/9=2/3\). Its centered marginals are opposite copies of \(D\), with zero private means. Their lifts are orthogonal Hilbert--Schmidt projections of \(L\), so \(2\tau D^2\le\tau L^2\). The qutrit skew fourth-moment inequality on the compressed square last gate gives
+\[
+ v=\tau D^2\le1/3,\qquad
+ v\ge16\bigl(w_4/\sqrt2-\sqrt{w_4(1-w_4)}\bigr)_+^2 .
+\]
+Here \(w_4\) is the residual channel's antisymmetric weight; the skew inequality applies to every flat-sector mixture of square qutrit-system gates, without covariance of that mixture. For example it follows by centering \(G=B^\dagger B,\ C={\rm Re}(U^\dagger B)\), \(B=(U-U^{T_S})/2\), using \(\tau G=\tau C=w_4\), \(\tau G^2\ge3w_4^2/2,\ \tau C^2\le w_4\), and \(G-C=(V^\dagger V-I)/4\).
+
+At \(1/3\), \(J=(7\Pi_-+\Pi_+)/27\). Write \(s=\|\Pi_-u\|^2\le2/3\) for the scalar unitary Choi vector. The rank-eight saturation forces \(a=1/(27(1-6s/7))\), and the residual one-use state is \((J-auu^\dagger)/(1-a)\). Therefore
+\[
+ w_4=\frac{7/9-as}{1-a}
+ =\frac79+\frac{7/9-s}{26-162s/7}
+ \ \ge\ \frac{175}{222}.
+\]
+The fraction decreases: its derivative is \(-8/(26-162s/7)^2\). At \(x=175/222\), \(x/\sqrt2-\sqrt{x(1-x)}>1/\sqrt{48}\). In fact \(x>2/3\), and \(c=x^2/2+x(1-x)-1/48=90043/197136>0\) has \(c^2-2x^3(1-x)=15747283/12954200832>0\). The skew expression increases on this range. This contradicts the compressed variance cap. At the smallest flat candidate \(w_4=385/486\).
+
+The dimension-17 exclusion persists strictly past \(1/3\). By the saturation law on the full anomalous interval, \(a^{-1}=9[(1-s)/\eta+s/(3-2\eta)]\). The derivative in \(s\) of \((w-s)/(a^{-1}-1)\) again has numerator \(-8\). Its minimum is at \(s=2/3\), giving \(x(\eta)=(w-2a_0/3)/(1-a_0)\) with \(a_0=\eta(3-2\eta)/9\), \(w=1-2\eta/3\). This decreases on the anomalous interval since the numerator of the derivative is \(-(2/3)(1-a_0)+(w-2/3)a'_0<0\), using \(a_0\le1/9,\ a'_0\le1/3\). At \(\eta=27/80\), \(x=2294/2921\) still has \(c=x^2/2+x(1-x)-1/48>0,\ c^2>2x^3(1-x)\). Therefore active dimension 17 is excluded on \(1/9<\eta\le27/80\) at two rounds. This parameter extension does not apply to other algebras of dimension 18 and higher.
+
+Suppose \(M_4\) is the only possibly non-strict last factor; the others are scalars and qubits. At two rounds the sector argument of \cite{oneP} forces each normalized small-block program to be constant and its reference channel strict. We use this stronger, sectorwise statement. Merely knowing a small-block reference channel admits some strict dilation would not establish constancy of its actual program.
+
+Write \(J=pR+(1-p)S\) for the reference marginal. Here \(S\) is the aggregate strict channel with antisymmetric mass \(s\le 2/3\); the normalized large-factor state is \(R\). Take \(\eta=1/3\). Since \(f\) increases above \(2/3\) and \(f(175/222)>1/3\), its mass satisfies \(w_R<175/222\). For the strict inequality, at \(z=175/222\), \(c=z^2/2+z(1-z)-1/48>0\) and \(c^2-2z^3(1-z)=15747283/12954200832>0\). The weighted average now gives
+\[
+ p>(7/9-2/3)/(175/222-2/3)=74/81>8/9 .
+\]
+If \(R\) were singular, \(I-(1-p)J^{-1/2}SJ^{-1/2}\) would be positive and singular. Thus \(1\le (1-p){\rm Tr}(J^{-1}S)=(1-p)(27-162s/7)\), an inequality valid for a strict component of arbitrary Choi rank. Consequently
+\[
+ w_R=7/9+\frac{1-p}{p}(7/9-s)
+ \ \ge\ 7/9+\frac{7/9-s}{26-162s/7}\ \ge\ 175/222 .
+\]
+The last function decreases for \(0\le s\le2/3\), with derivative \(-8/(26-162s/7)^2\). This contradiction forces \(R\) to have rank nine. If the small sectors have zero occupied weight the single-factor result applies.
+
+Independence on every fresh second input and constancy of every small-sector program now force individual invisibility of each reached \(M_4\) variation for \(R\). Also \(pR\preceq J\) implies, for each pure input \(v\), \(\|R(vv^\dagger)\|_\infty\le4/(9p)<1/2\); here \(R\) denotes its channel in this expression. The \(M_4\) reference cannot be strict because \(w_R>2/3\). These are the target-dependent inputs to the reduced two-round exclusion in \cite{oneJ,oneN}. Rank nine forces every invisible Hermitian to have inertia \((1,1)\) by the maximal-isotropic bound in the 16-dimensional coefficient space. The fixed-three-space reduction uses that rank and excludes a \(1+3\) split. Such a split would reduce this entire gate to the class with at most one qutrit in \cite{oneP}. A nonscalar aligned reference likewise splits. The pure-output contradiction uses \(R\succeq Q_z/2\) on eigenprograms of an invisible variation and the strict output norm bound just established. The alternating two-round equations hold on this normalized factor. The two-plane, imaginary-skew, star and two-group arguments of \cite{oneN} use these conditions, not covariance of \(R\). They give the contradiction on the remaining irreducible factor. This proves the exclusion at arbitrary finite multiplicities.
+
+Writing the active dimension as \(16d+9c+4b+s\) now leaves only the stated two-qutrit types before application of Theorem~\ref{thm:F10}.
+\end{proof}
+
+\section{Ordered tracial tests and permutation bounds}\label{sec:ordered}
+Write \(V_j=U_j^{T_{S_j}}\) in the common system basis. All ordered products act on the appropriate chronological legs and the same bath. The transpose exchanges input and output system indices on the indicated leg only.
+\begin{lemma}[Ordered defect and mixed quartic]\label{lem:S21}
+At two rounds, with \(P=V_1V_1^*-I\) and \(Q=V_2^*V_2-I\), \(\tau X^2=v_1+v_2+\tau(PQPQ)\) and \(v_1\ge v_2/[1-v_2/(8(1-c^2))]\) under the source hypotheses. At arbitrary \(t\), \(\sum_{i<t}\tau(D_iV_tP_{\rm pre}V_t^*)=-\tau(D_t^2)\), where the \(D_i\) are copies of the last-gate defect.
+\end{lemma}
+\begin{proof}
+In the aligned finite-bath representation, let $\operatorname{tr}_3$ be normalized trace and let the bath trace have the actual flat-sector weights. Write
+\[
+\Gamma_j(x)=\operatorname{tr}_{S_j}U_j(x\otimes I)U_j^*,\qquad
+T_j(h)=\operatorname{tr}_{S_j}U_j(I\otimes h)U_j^* .
+\]
+These are maps of relative densities about the flat reference. For normalized traceless Hermitian $x$ in tracial $L^2$, set $A=\|\Gamma_2(x)\|_2^2$, $B=\|\Gamma_1(x)\|_2^2$, $c=(1-\eta)/2$. Then
+\[
+A^2\le (1-c^2-A)(B-A).
+\]
+In particular, with $v_j=\tau[(V_jV_j^*-I)^2]$, $V_j=U_j^{T_{S_j}}$, exact two-round synthesis and exact identical-input return imply
+\[
+v_1\ \ge\ \frac{v_2}{1-v_2/[8(1-c^2)]}.
+\]
+The inequality uses actual first-slot product decoupling and terminal return on the same two-gate realization.
+
+Indeed the first-order return equation is $\Gamma_2(x)+T_2\Gamma_1(x)=0$. In the output Hilbert space of the last conjugation the images of $x\otimes I$ and $I\otimes\Gamma_1(x)$ are orthogonal, with squared norms $1,B$. Their projections onto the centered system-only and bath-only spaces are respectively $(\Phi_\eta(x),\Gamma_2(x))$ and $(0,-\Gamma_2(x))$. The system zero follows by perturbing the first input about the flat probe while holding the second flat, using exact forward product simulation. The two spaces are orthogonal in the product tracial inner product. Since $\Phi_\eta(x)=-c x^T$, Cauchy--Schwarz for the two remaining orthogonal-complement components gives the first inequality. If $A>0$, this implies $A<1-c^2$ and $B\ge A/(1-A/(1-c^2))$. For $A=0$ the latter inequality holds as well. For a tracial Hermitian orthonormal basis of eight traceless system directions $x_l$, $\sum_l\|\Gamma_j(x_l)\|_2^2=v_j$: the $(a,b)$ block of $V_jV_j^*$ is $\sum_i(U_j)_{ia}(U_j)_{ib}^*$ and its system mean is $I$. Parseval on the transposed basis proves the formula also with weighted sectors. Convexity of $a\mapsto a/(1-a/(1-c^2))$ gives the stated bound.
+
+Put $P=V_1V_1^*-I$, $Q=V_2^*V_2-I$ on their respective slots with common bath, and $X=V_2(I+P)V_2^*-I$. Then
+\[
+\tau X^2=v_1+v_2+\tau(PQPQ).
+\]
+Indeed the cross term between $V_2V_2^*-I$ and $V_2PV_2^*$ vanishes on tracing slot one, since $P$ is centered on that slot. The remaining square has trace $\tau[P(I+Q)P(I+Q)]$, and $\tau(P^2Q)=0$ by tracing slot two. The quartic term involves both slots. The product-channel identities constrain Gram inner products of ordered two-block amplitudes; treating the quartic term as zero or positive from a scalar independence assumption is unjustified.
+
+For general time order the corresponding contraction is
+\[
+ \sum_{i<t}\tau_y(D_iV_tP_{\rm pre}V_t^\dagger)=-\tau_y(D_t^2),\quad
+ D_t=V_tV_t^\dagger-I,\quad P_{\rm pre}=(V_{t-1}\cdots V_1)(V_{t-1}\cdots V_1)^*-I.
+\]
+Here \(D_i\) copies \(D_t\) onto slot \(i\), and \(\tau_y\) includes normalized system traces. This degree bound fits the longest displayed monomial. The identity holds for general \(n\): the invariant pairing of \(\sum_iD_i\) with \(Z-I\) is zero; distinct copies have zero inner product by zero private-slot means; the prefix term with \(D_t\) vanishes by tracing out the prefix in time order. No qutrit antisymmetry enters this derivation.
+\end{proof}
+
+\begin{proposition}[Channel-only ordered moment obstruction]\label{prop:I28}
+For every finite square channel and fixed \(t\ge2\), the degree-\((2t+2)\) tracial moment distance, maximized over the source's frame choices to give \(\mathcal N_t^{\rm mom}\), vanishes for every exact finite catalytic realization. Positivity certifies impossibility. In particular it dominates the flat-input nonunitality defect.
+\end{proposition}
+\begin{proof}
+Here is one dimension-independent finite-degree invariant for \emph{any} CPTP \(\Phi:M_n\to M_n\), \(t\ge2\). It tests terminal return and the complete product Choi matrix together. Let \(\mathcal K_{t,n}\) be the following compact moment relaxation at word length \(2t+2\). Introduce formal entries of \(t\) matrices \(U_j=(u^j_{ai})_{a,i=1}^n\) with a joint tracial functional \(y\). Impose \(y(1)=1\), cyclicity, adjoint conjugation, \(|y(w)|\le1\) on all retained words, and positive semidefiniteness of \((y(v^*w))_{|v|,|w|\le t+1}\). Impose row and column unitarity entrywise between every left and right word whose total degree fits. With \(V_j=U_j^{T_{S_j}}\), \(Z=(V_t\cdots V_1)(V_t\cdots V_1)^*\), impose the entries of \({\rm Av}_{S_t}Z-I=0\) with the same admissible word multipliers. Also impose the ordered identity
+\[
+ \sum_{i<t}\tau_y(D_iV_tP_{\rm pre}V_t^\dagger)=-\tau_y(D_t^2),\quad
+ D_t=V_tV_t^\dagger-I,\quad P_{\rm pre}=(V_{t-1}\cdots V_1)(V_{t-1}\cdots V_1)^*-I.
+\]
+Here \(D_i\) copies \(D_t\) onto slot \(i\), and \(\tau_y\) includes normalized system traces. This degree bound fits the longest displayed monomial. The identity holds for general \(n\): the invariant pairing of \(\sum_iD_i\) with \(Z-I\) is zero; distinct copies have zero inner product by zero private-slot means; the prefix term with \(D_t\) vanishes by tracing out the prefix in time order. No qutrit antisymmetry enters this derivation.
+
+For index strings define \(W_{\mathbf b\mathbf i}=u^t_{b_ti_t}\cdots u^1_{b_1i_1}\) and \((J_y)_{\mathbf b\mathbf i,\mathbf d\mathbf j}=n^{-t}y(W_{\mathbf d\mathbf j}^*W_{\mathbf b\mathbf i})\). Use the same ordering on the product target. Set
+\[
+ \boxed{\ d^{\rm mom}_t(\Phi)=\min_{y\in\mathcal K_{t,n}}
+        \tfrac12\|J_y-J_\Phi^{\otimes t}\|_1.\ }
+\]
+Redundant constraints \(J_y\succeq0,\ {\rm Tr}J_y=1\), comb causality, first flat-input output \(\pi\), and \(\tau_y(D_t^2)\le v^{\rm cap}_{t,n}\) may be imposed explicitly; in this definition include them. Use \(v^{\rm cap}_{t,n}=n^2-1\) generally, and for qutrits the smaller of this and the scalar branching cap above. They are all necessary for physical sectors. Comb causality here means that tracing the last output gives \(I_{\rm last\,ref}/n\) tensored with the previous prefix Choi, recursively. For physical gates a change of the fixed input and output frames acts by local unitaries. A literal entrywise moment cap \(|y(w)|\le1\) under a \emph{truncated} relaxation need not be basis invariant. To ensure invariance without assuming it, take the supremum of the displayed minimum over common input and output frames, i.e. replace \(\Phi\) in it by \({\rm Ad}_L\circ\Phi\circ{\rm Ad}_R\), \(L,R\in U(n)\). Equivalently regard the displayed version as a single fixed-frame test. Denote this sup by \(\mathcal N^{\rm mom}_t\). It already supplies a universal channel-only test at every \(t\ge2\).
+
+The feasible set is nonempty (identity gates), closed and bounded in finitely many moments. Every exact finite catalytic realization supplies physical feasible moments and zero distance, in every frame. This includes any exact one-use universal strict catalyst by taking independent copies for \(t\) uses. Conversely positivity is a certificate of impossibility. At finite degree an abstract tracial point need not extend to higher moments or to a finite physical unitary. The first flat-input marginal alone gives \(\mathcal N^{\rm mom}_t(\Phi)\ge d_1(\Phi(\pi),\pi)\) by partial trace. Unitaries and classical reversible permutations give zero; a controlled Pauli realization gives zero on qubit depolarization. Qubit amplitude damping at \(\gamma=1/2\) has lower bound \(1/4\) despite its finite pure-qubit realization.  Replacing ``has an exact finite catalyst'' by ``has an exact finite dilation'' would already fail on this example.
+\end{proof}
+
+\begin{lemma}[Balanced-degree, time-labelled Gram blocks]\label{lem:S22}
+WH covariance permits balanced-degree, time-labelled moment blocks. The two-round system has 15,281 coordinates, 45,987 affine rows and 183 native Gram blocks. The three-time reduction has 668 blocks, maximum multiplicity 119 and 80,632 triangular entries. These are finite tracial relaxations with chronology retained.
+\end{lemma}
+\begin{proof}
+Use maximally mixed independent system inputs. Each system output is maximally mixed. By subadditivity and joint unitarity, bath entropy cannot decrease in either round on this experiment. Exact terminal return makes both increments zero. Equality in subadditivity gives \(U_j(\pi\otimes h_{j-1})U_j^\dagger=\pi\otimes h_j\) for the reference bath marginals. The initial and outgoing spectra agree; bath basis changes align them at each interface. The gates now preserve the common spectral sectors of the occupied program, with a normalized tracial state \(\tau\) weighting those sectors by their original probabilities. This permits arbitrary finite initial spectra and multiplicities.
+
+Write \(A_{oi},B_{pj}\) for the two arrays of bath entries. Full forward product fixes
+\[
+ \tau(B_{pj} A_{oi} A_{sh}^\dagger B_{fl}^\dagger)
+   =(3J_\eta)_{oi,sh}(3J_\eta)_{pj,fl}.
+\]
+The bath on \(\rho\otimes\rho\) is quadratic in its entries. Polarizing on the real Hermitian space, using homogeneity to pass from densities to the entire positive cone and then complexification, yields \(E_{ij,hl}+E_{ji,lh}=2\delta_{ih}\delta_{jl}I\), where \(E_{ij,hl}=\sum_{o,p}B_{pj}A_{oi}A_{oh}^\dagger B_{pl}^\dagger\). This uses precisely the symmetric two-slot condition. Put \(V_s=U_s^{T_S}\), \(Z=V_2V_1V_1^\dagger V_2^\dagger\), \(X=Z-I\), and \(D_2=V_2V_2^\dagger-I\) on the last slot. If \(D_1\) denotes the copy of the same last defect on slot one, permutation antisymmetry gives \(\tau((D_1+D_2)X)=0\). Writing \(P=V_1V_1^\dagger-I\), averaging over the first slot gives \(E_1(P)=0\) by unitarity. The two traceless slot marginals are orthogonal over the shared bath. The resulting identity is \(\tau(D_1V_2PV_2^\dagger)=-\tau(D_2^2)\). It is included by testing the terminal equations with degree-two multipliers. Compression onto the symmetric and alternating inputs makes \(X\) off-diagonal; positivity of \(I\pm X\) gives a contraction supported on at most twice the alternating dimension. This yields the \(\tau(D_2^2)\le1/3\) cut used below.
+
+For the specified unrestricted truncation, take words of length at most three in the 36 letters \(u^{(s)}_{oi},u^{(s)*}_{oi}\), \(s=1,2\), \(o,i=1,2,3\). Enforce row and column unitarity with all trace multipliers of length at most four, cyclicity, adjoint symmetry, the full product Choi equations and the swap-averaged terminal identity with all multipliers of length at most two. In particular the ordered identity follows by pairing the terminal identity with the two slot copies of the last centered defect and applying unitarity on the other slot. Include the physical cut \(\tau[(V_2 V_2^\dagger-I)^2]\le1/3\). A feasible truncation would certify only pseudomoments. An exact infeasibility certificate would exclude every physical finite bath.
+
+Each unstarred letter has two conjugate fundamental indices under the same change of qutrit basis, and each starred letter has two fundamental indices. Average moments over that common \(U(3)\). Independently assign each time its own free group generator, and the inverse to its adjoint. Keep only moments of neutral reduced word grade. The Gram matrix undergoes positive block pinching by word grade. Cyclic displacement of a neutral product is neutral, and unitarity, product and permutation-return constraints have neutral underlying grade; a non-neutral multiplier makes both sides zero. This justifies the extra grading even when the physical bath lacks such a symmetry. Complex conjugation of a feasible moment point is feasible at this real target, so it suffices to work over real moment coordinates.
+
+On a given signed-time skeleton, adjacent inverse letters of the same time have a contractible input-index pair for \(uu^*\), and an output-index pair for \(u^*u\). Their contracted summands reduce to shorter words by unitarity. For three letters the two possible overlaps use distinct legs of the middle letter. Contracting on both legs in either order gives the same remaining matrix entry by \((uu^*)u=u(u^*u)\), or its adjoint. Thus we may keep the simultaneous trace-free complement and shorter words. For any subset of the disjoint contraction pairs, its character equals that of the tensor product with both contracted legs deleted. Inclusion-exclusion and successive fundamental/dual Pieri steps count the residual highest weights. Explicitly from a dominant triple add or subtract one coordinate while retaining dominance, for each consecutive signed leg. Total representation dimension decreases from \(1+36+36^2+36^3=47,989\) to \(45,397\).
+
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+Splitting of the trace-free word space & Blocks & Largest multiplicity \\ \midrule
+Common \(U(3)\) only & 43 & 280 \\
+With both time phase charges & 159 & 101 \\
+With reduced free word grade & 361 & 75 \\
+With real adjoint reversal & 183 & 75 \\
+\bottomrule\end{tabular}\end{center}
+
+For the last step, adjoint reversal followed by reversing the three coordinate labels interchanges the highest-weight blocks \((g,h)\) and \((g^{-1},-{\rm rev}\,h)\). On real tracial moments this preserves the symmetric Gram form, since \(\tau(XY^*)=\tau(Y^*X)\) and the real form identifies conjugates. Retain one block per exchanged pair, and the two parity eigenspaces on self-paired blocks. Intersecting the kernels of the two simple raising operators and the indicated contractions yields an independent rational highest-weight construction. It gives 21,075 triangular Gram entries. The full orders and rational bases are recorded with the degree-six certificate \cite{c4}. This is a symmetry decomposition of the chosen word test. Minimality under every possible redundant equation removal or target-specific facial reduction remains open.
+
+For the degree-six Gram part the three-slot alphabet has 54 letters. The raw word space through length three has dimension 160,435. Removing the two unitarity contractions of adjacent inverse types as applicable gives dimension 154,603. Decomposition by common \(U(3)\) and three-time reduced free grade yields 1,331 blocks. Adjoint reversal on real moments gives 668 blocks, maximum multiplicity 119 and 80,632 triangular entries. These counts refer to the degree-six Gram, not a complete PSD Gram of degree eight. They follow by successive fundamental/dual Pieri branching with inclusion-exclusion of the disjoint contracted legs. A self-reversed free grade must be the identity, and neutral words here have length zero or two. Thus its transpose parities have one constant copy and otherwise equal independent contributions for each time. The partial degree-eight test includes all chronological three-slot Choi rows, cyclicity, unitarity, and the terminal identity with every multiplier through degree two, including the ordered contraction above. The analytic separator uses only the needed contraction of those forward rows. Feasibility of the full three-time test at \(1/3\) remains open. Extending two-time multipliers to length two on raw degree-six terminal entries requires words of length eight.
+\end{proof}
+
+\begin{lemma}[Three-time permutation blocks and the shared trace mean]\label{lem:S25}
+The chronological suffix only inherits the weakened permutation constraint obtained after tracing the first slot. Retaining the common trace mean gives \(h_*=(\sqrt{265}-5)/24\), \(0.986195<V<0.986196\), and the three-round floor in I29. This supplies a genuine three-time consequence without imposing two-time terminal return on the suffix.
+\end{lemma}
+\begin{proof}
+Put \(D=V_3V_3^*-I\), \(v=\tau D^2\), \(Z=V_3V_2V_1V_1^*V_2^*V_3^*\), and let \(D_i\) be the copy of this same defect on slot \(i\). The trace is normalized on the three slots and uses the aligned spectral weights on the bath. Write \(Y=(Z+F_{12}ZF_{12})/2\) and \(L=D_3-(D_1+D_2)/2\). The last marginal equals \(I+D\) by contracting the two earlier slots using unitarity. The full permutation identity, tested on the invariant observable \(\sum D_i\), gives \(\tau[(\sum D_i)(Z-I)]=0\). Therefore
+\[
+ \tau[(Y-I)L]=3v/2 .
+\]
+This uses the joint ordered degree-eight identity. The last marginal is a contraction of the full three-round comb. Exact product fixes its Choi antisymmetric weight to \(w=1-2\eta/3\).
+
+In a spectral sector of bath dimension \(d\), let \(S,A\) be the symmetric and alternating projectors on the three qutrits, and let \(E,O\) denote their complements inside the even and odd eigenspaces of \(F_{12}\). Their system ranks are \(10,1,8,8\). From the cyclic-average identity the two parity blocks of \(Y\) have the forms
+\[
+ \begin{pmatrix}I&C\\ C^*&B\end{pmatrix},\qquad
+ \begin{pmatrix}I&H\\ H^*&2I-B\end{pmatrix}.
+\]
+Consequently \(C^*C\le B,\ H^*H\le 2I-B\) and \(0\le B\le2I\). Let \(x,y,z\) be the squared normalized Hilbert--Schmidt norms of the standard diagonal part of \(Y-I\), its symmetric/standard cross part, and its alternating/standard cross part, including both off-diagonal corners in each cross part. Then
+\[
+ x\le16/27,\qquad y+z\le32/27,\qquad z\le4/27.
+\]
+The last bound uses the rank \(d\) of the alternating output of \(H\) and \(\|H\|^2\le2\). It persists under weighted sector sums.
+
+The corresponding three squared norms for \(L\) are respectively \(v/2,5v/6,v/6\). To verify them, these quadratic forms for a traceless system coefficient are invariant under qutrit conjugation. The traceless matrix representation is irreducible (an invariant complex subspace would be an ideal of \(\mathfrak{sl}_3\)). Polarization therefore makes each form a scalar times the Hilbert--Schmidt form, also with arbitrary bath coefficients after expanding a traceless system basis. For \(D=\mathrm{diag}(1,-1,0)\), use \(S=\sum_{\pi}P_\pi/6\), \(A=\sum_\pi\operatorname{sgn}(\pi)P_\pi/6\), \(E=(I+F_{12})/2-S\), \(O=I-S-A-E\). In ordinary squared Frobenius norms the three sums are \(9,15,3\), divided by \(27\tau_3(D^2)=18\). These exhaust the squared norm of \(L\) since the lifted \(D_i\) are mutually orthogonal. This checks the multiplicity weights on the \emph{observable} as well as the limiting ranks on the state.
+
+Blockwise Cauchy--Schwarz gives \(3\sqrt v/2\le\sqrt{x/2}+\sqrt{5y/6}+\sqrt{z/6}\) if \(v>0\). With \(y+z=32/27\) the unrestricted maximizer would assign \(z=(32/27)/6>4/27\); the constrained maximum assigns \(z=4/27,y=28/27\). The zero-variance case is automatic. Thus
+\[
+ v\le V=\frac4{729}(\sqrt2+2\sqrt6+\sqrt{70})^2 <32/27 .
+\]
+Applying the skew inequality \(w/\sqrt2\le\sqrt{w(1-w)}+\sqrt V/4\), put \(b=1+\sqrt{V/8}\). Exact catalysis requires
+\[
+ \eta\ \ge\ \frac32\left(1-\frac{b+\sqrt{b^2-3V/8}}3\right)=0.20087720062859\ldots .
+\]
+The cap becomes the old \(32/27\) if the rank restriction on \(H\) is omitted. The proof does not require the full truncated hierarchy to have an optimizer. The stronger cut alone is inconclusive at \(1/3\).
+
+Use the aligned normalized trace, including spectral weights. Write \(D=V_3V_3^*-I\), \(v=\tau D^2\), \(Y=(Z+F_{12}ZF_{12})/2\). With \(D_i\) the copy of the last defect on slot \(i\), let \(L=D_3-(D_1+D_2)/2\). The ordered identity gives \(\tau[(Y-I)L]=3v/2\). In the even and odd first-pair swap subspaces the two blocks are \(\begin{pmatrix}I&C\\C^*&B\end{pmatrix}\) and \(\begin{pmatrix}I&H\\H^*&2I-B\end{pmatrix}\). Each standard corner has system dimension eight. The symmetric and alternating corners have dimensions ten and one.
+
+Let \(h=\operatorname{tr}_{\rm std}(B)-1\), using trace one on one standard corner including bath. Then \(-1\le h\le1\). In the diagonal standard part of \(Y-I\) subtract \(h(E-O)\), where \(E,O\) are the two standard projections. This leaves its pairing with \(L\) unchanged. Indeed every one-slot partial trace of \(E-O\) onto that slot is scalar by qutrit covariance, and the system partial trace of \(D\) is zero by unitarity. Thus the corresponding squared Hilbert-Schmidt norm is at most \(16(1-h^2)/27\): the block is \(\pm(B-I-hI)\), with \(0\le B\le2I\). This remains true for arbitrary weighted sectors using their common trace mean. Positivity gives \(C^*C\le B\), so the symmetric off-diagonal squared norm is at most \(16(1+h)/27\). The two alternating corners together contribute at most \(4/27\) from \(\|H\|^2\le2\) and the rank of the alternating projection.
+
+The corresponding three squared projections of \(L\) are \(v/2,5v/6,v/6\) by the three-time contraction. For \(v>0\), block Cauchy--Schwarz gives
+\[
+ \frac{3\sqrt v}{2}\le \sqrt{\frac{8}{27}(1-h^2)}
+             +\sqrt{\frac{40}{81}(1+h)}+\frac{\sqrt2}{9}.
+\]
+The right side is concave. Its unique interior maximizer satisfies \(12h^2+5h-5=0,\ h>0\), giving \(h_*=(\sqrt{265}-5)/24\). At both endpoints the bound is smaller; \(v=0\) also satisfies it. Let \(V\) be \(4/9\) times the square of the displayed right side at \(h_*\). Then \(0.986195<V<0.986196\). With \(b=1+\sqrt{V/8}\) the skew inequality gives
+\[
+ \eta\ \ge\ \frac32\left(1-\frac{b+\sqrt{b^2-3V/8}}3\right)
+      =0.22119398705374139\ldots .
+\]
+The improvement charges the same mean \(h\) to the diagonal and symmetric off-diagonal terms. Maximizing them independently loses this constraint. No saturation by physical gates is asserted.
+
+Contract slot one at the input reference. Its normalized trace deletes \(V_1V_1^*\), leaving \(Z_{23}=V_3V_2V_2^*V_3^*\). The positive sum of the three coset translates of the \((23)\)-average of \(Z\) equals \(3I\). Consequently \(\operatorname{Av}_{23} Z_{23}\preceq3I\). The last two chronological product Choi rows remain exact. This yields valid two-time subtests of the three-time system; imposing the two-time \emph{terminal equality} on that suffix would be invalid.
+
+The last-gate subtest, with the three-time norm localizer, certifies \(v\ge\tfrac{237488464523651}{316659348799488}\) at \(1/4\) and \(v\ge\tfrac{118681799219}{412316860416}\) at \(1/3\). Both lie below the new upper cap. A joint suffix test involving both gates also produced no certificate at either value. These tests do not decide full three-time feasibility at either parameter. The floor above is an all-bath theorem using finite-sector rank and the ordered identity; no claim that it is the optimum of a specified truncated cone follows.
+\end{proof}
+
+\begin{proposition}[Scalar skew floors at two, three and four rounds]\label{prop:I29}
+At exact two and three rounds the scalar skew test is \(w/\sqrt2\le\sqrt{w(1-w)}+\sqrt v/4\), initially with \(v=1/3,32/27\). The final three-round necessary floor is \(0.22119398705374139\ldots\); the four-round floor is \((3-\sqrt6)/4\).
+\end{proposition}
+\begin{proof}
+Average \(Z\) over the swap of slots 1 and 2, obtaining \(Y\ge0\). Its full permutation average is still identity. Its single-slot centered marginals are \(-D/2,-D/2,D\) up to slot identification. Their lifts are pairwise orthogonal in tracial \(L^2\) since each has system trace zero. Each is the orthogonal projection of \(Y-I\) onto its corresponding slot and bath, hence \((3/2)\tau D^2\le\tau(Y-I)^2\).
+
+To bound the right side, work on each bath sector of dimension \(d\). Diagonalize the cyclic slot permutation. Its three eigenspaces have dimensions \(11,8,8\) before including the bath (its trace and its squared permutation's trace are both 3). The swap of slots 1 and 2 interchanges the two nontrivial eigenspaces. On the eigenvalue-one space its even and odd subspaces have dimensions 10 and 1: these are the fully symmetric and alternating tensors of three qutrits. On the other two spaces, identify the corresponding bases by the swap, then take their normalized sums and differences to get even and odd copies of dimension 8. Since \(Y\) commutes with the swap, in these parity bases it has the positive blocks
+\[
+ \begin{pmatrix}I_{10d}&C\\ C^\dagger&A\end{pmatrix},\qquad
+ \begin{pmatrix}I_d&D_0\\D_0^\dagger&2I_{8d}-A\end{pmatrix}.
+\]
+Indeed averaging the three cyclic conjugates of \(Y\) gives \(I\), which pins every diagonal compression in the cyclic eigenbasis. On either nontrivial eigenspace that compression is the half sum of the two parity compressions. Schur complements now give \(C^\dagger C\le A,\ D_0^\dagger D_0\le 2I-A,\ 0\le A\le2I\). Therefore
+\[
+ \mathrm{Tr}(Y-I)^2
+ =2\mathrm{Tr}(A-I)^2+2\mathrm{Tr}(C^\dagger C+D_0^\dagger D_0)
+ \le48d .
+\]
+Dividing by \(27d\) and averaging the sectors gives \(\tau D^2\le32/27\).
+
+Set \(B=(U_n-V)/2,\ G=B^\dagger B,\ C_0=\operatorname{Re}(U_n^\dagger B)\). The skew projection and forward last probe give \(\tau G=\tau C_0=w\), and the qutrit skew fourth-moment inequality gives \(\tau G^2\ge3w^2/2\). Orthogonal projection onto Hermitian matrices contracts the tracial Hilbert norm, giving \(\tau C_0^2\le\tau G=w\). The exact operator identity
+\[
+ G-C_0=(V^\dagger V-I)/4
+\]
+thus yields
+\[
+ \frac{w}{\sqrt 2}\le \|G-wI\|_2
+ \le\sqrt{w(1-w)}+\frac{\sqrt{v_n}}4 .
+\]
+Here \(V^\dagger V\) and \(VV^\dagger\) have identical moments, sector by sector. On \(w>1/2\) the left side increases and the first term of the right side decreases. Squaring at the positive crossing gives \((3/2)w^2-(1+\sqrt{v_n/8})w+v_n/16=0\); the larger root is the stated \(w_n\). Its unsquared sign is positive, as can also be checked in the rational intervals of the rational certificate. Smaller \(w\) already satisfies the asserted bound.
+
+On an aligned sector let \(Z=LL^\dagger\), with full slot permutation average \(I\), and let \(Y\) average \(Z\) over permutations of the first three slots. The last centered one-slot marginal of \(Y\) is \(D=V_4V_4^\dagger-I\), the other three are copies of \(-D/3\), since the full average vanishes after centering. Their four lifts are Hilbert--Schmidt orthogonal by zero partial slot trace. Being the corresponding conditional expectations of \(Y-I\), they give \((4/3)\tau D^2\le\tau(Y-I)^2\).
+
+Here are the finite-dimensional multiplicities and the trace estimate. For the slot action on \((\mathbb C^3)^{\otimes4}\), the \(S_4\) types \(4,31,22,211\) have Specht sizes \(f=(1,3,2,3)\), multiplicities \(d=(15,15,6,3)\). The sign representation is absent. These numbers follow by taking character inner products with \(3^{\#\mathrm{cycles}}\). Under restriction to \(S_3\), the type lists containing each \(\mu=3,21,111\) are respectively \((4,31),(31,22,211),(211)\), multiplicity one, with sizes \(f_\mu=1,2,1\). In the \(\mu\) block \(Y=Y_\mu\otimes I_{f_\mu}\). Write \(A_{\mu\lambda}\) for its diagonal compression to type \(\lambda\). The full twirl gives \(\sum_{\mu\prec\lambda}f_\mu A_{\mu\lambda}=f_\lambda I\) on the multiplicity times bath space. Hence \(0\le A_{\mu\lambda}\le(f_\lambda/f_\mu)I\). A positive off-diagonal pair factors as \(\sqrt{A_{\mu\lambda}}K\sqrt{A_{\mu\nu}}\) for a contraction \(K\). Its squared HS norm is at most the smaller of \((f_\nu/f_\mu){\rm Tr} A_{\mu\lambda}\) and \((f_\lambda/f_\mu){\rm Tr} A_{\mu\nu}\), valid also for singular blocks by support restriction.
+
+For bath size \(b\), set \(a_{\mu\lambda}=f_\mu{\rm Tr} A_{\mu\lambda}/(f_\lambda b)\), which sums in \(\mu\) to \(d_\lambda\). Thus the three lists are \((15,x),(15-x,6,3-z),(z)\), \(0\le x\le15,\ 0\le z\le3\). The diagonal and off-diagonal estimates just obtained give
+\[
+ \begin{aligned}81\tau Y^2&\le\sum_\mu\frac{\sum_\lambda f_\lambda^2a_{\mu\lambda}
+       +2\sum_{\lambda<\nu}f_\lambda f_\nu\min(a_{\mu\lambda},a_{\mu\nu})}{f_\mu}
+ \\&=126+\tfrac{21}2x-\tfrac32z+6\min(15-x,6)+9\min(15-x,3-z)\le297 .
+ \end{aligned}
+\]
+The expression decreases with \(z\); at zero it is piecewise affine with endpoints and breakpoints \(0,9,12,15\). This yields \(\tau(Y-I)^2\le8/3,\ \tau D^2\le2\), sectorwise and after spectral weighting. The skew inequality gives \(w/\sqrt2-\sqrt{w(1-w)}\le\sqrt2/4\), i.e. \(w\le1/2+1/\sqrt6\). The positive crossing satisfies the unsquared equation; lower \(w\) already obeys the stated bound. This uses permutation positivity without assuming independence of the gates. It gives a necessary bound; saturation of the scalar relaxation is not a physical witness.
+
+For three slots substitute the shared-mean bound of Lemma~\ref{lem:S25} into the skew test. For two slots use \(v=1/3\); the resulting scalar obstruction is weaker than Theorem~\ref{thm:F10}.
+\end{proof}
+
+
+\section{Two-round physical exclusion and aligned error boxes}\label{sec:dual}
+Exact sector alignment sends every physical finite bath to a feasible tracial moment functional before the separating inequalities are applied. Approximate return enters a different estimate. We give its error convention explicitly.
+\begin{lemma}[Purity-weighted dual residual with undiscounted scalar component]\label{lem:S23}
+On a diagram orbit with evaluation map \(D\), the residual metric is \(\sqrt{3^m z^*(D^*D)^+z}\) in the source normalization. Frame contraction permits the factor \(23/50\) on nonconstant components for \(1/3\le\eta\le1/2,\ e\le10^{-3}\). The scalar component is undiscounted. This turns approximate dual data into a rational exclusion.
+\end{lemma}
+\begin{proof}
+Use the two-round degree-six word cone, with 183 real Gram blocks, common qutrit basis covariance, traciality, unitarity, the full product Choi equations and the swap-averaged terminal equations tested up to multiplier degree two. The capped version has \(c^T x=3(1+v_2)\le4\). The four gate-entry indices in a product equation have the order \(B A A^* B^*\). The coefficient convention and physical alignment reduction are in the physical reduction in \cite{c4}.
+
+For an integer equality multiplier \(v\), a cap multiplier \(\gamma\ge0\) and integer matrices \(F_i\), set
+\[
+ r=L^Tv+\gamma c-\sum_iG_i^*(F_iF_i^T).
+\]
+An exactly feasible point satisfies \(r^Tx\le b_\eta^Tv+4\gamma\). The same implication with \(\gamma=0\) is valid for the uncapped problem. All certificates here use the common denominator \(s=2^{70}\).
+
+For each neutral signed-time skeleton of length \(m=2,4,6\), let \(D\) have the permutation pair diagrams as its unscaled columns. For its invariant index tensor \(y\) use the least-norm coordinates \(D^+y\). Rotation and adjoint permute the diagrams, so this representative respects both identifications. For an orbit of skeletons take one representative. If a coordinate \(i\) occurs \(d_i\) times within it, put the coefficient \(r_i/d_i\) on each occurrence, giving a vector \(z\). Every invariant coordinate belongs to just one such orbit. Gram Cauchy--Schwarz on the two halves of the word, followed by unitary index contractions on the halves, gives \(\|y\|_2^2\le3^m\). Therefore the contribution of this orbit to \(|r^Tx-r_0|\) is bounded by
+\[
+ 3^{m/2}\|(D^+)^*z\|_2
+ =\sqrt{3^m z^T(D^*D)^+ z}.
+\]
+Here \((D^*D)_{\pi\sigma}=3^{\#\mathrm{cycles}(\pi^{-1}\sigma)}\). Its pseudoinverse is evaluated exactly as a central convolution on \(S_m\). In the class-function basis, if \(M\) denotes convolution by the Gram kernel, solve \(M^3a=M\delta_e\) and use \(Ma\). Commutativity of the central kernels, the equation \(G^2G^+=G\), and the range condition give the Moore--Penrose inverse on every irreducible component, including the zero eigenspaces. For the half-word estimate, sum the Gram Cauchy-Schwarz bound over the indices on both halves independently. On either half with length \(h\), summing the innermost letter and its adjoint gives \(3I\) by row or column unitarity. Iterating gives \(3^h\) for each half. This uses only contractions within the declared Gram degree. The residual bound therefore charges the actual residual in its diagram metric. Taking the integer ceiling of each square root and summing gives \(B\). Consequently every exactly feasible point must satisfy
+\[
+ P(\eta):=b_\eta^Tv+4\gamma+B-r_0\ \ge0.
+\]
+The variable part of the right side consists of products of two affine one-use Choi entries; \(P\) is rational quadratic. No small floating residual is assigned zero cost.
+
+For a fixed signed-time skeleton, form the Hilbert space of its half-word vectors from the truncated positive Gram form, quotienting zero-norm vectors. Write \(R_h\) for the positive frame operator obtained by summing the outer products of the length-\(h\) word vectors and dividing by \(3^h\). Its trace is one. Appending a letter on the left gives a completely positive map from one frame operator to the next. Its Kraus operators are the nine left multiplications \(L_{oi}/\sqrt3\) between the corresponding word spaces. They preserve trace by column unitarity and are subunital. For the latter statement, for arbitrary prefix vectors \(z_{oi}\),
+\[
+\big\|\sum_{oi} L_{oi}z_{oi}\big\|^2
+\le 3\sum_o\big\|\sum_i L_{oi}z_{oi}\big\|^2
+\le 3\sum_{oi}\|z_{oi}\|^2.
+\]
+For the second inequality add the squares for every output row in each fixed-\(o\) term and use column unitarity. This also proves that the maps descend through zero-norm vectors. Adjoint letters use the same argument with the adjointed unitary, including the system index transposition. All word squares have length at most three on either side. Schwarz for a subunital completely positive map and trace preservation now give \(\operatorname{Tr}R_h^2\le\operatorname{Tr}R_1^2\). The nonzero spectrum of \(R_1\) is the one-use normalized Choi spectrum, with possible conjugation and index permutation. It follows equally for either time by contraction of the forward product equations.
+
+Split the skeleton in half. The Frobenius norm squared of its actual index tensor, divided by \(3^m\), is \(\operatorname{Tr}(R_{\rm left}R_{\rm right})\), using the two half-word families in the common Gram space. It is at most the geometric mean of their purities. Thus the previous diagram-metric residual bound is multiplied by at most \(\|J_\eta\|_2\) for an exact feasible point. In the aligned approximate problem each marginal differs from its target by half trace norm at most \(e\), hence by Hilbert-Schmidt norm at most \(\sqrt2 e\) (use the positive and negative parts). For \(1/3\le\eta\le1/2\), \(\|J_\eta\|_2\le\sqrt{17}/9\) from the two eigenvalues and their multiplicities. For all \(e\le1/1000\) the rational factor \(23/50\) is therefore valid. The scalar case \(m=0\) is exact and is never discounted. The argument depends only on native Gram positivity and unitarity, so applies to pseudomoments as well as physical gates. Using an unnormalized Choi matrix in this step would lose its gain. Below \(1/3\) the previous exact exclusion applies.
+\end{proof}
+
+\begin{example}[Rational polynomial obstruction]\label{ex:E14}
+On the interval covered by the final dual, feasibility requires \(\frac{1693313871423629425321}{288}\eta^2+\frac{300128370104080237954531}{1536}\eta-\frac{37944586005102143763365}{512}\ge0\). Its positive root satisfies \(0.3750509407<\rho_7<0.3750509408\).
+\end{example}
+\begin{proof}
+There is also a small independent improvement to the excluded lower endpoint. On \(3/8\le\eta\le1/2\) the Cycle 6 squared-purity factor is at most \(19/96\), from \(w^2/3+(1-w)^2/6\), \(w=1-2\eta/3\). Given the existing positive dual factors and scalar multiplier, remove the constant component from their signed residual \(r\). Per low pivot \(p\) take its homogeneous reduced row \(R_p\), with unit pivot. Put \(d=\sum_{p<133}r_p R_p\), so \(d^T x=d^Ta(\eta)\). For any rational \(t\), evaluate this part identically and bound each remaining nonconstant orbit of \(r-td\) by its Moore--Penrose pair-Gram cost times \(\sqrt{19/96}\). For an orbit of length \(m\) and uniformly apportioned residual vector \(u\), the squared cost before the purity factor is \(3^m u^T(D^*D)^+u\). Triangle inequality suffices between orbits. Each square root in the integer-scaled dual is rounded upwards by integer comparison. The zero-coordinate coefficient of \(d\) vanishes in this construction. For \(t=-5/128\) the necessary polynomial inequality is
+\[
+ \frac{1693313871423629425321}{288}\eta^2
+ +\frac{300128370104080237954531}{1536}\eta
+ -\frac{37944586005102143763365}{512}\ge0 .
+\]
+It is strictly increasing on this interval. Its values have opposite signs at \(3750509407/10^{10}\) and \(3750509408/10^{10}\). The exclusion covers the interval below \(3/8\). The new positive root gives a lower bound only.
+\end{proof}
+
+\begin{example}[Aligned-sector simultaneous error squares]\label{ex:E16}
+In increasing noise order the six closed simultaneous-error squares have the exact radii displayed below. Each bound uses the same radius on product half-diamond error and full marginal return error.
+\end{example}
+\begin{proof}
+In the 183-block capped cone, for \(1/3\le\eta\le1/2\), feasibility implies \(P(\eta)\ge0\), where
+\[
+ P(\eta)=5879562053554269882\eta^2+195396084079731206406\eta-74109759702745885964.
+\]
+The certificate has denominator \(s=2^{70}\). With the integer equality multipliers \(v\), scalar cap multiplier \(\gamma\ge0\), Gram factors \(F_i\) and residual \(r=L^Tv+\gamma c-\sum_i G_i^*(F_iF_i^T)\), feasibility gives \(r^Tx\le b_\eta^Tv+4\gamma\). The constant coordinate of \(x\) is one. For each nonconstant orbit of signed-time skeletons of length \(m\), divide the orbit residual evenly among occurrences of each coordinate to obtain \(z\). The invariant least-norm representative bounds its contribution by \(\sqrt{3^m z^T(D^*D)^+z}\), with pair Gram \( (D^*D)_{\pi,\omega}=3^{\#\mathrm{cycles}(\pi^{-1}\omega)}\). Multiply each by 23/50 as proved above, then add the integer ceilings to \(b_\eta^Tv+4\gamma-r_0\). This gives the polynomial displayed above. The equality rows, Gram adjoint, inverse metric and endpoints were evaluated with integer or rational arithmetic. The degree of the polynomial follows from the two independent Choi factors.
+
+With product half-diamond error \(e\) and full marginal trace error \(\delta\) on repeated inputs, a flat or aligned weighted tracial realization with \(e\le1/1000\) on the same parameter interval obeys
+\[
+ C_e e+C_\delta\delta\ge -P(\eta)/s,\qquad
+ \begin{aligned}
+ C_e&=\tfrac{5571783510115817516697}{295147905179352825856},\\
+ C_\delta&=\tfrac{3876135170502962626515}{295147905179352825856}.
+ \end{aligned}
+\]
+These coefficients charge the equality multipliers by their original row normalization: \(729|v_i|/d_i\) on product rows, \(24|v_i|/d_i\) on polarized terminal rows, and \(1455\gamma\) for the perturbed cap, all divided by \(s\). Unitarity remains exact. The following closed squares are excluded. Each radius was rounded down from a strictly larger exact ratio, and is used for both errors. The best of the retained individually verified duals is used in each row.
+
+\begin{center}\small\begin{tabular}{@{}ll@{}}\toprule
+Noise & Excluded simultaneous radius \\ \midrule
+1/3 & 22027/100000000 \\
+7/20 & 827/6250000 \\
+9/25 & 7951/100000000 \\
+37/100 & 667/25000000 \\
+187/500 & 553/100000000 \\
+3/8 & 3/12500000 \\
+\bottomrule\end{tabular}\end{center}
+
+The positive-error boxes are uniform on aligned sectors. On arbitrary nonflat spectra the previous dimension-dependent alignment cost still applies. The all-bath \emph{exact} exclusions require no spectral conditioning assumption.
+\end{proof}
+
+\section{Contraction columns and feasible relaxation points}\label{sec:arrow}
+The following test uses only the native moment coordinates. A point may satisfy these contractions without assigning consistent values to every word of degree eight.
+\begin{lemma}[Singular Schur-arrow criterion and the two swap slacks]\label{lem:S24}
+For the nine contraction columns the exact condition is \(\operatorname{ran}C_s\subseteq\operatorname{ran}G\) for all \(s\) and \(H=I_9-\sum_s C_s^*G^+C_s\succeq0\). Writing \(C=(C_0^T,\dots,C_8^T)^T\) for the stacked columns, it is the single native-coordinate inequality
+\[
+ \begin{pmatrix}I_9&C^*\\ C&I_9\otimes G\end{pmatrix}\succeq0 .
+\] Its symmetric and alternating scalars obey \(6(1-h_+)=3(1-h_-)\), so \(h_+=(1+h_-)/2\).
+\end{lemma}
+\begin{proof}
+The base is the Cycle 7 real, covariant, capped, two-time degree-six relaxation with 15,281 diagram coordinates, 45,987 affine equalities, and 183 Gram blocks. The convention is \(X=V_2V_1V_1^*V_2^*-I\). The system output indices \(s,r\) run from zero through eight in slot order. The index \(i\) runs over the empty word and the 324 neutral length-two words. Write \(G_{ij}=\tau(w_i^*w_j)\), \((C_s)_{ir}=\tau(w_i^*X_{sr})\). The \(2,934\) by \(2,934\) Hermitian arrow has diagonal \(I_9,G,\ldots,G\) and first column below the diagonal \(C_0,\ldots,C_8\). All entries are affine in the old coordinates.
+
+Positivity forces \(G\succeq0\). Testing a kernel vector of a diagonal \(G\) against an arbitrarily small top component forces \((I-GG^+)C_s=0\) for each \(s\). With these identities, completion of squares in the nine bottom vectors leaves exactly \(H=I_9-\sum_s C_s^*G^+C_s\) on the top space. This proves the equivalence including rank loss. Since the native Gram form is positive, its principal test Gram \(G\) is positive. For the reported witnesses positivity and rank of \(G\) were also independently certified.
+
+Put \(V=\mathbb C^3\). Up to consistently dualizing all indices, the test-word representation is the scalar plus four copies of \(V^{\otimes2}\otimes\bar V^{\otimes2}\). The top carries \(V^{\otimes2}=S^2V\oplus\wedge^2 V\) and the lower space carries its tensor product with the word representation. Covariance of moments intertwines the off-diagonal maps. Irreducibles absent on the top therefore retain only the already-positive bottom. For each of the two top irreducibles its orbit of one nonzero vector spans that irrep. Evaluation of all intertwiners on this vector gives one multiplicity space on which to check the invariant form.
+
+For one four-index word copy the intertwiners come from permuting four upper against four lower indices, then evaluating on \(e_0\otimes e_0\) or \(e_0\otimes e_1-e_1\otimes e_0\). Spanning is Schur--Weyl duality for the endomorphism commutant on \(V^{\otimes4}\). The four-box shapes of height at most three have symmetric-group dimensions \(1,3,2,3\) in order \(4,31,22,211\). The two-box additions from \(2\) have multiplicities \(1,2,1,1\). From \(11\) they have multiplicities \(0,1,1,2\). This gives 12 symmetric and 11 alternating intertwiners per copy. The word identity and the top add two to each block. The resulting orders are 50 and 46. Direct integer ranks of the evaluated permutation tensors give the same multiplicities. The unnormalized alternating test has squared norm two.
+
+Assume the range equations. Let \(Y_{sr}\) be the representing vector of \(w\mapsto\tau(w^*X_{sr})\) on the word Gram quotient, with the usual conjugate-linearity in \(w\). Traciality makes adjunction antiunitary on this adjoint-closed word space, so \(Y_{rs}=Y_{sr}^*\) in the vector sense. The tested permutation equations give \(FYF=-Y\) for the two-slot swap \(F\). In a real orthonormal swap eigenbasis only the cross blocks survive. Reversing their indices preserves vector norm by adjunction. Thus the sum of squared column norms on the symmetric side equals the same sum on the alternating side. Covariance makes \(H\) scalar on each side; hence
+\[
+6(1-h_+)=3(1-h_-),\qquad h_+=(1+h_-)/2.
+\]
+Once the range equations hold, checking \(h_-\ge0\) suffices. Dropping the range equations at singular \(G\) can invalidate this test.
+\end{proof}
+
+\begin{example}[Exact rational contraction-column witnesses]\label{ex:E15}
+The eight arrow-feasible parameters are \(1889/5000,379/1000,19/50,61/160,2/5,11/25,12/25,99/200\). Each satisfies all native equations, all 183 Gram constraints, the strict scalar cap and the full arrow. \(G\) has rank 289; the full arrow has rank 2610; reduced orders \(50,46\) have ranks \(38,34\). At \(1889/5000\), \(2.33\,10^{-7}<h_-<2.35\,10^{-7}\).
+\end{example}
+\begin{proof}
+The versioned files in \texttt{anc/} distinguish exact replay of the reduced pencils from the historical uncompressed computations. Each row below uses a new original-coordinate rational vector. Each satisfies all 45,987 affine rows exactly, \(c^Tx<4\) and all 183 native Gram tests. In each case \(G\) is positive of rank 289, all uncompressed range residuals vanish, and the uncompressed arrow is positive of rank \(9(289)+9=2610\). Both reduced arrow blocks were separately checked by rational elimination, with ranks 38 and 34. The intervals are outward rational bounds on \(h_-\).
+
+\begin{center}\small\begin{tabular}{@{}ll@{}}\toprule
+\(\eta_{\rm cat}\) & Bounds on \(h_-\) \\ \midrule
+\(1889/5000\) & \(2.33\cdot10^{-7}<h_-<2.35\cdot10^{-7}\) \\
+\(379/1000\) & \(2.74\cdot10^{-7}<h_-<2.75\cdot10^{-7}\) \\
+\(19/50\) & \(1.41\cdot10^{-6}<h_-<1.42\cdot10^{-6}\) \\
+\(61/160\) & \(2.20\cdot10^{-6}<h_-<2.21\cdot10^{-6}\) \\
+\(2/5\) & \(2.95\cdot10^{-6}<h_-<2.97\cdot10^{-6}\) \\
+\(11/25\) & \(2.02\cdot10^{-6}<h_-<2.04\cdot10^{-6}\) \\
+\(12/25\) & \(5.12\cdot10^{-5}<h_-<5.14\cdot10^{-5}\) \\
+\(99/200\) & \(2.38\cdot10^{-4}<h_-<2.39\cdot10^{-4}\) \\
+\bottomrule\end{tabular}\end{center}
+
+At \(61/160\) the exact cap coordinate is \(293743170220950768717/73786976294838206464\). At \(2/5\) it is \(4580600185323899925/1152921504606846976\). The first negative alternating slacks in Cycle 7 and the positive ones here belong to different points on the same two fibers. A rational dual proving either whole fiber empty would contradict its exhibited primal.
+
+For fixed deterministic output unitaries \(R_j\), substitute \(U'_j=(R_j\otimes I)U_j\) letter by letter in the tracial functional. The transformed system transpose is \(V'_j=V_j(R_j^T\otimes I)\), so \(Z'=V'_2V'_1V_1'{}^*V_2'{}^*=Z\), since rotations on slot one commute with the second gate and conversely. Also \(V'_2V'_2{}^*=V_2V_2^*\), preserving the cap. The substitution mixes only entries of the same signed-time letter. It preserves lengths, chronological products, and unitarity identities. On the 325-dimensional neutral test space it is an invertible linear change of basis, so the transformed raw arrow is a congruence of the original. The full native Gram is transformed by congruence as well.
+
+Independently in each slot choose \(R_j=I\) with probability \(1-s\) and a Haar output rotation with probability \(s\). Positivity is convex. The distribution is conjugation invariant and invariant under complex conjugation, restoring the required covariance and reality. Independence changes the Choi target on both slots to the product with parameter \(\eta'=(1-s)\eta+s\). This argument acts on the moment functional and uses no physical realization of it. It proves feasibility at every \(\eta'\in[\eta,1]\). Thus the strengthened relaxation is feasible throughout the interval in Theorem~\ref{thm:F10} above its stated upper endpoint.
+\end{proof}
+
+\paragraph{Exact evidence for the ordered tests.}
+From an extracted copy of \texttt{anc/}, run \texttt{python check\_point.py 3778\_8\_2.json} for the first witness and \texttt{python check\_root.py} for the dual and sign enclosure. The former recomputes native equalities, Gram positivity, the scalar cap and both reduced arrow ranks. The full uncompressed elimination requires the separate FLINT program. Archived extra raw-product and terminal-row receipts are supplied for $1889/5000$, $61/160$ and $2/5$ only.
+
+The rational equality multipliers, nonnegative cap multiplier and Gram factors are stored in
+\texttt{focus\_0.375\_dual.json}. The exact orbit correction and charged residual used here are recorded in
+\texttt{dual\_chart.py} and \texttt{dual\_chart.json}.
+The native ordered unitary relations, product and terminal equations use \(15{,}281\) coordinates, \(45{,}987\) equality rows and 183 Gram pencils.
+The scalar component of the dual residual carries weight one; the \(23/50\) frame discount applies only to the indicated nonconstant components under the stated purity hypotheses.
+
+In increasing order, the eight accepted parameters are
+\[
+1889/5000,\quad 379/1000,\quad 19/50,\quad 61/160,\quad
+2/5,\quad 11/25,\quad 12/25,\quad 99/200 .
+\]
+Each native input specifies one denominator and 15,281 integer numerators. The equality rows are evaluated in the original coordinates, and singular Gram pivots are checked together with the corresponding null rows. For every \(s=0,\ldots,8\), the raw contraction test checks \(GG^+C_s=C_s\) in all 325 rows before evaluating \(I_9-\sum_s C_s^*G^+C_s\). On the qutrit symmetric and alternating output spaces the exact slacks satisfy \(h_+=(1+h_-)/2\). The raw certificates give rank 289 for \(G\) and 2610 for the full arrow. The reduced orders 50 and 46 have ranks 38 and 34. The lower endpoint witness has \(2.33\cdot10^{-7}<h_-<2.35\cdot10^{-7}\).
+The earlier four negative alternating slacks are evaluations at different vectors from the accepted vectors at the same parameters. These data certify exactly the stated truncated tests; the question of a physical repeated-terminal catalyst and the extension to all degree-eight moments have their own constraints.
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:F10}]
+The physical reduction in Lemmas~\ref{lem:S12} and \ref{lem:S22} applies to every finite exact simulator. The initial exclusions cover the interval below \(3/8\). Example~\ref{ex:E14} covers \([3/8,\rho_7)\), including its left endpoint. At \(\rho_7\) the sign test alone is inconclusive. Dropping the arrow enlarges the feasible set, giving \(\theta_6\le\theta_{\rm arrow}\). Example~\ref{ex:E15} supplies the other endpoint and its upward continuation. This argument imposes the two distinct physical obligations of product action and repeated terminal return for its lower bound. The upper bound concerns the two moment thresholds.
+\end{proof}
+
+\section{Stationarity, gate separation and teleportation}\label{sec:stationary}
+\begin{proof}[Proof of Theorem~\ref{thm:F11}]
+In any finite system dimension, let the \emph{same} unitary interact with a finite bath at every round. If \(\sigma>0\) and \(T_\rho^t(\sigma)=\sigma\) for all system densities, where \(T_\rho(h)=\operatorname{Tr}_S U(\rho\otimes h)U^*\), then at every prefix the bath marginal is independent of all independently chosen system inputs, and universal terminal return holds at horizon \(t\).
+
+For every positive definite \(\rho\), the linear Kraus span of \(T_\rho\) is the span of the system entries of \(U\): diagonalizing \(\rho\) merely takes an invertible change of input columns. The span of length-\(t\) products is therefore common. Write \(P_\rho=T_\rho^t\). Its adjoint is unital. If \(P_\rho^*(a)=a\), its Schwarz defect for \(a^*a\) is positive with zero \(\sigma\)-expectation, hence zero by faithfulness. The same holds for \(aa^*\). Expanding the Schwarz equality in a Stinespring isometry gives commutation of \(a\) with every Kraus operator of \(P_\rho\) and its adjoint. Conversely commutation gives a fixed point by trace preservation. Thus the adjoint fixed algebra \(\mathcal A\) is common to all faithful inputs. This fixed-point characterization is also recorded in Mohammady, Miyadera and Loveridge.
+
+The Schrödinger fixed space is exactly \(\mathcal A\sigma\): every \(a\sigma\) is fixed by commutation, these vectors have dimension \(\dim\mathcal A\), and a linear map and its adjoint have equal fixed-space dimensions. On the Hermitian part \(S_0\) of this common space each \(T_\rho\) acts as a surjective trace-norm isometry. Indeed it commutes with its power, its \(t\)-th power is the identity there, and every step contracts the trace norm. The group of linear isometries of this finite-dimensional real normed space is compact, so averaging an inner product gives an equivalent inner product in which all are orthogonal. The midpoint of two positive definite input densities also induces an isometry, equal by linearity to the midpoint of the corresponding two maps. The parallelogram identity now forces the two maps to coincide on \(S_0\). Extend to singular inputs by continuity. Starting from \(\sigma\) all independently chosen inputs thus give the same bath marginal as \(\pi\) at each prefix. Product matrices span the joint operator space, which establishes marginal independence also on general joint inputs. Applied to the universal-return threshold this excludes exact stationary faithful Werner-Holevo catalysts for every horizon below \(1/2\).
+\end{proof}
+\begin{proposition}[Quantitative separation of faithful gates in a common bath basis]\label{prop:I30}
+For faithful exact gates in a common physical bath basis, set \(v_*=16(w/\sqrt2-\sqrt{w(1-w)})^2,\ y_0=\sqrt{v_*/(8t)}\). For \(1/9<\eta<1/2\), \(\max_{j<t}\|U_j-U_t\|_\infty\ge\min\{1,y_0^2/(8n),y_0^6/(8192nt^4)\}\), \(n=3\). The flat-bath bound is \((v_*/8)^{3/2}/[4t(t-1)]\).
+\end{proposition}
+\begin{proof}
+Fix \(t\ge2\) and an exact simulator with faithful finite initial state, exact identical-input terminal return and unital Werner--Holevo target. In one common physical bath basis put \(d=\max_{j<t}\|U_j-U_t\|_\infty\). For \(1/9<\eta<1/2\) set \(v_* =16(w/\sqrt2-\sqrt{w(1-w)})^2>0\), \(y_0=\sqrt{v_*/(8t)}\). Then, with \(n=3\),
+\[
+ d\ \ge\ \min\{1,\ y_0^2/(8n),\ y_0^6/(8192\,n\,t^4)\}.
+\]
+This estimate is independent of bath dimension and of the least eigenvalue. The stronger bound \(d\ge(v_*/8)^{3/2}/[4t(t-1)]\) holds in a flat bath. Arbitrary individual scalar phases can be minimized in these distances. One may replace \(d\) by \((t-1)\max_{j<t}\|U_{j+1}-U_j\|_\infty\) to bound consecutive changes.
+
+For maximally mixed inputs exact terminal return makes every bath entropy increment zero, since each increment is nonnegative. Equality gives \(U_j(I\otimes h_{j-1})U_j^*=I\otimes h_j\), with \(h_t=h_0=\sigma\). The global unitary commutes with \(I\otimes\sigma\). Compressing repeated-input return to each eigenprojection gives return separately there, and faithfulness allows all these projections to be reweighted to the identity. Thus the \emph{same unitaries} have exact repeated return starting with bath identity. Their system channel after reweighting need not be the target.
+
+Write \(W=U_t\), \(T(H)=\operatorname{tr}_S W(I\otimes H)W^*\), with normalized partial trace, and \(Y_X=\operatorname{tr}_S W(X\otimes I)W^*\). Take \(X\) traceless Hermitian with \(\operatorname{tr}_n X^2=1\), so \(\|X\|_\infty\le\sqrt n\). Define \(T_j,Y_{j,X}\) similarly. Differentiating exact flat-bath repeated return at \((I+sX)/n\) yields \(\sum_j T_t\cdots T_{j+1}Y_{j,X}=0\). The \(T_j\) are unital contractions in operator norm. Both the gate conjugation error and the errors in the drift are bounded by telescoping the two unitary factors. Hence
+\[
+ \left\|\sum_{k=0}^{t-1} T^kY_X\right\|_\infty
+ \le 2\sqrt n\sum_{i<t}i\|U_i-W\|_\infty\le\sqrt n\,t(t-1)d.
+\]
+The reference densities may rotate. Put \(\mu=t^{-1}\sum_{j=1}^t h_j\), \(S=\sqrt\mu\). In the trace \(\operatorname{tr}_n\otimes\operatorname{Tr}_B\), the reference transport identities and \(h_t=h_0\) give
+\(\|W(I\otimes\mu)W^*-I\otimes\mu\|_1\le2d\).
+Powers--Størmer gives \(\|W(I\otimes S)W^*-I\otimes S\|_2\le\sqrt{2d}=a\).
+In particular \(Y'=\operatorname{tr}_S W(X\otimes S)W^*\) obeys \(\|Y'-Y_X S\|_2\le\sqrt n\,a\). The same multiplication estimate gives \(\|T(AS)-T(A)S\|_2\le\|A\|_\infty a\). Since \(T\) contracts Hilbert-Schmidt norm and \(\|T^kY_X\|_\infty\le\sqrt n\), iteration proves
+\[
+ g=\left\|\sum_{k=0}^{t-1}T^kY'\right\|_2
+ \le\sqrt n\,[t(t-1)d+t(t+1)a/2].
+\]
+
+For every bath test \(A\), \(X\otimes S\) is Hilbert-Schmidt orthogonal to bath-only operators and has norm one. Project \(W^*(I\otimes A)W\) onto its bath-only part \(I\otimes T^*A\). Cauchy--Schwarz yields \(|\langle Y',A\rangle|^2\le\|A\|_2^2-\|T^*A\|_2^2\). With \(y=\|Y'\|_2\), take \(A=Y'\). Contractivity and \(\|(I-T^t)Y'\|_2\le2g\) give
+\[
+ y^4\le y^2-\|(T^*)^tY'\|_2^2
+ \le 2\operatorname{Re}\langle (I-T^t)Y',Y'\rangle\le4yg .
+\]
+For a Hermitian orthonormal basis of traceless \(X\)'s, Parseval gives \(\sum_X\|Y_X S\|_2^2=(\operatorname{tr}_n\otimes\operatorname{Tr}_B)[(I\otimes\mu)(V_tV_t^*-I)^2]\). Indeed the entries of that defect are \(\sum_o W_{oi}W_{oj}^*-\delta_{ij}I\), with zero system partial trace. The same expression with \(h_t\) in place of \(\mu\) is the last-gate variance in the aligned output sectors, at least \(v_*\) by the forward last marginal and skew inequality. This uses the original spectral weights. Since \(\mu\succeq h_t/t\), some \(X\) has \(\|Y_X S\|_2\ge y_0\).
+
+If \(d<\min(1,y_0^2/(8n))\), then \(y\ge y_0/2\), so \(g\ge y_0^3/32\). The preceding upper bound gives \(g\le2\sqrt{2n}\,t^2\sqrt d\), proving the claim. For a flat bath use the normalized trace, \(S=I\) in that norm, and \(a=0\) exactly. The drift comparison then uses Hilbert-Schmidt norm throughout and \(\|X\|_{2,\operatorname{tr}_n}=1\), so \(g\le t(t-1)d\), \(y\ge\sqrt{v_*/8}\). This proves the stronger formula. The bounds vanish at \(w=2/3\) and weaken as \(t\) grows. Faithfulness is used only in the flat-bath reweighting, but it matters: an unoccupied cyclic clock can encode time-dependent gates in a single unitary. This proof gives neither a raw-distance floor for every singular bath nor an asymptotic exclusion for all nonstationary circuits.
+\end{proof}
+
+\begin{proposition}[Asymptotic permutation variance and the port-based teleportation bound]\label{prop:I31}
+The permutation-only qutrit variance is \(8-\Theta(1/t)\). The liminf and limsup of \(t(8-v^{\rm perm}_{t,3})\) lie between 18 and 36. On the optimal standard-resource covariant PBT POVM the coefficient is exactly 36.
+\end{proposition}
+\begin{proof}
+To specify the optimization, let \(Y\ge0\) on \((\mathbb C^n)^{\otimes t}\otimes B\), \({\rm Av}_{S_t}Y=I\), and average \(Y\) over the stabilizer of the last slot. Write \(K={\rm tr}_{1,\dots,t-1}Y\), with normalized partial traces, and
+\[
+ v^{\rm perm}_{t,n}=\sup_{B,Y}\tau[(K-I)^2],\qquad n\ge2.
+\]
+Stabilizer averaging preserves \(K\). Conjugate \(Y/t\) to each slot to obtain a covariant POVM \(E_1,\dots,E_t\) summing to identity. The full twirl gives \({\rm tr}_{S_t}K=I_B\); pinching a positive operator in a slot basis gives \(0\le K\le n I\otimes{\rm Tr}_{S_t}K=n^2I\). Thus \(v^{\rm perm}_{t,n}\le n^2-1\). Requiring the other marginal of \(K\) also to be flat leaves the sharp asymptotic order below unchanged. These constraints omit the ordering and prescribed forward Choi matrix of a physical circuit.
+
+A concrete feasible family gives a uniform lower bound. On \(B=\mathbb C^n\) use the maximally entangled projection \(P_i\) of slot \(i\) and \(B\), with identities elsewhere. Put \(p=n^{-2}\), \(A=t^{-1}\sum_iP_i\), and \(Y_i=A^{-1/2}P_iA^{-1/2}+I-\operatorname{supp}A\), with supported inverse. The permutation average is exactly \(I\), also when \(A\) is singular. Normalized tracing over a private slot gives \(pI\), whence \(\tau A=p,\ \tau[(A-pI)^2]=p(1-p)/t\). By Cauchy--Schwarz on the range of \(P_i\) and slot covariance,
+\[
+ F=\tau(P_iY_i)\ge (\tau\sqrt A)^2/p
+ \ge [1-(n^2-1)/(2t)]_+^2 .
+\]
+Indeed \(\tau(P_iA^{-1/2})=\tau\sqrt A\), and \(\tau\sqrt{A/p}=1-\frac12\tau[(\sqrt{A/p}-I)^2]\ge1-\frac12\tau(A/p-I)^2\). The last marginal has the same overlap. On projecting \(K-I\) onto \(P_i-pI\), \(\tau[(K-I)^2]\ge(F-p)^2/[p(1-p)]\). For a simpler bound valid for every \(t\), Cauchy gives \(v^{\rm perm}_{t,n}\ge n^2[1-(n^2-1)/t]_+^2-1\). At \(n=3,t=22\) this is \(320/121>200/81\), the variance required by the skew test even at \(w=25/27\). This one family thus defeats that test throughout the anomalous interval for all \(t\ge22\).
+
+There is also a strict deficit of order at least \(1/t\), uniformly over bath dimension. One elementary proof follows. The unital CP map \(\phi:M_n\to M_b\) defined by \(({\rm id}\otimes\phi)P=K/n^2\) exists by Choi positivity and \({\rm tr}_S K=I\). Write \(\phi(x)=V^\dagger(x\otimes I_C)V\) with \(V:B\to\mathbb C^n\otimes C\) an isometry. Lift \(E_i\) by conjugation with \(I\otimes V\), obtaining \(\widehat E_i\) with sum \(\Pi=I\otimes VV^\dagger\). On this enlarged space use \(\tau'={\rm Tr}/(n^t b)\), so \(\tau'\Pi=1\). Use \(P_i\) on the new \(n\)-dimensional register, tensored with \(I_C\). The Choi normalization implies
+\[
+ \sum_i\tau'(\widehat E_iP_i)=\tau K^2/n^2=1-d .
+\]
+This follows by compressing \(P_i\) back to \(K_i/n^2\), where \(K_i\) is the slot-\(i\) copy. The equality uses the \emph{same} covariant effects in the definition of \(K_i\).
+
+Put \(T=\sum_i(P_i-pI)\), \(H_i=\sqrt{\widehat E_i}\), \(J_i=(I-P_i)H_i\). Private traces give \(\tau'(\Pi T)=0,\ \tau'(\Pi T^2)=tp(1-p)\); direct contraction gives \(P_iP_jP_i=pP_i\) for \(i\ne j\). Hence \(P_iTP_i=(1-p)P_i\), and \(\sum_i\|J_i\|_{2,\tau'}^2=d\). Expand \(\sum_i\langle H_i-J_i,T(H_i-J_i)\rangle\). The term in \(H_i\) alone sums to zero, the two cross terms are bounded by Cauchy--Schwarz, and \(\|T\|\le t(1-p)\). Consequently
+\[
+ (1-p)(1-d)\le 2\sqrt{tp(1-p)d}+t(1-p)d.
+\]
+This forces \(d=\Omega_n(1/t)\). For \(n=3\), \(d<1/(8t)\) would bound the right side by \(1/3\) and the left side below by \(7/9\). Combining with the feasible family proves
+\[
+ \boxed{v^{\rm perm}_{t,n}=n^2-1-\Theta_n(1/t).}
+\]
+
+A known fixed-resource teleportation theorem brackets the first correction more tightly. Let \(F_*\) be optimal deterministic port-based entanglement fidelity with \(t\) independent maximally entangled \(n\)-level ports. With normalized traces this is the maximum of \(\sum_i\tau(M_iP_i)\) over POVMs on \(t+1\) factors of dimension \(n\) (contract the input and port Bell pairs). In the preceding lift, Weyl-twirl all slots simultaneously and the new auxiliary factor by the conjugate Weyl. Trace out \(C\) and multiply each effect by \(n/b\). The sum becomes \(I\), since \(VV^\dagger\) has trace \(b\), and \(P_i\) is invariant. This produces fidelity \(\tau K^2/n^2\). Conversely symmetrize a maximizing standard POVM in its port labels and take \(Y=tM_t\). Its overlap is \(F_*\), giving
+\[
+ (F_*-p)^2/[p(1-p)]\ \le\ v^{\rm perm}_{t,n}\ \le\ n^2F_*-1.
+\]
+Leditzky's fixed-port-state optimality and Christandl et al., Theorem 1.2, give \(F_*=1-(n^2-1)/(4t)+o(1/t)\) at fixed \(n\). Thus \(18\le\liminf t(8-v^{\rm perm}_{t,3})\le\limsup t(8-v^{\rm perm}_{t,3})\le36\). A unique first-order coefficient for the \emph{variance} is not identified. Optimizing the teleportation resource state changes the optimization. See \cite{pbt}.
+\end{proof}
+
+\begin{example}[Purity on the standard covariant qutrit teleportation measurement]\label{ex:E20}
+For the optimal standard-resource permutation-covariant qutrit POVM, \(K=9F_tP_\Omega+\tfrac98(1-F_t)(I-P_\Omega)\) and \(\tau K^2=9F_t^2+\tfrac98(1-F_t)^2\).
+\end{example}
+\begin{proof}
+Take the deterministic, port-permutation covariant optimal POVM with independent maximally entangled qutrit ports, \(B=\mathbb C^3\), and the simultaneous \(g^{\otimes t}\otimes\bar g\) covariance. The usual square-root measurement with covariant completion has these symmetries. For \(Y=tM_t,\ K={\rm tr}_{1,\ldots,t-1}Y\) the joint representation on the last slot and \(B\) splits as the Bell line and the eight-dimensional irreducible traceless space. Thus
+\[
+ K=9F_tP_\Omega+\tfrac98(1-F_t)(I-P_\Omega),\qquad
+ \tau K^2=9F_t^2+\tfrac98(1-F_t)^2.
+\]
+Indeed \(\tau K=1,\ \tau KP_\Omega=F_t\) by covariance of the port effects, with \(\tau P_\Omega=1/9\). This computes the full second moment on this measurement. Its variance is \((9F_t-1)^2/8\). The fixed-resource fidelity theorem \(F_t=1-2/t+o(t^{-1})\) now gives
+\[
+ \lim_{t\to\infty} t\{8-\tau[(K-I)^2]\}=36.
+\]
+The calculation is exact on the specified covariant PBT model. The unrestricted \(v^{\rm perm}_{t,3}\) takes a supremum over other measurements and arbitrary finite baths. Already at \(t=2\) the standard measurement gives variance \(1/9\) while the selector gives \(8/27\). The unrestricted liminf and limsup remain bounded by 18 and 36; existence and value of their common limit are undetermined. See \cite{pbt}.
+\end{proof}
+
+
+\section{Leakage, spectral tails and aligned return stability}\label{sec:stability}
+Throughout, \(T_k(\omega)\) denotes the sum of the eigenvalues past the largest \(k\), counting multiplicities. Two different dimension measures enter: a reducing algebra has complex dimension \(\sum_\nu d_\nu^2\), whereas the two-boundary estimate truncates the eigenvalue list of the physical bath.
+\begin{proposition}[Reducing-sector and two-boundary tail bounds]\label{prop:I32}
+On a reducing low-dimensional sector the reduced residuals satisfy \(p_{\rm out}+\max(e,r,s)\ge c_{16}(\eta)>0\) under the specified alignment convention. For arbitrary spectra and approximate return, \(T_{kl}(J_\Phi^{\otimes t})\le e+\delta_{\rm ret}/2+T_k(\sigma)+T_l(\sigma)\).
+\end{proposition}
+\begin{proof}
+Here is a strictly positive reducing-summand mass gap, jointly with channel and return defects. It is a variational lower bound, with no numerical size claimed. Fix \(t=2\) and \(1/9<\eta_{\rm cat}<1/2\). Work in the reduced last-gate algebra, discard spectators by partial trace and take its diagonal direct-sum part. Let \(h_\rho\) be the normalized incoming program on the repeated-prefix input \(\rho\), \(k\) the desired last-output bath state, and \(\pi=I/3\). For a block gate \(W\), let \(Q_h,T_\rho(h)\) be its system channel and its bath marginal. Define
+\[
+ e=\sup_\rho d_\diamond(Q_{h_\rho},\Phi_\eta),\quad
+ r=\sup_\rho d_1(T_\rho(h_\rho),k),\quad
+ s=d_1(W(\pi\otimes h_\pi)W^\dagger,\pi\otimes k).
+\]
+Independent last probes give \(e\le\epsilon_{\rm mem}\) under full product accuracy to the specified target. Also \(r\le\delta_{\rm ret}/2\). For a calibrated different target at distance \(\mu\) from \(\Phi_\eta\), use \(e\le\epsilon_{\rm mem}+\mu\) when \(\epsilon_{\rm mem}\) measures the conditional last-channel accuracy to it. Distance to the whole unital class cannot replace this target-specific \(\mu\).
+
+Define \(c_{16}(\eta)\) as the minimum of \(\max(e,r,s)\) on block algebras \(\sum d_\nu^2\le16\), over block unitaries, density \(k\), and CPTP program maps \(\rho\mapsto h_\rho\). This is a relaxation of the first gate. There are finitely many block types and each parameter space is compact, using the finite Choi representation of a CPTP map. The three residuals are continuous uniformly over the compact probe spaces. A zero satisfies flat joint alignment, last-channel independence on all prefix densities, and identical-pair return. The reduced equations are the ones excluded in \cite{oneN} (``The constraints used'') and \cite{oneP} (``Reduction to sectorwise return'' and subsequent block cases): joint alignment splits reference eigenvalues, return fixes the weights, and \(h_\rho\) is affine. Those arguments use no realization of the affine map by a particular first gate. Thus \(c_{16}(\eta)>0\); jointly minimizing on a compact subinterval of the open anomalous phase also gives a positive minimum.
+
+To budget measured non-unitality explicitly, let \(\widehat Q_\rho\) be chosen nearest unital channels for the actual conditional \(Q_{h_\rho}\), let \(u=\sup_\rho d_\diamond(Q_{h_\rho},\widehat Q_\rho)\) and \(e_u=\sup_\rho d_\diamond(\widehat Q_\rho,\Phi_\eta)\). Then \(e\le u+e_u\). The bound below holds with \(\max(r,s,u+e_u)\) on the left. This charges both the conditional unitality defect and the measured fit of the specific unital comparison to the target. Nearest unital maps exist by finite-dimensional compactness; the uniqueness assertion in \cite[Stability, B1]{ul} concerns qubits.
+
+In a larger reduced algebra pick a nonempty direct sum of entire reducing blocks of total complex dimension \(\le16\); use its corresponding output blocks after the output gauge. Let \(p_{\rm out}=\sup_\rho{\rm Tr}(h_{\rho,\rm bad})\). Then
+\[
+ \boxed{\ p_{\rm out}+\max(e,r,s)\ge c_{16}(\eta).\ }
+\]
+Send each bad input/output block to its trace times one fixed density on the good algebra, leaving all good blocks intact. This gives CPTP program and return-state replacements. The retained true and substituted contributions differ by at most their common bad input weight in half norm, including any private system reference. For the return and joint-reference tests first apply the output replacement channel to both sides of the old test; contractivity handles any difference between the bad target weight and the bad incoming weight. The remaining error is at most \(p_{\rm out}\) in each test. Apply the definition of the minimum.
+
+A seventeenth Hilbert level is not the threshold in this argument. Even \(M_5\) acts on just five levels and has algebra dimension 25. A spectator tensor factor can arbitrarily split the spectrum of each bath eigenvalue without changing the process. No bound on a physical Fock-level or eigenvalue tail follows from counting active matrix coordinates. Example~\ref{ex:E13} makes the reduced gap numerical on its specified intervals. The algebra count alone supplies no unconditional factor weight for reducible algebras. For a gate coupling the proposed good and bad subspaces, transfer across their boundary is an additional defect.
+
+A separate two-boundary tail inequality holds with \emph{arbitrary spectra and approximate return}, with no reducing-subspace hypothesis. Let \(T_k(\sigma)\) denote the probability beyond the largest \(k\) bath eigenvalues, and \(r=\delta/2\). Then for any finite channel and closed \(t\)-round simulator,
+\[
+ T_{kl}(J_\Phi^{\otimes t})\le e+r+T_k(\sigma)+T_l(\sigma).
+\]
+Use product normalized Bell probes. The initial top-\(k\) spectral projection commutes with the initial bath state, giving a true positive branch. Project the final bath onto the initial top-\(l\) space. On the full Bell probe its marginal equals the flat-repeat bath output, hence the joint branch loses mass at most \(T_k(\sigma)+T_l(\sigma)+r\). Tracing out the final bath produces a positive Choi suboperator of rank \(\le kl\) dominated by the actual Choi state; the rejected final projection produces no cross terms after partial trace. Test the complement of that support and pay \(e\) in the target comparison. At the two-round \(1/3\) target this gives \(2T_8(\sigma)+e+r\ge17/729\) and \(2T_4(\sigma)+e+r\ge239/729\). These concern Hilbert-space spectral probability, distinct from the earlier active-algebra dimension-16 gap. A projection onto sixteen bath levels does not bound an algebra's complex dimension by sixteen.
+\end{proof}
+
+\begin{example}[Explicit reduced-equation gaps on compact noise intervals]\label{ex:E13}
+\(\min_{\eta\in[1/6,1/4]}c_{16}(\eta)\ge10^{-12}\). On \([1/6,2/5]\) it is at least \(2^{-(M+2)}\), \(M=M_{20000}\), \(M_0=512,\ M_{j+1}=16M_j^2\).
+\end{example}
+\begin{proof}
+In the definition use \(Q_h(x)={\rm Tr}_B W(x\otimes h)W^\dagger\), \(T_x(h)={\rm Tr}_S W(x\otimes h)W^\dagger\), a CPTP map \(h:x\mapsto h_x\) into the block algebra, and a density \(k\). Put \(H=h_\pi\). Minimize \(\max(e,r,s)\) where
+\[
+ e=\sup_x d_\diamond(Q_{h_x},\Phi_\eta),\quad r=\sup_x\tfrac12\|T_x(h_x)-k\|_1,\quad
+ s=\tfrac12\|W(\pi\otimes H)W^\dagger-\pi\otimes k\|_1 .
+\]
+The complex dimension \(\sum d_\nu^2\le16\) implies that the reduced representation uses \(d=\sum d_\nu\le16\). No physical spectator multiplicity enters \(d\). With these definitions,
+\[
+ \boxed{\min_{\eta\in[1/6,1/4]}c_{16}(\eta)\ \ge\ 10^{-12}.}
+\]
+
+Suppose all three residuals are at most \(g=10^{-12}\). Use an output bath gauge aligning the ordered eigenvectors of \(k\) with those of \(H\). The trace-norm perturbation bound for the ordered eigenvalues of Hermitians gives \(\|k-H\|_1\le2s\) from the definition of \(s\). We can work on the whole reduced \(M_d\) from here. Multiplication by 3, the triangle inequality and unitary invariance give \(\|[W,I\otimes H]\|_2\le12s\), with the unnormalized Hilbert--Schmidt norm. Split the ordered eigenvalues of \(H\) at consecutive gaps greater than \(c=2^{-22}\), and flatten each cluster to its average, giving \(\widehat H\). Then \(h_0=\|\widehat H-H\|_1\le d^2c\le1/16384\). The sum of squared Hilbert--Schmidt norms of the off-cluster blocks of \(W\) is at most \((12s/c)^2\). Complete the polar factors of its square diagonal blocks to block unitaries. A block singular value \(z\in[0,1]\) costs \((1-z)^2\le1-z^2\), so the rounded \(W'\) satisfies \(\|W-W'\|_\infty\le\Delta=12\sqrt2\,s/c\).
+
+Pinch the CPTP program into the same clusters. In trace norm its joint repeated-output residual relative to \(\widehat H\) is at most \(\delta'=2r+2\Delta+2s+h_0\). Indeed a change of unitary costs at most \(2\Delta\) on a density and \(W'\) commutes with the pinching. A cluster of zero average has zero program for all densities, by \(x\le3\pi\). For a positive cluster of dimension \(d_a\) and mean \(\lambda_a\), take the unnormalized positive Choi matrix \(P_a=\sum E_{ij}\otimes h_a(E_{ij})/\lambda_a\) of its program. Take the direct sum of
+\(X_a=V_a(P_{a,1B}\otimes I_2)V_a^\dagger\), with \(V_a=(W'_a)^{T_{S_2}}\); here \(I_2\) means identity on the second qutrit slot. Give the normalized traces weights \(d_a\lambda_a\). The repeated-probe contraction of \(X-I\) (using transposed probes in both slots) is the physical return residual relative to \(\widehat H\); the weighted bath trace norm cancels the divisors \(\lambda_a\). This step needs neither constant sector weights on nonflat inputs nor a square first-gate dilation.
+
+By the two-slot tomography bound, \(G={\rm Av}_{S_2} X\) satisfies \(\|G-I\|_{1,\tau}\le23\delta'\). For clarity, the normalization is the ordinary trace on both system slots divided by 9. The symmetric-square and exterior-square reconstruction costs are \(102\delta'\) and \(105\delta'\) before division. The positive normalization \(Y=G^{-1/2}XG^{-1/2}+I-{\rm supp}(G)\), with supported inverse, has permutation average \(I\), \(0\le Y\le2I\), and \(\|X-Y\|_{1,\tau}\le(2\sqrt2+1)23\delta'\). Its last marginal \(S\) has \(\tau(S-I)^2\le1/3\). Indeed the two centered private marginals of \(Y-I\) are opposite copies and orthogonal since the total private mean vanishes. Swap-odd \(Y-I\) is a contraction of rank at most twice the exterior dimension; thus \(2\tau(S-I)^2\le2/3\).
+
+The last marginal of \(X_a\) is \(V_a(I\otimes H_a/\lambda_a)V_a^\dagger\). For \(R_*=\bigoplus V_aV_a^\dagger\), \(\|R_*-S\|_{1,\tau}\le9h_0+(2\sqrt2+1)23\delta'\), since \(\|V_a\|\le3\). Both \(R_*,S\) have trace one relative to \(\tau\), \(R_*\le9I\), \(S\le2I\). Subtract \(11I/2\) from \(R_*+S\) when pairing it with \(R_*-S\). This proves
+\[
+ v_*=\tau(R_*-I)^2\le\tfrac13+\tfrac{11}{2}\{9h_0+(2\sqrt2+1)23\delta'\}<\tfrac12 .
+\]
+The antisymmetric weight \(w'\) of \(W'\) at \(\widehat H\) is at least \(1-2\eta/3-e-\Delta-h_0/2\ge33/40\). The skew inequality for this flat-sector mixture gives \(v_*\ge16(w'/\sqrt2-\sqrt{w'(1-w')})_+^2>1/2\). At \(33/40\) the strict comparison reduces to \(23^2>2\cdot231\), and the difference inside the square increases thereafter. These inequalities contradict one another. In particular the argument covers colliding bath eigenvalues and vanishing cluster masses. The argument uses the two-slot variance gap on this interval; it gives no comparable numerical size at \(\eta=1/3\).
+
+An effective algebraic bound reaches the central parameter. Define the exact integers \(M_0=512,\ M_{j+1}=16M_j^2,\ M=M_{20000}\). Then
+\[
+ \boxed{\min_{\eta\in[1/6,2/5]} c_{16}(\eta)\ \ge\ 2^{-(M+2)}.}
+\]
+This is an explicit numerical bound in bits of precision, far smaller than the preceding bound. Its input is the zero-set exclusion for the reduced equations on this interval. It does not imply an exclusion on algebra dimension 17.
+
+For each of the finitely many block types use real and imaginary coordinates for \(W\in U(3d)\) with its block constraints, \(k=LL^\dagger\) of trace one and block form, and the (ordinary, unnormalized) program Choi matrix \(C=TT^\dagger\) with block output and \({\rm Tr}_{B}C=I_3\). Store only \(L,T,W,\eta,z\), with \(T\) square of size \(3d\) and \(L\) of size \(d\). There are at most \(4(48)^2+2(16)^2+2<20000\) real coordinates. Impose \(0\le z\le1\) and the noise interval. Demand absolute value at most \(z\) separately on each real and imaginary entry of (i) the normalized Choi deviations \(J_{Q_{h_x}}-J_\eta\) on nine spanning trace-one probes, (ii) the bath-return deviations on the averages of every unordered pair of these, repetitions allowed, (iii) the alignment deviation. Take basis projectors and the projectors on \((e_i+e_j)/\sqrt2,(e_i+i e_j)/\sqrt2\) for \(i<j\). All probes are rational complex. If all residuals are at most \(c'\le1/2\), \(z=2c'\) is feasible. Conversely \(z=0\) forces all three exact tests, using affine linearity in (i), and homogeneous quadratic polarization after extending \(k\) as \(k({\rm Tr}x)^2\) in (ii). All variables lie in a compact set. Thus the projected subset of \([0,1]\) is compact and omits zero.
+
+After clearing denominators all polynomials have total degree and log-base-two coefficient \(\ell_1\) norm bounded by 512. For an explicit coarse count, denominators of probe entries divide 4, target entries are affine in \(\eta\) with denominator dividing 18, and \(\pi=I/3\). A common denominator \(2^{10}3^4\cdot5\) suffices for each test. In an expanded entry of (i)--(iii) fewer than \(48^8\) matrix-index terms occur (two program-factor indices, the two private-slot indices, and the bath contractions fit in eight sums). Each term has degree at most four in unitary and factor entries, and expanding complex multiplication costs at most \(2^8\) in coefficient norm even with rational probe sums. The unitary, trace, block, real/imaginary and interval constraints obey the same loose bound.
+
+For completeness, project one variable at a time to a sign-invariant cylindrical decomposition. Include all coefficients of all truncations in the last variable, all minors of their Sylvester matrices in pairs, and those of a truncation paired with its derivative. On a connected base cell these signs determine the degrees of the nonzero specialized polynomials and of their pairwise gcds and derivative gcds. They fix the number of distinct roots of each. Continuity of the multiset of roots at constant degree then makes the distinct real roots continuous ordered sections: locally disjoint root disks retain multiplicities and cannot split at constant distinct-root count. The pairwise gcd degrees prevent two sections of different polynomials from meeting at an isolated point of the cell, since locally intersections can only be lost from their common-root disks. Identically nullified polynomials are zero on the whole cylinder by the coefficient conditions. Real root sections and the intervening sectors therefore lift to connected sign-invariant cells. Induction makes the truth of the projected existential system constant on every base cell on the \(z\) axis. This argument uses all minors and truncations, including when leading coefficients vanish.
+
+If the input degree and log coefficient norm are at most \(m\ge512\), every such minor has order at most \(2m\); its degree is at most \(2m^2\), and its coefficient norm is at most \((2m)!(m2^m)^{2m}\), with binary logarithm at most \(16m^2\). Thus every endpoint on the final \(z\)-axis is a root of a nonzero integer polynomial of log coefficient norm at most \(M\). For a nonzero root \(0<z\le1\), remove initial zero powers. Its constant has absolute value at least one, bounded by \(z\) times the sum of absolute nonconstant coefficients. In particular \(z\ge2^{-(M+1)}\). An empty projected set already excludes \(c'\le1/2\); a nonempty set has its positive minimum on a point cell. Divide by two and minimize over block types. This supplies an effective separation even if the minimizing programs have irrational coordinates. No elimination of a dimension-17 instance is implied.
+\end{proof}
+
+\begin{proposition}[Linear stability for two, three and four aligned uses]\label{prop:I33}
+On aligned sectors, for \(t=2,3,4\), \(v_{\rm last}\le\bar v_t+A_t\delta_{\rm ret}\), where \(\bar v=(1/3,32/27,2)\), \(A_t=(9+t)(2\sqrt t+1)C_t/2\), \(C=(23,401,3109)\). The noise floor loses at most \(\tfrac32e+\tfrac{3}{4\sqrt2}(\sqrt{\bar v_t+A_t\delta_{\rm ret}}-\sqrt{\bar v_t})\).
+\end{proposition}
+\begin{proof}
+For aligned sectors at \(t=2,3,4\) let \(\delta\) be the full repeated-return error, \(G={\rm Av}_{S_t}Z\), and \(v_{\rm last}=\tau[(V_tV_t^\dagger-I)^2]\) where the square is inside the trace. With \(\bar v=(1/3,32/27,2)\) and \(C=(23,401,3109)\), set \(A_t=(9+t)(2\sqrt t+1)C_t/2\). Then
+\[
+ v_{\rm last}\le\bar v_t+A_t\delta,\qquad
+ \eta_{\rm cat}\ge\eta_t-\tfrac32e-\frac{3}{4\sqrt2}
+       \big(\sqrt{\bar v_t+A_t\delta}-\sqrt{\bar v_t}\big).
+\]
+Here $\eta_t$ denotes the original scalar skew-test floor obtained by solving $w/\sqrt{2}=\sqrt{w(1-w)}+\sqrt{\bar v_t}/4$ on the upper-$w$ branch and setting $\eta_t=3(1-w)/2$. The improved three-time and degree-six exact exclusions do not enter this perturbation formula. The first bound plus the unsquared skew test is stronger than its displayed linearized-in-system-error consequence. For fixed \(t\) this is \(O_t(\delta)\) in the return defect. At \(t=4,\delta=e=0\) it gives precisely \((3-\sqrt6)/4\); at \(t=2,e=0,\eta=1/4\) it certifies exclusion even at \(\delta=8/10000\). A single tolerance such as \(3.7\times10^{-6}\) is not a necessary hardware requirement; the sufficient threshold depends on the target and system error.
+
+First take \(X={\rm Av}_{S_{t-1}}Z\) fixing the last slot. Positivity gives \(X\le tG\), since the full average is over \(t\) cosets. Put \(Y=G^{-1/2}XG^{-1/2}+I-\operatorname{supp}G\). Then \(X=\sqrt G Y\sqrt G,\ 0\le Y\le tI,\ {\rm Av}\,Y=I\). With \(K_0=\sqrt G-I\), \(\tau K_0YK_0=\tau K_0^2\le\tau|G-I|\) and \(\tau|K_0|\le\tau|G-I|\). Also \(\|K_0Y\|_{1,\tau}=\tau\sqrt{K_0Y^2K_0}\le\sqrt t\,\tau|K_0|\) by concavity of square root under the permutation average and \({\rm Av}\,Y^2\le tI\). Expanding \(X-Y\) gives \(\|X-Y\|_{1,\tau}\le(2\sqrt t+1)\|G-I\|_{1,\tau}\). The last marginals \(R,S\) of \(X,Y\) both have trace one, \(0\le R\le9I,\ 0\le S\le tI\). In \(\tau(R^2-S^2)=\tau[(R-S)(R+S)]\) subtract \((9+t)I/2\) from the second factor. Trace-norm contractivity bounds the difference by \((9+t)\|X-Y\|_{1,\tau}/2\). The exact-twirl variance inequalities apply directly to \(Y\). Finally \(f(x)=x/\sqrt2-\sqrt{x(1-x)}\) increases at slope at least \(1/\sqrt2\) on \([1/2,1]\), and the actual last skew weight differs from \(w\) by at most \(e\).
+
+It remains to bound \(\|G-I\|_{1,\tau}\le C_t\delta\) using only physical repeated densities. For two slots decompose into symmetric and exterior squares. With ordinary system traces, the coherent-state dual on the six-dimensional symmetric square has eigenvalues \(6,-24,36\) for occupation numbers \(0,1,2\) along a unit vector \(u\), with multiplicities \(3,2,1\). Haar integration of this dual times the \(u^{\otimes2}\) evaluation reconstructs the symmetric block. To check reproduction at a vector \(v^{\otimes2}\), its kernel is \(6(1-10z+15z^2)\), \(z=|\langle u,v\rangle|^2\). Averaging over the stabilizer of \(v\) leaves a polynomial of degree at most two in \(z\); the Haar moments \(2/[(k+1)(k+2)]\) verify reproduction of \(1,z,z^2\) at 1. Coherent evaluations determine the block by polynomial coefficients. Its unnormalized system trace cost is at most \(102\delta\). On the exterior square every pure vector is the wedge of the plane \(u^\perp\) in dimension three. Its projector is \(4[(I-uu^\dagger)/2]^{\otimes2}-3\int_{v\in u^\perp}P_v^{\otimes2}\,dv\); a wedge evaluation costs at most \(7\delta\). The dimension-three ordinary pure-state dual \(3(4P-I)\) has trace norm 15. Dividing \(102+7\cdot15\) by 9 gives 23.
+
+For \(t=3,4\), take the nine projectors \(P_i\) of the normalized cyclic permutations of \((0,1,-\omega^a)\) for \(a=0,1,2\), \(\omega^3=1,\ \omega\ne1\). Put \(D_i=(4P_i-I)/3\), the trace-dual basis. For \(\sum c_i=t\), use \(\rho_c=\sum_i c_iP_i/t\) and
+\[
+ R_c=\frac{\operatorname{Sym}\bigotimes_{i,0\le j<c_i}(tD_i-jI)}
+                 {\prod_i c_i!}.
+\]
+Symmetrization is the average over factor permutations. Any symmetric operator-valued form is reconstructed by summing \(R_c\) times its repeated evaluation at \(\rho_c\). The homogeneous cardinal polynomials are \(\prod_{i,j<c_i}(t x_i-j\sum x_k)/\prod_i c_i!\) in coordinates \(x_i={\rm Tr}(D_i\rho)\). They interpolate at the complete simplex grid and form a basis by count and cardinality. For a trace norm enclosure on \(R_c\), divide by \(\prod c_i!\) the smaller of \(\prod_{i,j}(5t/9+j/3)\) and \(\sqrt{\operatorname{per}G_c/t!}\), with the Gram entries
+\[
+ (G_c)_{(i,j),(l,k)}=t^2(12{\bf1}_{i=l}-1)/27-t(j+k)/9+jk .
+\]
+The first estimate multiplies normalized trace norms (the eigenvalues of \(D_i\) are \(1,-1/3,-1/3\)); the second is the normalized HS norm of the symmetrized tensor. Summing these explicit finite estimates gives \(\le30058226957/75000000<401\) at \(t=3\) and \(\le339901575083533/109350000000<3109\) at \(t=4\). This interpolation uses mixed repeated probes. System transpose in the return evaluation only transposes the probe set.
+\end{proof}
+
+\section{Counted reset resources and finite-mode baths}\label{sec:reset}
+The bath in an open cycle has a designated live part. Independent supplies, correlations removed by replacement and retired registers enter the two entropy experiments explicitly.
+\begin{proposition}[Universal throughput inequalities with counted resets]\label{prop:I34}
+Let \(K=\min\{\log_2 b,S(\sigma)+f_b(\delta_{\rm ret}/2)\}\), \(B=\max_\rho[S(\rho)-S(\Phi(\rho))]\), and \(f_d(x)=h_2(y)+y\log_2(d-1)\), \(y=\min(x,1-1/d)\), \(f_1=0\). For the counted independent fresh bank \((d_F,\xi)\), \(K-S(\sigma)+\log_2d_F-S(\xi)\ge\max\{t\Delta_e,tB-f_{n^t}(e)\}\) and \(K+S(\sigma)+\log_2d_F+S(\xi)\ge tH-f_{n^{2t}}(e)\).
+\end{proposition}
+\begin{proof}
+In the finite-slot model let \(b,\sigma\) be live bath size and initial state, \(F,\xi\) an independent fresh supply of total dimension \(d_F\) and density \(\xi\), and count every retired slot, flag and environment. In the deferred-discard bound the supply may be internally correlated if the whole bank is supplied at the start. Replacements by independent states are required for the local reset-charge bounds below. Let \(e\) be full-product half error, \(r=\delta_{\rm ret}/2\) for the live subsystem, and
+\[
+ f_d(x)=h_2(y)+y\log_2(d-1),\quad y=\min(x,1-1/d),\qquad f_1=0,\qquad
+ K=\min\{\log_2 b,S(\sigma)+f_b(r)\}.
+\]
+Without a return promise take \(K=\log_2 b\). Define \(\Delta_e(\Phi)=\sup_\rho\inf_{d_\diamond(\Psi_U,\Phi)\le e}g_U(\rho)\) over all finite physical dilations with independent initialized bath. Also \(B(\Phi)=\max_\rho[S(\rho)-S(\Phi(\rho))]\) and \(H(\Phi)=\max_\rho S(\Phi^c(\rho))\). Then
+\[
+\begin{split}
+ K-S(\sigma)+\log_2 d_F-S(\xi)&\ge
+ \max\{t\Delta_e(\Phi),\ tB(\Phi)-f_{n^t}(e)\},\\
+ K+S(\sigma)+\log_2 d_F+S(\xi)&\ge tH(\Phi)-f_{n^{2t}}(e).
+\end{split} \tag{1}
+\]
+In particular, adding the irreversibility and complementary-entropy terms gives
+\(2(K+\log_2 d_F)\ge t(\Delta_e+H)-f_{n^{2t}}(e)\).
+The signs of the two supply entropy terms differ. A bound using Choi entropy in place of the maximized complementary entropy would in general be weaker.
+
+Defer discards by keeping retired slots and swapping in the prescribed fresh slots. The global bath starts with entropy \(S(\sigma)+S(\xi)\) and ends with at most \(K+\log_2d_F\) on each repeated input. On any fixed \(\rho^{\otimes t}\), the full bath immediately before each new independent input defines an exact physical dilation of its conditional marginal channel with previous outputs traced. Independent reference-assisted probing of that slot gives half-diamond error at most \(e\). Each gain on that experiment is at least the inner infimum for \(\rho\); telescope and then maximize in \(\rho\). Separately, subadditivity between all system outputs and the final bath gives the \(B(\Phi)\) inequality by entropy continuity of the \(n^t\)-dimensional system output. On a purified complementary-entropy-maximizing product probe, the ideal joint references and outputs \(AY\) have entropy \(tH\); the actual entropy is at least \(tH-f_{n^{2t}}(e)\). The joint state on \(AY\) and all bath slots retains global entropy \(S(\sigma)+S(\xi)\), so Araki--Lieb gives the second inequality. Tracing the purifying reference leaves identical inputs, where the terminal-return hypothesis applies. These are finite-horizon bounds with no i.i.d. limit assumed for the simulator. Any adaptive error guarantee implies the static probe guarantees used here.
+
+For operational slots individually reset \(F_j\to\xi_j\) of dimension \(d_j\), assume a uniform base-two joint charge \(D(\omega_{RF_j}\Vert\omega_R\otimes\xi_j)\le s_j\), including all live systems, releases and probe references relevant to the experiment. A preexisting subsystem is replaced and fresh systems are external to live \(b\). Define
+\[
+ \begin{aligned}
+ h_j&=\min(1,\sqrt{s_j\ln2/2}),&
+ c_j&=\min\{\log_2d_j-S(\xi_j), f_{d_j}(h_j)\},\\
+ a_j&=s_j+\min\{ f_{d_j}(h_j),\
+ h_j\log_2[\lambda_{\max}(\xi_j)/\lambda_{\min}^+(\xi_j)]\}.
+ \end{aligned}
+\]
+Then
+\[
+ t\Delta_e(\Phi)\le K-S(\sigma)+\sum_jc_j,\qquad
+ tH(\Phi)-f_{n^{2t}}(e)\le K+S(\sigma)+\sum_j a_j . \tag{2}
+\]
+In the first proof, each system-facing unitary increases live bath entropy by at least the input-specific infimum as before (the fresh-slot channel may be evaluated immediately after the gate since a bath-only reset cannot affect the released marginal). A reset changes live entropy by \(I(F_j:{\rm rest\ of\ live})+S(\xi_j)-S(\omega_{F_j})\ge-c_j\). In the second experiment the entropy of \(AYB_{\rm live}\), including untouched future inputs and their purifiers while the circuit runs, changes only under resets. Its increment is \(D(\omega_{RF_j}\Vert\omega_R\otimes\xi_j)+{\rm Tr}[(\omega_{F_j}-\xi_j)\log_2\xi_j]\). Finite charge enforces the relevant support inclusion. The logarithmic remainder is bounded above by \(h_j\) times the log spectral span using trace duality; alternatively the increment is \(I(R:F_j)+S(\xi_j)-S(\omega_{F_j})\le s_j+f_{d_j}(h_j)\). These give \(a_j\), then Araki--Lieb gives (2). For a flat replacement on its support the remainder vanishes exactly. If both supply accounting and reset caps are available, both (1) and (2) hold; no step counts the same entropy credit twice.
+
+Exact pure replacement with exact live return recovers the sharp \(\log_2d_F-S(\xi)\ge t\log_2n\); pure slots and swaps attain equality. Unitary channels have \(H=0\), \(\Delta_0=0\) and require no fresh supply. For a flat \(n\)-level swap the system is completely depolarized; independent slots have \(H=2\log_2n\) and saturate the second part of (1) with trivial live memory. For \(\eta=1/6\) the exact flat-qutrit realization followed by a fresh flat reset has \(\Delta_0=0\). Formula (2) nevertheless forces \(\sum s_j\ge tH-2\log_2 3\) for three-dimensional live memory. Zero positive \emph{marginal} entropy removal in this counterexample makes no claim about these joint charges. For \(e\) near one the capped continuity loss may erase a lower bound; these formulas are not strong converses for every fixed error.
+
+Charging only \([S({\rm spent})-S({\rm fresh})]_+\) permits exact product simulation and universal designated-bath return at zero charge below both floors. For example at \(\eta=1/6\), take the qutrit gate \(W_z=F+(z-1)|\Omega\rangle\langle\Omega|\), \(z=(-7+i\sqrt{15})/8\), with flat qutrit bath. It is unitary since \(F|\Omega\rangle=|\Omega\rangle\). Contracting its blocks \(K_{bi}=(|i\rangle\langle b|+(z-1)|b\rangle\langle i|/3)/\sqrt3\) gives coefficient \(-|z-1|^2/9\) for \(X^T\) and \((1+|z-1|^2/9)/3\) for \({\rm Tr}(X)I\), i.e. \(\eta=1-2|z-1|^2/9\). Replace the spent qutrit after every interaction, including before the terminal check. Its entropy is always \(\le\log_2 3\). All independent fresh and retired qutrits must be charged when accounting for throughput. Returning the designated live register leaves the retired registers available to carry information away. This explicitly breaks a marginal-entropy-only stability theorem even at zero error.
+\end{proof}
+
+\begin{proposition}[Finite-mode energy tightness and the infinite-mode boundary]\label{prop:I35}
+For fixed finite \(M\) oscillators, \(t,\bar n,\Phi\), a cap \(\operatorname{Tr}N_{\rm tot}\sigma\le\bar n\) gives tail at most \(\bar n/(k+1)\) outside rank \(\binom{k+M}{M}\). A strict all-finite-bath exclusion then gives a positive joint system/return error gap at fixed horizon.
+\end{proposition}
+\begin{proof}
+At fixed finite horizon, exact terminal return on every identical input and exact system simulation with any separable bath in a normal state imply an exact finite-dimensional catalytic realization of the same system process (unrestricted bath dynamics). On flat inputs let \(\Theta_j,\sigma_j\) be as above and use the ordinary Hilbert--Schmidt norm. Orthogonal projection onto \(I\otimes\mathcal B(B)\) gives
+\[
+  n_{\rm ch}\|\Theta_j-\pi\otimes\sigma_j\|_{\rm HS}^2
+   ={\rm Tr}\,\sigma_{j-1}^2-{\rm Tr}\,\sigma_j^2 .
+\]
+Since \(\sigma_t=\sigma_0\), every term is zero. Thus each occupied positive spectral sector is mapped to the corresponding sector at the next step. These sectors have finite multiplicity, and the terminal sectors coincide with the initial sectors. The initial mixture evolves sectorwise, so return holds for each positive-weight sector. The finite-horizon process Choi vectors form a finite-dimensional real affine space. Their countable weighted barycenter belongs to their finite convex hull: within the affine hull a supporting hyperplane through a relative-boundary barycenter would contain every positive-weight point, a contradiction; the relative interior of a convex set coincides with that of its closure. Carathéodory and a finite weighted bath sum give the replacement, including all correlations in the \emph{system} process. The finite replacement makes no assertion about retaining an oscillator Hamiltonian or the same photon budget.
+
+At fixed \(t=2,3\) (also \(4\) for the bound below), one oscillator with uniformly bounded initial mean \({\rm Tr}(N\sigma_0)\le\bar n<\infty\) cannot asymptotically evade any strict exact exclusion valid at that same horizon for every finite bath dimension: for a fixed excluded target the sum of system and terminal-return defects has positive infimum. No intermediate energy bound or control of squeezing is required. Here the simulator is closed, \(N|m\rangle=m|m\rangle\), each level has multiplicity one, and the repeated-input return norm is full trace norm.
+
+Suppose instead there is a sequence with both errors tending to zero. Outside the first \(K\) Fock levels the initial probability is \(\le\bar n/K\) for \(K\ge1\), so the initial states are trace-norm tight (the trace-norm truncation error is at most \(2\sqrt{\bar n/K}\)). The best spectral rank-\(K\) truncation loses at most the same probability. The flat-input bath update has at most \(n_{\rm ch}^2\) Kraus operators, so after \(j\) steps a space of dimension \(K n_{\rm ch}^{2j}\) carries at least the retained probability. At intermediate boundaries only, gauge the eigenvectors into common ordered coordinates, reserving positions for possible kernels. The first \(2r\) coordinates may always include the top \(r\) positive eigenvectors. The ungauged terminal states are tight by return at \(\pi\); no end gauge changes a measured return.
+
+For every \(j\), the operators \(A_j=U_j(I\otimes\sqrt{\sigma_{j-1}})\) have uniformly small left and right Hilbert--Schmidt tails: their squared norms outside bath coordinate cutoffs on the two sides equal \(n_{\rm ch}\) times the corresponding tail probabilities of \(\sigma_j,\sigma_{j-1}\). Finite-matrix truncation and a joint subsequence therefore give Hilbert--Schmidt limits and trace-norm limits of all flat-path densities. From \(A_j^\dagger A_j=I\otimes\sigma_{j-1}\) the polar isometry of the limit acts on the occupied support. The original gauged unitaries converge strongly on this support: apply them first to vectors in the range of \(I\otimes\sqrt{\sigma_{j-1}}\), using convergence of the square roots in Hilbert--Schmidt norm, then take its closure. Consequently the finite ordered product converges on all occupied experiments, in trace norm by finite-rank density approximation. In particular all finite system matrix entries of the process converge: test a spanning set of product densities, use domination by a multiple of the flat product to keep the prefix bath support inside the occupied support, then use polarization. Identical inputs give exact return in the limit. The purity projection argument above also works for these isometries, yielding unitary maps onto matching finite positive-eigenspaces. Finite replacement contradicts the assumed exclusion.
+
+For any fixed finite \(M\ge1\), the projector \(P_{\le k}\) onto total occupation at most \(k\) has dimension \(\binom{k+M}{M}\), by counting nonnegative integer occupations. With the initial cap \({\rm Tr}(N_{\rm tot}\sigma_0)\le\bar n\),
+\[
+ {\rm Tr}[(I-P_{\le k})\sigma_0]\le\bar n/(k+1).
+\]
+The same probability bound holds for the best spectral truncation of this rank. In \(j\) flat-input rounds a bath update has at most \(n^{2j}\) Kraus histories, so a subspace of rank \(n^{2j}\binom{k+M}{M}\) carries the retained mass. Intermediate basis gauges, endpoint tightness by return, and the earlier Hilbert--Schmidt compactness and finite-replacement theorem now apply without change. At fixed \(M,\bar n,t,\Phi\), any strict exclusion at all finite bath dimensions gives a positive joint system/return error gap. A uniform bound \(M\le M_0<\infty\) suffices. Squeezing does not change the Markov bound. No finite cutoff on intermediate Fock energies is required.
+
+With infinitely many modes and only the total-number cap, the one-photon subspace has infinite dimension. The states \(|1_j\rangle\langle1_j|\) are pairwise disjoint with the same mean one. Even allowing boundary basis changes, uniform spectral tightness can fail: a uniform mixture on \(d\) orthogonal one-photon modes has maximal eigenvalue \(1/d\). For any fixed \(\bar n>0\), one can put a fixed positive weight \(\min(1,\bar n)\) on that mixture and the rest on the vacuum. At \(\bar n=0\) the vacuum alone remains. For \(\bar n\ge1\) an arbitrary finite bath of any dimension, spectrum and unrestricted gates can be embedded isometrically in one photon, extending its gates by identity. These are counterexamples to compactness and cutoff reasoning, not constructions of anomalous catalysts. The exact finite-replacement theorem for normal separable baths still holds at fixed horizon. For approximate sequences the needed replacement hypothesis is uniform tightness of the initial spectrum (and tightness in endpoint coordinates, obtainable by one common initial/terminal gauge when spectral tightness holds). An energy observable with finite-rank sublevels growing to identity provides this independently of the mode count. No inference uniform in \(M\to\infty\) follows solely from total photon number.
+\end{proof}
+
+
+\section{Structural counterexamples and limits of the tests}\label{sec:limitations}
+\begin{example}[One returned qubit can correlate independent uses]\label{ex:X04}
+Returning a bath marginal does not make its next use independent. A single catalytic qubit attempting the icosahedral \(t\)-fold product has half-diamond error at least \(1-4/3^t\).
+\end{example}
+\begin{proof}
+The normalized one-copy Choi state of the icosahedral Schur channel is flat on three dimensions. A single retained qubit has initial and final bath indices in sets of size two, so its full process has Choi rank at most four. Testing the support projection of its Choi state on the maximally entangled reference input gives half-diamond error at least \(1-4/3^t\). The strict one-use dilation and its local compression law are treated in the companion manuscripts.
+\end{proof}
+
+\begin{example}[Repeated-input cancellation and invisible forward histories]\label{ex:X05}
+Exact repeated-terminal return does not imply universal return. The two-round qutrit cancellation has maximal trace-norm defect over independently chosen product inputs \(2/9\); its flat-probe product half-error is at least \(1/144\). Conversely, exact product simulation on the WH ray can leave almost perfectly distinguishable histories invisible to the last system map, with a \(9^t\)-dimensional bath.
+\end{example}
+\begin{proof}
+In the Cycle 4 two-round construction let \(\tau=I/3\), \(q_1(\rho)=\tau-(\rho-\tau)/8\), and let round two use a partial SWAP with \(\sin^2\theta=1/9\). For independent densities \(\rho,x\), the bath output minus \(\tau\) equals
+\((x-\rho)/9 \ \pm i(\sqrt8/72)[x,\rho]\), where the sign depends on the partial-SWAP convention. This follows by expanding the two SWAP cross terms. It vanishes for every identical pair. For pure projectors with overlap \(z=\Tr(\rho x)\), the defect is traceless on their span, with zero action on its orthogonal complement. The two Hermitian terms are Hilbert--Schmidt orthogonal, with \(\Tr(x-\rho)^2=2(1-z)\) and \(\|[x,\rho]\|_{\rm HS}^2=2z(1-z)\). Its squared trace norm is consequently \(4(1-z)(1+z/8)/81\), maximized at \(z=0\). Separate convexity gives the same maximum \(2/9\) for independent mixed inputs. This computation concerns product probes. At the independently chosen final probe \(x=\tau\), the second \emph{system} output, with the first output ignored, is exactly
+\[
+                        \tau-(\rho-\tau)/72 .
+\]
+The partial-SWAP output is \((8/9)x+(1/9)q_1\) plus a commutator, which vanishes for this probe. Orthogonal pasts therefore produce second outputs of full trace distance \(1/36\). Their half-distances from a common putative product output cannot both be smaller than \(1/144\). Repeating the pair as independent blocks cannot remove this static witness. A fixed output unitary keeps the witness distance unchanged. Even an arbitrary fixed random-unitary postprocessing on the second output erases the entire dependence on the first input only if it kills the traceless subspace, since \(\rho-\tau\) spans it. That postprocessing is completely depolarizing and then fails to reproduce the required nonconstant last-system channel. The conclusion concerns this pair and this repair mechanism; general seed-dependent or joint-bath modifications are outside its scope.
+
+Write \(E_{ij}=|i\rangle\langle j|\). A minimal Hilbert--Schmidt Kraus basis, with the indicated squared coefficients, consists of
+
+\begin{itemize}
+\item \(A_{ij}=(E_{ij}-E_{ji})/\sqrt2,\ i<j\), of weight \(1-2\eta/3\);
+\item \(S_{ij}=(E_{ij}+E_{ji})/\sqrt2,\ i<j\), and the three \(E_{ii}\), each of weight \(\eta/3\).
+\end{itemize}
+
+Indeed the antisymmetric terms alone at weight one give \((\operatorname{tr}(X)I-X^T)/2\). Putting weight \(1/3\) on the complete orthonormal basis gives \(\mathcal D_3\). All nine weights are positive in the prescribed interval. Initialize \(t\) nine-dimensional slots in a fixed pure state each. In each round run the Stinespring isometry with those Kraus operators using that round's fresh slot, completed to a square unitary on the system and slot. All \(9^t\) bath dimensions, including the used slots, are retained. The process is exactly the product against every adaptive tester.
+
+On the past \(|0\rangle^{\otimes(t-1)}\) the bath flag corresponding to \(\sqrt{\eta/3}E_{00}\) is seen at least once with probability \(1-(1-\eta/3)^{t-1}\) in the computational measurement on used slots. On \(|1\rangle^{\otimes(t-1)}\) it is never seen. Append the last input \(x=|1\rangle\langle1|\). The last program map ignores all earlier slots and thus gives \(Q_t(h)=0\) for this difference \(h\). The event on those earlier slots remains a terminal bath measurement. It gives
+\[
+ \|T_{t,x}h\|_1\ge2[1-(1-\eta/3)^{t-1}].
+\]
+The upper bound is two. The same event separates two \emph{identical-copy families} (all zero versus all one for the entire horizon). A final bath-only unitary cannot erase that distinguishability. Any proposal that first accumulates these spent copies and then tries to mask their parameter solely by a reversible transformation on the retained registers therefore fails. An initially independent spectator or a counted, retained classical permutation seed does not change this conclusion, by trace norm invariance and the block-diagonal trace norm, respectively.
+\end{proof}
+
+\begin{example}[Mixed-quartic sign in exact circuits]\label{ex:X12}
+Positivity of \(\tau(PQPQ)\) fails under exact forward product decoupling: it equals \(-4/225\) at \(\eta=2/5\) in the recorded circuit, which fails terminal return. Even imposing exact return does not force positivity in general: the separate above-threshold circuit gives \(-1/648\) at \(\eta=1\), extending to \(-(2\eta-1)^2/648\) for \(1/2<\eta\le1\).
+\end{example}
+\begin{proof}
+At $\eta=2/5$ exact forward implementation, even as a comb, allows $\tau(PQPQ)=-4/225$. Thus a positive-sign rule for the mixed term from full product decoupling alone is false.
+
+First construct a two-slot circuit with both channels completely depolarizing. Its common dynamical bath is a flat qubit. Define the permutation $K$ by $|x,b\rangle\mapsto|x\oplus b,x\rangle$ for $x=0,1$ and by $|2,b\rangle\mapsto|2,b\rangle$. Use $K$ first and $K^*(I\otimes H_2)$ second, with $H_2$ the qubit Hadamard. After each gate conjugate the system by a uniform qutrit Weyl chosen by its own flat nine-valued control, kept and never read again. Each Weyl average replaces its output with $I_3/3$ and decouples it from every retained register after the used control is traced. The controls can be traced immediately for system-process evaluation, since subsequent gates ignore them. No early physical discard is required. Thus the low-weight branch has dimension $2\cdot9^2$ and gives the exact depolarizing product even under feedback.
+
+Set $J=\operatorname{diag}(1,-1,0)$. Directly from $K$, $K^{T_S}(K^{T_S})^*-I=J\otimes Z_{\rm P}$, where $Z_{\rm P}$ is qubit Pauli $Z$. The controlled post-Weyl on slot one leaves this defect unchanged. On slot two, $Q$ is $J\otimes X_{\rm P}$ up to conjugation of $J$ on the system by a transposed Weyl in each control sector. Since $Z_{\rm P}X_{\rm P}Z_{\rm P}X_{\rm P}=-I$ and $\operatorname{tr}_3 J^2=2/3$, the normalized mixed term is $-4/9$.
+
+Use the affine Werner-ray coordinate $w$. The low channel just constructed has $l=1/3$. Use the finite tracial realization for the high channel $h=25/27$, and the finite strict realization for the neutral channel $n=2/3$. The latter may be chosen mixed-unitary by twirling the unitary with a $2\times2$ real skew block and a third entry $1$ under $U\mapsto VUV^T$. The Haar average is Werner with skew weight $2/3$ and is a finite convex mixture by compactness and finite-dimensional Carathéodory. Its controlled unitary is partially-transpose unitary on every scalar control sector. The high realization may likewise use the qutrit $U_0$ with its finite Werner twirl. To bound dimensions explicitly, either twirl can use at most 82 conjugates by Carathéodory in the 81-dimensional real space of Hermitian Choi matrices. Thus the high bath can use at most $246$ dimensions and the neutral at most $82$ with exact tracial sector weights.
+
+An explicit equal-weight implementation uses 216 conjugates instead. Write $X|j\rangle=|j+1\bmod3\rangle$, $Z|j\rangle=\omega^j|j\rangle$, $\omega=e^{2\pi i/3}$, $F_{jk}=\omega^{jk}/\sqrt3$, and $S|j\rangle=\omega^{j(j-1)/2}|j\rangle$. Enumerate the 24 symplectic label matrices over $\mathbb F_3$ generated by the actions of $F,S$, using the first breadth-first word for each as its implementation $R_g$. Take the 216 unitaries $R_gX^aZ^b$. In the two-qutrit Weyl tensor basis, averaging the nine simultaneous conjugations first retains exactly the nine terms $W_v\otimes W_v^*$ (here $*$ denotes adjoint). The second average acts transitively on the eight nonzero labels; its two conjugation phases on each retained term cancel. Thus the averaged matrix lies in a two-dimensional space, which contains the identity and swap since both are fixed. The resulting Werner Choi state is determined by its preserved antisymmetric weight. For the high operation the starting gate is $U_0=F_{\rm swap}-2|\Omega_3\rangle\langle\Omega_3|$ on system and flat qutrit, with $|\Omega_3\rangle=\sum_j|jj\rangle/\sqrt3$; for the neutral operation it is the rotation with skew block described above. Apply each conjugation as $(R\otimes I)U(R^T\otimes I)$, using a flat classical control. This specifies all matrices and weights without solving a convex decomposition.
+
+Use a counted weighted bath direct sum. Choose the two-slot channels $(l,l),(h,n),(n,h),(n,n)$ with respective weights $7,54,54,60$ divided by $175$. The first branch uses the common-qubit circuit. Each other branch uses independent private one-use baths at its two slots. The explicit 216-control model has dimension $162+2(648)(216)+216^2=326754$; the existence bound with fewer controls is $162+2(246)(82)+82^2=47230$. For the centered weight $w_j-n$, both means are $1/15$ and the mean product is $1/225$. Because the ray channel is affine in $w$, the full process is exactly the product at $n+1/15=11/15$, equivalently $\eta=2/5$; the factorization follows by expanding the tensor product in the constant and linear channel directions. Every branch with a neutral slot has $P=0$ or $Q=0$. The tracial mixed term is therefore $(7/175)(-4/9)=-4/225$.
+
+This construction fails the coupled terminal test. On the positive-weight $(h,n)$ sector, the first-use high bath is untouched after its use. Universal one-use marginal return there would give a strict high channel, excluded by the boundary. A direct measurement of the sector preserves that violation in the full bath. The example locates exactly which further hypothesis a mixed-term bound would need.
+
+The mixed term can be strictly negative even with exact terminal return and exact forward product in the same circuit. At the depolarizing point $\eta=1$ an explicit two-slot circuit gives
+\[
+v_1=1/8,\qquad v_2=8/81,\qquad
+\tau(PQPQ)=-1/648,\qquad \tau(Z-I)^2=2/9.
+\]
+In particular unconditional positivity cannot follow from swap antisymmetry, gate unitarity and forward decoupling. The example is in the strict-catalytic phase. It does not disprove an inequality specific to $w=7/9$.
+
+Use the repeated-input cancellation of \cite{oneH}, now at the exact parameter $c=-1/8$, where a zero singular value of a \emph{partial transpose} is allowed. For reproducibility, take $X|j\rangle=|j+1\bmod3\rangle$, $D|j\rangle=\omega^j|j\rangle$, $\omega=e^{2\pi i/3}$, $W_{ab}=X^aD^b$. The nine $W_{ab}\otimes\overline W_{ab}$ commute and realize the regular character representation of the additive plane. Identify its character labels with $\mathbb F_9=\mathbb F_3[i]/(i^2+1)$. In the joint character decomposition let $D_f$ have eigenvalue $1$ at zero and $-1/8+i\sqrt{63}\,\chi(z)/8$ otherwise, with $\chi$ the quadratic character. Then $U_1=F_{\rm swap}D_f$. Its Fourier coefficients have squared moduli $0$ at the trivial character and $1/8$ at every other one, by the order-nine character sum (also checked in the rational certificate). Tracing the first system on a flat bath kills off-diagonal Weyl labels. The bath channel is the uniform nonidentity Weyl mixture with Bloch slope $\kappa=-1/8$, i.e. $\rho\mapsto I/3+\kappa(\rho-I/3)$. Take $U_2=\sqrt{1-s}\,I+i\sqrt s\,F_{\rm swap}$ with $s=1/9$. On identical inputs the incoming bath commutes with $\rho$, so the output bath is flat since $(1-s)\kappa+s=0$. Apply independent uniform qutrit Weyls to each system output under separate classical nine-valued flat controls. Tracing the released systems gives the same final flat bath in every control sector. Averaging the two controls gives independent depolarizing outputs for any inputs, also with feedback. The full physical bath has dimension 243.
+
+Write $B_j=9|\Omega\rangle\langle\Omega|_{S_jB}-I$ with normalized $|\Omega\rangle$. In each control sector, $P=\kappa B_1$ by the coefficients of the first bath channel, and $Q=s B_2$ up to conjugating slot two by its transposed output Weyl. Such a system conjugation leaves the mixed trace invariant. For a normalized-trace orthonormal traceless Hermitian qutrit basis $T_l$, $B_j=\sum_l T_l^T\otimes T_l$. The completeness identity $\sum_l T_l A T_l=3\operatorname{Tr}(A)I-A$ gives $\tau B_1B_2B_1B_2=-8$, while $\tau B_j^2=8$. Substitution proves every displayed value. Independent neutral/depolarizing slot choices as in \cite{oneH} extend the negative quartic to every $1/2<\eta\le1$, with value $-(2\eta-1)^2/648$: on the both-depolarizing branch use this circuit, and on all other branches use independent strict dilations, where at least one transposed gate is unitary. All branches return on repeats.
+\end{proof}
+
+\begin{example}[Fourth-degree continuations and loss of chronological constraints]\label{ex:X13}
+The rational degree-four assignment at \(w=7/9\) does not license its free degree-six continuation. The required \(-3/10\) term fails in that continuation. The separately recorded \(50/27\) ordered-identity counterexample shows why dropping the ordered constraint also changes the problem. Neither witness is a physical catalyst.
+\end{example}
+\begin{proof}
+There is an exact feasible fourth-degree tracial moment test at $w=7/9$, including both gates' forward unitarity, the exact forward product Gram, both skew fourth-moment lower bounds, the terminal symmetry equations with constant bath test matrices, and the linear-word localizing matrices for the two terminal norm caps above. The stored rational assignments also pass the inherited scalar variance and variance-sum comparisons with $v_1=8/25$, $v_2=3/10$ and a centered mixed quartic of zero in the reduced-word evaluation. The last scalar check is an additional test; no positive moment extension through degree eight is asserted. This is a failure certificate for a specific truncation, not a physical realization.
+
+Here are the construction and scope of that statement. Write the nine bath blocks of one gate as $u_{ai}$ and combine their two indices into one name $p$. Set
+\[
+m_{ai,bj}=\tau(u_{ai}^*u_{bj})=\tfrac{3-\eta}{6}\delta_{ab}\delta_{ij}-\tfrac{1-\eta}{2}\delta_{aj}\delta_{ib}.
+\]
+The variables are $T(p,q,r,s)=\tau(u_p^*u_q u_r^*u_s)$. Impose cyclicity, conjugation, real moments, simultaneous permutations of qutrit labels and the selection rule from simultaneous diagonal phases on the input and output indices. These real and symmetry choices construct a candidate at this Werner target. The two positive covariance matrices for words $u_p^*u_q$ and $u_pu_q^*$ have uncentered entries $T(q,p,r,s)$ and $T(p,r,s,q)$. Their mean outer products are subtracted. Contract with $\sum_a u_{ai}^*u_{aj}=\delta_{ij}I$ and $\sum_i u_{ai}u_{bi}^*=\delta_{ab}I$, testing all two-letter words of the same orientation. Grouping by phase weight gives 43 variables, 24 equalities and 38 positive blocks before norm localizers. Exact zero-pivot Schur elimination verifies the rational covariance matrices \cite{oneP}. The fourth skew moment is evaluated directly for $[(U-U^{T_S})/2]^*[(U-U^{T_S})/2]$ squared.
+
+To complete the neutral and charged word tests within one slot, take the mixed covariance between centered $u_p^*u_q$ and $u_ru_s^*$ to be zero. Equivalently, the cyclic nonalternating fourth moments are products of the respective second moments. This gives Gram matrices $m\otimes m$ up to index permutation for two unstarred or two starred letters. Give nonzero total-charge moments and odd moments value zero. The joint Gram of all words of length at most two is positive by the separate covariance tests, the scalar summand, and tensor-product positivity. The unitarity contractions in mixed orientations follow from the second moments. For the norm caps, the nontrivial degree-one localizers have entries
+\[
+2\delta_{ij}m_{pq}-\sum_k T(p,ki,kj,q),\qquad
+2\delta_{ij}m_{pq}-\sum_k T(ik,jk,q,p).
+\]
+The other orientation factors into second moments; charge separates the remaining cross blocks. Both displayed $27\times27$ matrices are verified positive by exact rational elimination for both slots.
+
+For two slots combine these truncated functionals by the tracial free-product rule on reduced words. Through total degree four this can be checked directly: center the individual-slot factors; distinct alternating centered slot strings have orthogonal reduced-word tensor spaces, and for a matching length-two slot pattern the Gram is the tensor product of the one-letter Grams. Words within a single slot retain their preceding Gram and scalar component. Contraction of adjacent factors uses their assigned single-slot expectation and centered part. This defines positive moments of degree four, cyclic by direct expansion of the possible slot patterns (the centered alternating four-letter trace is zero). Each local unitarity relation remains valid against words of admissible degree. In particular $\tau[(b_j a_i)^*b_l a_k]=m^{(1)}_{ik}m^{(2)}_{jl}$ for every first/second block $a,b$. Localizers tested on a letter from the other slot factor into a positive mean times a positive Gram; different charges give zero cross terms. The entries of $P$ and $Q$ are individually bath-centered. Applying the centered alternating rule to their mixed scalar quartic gives zero using only fourth or lower moments of each separate slot. Both skew tests and $2v_2\le v_1+v_2=31/50\le2/3$ hold, as does $v_1\ge v_2/(1-9v_2/64)$.
+
+The reason degree four cannot impose the full operator equation is explicit. If $C_{oi}$ denotes a two-slot forward amplitude with multi-indices, then
+\[
+(\operatorname{id}\otimes\tau)(Z)_{ij}
+=\sum_o\tau(C_{oi}C_{oj}^*)=\delta_{ij}.
+\]
+This is already forced by trace preservation and cyclicity. Thus every total-degree-four trace constraint obtained by testing $Z+FZF-2I$ against a scalar system matrix gives zero, as it does on the pseudomoments. Independent gate phases kill odd-degree tests after symmetrization. Nontrivial direct tracings with a phase-neutral bath word start at degree six. The two caps and scalar variance tests used above are additional consequences of full terminal return. 
+
+There is a direct all-horizon check on one natural invariant candidate for the actual target. Independently in each slot take the WH twirl of \(U_0=F-2P_\Omega\) on a flat qutrit bath with weight \(3/4\), and a unitary-ensemble implementation of complete depolarization with weight \(1/4\). Haar averaging is taken on moments, or by finite convex combinations at each fixed degree. The twirl gives a two-projection Choi by Schur--Weyl. Its antisymmetric weight is \(25/27\), since \((U_0-U_0^{T_S})/2=(5/6)(F-3P_\Omega)\). Complete depolarization has weight \(1/3\), so the independent construction gives exactly \(w=7/9\) and \(J^{\otimes t}\). The earlier baths can be traced out of \(P_{\rm pre}\) independently: each gate has \(({\rm id}\otimes{\rm tr}_B)VV^\dagger=I\) by column unitarity and bath cyclicity. Consequently the entire left side of the ordered identity is zero. But \(V_0=3P_\Omega-2F/3\) gives \(V_0V_0^\dagger-I\) eigenvalues \(40/9,-5/9\) of multiplicities \(1,8\). The unitary-ensemble branch has zero defect. The right side is exactly \(-(3/4)(200/81)=-50/27\), for every \(t\ge2\). Thus this positive, covariant, exact-forward moment assignment already fails a specific linear equation of the correct hierarchy. This is not a universal SDP dual certificate.
+
+Example~\ref{ex:E14} supplies the separate all-bath physical exclusion at \(1/3\).
+\end{proof}
+
+\begin{example}[Abstract rank-twenty trine code at bath dimension ten]\label{ex:X14}
+The abstract \(M_5\) code constraints at total bath dimension ten are satisfiable. A trine-based code has Choi rank 20, rank-two outputs in the stated test, two noncommuting invisible directions and the required no-rank-three-corner property. It does not furnish the coupled physical gate pair. The later all-bath dual excludes the physical target at \(1/3\).
+\end{example}
+\begin{proof}
+The exact minimum is two for the specified \emph{abstract code tests}, even with noncommuting directions on both sides. In \(B=\mathbb C^5\) take three orthogonal private lines and a two-plane. On the plane take the real unit trine \(z_1=(1,0),\ z_2=(-1/2,\sqrt3/2),\ z_3=(-1/2,-\sqrt3/2)\). Put \(Z_j=z_jz_j^*\), \(E_j=P_j+(2/3)Z_j\) with \(P_j\) the private line projection, and \(h_j=3E_j/5\). Then \(\sum E_j=I_5\), each \(h_j\) is a density of rank two with eigenvalues \(3/5,2/5\), and their affine span about \(I_5/5\) has real dimension two. Its directions do not commute since the trine projections do not.
+
+On code input \(\mathbb C^9\) use private spaces of dimensions \(2,2,3\) and another two-plane. Let \(F_j=P'_j+(2/3)Z_j\); these form a noncommuting POVM of ranks \(3,3,4\). Define \(\mathcal C(X)=\sum_j{\rm Tr}(F_j X)h_j\). Its Choi rank is at most \(3\cdot2+3\cdot2+4\cdot2=20\), so an isometry into \(\mathbb C^5\otimes\mathbb C^{20}\) exists, with padding if necessary. Every density output has rank at least two, including superpositions on the code. All three \(h_j\) occur via private pure inputs. Define \(\mathcal S^\perp={\rm span}_{\mathbb C}\{h_j-I/5\}\), with Hilbert--Schmidt orthogonality. Then \(\dim_\mathbb C\mathcal S=23\), and \(\mathcal C^*(S)={\rm tr}_5(S)I_9\) for \(S\in\mathcal S\). There is no rank-three corner in \(\mathcal S\): \(h_1-I/5\) has inertia \((2,3)\) and no three-dimensional totally isotropic space.
+
+To impose the full spectrum of \(\Gamma\), take a rank-three projection \(P\) onto the first private basis vector in each of groups 1 and 2 and the unit vector formed with coefficients \((1/\sqrt{18},1/\sqrt{18},\sqrt{8/9})\) on their two \emph{second} basis vectors and the first basis vector of group 3. Set \(\Gamma=(I+6P)/27\). Its high eigenvalue is \(7/27\) three times; the other six equal \(1/27\). The three values of \({\rm Tr}(PF_j)\) are \(19/18,19/18,8/9\), giving \({\rm Tr}(\Gamma F_j)=1/3\) and \(\mathcal C(\Gamma)=I_5/5\). Choosing the code basis aligns \(\Gamma\) to the prescribed first Gram. The inherited one-direction contradiction rules out every smaller invisible dimension for these tests.
+\end{proof}
+
+\begin{example}[A clock on a nonfaithful bath and a determinant stress test]\label{ex:X15}
+A nonfaithful hidden clock can encode distinct gates in one stationary unitary; the repeated-to-universal implication fails without faithfulness in general. Separately, for \(1/2<\eta\le1\) and the stated even horizons, exact product and repeated return coexist with arbitrarily large finite determinant deficit per round. Neither faithfulness nor the determinant equality can be silently removed from the corresponding arguments.
+\end{example}
+\begin{proof}
+The same reasoning applies on a common one-step reducing occupied support. A time-homogeneous unitary with an initially pure cyclic clock can implement \emph{any} specified sequence of gates, by applying gate \(j\) in clock position \(j\) and advancing. Its occupied support need not reduce a single step. Applying this construction to the two-round cancellation example gives exact repeated return and a return defect of \(2/9\) maximized over independently chosen product inputs. It is a counterexample to removing faithfulness from the repeated-to-universal implication in general. That example does not have the independent Werner-Holevo system process.
+
+An extensive, even arbitrarily large finite \emph{per-round} trace-log deficit is compatible with the full permutation identity and exact product and return on the very same circuit, for any fixed \(1/2<\eta\le1\) and even horizon. This rules out an inference of subextensive deficit from those constraints independently of the ray parameter. This example is in the strict-catalytic phase and does not furnish an interior anomalous catalyst.
+
+Here is an explicit two-use block. On a flat active qutrit take Weyls \(W_p=X^a Z^b,\ p=(a,b)\in\mathbb F_3^2\), \(ZX=\exp(2\pi i/3)XZ\). The nine \(G_p=W_p\otimes\overline W_p\) are a representation of the additive group, with each of its characters once (the trace vanishes for \(p\ne0\)). Label its characters by the additive group of \(\mathbb F_9\). Choose \(c\) close to \(-1/8\) but different from it. Define \(f(0)=1,\ f(x)=c+i\sqrt{1-c^2}\chi(x)\) otherwise, with \(\chi\) the quadratic character. Let \(D_f=\sum_p d_pG_p\) act by \(f\) on the character eigenbasis, using normalized inverse Fourier coefficients \(d_p\). Then
+\[
+ p_0=|d_0|^2=(1+8c)^2/81,\qquad p_1=|d_p|^2=(10-2c-8c^2)/81\quad(p\ne0).
+\]
+For completeness, \(\chi(-x)=\chi(x)\) since \(-1\) is a square in \(\mathbb F_9\); each nonzero Fourier coefficient of \(\chi\) is therefore real. All have the same modulus by multiplicative change of variable, its zero Fourier coefficient vanishes, and Parseval gives magnitude \(3\) for the unnormalized transform. This proves the displayed formulas.
+
+Use \(U_1=F D_f\); tracing the first output kills cross terms by Weyl orthogonality and gives \(q_1=\pi+\kappa(\rho-\pi)\) with \(\kappa=p_0-p_1<0\). Use \(U_2=\sqrt{1-s}\,I+i\sqrt{s}\,F\) with \(s=-\kappa/(1-\kappa)\). On the repeated input, \(q_1\) commutes with \(\rho\) so the final marginal \((1-s)q_1+s\rho\) is exactly \(\pi\). At each time apply a Weyl to the system output controlled by its own independent flat nine-level bath register. The two controls remain classical with their initial weights. On tracing an output its Weyl has no action on the surviving memory, even conditionally on both labels. Thus the full bath returns exactly on repeated inputs. The averaged output Weyls completely depolarize each released system and decouple it from the remaining active memory and reference (keeping the keys unobserved externally). Future active gates ignore earlier keys. The full system comb is exactly the independent depolarizing channel, also with feedback. The active bath plus keys has dimension \(3\cdot9^2=243\).
+
+The singular values of \(U_1^{T_S}\) are \(3|d_p|\): after transposing \(F G_p=(I\otimes W_p)F(I\otimes\overline W_p)\), the result is three times an outer product between two Weyl Bell bases. Those of \(U_2^{T_S}\) are \(\sqrt{1+8s}\) once and \(\sqrt{1-s}\) eight times. The output Weyl in each classical block only multiplies the transposed gate by a unitary on the right. Both trace-log deficits are finite and nonnegative for these choices. The first is
+\[
+ -\tfrac19\{\ln(9p_0)+8\ln(9p_1)\}\longrightarrow+\infty
+               \quad(c\longrightarrow-1/8).
+\]
+For \(\eta>1/2\) write \(\Phi_\eta=(1-\theta)\Phi_{1/2}+\theta\mathcal D\) with \(\theta=2\eta-1\). In a counted direct sum, independently choose each of the two target labels with these probabilities; conditional on two depolarizers use the block just constructed. In the other branches use separate finite strict realizations for the selected channels. Omit zero-weight branches. If \(d_*\) is the dimension of the finite strict catalyst for \(\Phi_{1/2}\), the full two-use direct sum needs at most \(243+d_*^2+18d_*\) bath dimensions, using nine Weyl labels for a separate depolarizer. Initial densities implement the stated sector weights; strict catalysts can be aligned on their occupied spectral sectors. Every branch returns on repeats. The weighted system process is exactly \(\Phi_\eta^{\otimes2}\). The normalized tracial deficit on the occupied sectors includes the diverging term with fixed positive weight \(\theta^2\); the other terms are nonnegative by trace arithmetic-geometric mean. Repeating on independent blocks adds the trace logs by determinant multiplicativity, and uses the corresponding product of the counted dimensions. In particular the full permutation-averaged identity holds along with exact forward product accuracy. No claim about a large average \emph{maximum} singular value follows just from a diverging negative trace log.
+\end{proof}
+
+\begin{example}[Rejected points and positive points in the same parameter fibre]\label{ex:X16}
+The four submitted native degree-six points at \(61/160,2/5,11/25,12/25\) fail the contraction-column condition. Other exact points at the \textbf{same four parameters} pass it. This falsifies fibre-wide infeasibility at those parameters and preserves the original pointwise rejections.
+\end{example}
+\begin{proof}
+The paired localizers for \(I+X\) and \(I-X\), tested through length two, rule out the submitted degree-six models at \(61/160,2/5,11/25,12/25\). No guess for a degree-eight coordinate is needed to prove this. In the truncated Hilbert space of test polynomials their half-sum is the test Gram, whose coordinates already occur at degree four. If both localizers exist they induce a self-adjoint contraction on the quotient by its nullspace. In particular its columns from the constant system vectors to test words have norm at most one. These entire columns are fixed at degree six.
+
+More explicitly, let \(w_i\) range over the identity and the 324 time-grade-zero words of length two (four signed skeletons, nine choices per letter). Set \(G_{ij}=\tau(w_i^*w_j)\) and \((C_s)_{ir}=\tau(w_i^*X_{sr})\) for system rows and columns \(s,r=0,\ldots,8\). The system order is slot one then slot two. If \(s=(a,b), r=(c,d)\), the entries of \(Z=I+X\) are
+\[
+ Z_{sr}=\sum_{o,p} B_{ob} A_{pa} A_{pc}^* B_{od}^*.
+\]
+The contraction-column test implies \(C_s\in\mathrm{ran}(G)\) columnwise and
+\[
+ H=I_9-\sum_s C_s^*G^+C_s\succeq0.
+\]
+This is a necessary condition even when additional length-two words of nonzero grade are retained. For the four models below the real Gram \(G\) has rank 289. Independent pivot columns give an invertible principal minor. Solving there and checking all remaining rows gives zero exact residual for every column of every \(C_s\). The resulting \(H\) is exactly \(h_+P_{\rm sym}+h_-P_{\rm alt}\) entrywise. The following intervals have rational endpoints and are rounded outwards from the full fractions.
+
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+\(\eta\) & \(h_+\) & \(h_-\) \\ \midrule
+\(61/160\) & \((0.437,0.4371)\) & \((-0.1259,-0.1258)\) \\
+\(2/5\) & \((0.4330,0.4332)\) & \((-0.1339,-0.1337)\) \\
+\(11/25\) & \((0.4756,0.4758)\) & \((-0.0487,-0.0485)\) \\
+\(12/25\) & \((0.4220,0.4221)\) & \((-0.1560,-0.1558)\) \\
+\bottomrule\end{tabular}\end{center}
+
+The negative alternating eigenvalue is a dimension-independent obstruction to extending the \emph{specified moments}. It also yields an ordinary affine separating inequality in the old coordinates: use \(v=|01\rangle-|10\rangle\), choose a rational bath coefficient vector in the quadratic test \(\|v\|^2+\sum_s(t_s^*Gt_s-2\mathrm{Re}\,t_s^*C_s v)\ge0\), and keep that vector fixed across models. The dyadic witness, its affine row and the exact evaluation script are in \texttt{anc/separator/}. Its quadratic test evaluates strictly below \(-0.2676\) at the submitted \(2/5\) point. 
+
+The positive points and their exact alternating slacks are given in Example~\ref{ex:E15}.
+\end{proof}
+
+
+\section{Connections and open problems}
+The irreversibility and adaptive memory law in \emph{Single-Letter Sequential Bath Memory, Irreversibility, and Continuous-Time Limits} gives the ordinary rate on the zero-irreversibility ray. The return conditions here impose additional equations on the same bath. Paper 2 provides the finite-bath icosahedral factorization used in Example~\ref{ex:X04}; the local circuit cost of reusing that realization is treated in \emph{Locality and Arithmetic in Sequential Quantum Memory}. The energy-shell restrictions of \emph{Sequential Finite-Bath Thermal Memory} concern a Gibbs bath and exact energy conservation. The open-cycle inequalities of Proposition~\ref{prop:I34} instead specify the fresh input and the accounting for resets. A constraint on a classical transition table in Paper 1 tests fewer inputs than the full-product channel test used here.
+
+\begin{openproblem}[Terminal return with nonstationary gates]
+Determine the physical two-round threshold between the finite-bath exclusion of Theorem~\ref{thm:F10} and the universal construction at \(1/2\). The exact higher-round thresholds for repeated terminal tests remain open, including the unrestricted three-round status at \(1/3\). Theorem~\ref{thm:F11} settles the stationary faithful model.
+\end{openproblem}
+\begin{openproblem}[Moment and stability boundaries]
+The exact native and arrow threshold values inside the bracket of Theorem~\ref{thm:F10}, full degree-eight extendibility of the positive arrow points and their physical realizability remain unresolved. The positive-error bounds in Example~\ref{ex:E16} use aligned sectors. A dimension-independent transport of that entire table to arbitrary nonflat approximate catalysts has not been established. The optimized first correction in Proposition~\ref{prop:I31} is known only within its stated interval.
+\end{openproblem}
+\begin{thebibliography}{99}
+\bibitem{hm} U. Haagerup and M. Musat, \emph{An asymptotic property of factorizable completely positive maps and the Connes embedding problem}, Comm. Math. Phys. 338, 721--752.
+\bibitem{pbt} M. Christandl et al., \emph{Asymptotic performance of port-based teleportation}, arXiv:1809.10751. See also arXiv:2008.11194 for fixed-resource optimality.
+\bibitem{s2} H. P. Mehta, Sequential Bath, second proof supplement, \S5 (Werner--Holevo ray).
+\bibitem{s3} H. P. Mehta, Sequential Bath, third proof supplement, \S\S3--4 (strict return and tilted tests).
+\bibitem{s4} H. P. Mehta, Sequential Bath, fourth proof supplement, \S2 (approximate and repeated return).
+\bibitem{post} H. P. Mehta, Post-Cycle 5 research report, D1, and closure catalytic appendix (last-program visibility).
+\bibitem{oneE} H. P. Mehta, Report 1E, \S\S5.2--5.3 (terminal identity and extensive log determinant).
+\bibitem{oneH} H. P. Mehta, Report 1H (active algebra and determinant examples).
+\bibitem{oneJ} H. P. Mehta, Reports 1J--1L (reachable programs, variance and inertia).
+\bibitem{oneN} H. P. Mehta, Report 1N (coupled identities, two-group analysis and negative quartic).
+\bibitem{oneP} H. P. Mehta, Report 1P (small-factor rigidity and joint moment tests).
+\bibitem{ul} H. P. Mehta, Stability report and Universal Lift, A1--A3 and B1--B3.
+\bibitem{cs} H. P. Mehta, Closure Strike, Blocks B and C (ordered constraints, reduced gaps and covariant teleportation).
+\bibitem{push} H. P. Mehta, Final Push, \S\S A--C (sector compression, trine code and covariant purity).
+\bibitem{c4} H. P. Mehta, Cycle 4 closure report, Blocks A--B (active sectors and native ordered system).
+\bibitem{c5} H. P. Mehta, Cycle 5 report, Blocks A--B (dual perturbations, staged and stationary return).
+\bibitem{c6} H. P. Mehta, Cycle 6 report, Blocks A--B (frame residual, aligned boxes and three-time bounds).
+\bibitem{c7} H. P. Mehta, Cycle 7 report, Block B and associated rational certificates (native threshold and pointwise contraction tests).
+\bibitem{c8} H. P. Mehta, Cycle 8 report, Block A and associated rational certificates (eight contraction-column witnesses).
+\end{thebibliography}
+\appendix
+\end{document}

@@ -1,0 +1,21 @@
+{
+  "q": 4,
+  "seed": 211,
+  "integer_scale": 1048576,
+  "singular_vector_scale": 4194304,
+  "area_lower": 0.6805,
+  "area_upper_for_witness": 0.68075,
+  "entropy_upper_bits": 4.74055,
+  "entropy_numerical_bits": 4.738773849130693,
+  "purity_lower": 0.04174,
+  "purity_numerical": 0.04175122330768577,
+  "rank": 64,
+  "least_eigenvalue_lower": 0.00176,
+  "max_eigenvalue_upper": 3.83322,
+  "largest_eigen_error": 0.00026,
+  "cancellation": {
+    "at_least_three": 862,
+    "irreducible_at_least_three": 862,
+    "noncollinear": 862
+  }
+}

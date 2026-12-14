@@ -1,0 +1,127 @@
+--- baseline/M13_Paper_I_v2.tex
++++ M13_v2_repaired.tex
+@@ -36,7 +36,7 @@
+ 
+ \begin{document}
+ \maketitle
+-\begin{center}\textbf{Paper I --- Manuscript M13, version 2}\end{center}
++\begin{center}\textbf{Paper I --- Manuscript M13, repaired version 2}\end{center}
+ 
+ \begin{abstract}
+ We determine how loss and positive transport weights change the minimum
+@@ -206,7 +206,7 @@
+ \begin{tabular}{P{0.25\linewidth}P{0.34\linewidth}P{0.15\linewidth}P{0.14\linewidth}}
+ \toprule
+ Model & Exact optimum spectrum on $0<\delta\le1/n$
+- & Rank, $\delta<1/n$ & Rank, $\delta=1/n$\\
++ & Rank, $0<\delta<1/n$ & Rank, $\delta=1/n$\\
+ \midrule
+ Successful branch & $t^{-1}(a^{[q]},b)$ & $q+1$ & $q$\\
+ Coherent full completion & $(a+\delta,a^{[q-1]},b)$ & $q+1$ & $q$\\
+@@ -217,6 +217,11 @@
+ \bottomrule
+ \end{tabular}
+ \end{center}
++
++At zero loss ($\delta=0$), the successful, coherently completed,
++classically flagged, specified-reset, and independent-erasure models all
++have minimum Kraus rank $q+1$. The positive-loss rank column above does
++not include this endpoint.
+ 
+ \small
+ \begin{longtable}{P{0.26\linewidth}P{0.48\linewidth}P{0.18\linewidth}}
+@@ -1329,9 +1334,18 @@
+ $\gamma=q/((q+1)K_{\rm occ}-N)$,
+ $\delta=\gamma N/q^2$, and $\operatorname{rank}B=N+q+1$.
+ Proposition~\ref{res:L17} is the exact acceptance implication.
+-The present typesetting preserves the source's certificate report;
+-it does not assert an independent replay of frequency lists or
+-archive members not inspected here.
++The six original frequency lists are supplied unchanged in
++\nolinkurl{anc/l18/L18_original_affine_loss.json}; the inherited exact
++occupancy record is supplied alongside them. The bounded reader check is
++\begin{verbatim}
++python3 -I -B anc/l18/verify_l18.py --check-expected
++\end{verbatim}
++It enumerates the $q$ vertical lines $x=s$ and the $q^2$ lines
++$y=ux+s$, compares every occupancy with the stored record, and verifies
++$\gamma K_{\rm occ}/q=a$, $\delta=\gamma N/q^2$, and the rank $N+q+1$
++using exact integers and fractions. There are $1086$ line checks across
++the six supplied sets. This is acceptance of the recorded witnesses,
++not a new search or an optimality computation.
+ \end{proof}
+ 
+ \begin{counterexample}[Full projectivity invariance cannot yield the interior cusp; L21]
+@@ -1538,17 +1552,22 @@
+ 
+ \begin{proposition}[Number conservation forbids success--vacuum coherence; ER16]\phantomsection\label{res:ER16}
+ \status{Established in the supplied source}
+-Suppose the input occupies one excitation-number sector, the environment state
+-commutes with its number operator, and the joint interaction conserves total
+-excitation number. The reduced output is block diagonal between different
++Suppose the input occupies one excitation-number sector and the initial
++joint state is the product $\rho_S\otimes\sigma_E$, where
++$[\sigma_E,N_E]=0$. Suppose the joint interaction conserves
++$N_S\otimes I+I\otimes N_E$. The reduced output is block diagonal between different
+ number sectors. In particular, a passive single-excitation model with vacuum
+ as the loss state cannot realize coherence between success and loss under
+ these assumptions.
+ \end{proposition}
+ \begin{proof}
+-The input--environment state commutes with total number. A conserving unitary
+-preserves that commutation, and partial trace gives invariance under the
+-system's number rotations. Matrix entries between different number sectors
++The product-state hypothesis gives
++\[
++[\rho_S\otimes\sigma_E,N_S\otimes I+I\otimes N_E]
++=[\rho_S,N_S]\otimes\sigma_E+\rho_S\otimes[\sigma_E,N_E]=0.
++\]
++A conserving unitary preserves that commutation, and partial trace gives
++invariance under the system's number rotations. Matrix entries between different number sectors
+ therefore vanish. This is the conservation-law boundary in \cite[\S2.6]{ER}.
+ \end{proof}
+ 
+@@ -1838,7 +1857,20 @@
+  \frac{\max W_{ij}}{\min W_{ij}}\le e^{2\Gamma/\lambda}.
+ \]
+ Lemma~\ref{bridge:S21} gives the second upper bound. The first is the
+-universal unital half-logarithmic bound of Paper~1~\cite{P1}.
++universal unital half-logarithmic bound of Paper~1,
++Theorem~5.2, pp.~13--16~\cite{P1}. Its exact statement, complete proof and
++bibliographic dependencies are supplied in
++\nolinkurl{anc/dependencies/M1_Theorem_5_2_proof.pdf}:
++original pp.~13--16 are supplement pp.~1--4, and the original references
++are supplement pp.~5--6. The input is an arbitrary bistochastic
++$n\times n$ table, the realizing channel is both trace-preserving and
++unital, and its Choi state is normalized to trace one; entropy is in bits.
++The bounded-remainder branch of that proof (original pp.~15--16) is what
++gives the absolute $O(1)$ used here. It uses leverage pruning, all the
++stated Gaussian-chaos flattening estimates, the positive geometric
++completion $G=\sum_{k\ge1}2^{-k}S_{B_k}$ with $P(G)=I$, and residual
++matching entropy. The earlier Bernstein estimate with a
++$\log\log n$ remainder alone is not the input to this theorem.
+ \end{proof}
+ 
+ \begin{theorem}[Projective-plane Sinkhorn collar and spectral transitions]
+@@ -2169,7 +2201,10 @@
+ 
+ \bibitem{P1}
+ \emph{Extremal Coherification Geometry of Doubly Stochastic Processes}.
+-Original Paper 1, supplied final manuscript.
++Original Paper 1, Theorem~5.2, pp.~13--16.
++The exact proof pages and original bibliography are included in
++\nolinkurl{anc/dependencies/M1_Theorem_5_2_proof.pdf}; their source hash
++and page map are recorded in the accompanying provenance file.
+ 
+ \bibitem{P2}
+ \emph{Quantitative Finite-Ancilla Factorizability of Quantum Channels}.
+@@ -2195,7 +2230,8 @@
+ Obstructions}. Companion M11/Paper G; source IDs L19--L20 and W14.
+ 
+ \bibitem{M8}
+-\emph{Finite-Bath Quantum Thermodynamics and Full-Bohr Shell Duality}.
++\emph{Single-Use Energy-Conserving Finite-Bath Shells, Full-Bohr Coherent
++Hierarchy, and Thermal Memory Bounds}.
+ Companion M8/Paper E1.
+ 
+ \bibitem{M9}

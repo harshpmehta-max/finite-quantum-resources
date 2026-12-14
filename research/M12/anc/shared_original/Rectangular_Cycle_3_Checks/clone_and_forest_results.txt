@@ -1,0 +1,8 @@
+clone 2 2 target 16 24 active 14 20 mass 19/24
+clone 2 3 target 24 32 active 21 28 mass 79/96
+clone 3 3 target 24 24 active 19 19 mass 3/4
+forest LP dual and objective verified at h = 2
+forest LP dual and objective verified at h = 4
+forest LP dual and objective verified at h = 8
+forest LP dual and objective verified at h = 16
+forest LP dual and objective verified at h = 32

@@ -1,0 +1,111 @@
+{
+  "title": "Single-Letter Sequential Bath Memory, Irreversibility, and Continuous-Time Limits",
+  "creators": [
+    {
+      "name": "Harsh Paresh Mehta",
+      "given_name": "Harsh Paresh",
+      "family_name": "Mehta"
+    }
+  ],
+  "publication_date": "2026-12",
+  "resource_type": "preprint",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": null,
+  "abstract": "\r\nHow large must one initially independent bath be to supply \\(t\\) independent uses of a quantum channel when each system leaves before the next arrives? For every finite square channel the vanishing-error rate is \\((H+\\Delta_{\\rm irr})/2\\) bits per use, for both the diamond distance and adaptive strategy distance. Here \\(H\\) is the maximum entropy of a complementary output and \\(\\Delta_{\\rm irr}\\) is the least worst-input physical bath entropy gain. Two experiments with the same initial bath give the converse. Growing-support compression attains it with the flags, seed and causal workspace counted. The rate persists at each fixed error below \\(1/2\\), and a tagged replacement channel attains a strict saving at equality. At fixed local depth, optimality is equivalent to finite minimax attainment under the interleaved-compiler hypothesis specified below. Further results distinguish faithful local curvature from the global Werner--Holevo boundary slope, bound nonunital irreversibility by a reverse-Choi variational problem, and separate independent dissipative increments from the bounded-bath one-system endpoint task. For positive-temperature qubit damping the leading stroboscopic coefficient is \\(\\max(d,u)/2\\); at zero up-rate it is \\(d\\).\r\n",
+  "description": "\r\nHow large must one initially independent bath be to supply \\(t\\) independent uses of a quantum channel when each system leaves before the next arrives? For every finite square channel the vanishing-error rate is \\((H+\\Delta_{\\rm irr})/2\\) bits per use, for both the diamond distance and adaptive strategy distance. Here \\(H\\) is the maximum entropy of a complementary output and \\(\\Delta_{\\rm irr}\\) is the least worst-input physical bath entropy gain. Two experiments with the same initial bath give the converse. Growing-support compression attains it with the flags, seed and causal workspace counted. The rate persists at each fixed error below \\(1/2\\), and a tagged replacement channel attains a strict saving at equality. At fixed local depth, optimality is equivalent to finite minimax attainment under the interleaved-compiler hypothesis specified below. Further results distinguish faithful local curvature from the global Werner--Holevo boundary slope, bound nonunital irreversibility by a reverse-Choi variational problem, and separate independent dissipative increments from the bounded-bath one-system endpoint task. For positive-temperature qubit damping the leading stroboscopic coefficient is \\(\\max(d,u)/2\\); at zero up-rate it is \\(d\\).\r\n",
+  "keywords": [
+    "sequential quantum memory",
+    "irreversibility",
+    "reverse-Choi relaxation",
+    "continuous-time channels"
+  ],
+  "subjects": [
+    {
+      "scheme": "arXiv",
+      "identifier": "quant-ph"
+    },
+    {
+      "scheme": "MSC2020",
+      "identifier": "81P45"
+    },
+    {
+      "scheme": "MSC2020",
+      "identifier": "81P68"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M1",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M2",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M3",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M5",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M6",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M7",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M8",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M9",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M10",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M11",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M12",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M13",
+      "scheme": "doi",
+      "relation": "references"
+    }
+  ],
+  "source": {
+    "edition": "Thread1_Final_Release_Review_v3",
+    "manuscript": "M4",
+    "tex_sha256": "d33e1ebcf3167e70f840c1169c63f9ee5e0b0cd78fa83f1355f6c8657c396791",
+    "pdf_sha256": "3d1b0bb126f2da81a6cd21c604625ae44d063f734cdc8b6564a0f8fabd0bf8ff"
+  },
+  "deposit_status": {
+    "license": "Pending author selection and redistribution confirmation.",
+    "related_identifiers": "The twelve tokens are placeholders for companion Concept DOIs.",
+    "publication_date": "Month supplied by the author. Supply the confirmed day if the deposit form requires one.",
+    "subjects": "Suggested deposit tags."
+  }
+}

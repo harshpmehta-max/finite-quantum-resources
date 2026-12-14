@@ -1,0 +1,100 @@
+{
+  "scope": "File/digest/shape and stored-value binding only; no eigensolve, residual replay, logarithmic evaluation, optimization or field sweep.",
+  "manifest_files_checked": 34,
+  "archive_sha256_match": true,
+  "rows": [
+    {
+      "q": 3,
+      "seed": 211,
+      "raw_shape": [
+        9,
+        351
+      ],
+      "rounded_shape": [
+        9,
+        27,
+        27
+      ],
+      "original_digest_match": true,
+      "rounded_canonical_digest_match": true
+    },
+    {
+      "q": 3,
+      "seed": 809,
+      "raw_shape": [
+        9,
+        351
+      ],
+      "rounded_shape": [
+        9,
+        27,
+        27
+      ],
+      "original_digest_match": true,
+      "rounded_canonical_digest_match": true
+    },
+    {
+      "q": 4,
+      "seed": 211,
+      "raw_shape": [
+        16,
+        2016
+      ],
+      "rounded_shape": [
+        16,
+        64,
+        64
+      ],
+      "original_digest_match": true,
+      "rounded_canonical_digest_match": true
+    },
+    {
+      "q": 4,
+      "seed": 809,
+      "raw_shape": [
+        16,
+        2016
+      ],
+      "rounded_shape": [
+        16,
+        64,
+        64
+      ],
+      "original_digest_match": true,
+      "rounded_canonical_digest_match": true
+    },
+    {
+      "q": 5,
+      "seed": 211,
+      "raw_shape": [
+        25,
+        7750
+      ],
+      "rounded_shape": [
+        25,
+        125,
+        125
+      ],
+      "original_digest_match": true,
+      "rounded_canonical_digest_match": true
+    },
+    {
+      "q": 5,
+      "seed": 809,
+      "raw_shape": [
+        25,
+        7750
+      ],
+      "rounded_shape": [
+        25,
+        125,
+        125
+      ],
+      "original_digest_match": true,
+      "rounded_canonical_digest_match": true
+    }
+  ],
+  "V14_stored_cubic_and_three_brackets_match": true,
+  "V14_stored_area_ranges_match": true,
+  "fixture_replays_run": false
+}

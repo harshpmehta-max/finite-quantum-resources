@@ -1,0 +1,13 @@
+{
+  "baseline_tex_sha256": "78c763c282c10c3c10551616436d6004d12f2590a22278aadc7bed37ec5f7aab",
+  "source_sha256": "e94bfc2c96f3ecba3b99ae7415bf43d32746ddbcd08c7258a2f16db6f5b12d28",
+  "pdf_sha256": "de5a47b7bb0e8da6fa480af9c0c7c4366365ab0a0b30cd02f3bf5c645d8b822b",
+  "pages": 33,
+  "res_labels": 33,
+  "unique_res_labels": 33,
+  "separate_addition_labels": 2,
+  "undefined_reference_or_citation": false,
+  "overfull_count": 0,
+  "l18_acceptance": "PASS:1086 exact line checks, six ranks and cap equalities",
+  "review_scope": "finite owner-requested repairs and bounded acceptance; no fresh independent review"
+}

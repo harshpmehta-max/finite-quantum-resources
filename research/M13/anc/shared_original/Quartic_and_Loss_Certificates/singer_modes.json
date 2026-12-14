@@ -1,0 +1,624 @@
+[
+  {
+    "q": 3,
+    "irreducible_linear": 2,
+    "irreducible_constant": 1,
+    "projective_generator": [
+      0,
+      1,
+      0
+    ],
+    "difference_set": [
+      0,
+      1,
+      3,
+      9
+    ],
+    "two_mode": [
+      {
+        "c": "9/8",
+        "equal_weight_determinant": "2509/1024",
+        "saturated_weight_determinant": "-39/1024",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "5/4",
+        "equal_weight_determinant": "429/256",
+        "saturated_weight_determinant": "-39/256",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "3/2",
+        "equal_weight_determinant": "13/64",
+        "saturated_weight_determinant": "-39/64",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "7/4",
+        "equal_weight_determinant": "-299/256",
+        "saturated_weight_determinant": "-351/256",
+        "rank_q_two_mode_certificate": false
+      },
+      {
+        "c": "2",
+        "equal_weight_determinant": "-39/16",
+        "saturated_weight_determinant": "-39/16",
+        "rank_q_two_mode_certificate": false
+      }
+    ]
+  },
+  {
+    "q": 5,
+    "irreducible_linear": 1,
+    "irreducible_constant": 1,
+    "projective_generator": [
+      0,
+      1,
+      0
+    ],
+    "difference_set": [
+      0,
+      1,
+      3,
+      8,
+      12,
+      18
+    ],
+    "two_mode": [
+      {
+        "c": "9/8",
+        "equal_weight_determinant": "3379/576",
+        "saturated_weight_determinant": "-155/2304",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "5/4",
+        "equal_weight_determinant": "589/144",
+        "saturated_weight_determinant": "-155/576",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "3/2",
+        "equal_weight_determinant": "31/36",
+        "saturated_weight_determinant": "-155/144",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "7/4",
+        "equal_weight_determinant": "-31/16",
+        "saturated_weight_determinant": "-155/64",
+        "rank_q_two_mode_certificate": false
+      },
+      {
+        "c": "2",
+        "equal_weight_determinant": "-155/36",
+        "saturated_weight_determinant": "-155/36",
+        "rank_q_two_mode_certificate": false
+      }
+    ]
+  },
+  {
+    "q": 7,
+    "irreducible_linear": 0,
+    "irreducible_constant": 2,
+    "projective_generator": [
+      3,
+      1,
+      0
+    ],
+    "difference_set": [
+      0,
+      1,
+      7,
+      24,
+      36,
+      38,
+      49,
+      54
+    ],
+    "two_mode": [
+      {
+        "c": "9/8",
+        "equal_weight_determinant": "44289/4096",
+        "saturated_weight_determinant": "-399/4096",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "5/4",
+        "equal_weight_determinant": "7809/1024",
+        "saturated_weight_determinant": "-399/1024",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "3/2",
+        "equal_weight_determinant": "513/256",
+        "saturated_weight_determinant": "-399/256",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "7/4",
+        "equal_weight_determinant": "-2679/1024",
+        "saturated_weight_determinant": "-3591/1024",
+        "rank_q_two_mode_certificate": false
+      },
+      {
+        "c": "2",
+        "equal_weight_determinant": "-399/64",
+        "saturated_weight_determinant": "-399/64",
+        "rank_q_two_mode_certificate": false
+      }
+    ]
+  },
+  {
+    "q": 11,
+    "irreducible_linear": 1,
+    "irreducible_constant": 4,
+    "projective_generator": [
+      0,
+      1,
+      0
+    ],
+    "difference_set": [
+      0,
+      1,
+      3,
+      15,
+      46,
+      71,
+      75,
+      84,
+      94,
+      101,
+      112,
+      128
+    ],
+    "two_mode": [
+      {
+        "c": "9/8",
+        "equal_weight_determinant": "233149/9216",
+        "saturated_weight_determinant": "-1463/9216",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "5/4",
+        "equal_weight_determinant": "41629/2304",
+        "saturated_weight_determinant": "-1463/2304",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "3/2",
+        "equal_weight_determinant": "3325/576",
+        "saturated_weight_determinant": "-1463/576",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "7/4",
+        "equal_weight_determinant": "-931/256",
+        "saturated_weight_determinant": "-1463/256",
+        "rank_q_two_mode_certificate": false
+      },
+      {
+        "c": "2",
+        "equal_weight_determinant": "-1463/144",
+        "saturated_weight_determinant": "-1463/144",
+        "rank_q_two_mode_certificate": false
+      }
+    ]
+  },
+  {
+    "q": 17,
+    "irreducible_linear": 1,
+    "irreducible_constant": 3,
+    "projective_generator": [
+      0,
+      1,
+      0
+    ],
+    "difference_set": [
+      0,
+      1,
+      3,
+      30,
+      37,
+      50,
+      55,
+      76,
+      98,
+      117,
+      129,
+      133,
+      157,
+      189,
+      199,
+      222,
+      293,
+      299
+    ],
+    "two_mode": [
+      {
+        "c": "9/8",
+        "equal_weight_determinant": "75829/1296",
+        "saturated_weight_determinant": "-5219/20736",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "5/4",
+        "equal_weight_determinant": "27323/648",
+        "saturated_weight_determinant": "-5219/5184",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "3/2",
+        "equal_weight_determinant": "1228/81",
+        "saturated_weight_determinant": "-5219/1296",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "7/4",
+        "equal_weight_determinant": "-307/72",
+        "saturated_weight_determinant": "-5219/576",
+        "rank_q_two_mode_certificate": false
+      },
+      {
+        "c": "2",
+        "equal_weight_determinant": "-5219/324",
+        "saturated_weight_determinant": "-5219/324",
+        "rank_q_two_mode_certificate": false
+      }
+    ]
+  },
+  {
+    "q": 31,
+    "irreducible_linear": 0,
+    "irreducible_constant": 3,
+    "projective_generator": [
+      2,
+      1,
+      0
+    ],
+    "difference_set": [
+      0,
+      1,
+      12,
+      31,
+      51,
+      107,
+      111,
+      116,
+      208,
+      260,
+      270,
+      295,
+      297,
+      338,
+      354,
+      372,
+      420,
+      426,
+      462,
+      475,
+      490,
+      548,
+      571,
+      588,
+      595,
+      609,
+      617,
+      662,
+      688,
+      820,
+      823,
+      961
+    ],
+    "two_mode": [
+      {
+        "c": "9/8",
+        "equal_weight_determinant": "12425409/65536",
+        "saturated_weight_determinant": "-30783/65536",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "5/4",
+        "equal_weight_determinant": "2257089/16384",
+        "saturated_weight_determinant": "-30783/16384",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "3/2",
+        "equal_weight_determinant": "223425/4096",
+        "saturated_weight_determinant": "-30783/4096",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "7/4",
+        "equal_weight_determinant": "-22839/16384",
+        "saturated_weight_determinant": "-277047/16384",
+        "rank_q_two_mode_certificate": false
+      },
+      {
+        "c": "2",
+        "equal_weight_determinant": "-30783/1024",
+        "saturated_weight_determinant": "-30783/1024",
+        "rank_q_two_mode_certificate": false
+      }
+    ]
+  },
+  {
+    "q": 61,
+    "irreducible_linear": 0,
+    "irreducible_constant": 2,
+    "projective_generator": [
+      3,
+      1,
+      0
+    ],
+    "difference_set": [
+      0,
+      1,
+      61,
+      70,
+      72,
+      338,
+      390,
+      458,
+      487,
+      507,
+      596,
+      609,
+      663,
+      736,
+      800,
+      878,
+      919,
+      977,
+      1092,
+      1346,
+      1457,
+      1609,
+      1665,
+      1703,
+      1709,
+      1742,
+      1793,
+      1868,
+      1960,
+      2025,
+      2108,
+      2221,
+      2269,
+      2287,
+      2301,
+      2309,
+      2324,
+      2383,
+      2469,
+      2522,
+      2613,
+      2663,
+      2694,
+      2852,
+      3072,
+      3076,
+      3097,
+      3102,
+      3207,
+      3226,
+      3283,
+      3319,
+      3362,
+      3404,
+      3449,
+      3547,
+      3550,
+      3557,
+      3574,
+      3721,
+      3737,
+      3749
+    ],
+    "two_mode": [
+      {
+        "c": "9/8",
+        "equal_weight_determinant": "44476731/61504",
+        "saturated_weight_determinant": "-230763/246016",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "5/4",
+        "equal_weight_determinant": "8122101/15376",
+        "saturated_weight_determinant": "-230763/61504",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "3/2",
+        "equal_weight_determinant": "851175/3844",
+        "saturated_weight_determinant": "-230763/15376",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "7/4",
+        "equal_weight_determinant": "389649/15376",
+        "saturated_weight_determinant": "-2076867/61504",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "2",
+        "equal_weight_determinant": "-230763/3844",
+        "saturated_weight_determinant": "-230763/3844",
+        "rank_q_two_mode_certificate": false
+      }
+    ]
+  },
+  {
+    "q": 127,
+    "irreducible_linear": 0,
+    "irreducible_constant": 3,
+    "projective_generator": [
+      3,
+      1,
+      0
+    ],
+    "difference_set": [
+      0,
+      1,
+      127,
+      193,
+      263,
+      346,
+      479,
+      547,
+      887,
+      1099,
+      1211,
+      1329,
+      1376,
+      1485,
+      1533,
+      1585,
+      1607,
+      1987,
+      2172,
+      2699,
+      2867,
+      2978,
+      3012,
+      3067,
+      3072,
+      3249,
+      3448,
+      3484,
+      3529,
+      3716,
+      4023,
+      4295,
+      4398,
+      4441,
+      4483,
+      4536,
+      4632,
+      4644,
+      4850,
+      4914,
+      4960,
+      5004,
+      5031,
+      5280,
+      5337,
+      5343,
+      5360,
+      5419,
+      5641,
+      5645,
+      5776,
+      5808,
+      6051,
+      6198,
+      6211,
+      6213,
+      6312,
+      6455,
+      6639,
+      6810,
+      6866,
+      6935,
+      6954,
+      7077,
+      7484,
+      7562,
+      7810,
+      7903,
+      8018,
+      8254,
+      8265,
+      8461,
+      8494,
+      8613,
+      8715,
+      8943,
+      8984,
+      9005,
+      9034,
+      9207,
+      9244,
+      9293,
+      9328,
+      9517,
+      9543,
+      9691,
+      9707,
+      9768,
+      10352,
+      10361,
+      11262,
+      11269,
+      11341,
+      11428,
+      11482,
+      11829,
+      12004,
+      12024,
+      12062,
+      12154,
+      12182,
+      12607,
+      12971,
+      13209,
+      13223,
+      13514,
+      13849,
+      13852,
+      14028,
+      14046,
+      14144,
+      14152,
+      14183,
+      14441,
+      14610,
+      15042,
+      15107,
+      15117,
+      15147,
+      15214,
+      15287,
+      15400,
+      15598,
+      15732,
+      15864,
+      15915,
+      16129,
+      16233
+    ],
+    "two_mode": [
+      {
+        "c": "9/8",
+        "equal_weight_determinant": "3260780289/1048576",
+        "saturated_weight_determinant": "-2064639/1048576",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "5/4",
+        "equal_weight_determinant": "597233409/262144",
+        "saturated_weight_determinant": "-2064639/262144",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "3/2",
+        "equal_weight_determinant": "64524033/65536",
+        "saturated_weight_determinant": "-2064639/65536",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "7/4",
+        "equal_weight_determinant": "48006921/262144",
+        "saturated_weight_determinant": "-18581751/262144",
+        "rank_q_two_mode_certificate": true
+      },
+      {
+        "c": "2",
+        "equal_weight_determinant": "-2064639/16384",
+        "saturated_weight_determinant": "-2064639/16384",
+        "rank_q_two_mode_certificate": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,146 @@
+{
+  "arithmetic": "integer matrix products with proven int64 safety; arbitrary-precision integer sums and rational comparisons",
+  "certifies": "existence of exact algebraic Stinespring isometries, not global optimality",
+  "cases": [
+    {
+      "q": 3,
+      "c": 3,
+      "rank_budget": 13,
+      "m": 27,
+      "k": 243,
+      "matrix_shape": [
+        351,
+        243
+      ],
+      "component_denominator": 16777216,
+      "gram_operator_defect_upper": {
+        "numerator": 2868459283,
+        "denominator": 281474976710656
+      },
+      "rational_template_table_error": {
+        "numerator": 45552491565725,
+        "denominator": 844424930131968
+      },
+      "exact_isometry_table_error_upper": {
+        "numerator": 182252993152145,
+        "denominator": 3377699720527872
+      },
+      "strict_simple_upper": {
+        "numerator": 27,
+        "denominator": 500
+      },
+      "noncovariance_witness": {
+        "row": 0,
+        "b_translation": [
+          1,
+          0
+        ],
+        "columns": [
+          0,
+          8
+        ],
+        "translated_columns": [
+          9,
+          17
+        ],
+        "component": "imag",
+        "difference_numerator": 138134413209801,
+        "denominator": 281474976710656,
+        "polar_error_numerator": 14342296415
+      },
+      "nonorthogonal_independent_cell_witness": {
+        "row": 0,
+        "columns": [
+          0,
+          5
+        ],
+        "common_support_rows": [
+          0,
+          18
+        ],
+        "gram_real_numerator": -21490410140,
+        "gram_imag_numerator": 186684369316,
+        "diagonal_numerators": [
+          89426367328770,
+          101921850009217
+        ],
+        "gershgorin_numerator": 89218192549314,
+        "denominator": 281474976710656,
+        "polar_gram_error_numerator": 14342296415,
+        "polar_entry_error_bound_numerator": 8605377849
+      },
+      "sha256": "53bd72d299d5df27bc5fd48217482f3dcab7b19acf57af39dbe3723cfa9bc804",
+      "all_checks_passed": true
+    },
+    {
+      "q": 3,
+      "c": 4,
+      "rank_budget": 17,
+      "m": 27,
+      "k": 324,
+      "matrix_shape": [
+        459,
+        324
+      ],
+      "component_denominator": 16777216,
+      "gram_operator_defect_upper": {
+        "numerator": 3889218503,
+        "denominator": 281474976710656
+      },
+      "rational_template_table_error": {
+        "numerator": 2303192924137,
+        "denominator": 105553116266496
+      },
+      "exact_isometry_table_error_upper": {
+        "numerator": 73760511849929,
+        "denominator": 3377699720527872
+      },
+      "strict_simple_upper": {
+        "numerator": 11,
+        "denominator": 500
+      },
+      "noncovariance_witness": {
+        "row": 0,
+        "b_translation": [
+          1,
+          0
+        ],
+        "columns": [
+          12,
+          25
+        ],
+        "translated_columns": [
+          24,
+          1
+        ],
+        "component": "real",
+        "difference_numerator": -117355381024546,
+        "denominator": 281474976710656,
+        "polar_error_numerator": 19446092515
+      },
+      "nonorthogonal_independent_cell_witness": {
+        "row": 0,
+        "columns": [
+          0,
+          6
+        ],
+        "common_support_rows": [
+          0,
+          18
+        ],
+        "gram_real_numerator": 38348317012227,
+        "gram_imag_numerator": 3497458598243,
+        "diagonal_numerators": [
+          90434404940307,
+          91545896400273
+        ],
+        "gershgorin_numerator": 48588629329837,
+        "denominator": 281474976710656,
+        "polar_gram_error_numerator": 19446092515,
+        "polar_entry_error_bound_numerator": 11667655509
+      },
+      "sha256": "ec0ff55b5f486c9d871416083a019f945785aada23458595739f69bc97f3877a",
+      "all_checks_passed": true
+    }
+  ]
+}

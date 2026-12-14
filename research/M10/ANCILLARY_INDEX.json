@@ -1,0 +1,184 @@
+{
+  "paper": "M10",
+  "scope": "Inventory and presence checks only; existing scientific statuses and prior receipts are unchanged. Historical generation/search code is retained as existing data, not executed.",
+  "groups": [
+    {
+      "result": "F08, F09, F24",
+      "description": "q4/F3/F4 finite algebra and eleven rational brackets",
+      "files": [
+        "anc/cycle8_certificate/verify_cycle8_algebra.py",
+        "checks/cycle8_algebra.txt"
+      ],
+      "existing_reader_command": "python3 -I -B anc/cycle8_certificate/verify_cycle8_algebra.py",
+      "execution_this_pass": "NOT_RUN"
+    },
+    {
+      "result": "F13",
+      "description": "Rank-six contraction certificate; rank five stays unresolved",
+      "files": [
+        "anc/cycle8_certificate/mini1_q3_rank6_data.json",
+        "anc/cycle8_certificate/verify_mini1_q3_rank6.py",
+        "checks/mini1_rank6.txt"
+      ],
+      "existing_reader_command": "python3 -I -B anc/cycle8_certificate/verify_mini1_q3_rank6.py",
+      "execution_this_pass": "NOT_RUN"
+    },
+    {
+      "result": "F18–F20",
+      "description": "Two feasible noisy isometries and analytic polar transfer; not optima",
+      "files": [
+        "anc/cycle8_certificate/mini2_q3_c3_r13_rational.npz",
+        "anc/cycle8_certificate/mini2_q3_c4_r17_rational.npz",
+        "anc/cycle8_certificate/mini2_verified_report.json",
+        "anc/cycle8_certificate/verify_mini2_exact.py",
+        "checks/mini2_exact.json"
+      ],
+      "existing_reader_command": "python3 -I -B anc/cycle8_certificate/verify_mini2_exact.py",
+      "execution_this_pass": "NOT_RUN"
+    },
+    {
+      "result": "Original Cycle 8 evidence",
+      "description": "Unchanged complete original finite-certificate archive",
+      "files": [
+        "anc/original_archives/Thread_3_Cycle_8_Exact_Certificates.zip"
+      ],
+      "existing_reader_command": null,
+      "execution_this_pass": "NOT_RUN"
+    }
+  ],
+  "all_existing_python_and_certificate_files": [
+    {
+      "path": "MANIFEST_SHA256.json",
+      "size_bytes": 3566,
+      "sha256": "3f05b728aa86ed0f2b2639d3be1856053458c658b252eef69e60ce12749008c9",
+      "maps_to": [
+        "existing provenance / manifest / earlier receipt; not an additional theorem"
+      ]
+    },
+    {
+      "path": "THEOREM_LABEL_MAP.csv",
+      "size_bytes": 764,
+      "sha256": "49c35769f5171e030e3c6bae83cb78156c2f87e087409e3f25d1de316960deee",
+      "maps_to": [
+        "existing provenance / manifest / earlier receipt; not an additional theorem"
+      ]
+    },
+    {
+      "path": "anc/cycle8_certificate/SHA256.json",
+      "size_bytes": 971,
+      "sha256": "701a6888fd7d963b51d44658453cebea8ed047ec1ced69da993f84f75a72a4ef",
+      "maps_to": [
+        "existing provenance / manifest / earlier receipt; not an additional theorem"
+      ]
+    },
+    {
+      "path": "anc/cycle8_certificate/mini1_q3_rank6_data.json",
+      "size_bytes": 49145,
+      "sha256": "64c2402725830059866dc0abf0fbeaf7dd732fdca07f013d706b6630527245e8",
+      "maps_to": [
+        "F13"
+      ]
+    },
+    {
+      "path": "anc/cycle8_certificate/mini2_q3_c3_r13_rational.npz",
+      "size_bytes": 552527,
+      "sha256": "53bd72d299d5df27bc5fd48217482f3dcab7b19acf57af39dbe3723cfa9bc804",
+      "maps_to": [
+        "F18–F20"
+      ]
+    },
+    {
+      "path": "anc/cycle8_certificate/mini2_q3_c4_r17_rational.npz",
+      "size_bytes": 964621,
+      "sha256": "ec0ff55b5f486c9d871416083a019f945785aada23458595739f69bc97f3877a",
+      "maps_to": [
+        "F18–F20"
+      ]
+    },
+    {
+      "path": "anc/cycle8_certificate/mini2_verified_report.json",
+      "size_bytes": 3798,
+      "sha256": "b7923fc1482e23eb0a8e85008d9c1b79c9b8f9edcd580cd6cf1480dc8a2d0f87",
+      "maps_to": [
+        "F18–F20"
+      ]
+    },
+    {
+      "path": "anc/cycle8_certificate/verify_cycle8_algebra.py",
+      "size_bytes": 2185,
+      "sha256": "abf0edeb649e876c8e15ddf23e4c2e90e65107e5acca4c03117d1fb8087a5441",
+      "maps_to": [
+        "F08, F09, F24"
+      ]
+    },
+    {
+      "path": "anc/cycle8_certificate/verify_mini1_q3_rank6.py",
+      "size_bytes": 5389,
+      "sha256": "eabb4d6a7b34cac47fa4f78af848eba7493d92d1c42d9895d54f48158dfc75e0",
+      "maps_to": [
+        "F13"
+      ]
+    },
+    {
+      "path": "anc/cycle8_certificate/verify_mini2_exact.py",
+      "size_bytes": 7737,
+      "sha256": "ac200baf2667c6c4f9679fd0f3d66983e326de756eb059c9bf84f00bf2f623d0",
+      "maps_to": [
+        "F18–F20"
+      ]
+    },
+    {
+      "path": "checks/BUILD_AND_ACCEPTANCE.json",
+      "size_bytes": 574,
+      "sha256": "b3e029ee429bfd0cdb91c252a5722f2fb48eaa9f49f01a00bf88f3f31d916c24",
+      "maps_to": [
+        "existing provenance / manifest / earlier receipt; not an additional theorem"
+      ]
+    },
+    {
+      "path": "checks/mini2_exact.json",
+      "size_bytes": 3798,
+      "sha256": "b7923fc1482e23eb0a8e85008d9c1b79c9b8f9edcd580cd6cf1480dc8a2d0f87",
+      "maps_to": [
+        "F18–F20"
+      ]
+    }
+  ],
+  "literal_manuscript_script_json_references": [
+    {
+      "literal": "anc/cycle8_certificate/mini1_q3_rank6_data.json",
+      "resolved_paths": [
+        "anc/cycle8_certificate/mini1_q3_rank6_data.json"
+      ],
+      "resolution": "exact_relative_path"
+    },
+    {
+      "literal": "anc/cycle8_certificate/verify_cycle8_algebra.py",
+      "resolved_paths": [
+        "anc/cycle8_certificate/verify_cycle8_algebra.py"
+      ],
+      "resolution": "exact_relative_path"
+    },
+    {
+      "literal": "anc/cycle8_certificate/verify_mini1_q3_rank6.py",
+      "resolved_paths": [
+        "anc/cycle8_certificate/verify_mini1_q3_rank6.py"
+      ],
+      "resolution": "exact_relative_path"
+    },
+    {
+      "literal": "anc/cycle8_certificate/verify_mini2_exact.py",
+      "resolved_paths": [
+        "anc/cycle8_certificate/verify_mini2_exact.py"
+      ],
+      "resolution": "exact_relative_path"
+    },
+    {
+      "literal": "mini2_verified_report.json",
+      "resolved_paths": [
+        "anc/cycle8_certificate/mini2_verified_report.json"
+      ],
+      "resolution": "canonical_filename_alias_in_ancillary_manifest"
+    }
+  ]
+}

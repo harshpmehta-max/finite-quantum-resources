@@ -1,0 +1,12 @@
+{
+  "CYCLE8_RESULTS.md": "bdaf19385bb3e145ca419f830580d859405bcb67189d485560838f0d069a4254",
+  "README.md": "4ff7d1fcb70fce5a05f5c32ab089a83c921bfddd5999ae116895a77ad55dacbd",
+  "README_mini2_certificate.md": "42a1cb9474edbcbd9e8b837abe9aa978ab55731c5dd401ea51d78ec1925cff76",
+  "mini1_q3_rank6_data.json": "64c2402725830059866dc0abf0fbeaf7dd732fdca07f013d706b6630527245e8",
+  "mini2_q3_c3_r13_rational.npz": "53bd72d299d5df27bc5fd48217482f3dcab7b19acf57af39dbe3723cfa9bc804",
+  "mini2_q3_c4_r17_rational.npz": "ec0ff55b5f486c9d871416083a019f945785aada23458595739f69bc97f3877a",
+  "mini2_verified_report.json": "b7923fc1482e23eb0a8e85008d9c1b79c9b8f9edcd580cd6cf1480dc8a2d0f87",
+  "verify_cycle8_algebra.py": "abf0edeb649e876c8e15ddf23e4c2e90e65107e5acca4c03117d1fb8087a5441",
+  "verify_mini1_q3_rank6.py": "eabb4d6a7b34cac47fa4f78af848eba7493d92d1c42d9895d54f48158dfc75e0",
+  "verify_mini2_exact.py": "ac200baf2667c6c4f9679fd0f3d66983e326de756eb059c9bf84f00bf2f623d0"
+}

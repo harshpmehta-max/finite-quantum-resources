@@ -1,0 +1,1 @@
+{"q": 4, "c": 0, "sl": "c", "status": 2, "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)", "objective": null, "active": null, "A_shape": [68, 64], "sol": null}

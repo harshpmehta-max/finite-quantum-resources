@@ -1,0 +1,38 @@
+{
+  "title": "Finite Quantum Resources: Construction, Verification and Sustained Processing",
+  "repository_name": "finite-quantum-resources",
+  "version": "1.0.0",
+  "release_status": "prepared locally; not published",
+  "prepared_date": "2026-12-12",
+  "author": {
+    "given_names": "Harsh Paresh",
+    "family_names": "Mehta",
+    "name": "Harsh Paresh Mehta",
+    "orcid": "0009-0002-6027-9982"
+  },
+  "licenses": {
+    "original_code": "MIT",
+    "papers_documentation_original_data": "CC-BY-4.0"
+  },
+  "github_url": null,
+  "zenodo_version_doi": null,
+  "zenodo_concept_doi": null,
+  "papers": {
+    "overview": {
+      "arxiv_id": null,
+      "journal_doi": null
+    },
+    "construct": {
+      "arxiv_id": null,
+      "journal_doi": null
+    },
+    "verify": {
+      "arxiv_id": null,
+      "journal_doi": null
+    },
+    "sustain": {
+      "arxiv_id": null,
+      "journal_doi": null
+    }
+  }
+}

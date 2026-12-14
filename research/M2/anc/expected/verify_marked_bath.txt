@@ -1,0 +1,41 @@
+{
+  "seidel": {
+    "octagon_exact": "6+4*sqrt(2)",
+    "octagon_witness": [
+      0,
+      0,
+      1,
+      2,
+      2,
+      1
+    ],
+    "sixth_root_witness": [
+      1,
+      5,
+      5,
+      0,
+      1,
+      0
+    ],
+    "sixth_root_value": 12,
+    "signed_permutations_mod_sign": 60,
+    "ordered_pair_orbit": 30
+  },
+  "seidel_gap": {
+    "grid_size": 64,
+    "integer_grid_upper_scaled_by_1e9": 11993454833,
+    "phase_optimum_upper": 12.022400405003191,
+    "half_diamond_lower": 0.05195159069486439,
+    "half_diamond_upper": 0.05278640450004206
+  },
+  "five_port": {
+    "shot_count": 396,
+    "null_upper_each_case": [
+      0.04507171541200423,
+      0.04041181187933945,
+      0.04521778672553761
+    ],
+    "maximum_null_upper": 0.04521778672553761,
+    "power": 0.9745106461207186
+  }
+}

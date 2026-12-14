@@ -1,0 +1,70 @@
+{
+  "BUILD.md": {
+    "size_bytes": 676,
+    "sha256": "b8649066a19760d246c6717064dff9da1981c2fa5075c38a05afcacc9013a07a"
+  },
+  "CHANGES.md": {
+    "size_bytes": 1431,
+    "sha256": "a81e26f205240e9e95952b079846c5927d20c57a3ca26e5b9cc72d65a9fc99a8"
+  },
+  "M13_v2_repaired.pdf": {
+    "size_bytes": 561256,
+    "sha256": "de5a47b7bb0e8da6fa480af9c0c7c4366365ab0a0b30cd02f3bf5c645d8b822b"
+  },
+  "M13_v2_repaired.tex": {
+    "size_bytes": 108696,
+    "sha256": "e94bfc2c96f3ecba3b99ae7415bf43d32746ddbcd08c7258a2f16db6f5b12d28"
+  },
+  "README.md": {
+    "size_bytes": 506,
+    "sha256": "3230c636897c4137c9c922df416b208e10709c047da17720f95fed57a97ba78d"
+  },
+  "SOURCE_DIFF.patch": {
+    "size_bytes": 5876,
+    "sha256": "0681dc9cf9ca835715e509b7917a237dcb6d5090ac61213a481871d75951a9e2"
+  },
+  "THEOREM_LABEL_MAP.csv": {
+    "size_bytes": 781,
+    "sha256": "21551cacf188e9f9bee378d32f88b3db129095dc8d94df64432cb86e4b848199"
+  },
+  "anc/dependencies/M1_Theorem_5_2_proof.pdf": {
+    "size_bytes": 1107984,
+    "sha256": "7bbc22b0b036ee71dfd50305a560b1c34cc8ab22f6a6231e3b23e7a7abc58865"
+  },
+  "anc/dependencies/PROVENANCE.json": {
+    "size_bytes": 564,
+    "sha256": "027d0f2699648f33bfb6a8bd3c9200f6346f7e91e6098aedc46ae8b12beb9308"
+  },
+  "anc/dependencies/README.md": {
+    "size_bytes": 973,
+    "sha256": "cb08de09f196213136ef2d7b6950925784bbbd39a173e2987cfdb9e5338d0358"
+  },
+  "anc/l18/L18_original_affine_loss.json": {
+    "size_bytes": 9008,
+    "sha256": "145f8082f8fb2330dd4f08aa24d0764bc264d0520582cdb265eb018082a4ab52"
+  },
+  "anc/l18/L18_prior_original_frequency_acceptance.json": {
+    "size_bytes": 19385,
+    "sha256": "12d3285a47d415c4f1a22d16602561dc7b3c63caba1152c0bf0ad7e3844735ae"
+  },
+  "anc/l18/README.md": {
+    "size_bytes": 917,
+    "sha256": "e49c9df15cc6e5d68fe95596248a5e6c76499edd9c222a4ef748d5eabe8f1454"
+  },
+  "anc/l18/verify_l18.py": {
+    "size_bytes": 3474,
+    "sha256": "77e0aeb4d9feae6570940ae1c4f70894aa21c4078cede475fed3a27f67c1ee34"
+  },
+  "checks/BUILD_AND_ACCEPTANCE.json": {
+    "size_bytes": 614,
+    "sha256": "166f208e5a46dcbc510df417876282d42e90c4353942fb2a65b3ee4b8eb9d595"
+  },
+  "checks/l18_acceptance.json": {
+    "size_bytes": 1440,
+    "sha256": "a86060706390e3395e1cf5971a609ecad33dfbaa165ba6fba1f8c0697b5a11b4"
+  },
+  "checks/latexmk.txt": {
+    "size_bytes": 43843,
+    "sha256": "dad7ddd4c55c76813b1227b5c5ddb15c5f358473bf8a806d59c8f544539d63a0"
+  }
+}

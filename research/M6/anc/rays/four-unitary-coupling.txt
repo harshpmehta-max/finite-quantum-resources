@@ -1,0 +1,51 @@
+Four-unitary moment representation. Statement and proof from the companion manuscript. Mathematical notation is printed in LaTeX.
+
+\begin{theorem}[Four-unitary moment representation]\label{thm:four-coupling}
+Every tracial quadruple $(u_1,u_2,u_3,u_4)$ has a scalar random-phase
+representation of its Gram matrix that simultaneously preserves the spectral
+laws of $u_1^*u_2$ and $u_3^*u_4$. Consequently
+\[
+              \mathcal C_4=\mathcal F_4^{\mathrm{mom}}=\mathcal G_4 .
+\]
+For the Gram matrix alone a finite weighted abelian realization suffices.
+This answers the four-coordinate question of \cite[Remark 2.12]{DykemaJuschenko2011}.
+\end{theorem}
+
+\paragraph{Proof roadmap.}
+Group the four coordinates into two pairs. Each pair contributes one relative
+phase with a known spectral law. We couple these two laws so that the remaining
+four moments can all be supplied by the conditional mean of one common phase.
+
+\begin{proof}
+Left multiplication by $u_1^*$ gives the list $(1,V,W,WY)$. First let
+$V=\sum_j v_j P_j$ and $Y=\sum_k y_k Q_k$ have finite spectra. Set
+\[
+ z_{jk}=\tau(P_jWQ_k),\qquad
+ a_{jk}=\tau(P_jQ_k),\qquad b_{jk}=\tau(P_jWQ_kW^*).
+\]
+The last two arrays are nonnegative and both have row sums $\tau(P_j)$ and
+column sums $\tau(Q_k)$. Traciality gives
+$z_{jk}=\langle P_jQ_k,P_jWQ_k\rangle_2$. Hence
+$|z_{jk}|\le\sqrt{a_{jk}b_{jk}}\le\mu_{jk}:=(a_{jk}+b_{jk})/2$.
+Choose $(j,k)$ with probability $\mu_{jk}$. On each positive-mass cell
+with $z_{jk}\ne0$, take
+\[
+ \eta=\pm z_{jk}/|z_{jk}|
+ \quad\text{with respective probabilities}\quad
+ \frac{1\pm |z_{jk}|/\mu_{jk}}{2}.
+\]
+At $z_{jk}=0$ use uniform signs $\pm1$. In both cases
+$\mathbb E[\eta\mid j,k]=z_{jk}/\mu_{jk}$.
+Then $(1,v_j,\eta,\eta y_k)$ has the two prescribed relative laws. Its cross
+moments are the sums of $z_{jk}$ times $1,y_k,\bar v_j,\bar v_jy_k$,
+respectively, exactly as in the operator quadruple.
+
+For general spectra take norm-convergent unitary spectral step approximations
+in the tracial GNS von Neumann algebra. A weakly convergent subsequence of the
+resulting laws on $\mathbb T^3$ preserves the six moments and both spectral
+marginals in the limit. For the six complex moments, compactness of the
+phase set and Carath\'eodory give at most thirteen atoms. Rationally
+approximating their weights yields normalized matrix moments. The reverse
+inclusions follow from the tracial realizations and compactness of the tracial
+moment set (or a tracial ultraproduct).
+\end{proof}

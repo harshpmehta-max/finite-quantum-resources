@@ -1,0 +1,183 @@
+{
+  "paper": "M8",
+  "status": "exact existing files, original canonical filenames preserved",
+  "finalized_input": {
+    "canonical_stem": "M8_v2_repaired",
+    "finalized_input_archive": "M8_v2_repaired.zip",
+    "input_archive_sha256": "9abd25bf9a8e1cd620b1c75c70e79ac3f81de9de39d09d6b417ae29cd60e286e",
+    "input_archive_bytes": 1167466,
+    "original_member_count": 13
+  },
+  "files": [
+    {
+      "path": "BUILD.md",
+      "canonical_filename": "BUILD.md",
+      "size_bytes": 1847,
+      "sha256": "0cd1bb88ffad5688a041f1afe4665e45a114d81de012d4a191934dd57a9f0f89",
+      "origin": {
+        "source_file": "papers/M8/BUILD.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "CHANGES.md",
+      "canonical_filename": "CHANGES.md",
+      "size_bytes": 5165,
+      "sha256": "cc76bfb05d16228d802bf96483ce0c5ef2a88c05ccd28f2a2569ac1e57dcb7fd",
+      "origin": {
+        "source_file": "papers/M8/CHANGES.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "M8_v2_repaired.pdf",
+      "canonical_filename": "M8_v2_repaired.pdf",
+      "size_bytes": 798831,
+      "sha256": "5f1a4f1c5e85d0d4ea2c70fa08af8458ff1028c3c691ef0057dfe4f0c785c1fc",
+      "origin": {
+        "source_file": "papers/M8/M8_v2_repaired.pdf"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "M8_v2_repaired.tex",
+      "canonical_filename": "M8_v2_repaired.tex",
+      "size_bytes": 238652,
+      "sha256": "e4177791fb8965b8d904bb88a7e18202d207c1c7ea43b2d786ebd3dbb6595f5c",
+      "origin": {
+        "source_file": "papers/M8/M8_v2_repaired.tex"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "MANIFEST_SHA256.json",
+      "canonical_filename": "MANIFEST_SHA256.json",
+      "size_bytes": 1682,
+      "sha256": "5f1f620f5053395507aee1808705ffe855bd7e6f0f2541eb1c083ac5beebd824",
+      "origin": {
+        "source_file": "papers/M8/MANIFEST_SHA256.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "README.md",
+      "canonical_filename": "README.md",
+      "size_bytes": 826,
+      "sha256": "13dfa91d35ea0032d2ebe8ff2c366dec046a4e10aa3c58436f9a0963365fb302",
+      "origin": {
+        "source_file": "papers/M8/README.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "SOURCE_DIFF.patch",
+      "canonical_filename": "SOURCE_DIFF.patch",
+      "size_bytes": 18890,
+      "sha256": "8d0eac49a2f1a55594c80486939a0ff3641f5cd162b8be5fcf07d7c8aed2f7c9",
+      "origin": {
+        "source_file": "papers/M8/SOURCE_DIFF.patch"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "THEOREM_LABEL_MAP.csv",
+      "canonical_filename": "THEOREM_LABEL_MAP.csv",
+      "size_bytes": 1107,
+      "sha256": "9a1c1325c4e17ec6180b2fcd4d28db393d88fda749562b685625b8428a020bc0",
+      "origin": {
+        "source_file": "papers/M8/THEOREM_LABEL_MAP.csv"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "build_logs/M8_v2_repaired.log",
+      "canonical_filename": "M8_v2_repaired.log",
+      "size_bytes": 33897,
+      "sha256": "caf9cc1a7c55499b619142d60a7948f7a0c4c6387187a5de5b361d5ddf922f96",
+      "origin": {
+        "source_file": "papers/M8/build_logs/M8_v2_repaired.log"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "checks/LIMITED_QA.json",
+      "canonical_filename": "LIMITED_QA.json",
+      "size_bytes": 3929,
+      "sha256": "78a4afde038de3bf84285e92cee450128e442e4fd6ab5602249ec7a2ecb02129",
+      "origin": {
+        "source_file": "papers/M8/checks/LIMITED_QA.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/DEPENDENCIES.md",
+      "canonical_filename": "DEPENDENCIES.md",
+      "size_bytes": 2667,
+      "sha256": "7274bf183b17bb780512fa709241ef3c6c166a305fe0675df61a81c7c608f89e",
+      "origin": {
+        "source_file": "papers/M8/evidence/DEPENDENCIES.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/Paper2_Theorem5_2_pp12-14.pdf",
+      "canonical_filename": "Paper2_Theorem5_2_pp12-14.pdf",
+      "size_bytes": 238366,
+      "sha256": "19749c03a82df3fe97a9a506f997b00c0ff148a3362d73f5c8c7401863b5ee26",
+      "origin": {
+        "source_file": "papers/M8/evidence/Paper2_Theorem5_2_pp12-14.pdf"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/S1_uniform_rectangles_pp9-10.pdf",
+      "canonical_filename": "S1_uniform_rectangles_pp9-10.pdf",
+      "size_bytes": 64231,
+      "sha256": "a456bdb95955ce8a76b99c2e7e146f1967a83db42859105bcd1a316c59c910c9",
+      "origin": {
+        "source_file": "papers/M8/evidence/S1_uniform_rectangles_pp9-10.pdf"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/M8-verification-supplement.md",
+      "canonical_filename": "M8-verification-supplement.md",
+      "size_bytes": 2307,
+      "sha256": "b1c5a55a60c99ef1e4237f4662d80defbf4e188d434911c41d07e9d7cc1f1a24",
+      "origin": {
+        "source_file": "baseline/source_archive/M8-verification-supplement.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/M9_Endpoint_Antecedents_Handoff_v1.md",
+      "canonical_filename": "M9_Endpoint_Antecedents_Handoff_v1.md",
+      "size_bytes": 21132,
+      "sha256": "37816c955e0445bbad12534c5417b50a08d04a2755e2e0d8da0192b127d010ff",
+      "origin": {
+        "source_file": "baseline/M8/M9_Endpoint_Antecedents_Handoff_v1.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/M9_Endpoint_Antecedents_Handoff_v1.tex",
+      "canonical_filename": "M9_Endpoint_Antecedents_Handoff_v1.tex",
+      "size_bytes": 23534,
+      "sha256": "3d3d0081d59f5d1c11bf52691d052d242a0d2d530d30d98d0cd4989fc54a19a5",
+      "origin": {
+        "source_file": "baseline/M8/M9_Endpoint_Antecedents_Handoff_v1.tex"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/M9_Endpoint_Antecedents_Handoff_v1.pdf",
+      "canonical_filename": "M9_Endpoint_Antecedents_Handoff_v1.pdf",
+      "size_bytes": 232967,
+      "sha256": "6c751d91065615ab7ec558d2b82a95507b565a33e627b75bf645433bf2db1a1e",
+      "origin": {
+        "source_file": "baseline/M8/M9_Endpoint_Antecedents_Handoff_v1.pdf"
+      },
+      "status": "unchanged_existing_input"
+    }
+  ]
+}

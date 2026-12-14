@@ -1,0 +1,95 @@
+{
+  "status": "Inherited v2 bytes, not new mathematical evidence",
+  "members": [
+    {
+      "relative_path": "evidence/inherited_v2/CHANGELOG.md",
+      "source_relative_to_repair_root": "baseline/M11/CHANGELOG.md",
+      "bytes": 6356,
+      "sha256": "126da986f639d45fc53bfbdf9f62dba8d8e259a0f94f83d7b333109364ed968d"
+    },
+    {
+      "relative_path": "evidence/inherited_v2/M11-W26-fresh-rational-intervals.json",
+      "source_relative_to_repair_root": "baseline/M11/evidence/M11-W26-fresh-rational-intervals.json",
+      "bytes": 122330,
+      "sha256": "9523dea45beefa6c010329fad6d874f29382be2a07b0cddcca55bbe8dfcb52f6"
+    },
+    {
+      "relative_path": "evidence/inherited_v2/M11_build_QA.json",
+      "source_relative_to_repair_root": "baseline/M11/M11_build_QA.json",
+      "bytes": 988,
+      "sha256": "919c5bcfb621f965737b1d0191b0006729af2965bba034283c99c9fa6d257957"
+    },
+    {
+      "relative_path": "evidence/inherited_v2/M11_theorem_ID_map.csv",
+      "source_relative_to_repair_root": "baseline/M11/M11_theorem_ID_map.csv",
+      "bytes": 7384,
+      "sha256": "63896319dcd7fdc6912579f63fafce26cb2bf8e51c9b7d7ef7302517e528dd29"
+    },
+    {
+      "relative_path": "evidence/inherited_v2/W26_ReadOnly_Replay_Receipt.json",
+      "source_relative_to_repair_root": "baseline/M11/evidence/W26_ReadOnly_Replay_Receipt.json",
+      "bytes": 1825,
+      "sha256": "6b8d9ed2d9924e3c73deb35f334b80f70a1aa202964ccec987ebf26d1db8c8d5"
+    },
+    {
+      "relative_path": "evidence/inherited_v2/W26_evidence_supplement.pdf",
+      "source_relative_to_repair_root": "baseline/M11/W26_evidence_supplement.pdf",
+      "bytes": 202768,
+      "sha256": "a2613d6b2a06907c70de6cb66975f50dd5a6824db6993a7f2b567a3a53aa36d0"
+    },
+    {
+      "relative_path": "evidence/inherited_v2/W26_evidence_supplement.tex",
+      "source_relative_to_repair_root": "baseline/M11/W26_evidence_supplement.tex",
+      "bytes": 42265,
+      "sha256": "fe2c45fde59668a99b634841729c11d4339a84f57163d7f6ad98eb24bedf3480"
+    },
+    {
+      "relative_path": "evidence/inherited_v2/W26_precision_acceptance.json",
+      "source_relative_to_repair_root": "baseline/M11/evidence/W26_precision_acceptance.json",
+      "bytes": 394,
+      "sha256": "56b86aad1927117b21d2d11ad4eb2f3ae00b544dfcd6770c94cf27b24adbee88"
+    },
+    {
+      "relative_path": "evidence/inherited_v2/W26_spectra_certified_13_places.csv",
+      "source_relative_to_repair_root": "baseline/M11/evidence/W26_spectra_certified_13_places.csv",
+      "bytes": 141801,
+      "sha256": "ababaadf2093c5fe3004f58b7d251c18d7bfa401ee2c1805c864c92f9fae1a2b"
+    },
+    {
+      "relative_path": "evidence/inherited_v2/alternate_rank_readonly_replay.log",
+      "source_relative_to_repair_root": "baseline/M11/evidence/alternate_rank_readonly_replay.log",
+      "bytes": 4394,
+      "sha256": "240cfff977f0a73d6d2b9d7ab75c5d1a12b30a5e7760ec89b66c9b78b20ab12e"
+    },
+    {
+      "relative_path": "evidence/inherited_v2/certify_readonly_replay.log",
+      "source_relative_to_repair_root": "baseline/M11/evidence/certify_readonly_replay.log",
+      "bytes": 141,
+      "sha256": "37231207e977377e52ba4b8f0afb53af1e2663c63819272b6afbf714d9797f9c"
+    },
+    {
+      "relative_path": "evidence/inherited_v2/exact_spectra_readonly_replay.log",
+      "source_relative_to_repair_root": "baseline/M11/evidence/exact_spectra_readonly_replay.log",
+      "bytes": 27,
+      "sha256": "0969899937dd9c6368f47c778198ee44515d61ffbb17f33439f93e3692332ff9"
+    },
+    {
+      "relative_path": "evidence/inherited_v2/integration_map.json",
+      "source_relative_to_repair_root": "baseline/M11/integration_map.json",
+      "bytes": 34040,
+      "sha256": "dfe748a7e84c5598b243fd679d103203986e739646cc939b3101616f1c191027"
+    },
+    {
+      "relative_path": "evidence/inherited_v2/rank_readonly_replay.log",
+      "source_relative_to_repair_root": "baseline/M11/evidence/rank_readonly_replay.log",
+      "bytes": 701,
+      "sha256": "39d15bd06384fcd33a8b196f8d4ddc6b940fba808807abbfcfb5f632a1a09bbd"
+    },
+    {
+      "relative_path": "evidence/inherited_v2/recover-w26-intervals.py",
+      "source_relative_to_repair_root": "baseline/M11/evidence/recover-w26-intervals.py",
+      "bytes": 3339,
+      "sha256": "796cc92965c6c22db113b20cdbbe22f044f9449324d4a323d36c3e01cd5b20fb"
+    }
+  ]
+}

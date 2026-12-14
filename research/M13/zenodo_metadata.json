@@ -1,0 +1,130 @@
+{
+  "metadata_status": "draft_deposit_sidecar_pending_author_license_and_companion_DOIs",
+  "intended_repositories": [
+    "Zenodo",
+    "HAL"
+  ],
+  "title": "Projective-Plane Erasure Cliffs, Loss-Effect Geometry, and Sinkhorn Temperature Transitions",
+  "title_tex_verbatim": "Projective-Plane Erasure Cliffs, Loss-Effect Geometry,\\\\\nand Sinkhorn Temperature Transitions",
+  "creator": "Harsh Paresh Mehta",
+  "creators": [
+    {
+      "name": "Harsh Paresh Mehta"
+    }
+  ],
+  "publication_date": "2026-12",
+  "publication_date_precision": "month",
+  "publication_date_provenance": "User-specified deposit month; the manuscript contains an empty date command. No publication event is asserted.",
+  "resource_type": "preprint",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": null,
+  "license_status": "NOT_SELECTED_IN_FINALIZED_INPUTS — author decision required; no licence granted by packaging",
+  "abstract": "\nWe determine how loss and positive transport weights change the minimum\nenvironmental complexity of channels compatible with projective-plane\nincidence. For every prime power $q$, with $n=q^2+q+1$, the first loss\nthreshold is exactly $1/n$: the minimum successful and coherently completed\nKraus ranks fall from $q+1$ to $q$, and both optimum Choi spectra are explicit\non the entire one-sided collar. Equality forces a rank-one loss effect, with\na quantitative stability estimate. At bounded multiples of this threshold\nwe obtain a uniform entropy expansion and a rank plateau. A projection-defect\nidentity connects finite geometry to entropy, while signed collinear moments,\nrandom-frequency obstructions, and a positive-removal rank floor delimit\nseveral construction classes. For even orders we determine the complete\nloss-entropy curve and its R\\'enyi profile; odd square orders admit an interior\nquarter-logarithmic construction. A deterministic interlacing-polynomial\nbound gives finite-rank loss effects at every prime power. We distinguish\ncoherent completion, classical heralding, reset instruments, and independent\nerasure, including exact operational distances and a conservation-law\nboundary. Finally, binary-cost projective-plane Sinkhorn kernels have minimum\nentropy within explicit absolute constants of\n$(1-ne^{-1/\\lambda})_+\\log_2(q+1)$.\nMatched positive kernels show why temperature and sorted local probability\nlaws alone do not determine coherification complexity. Two separately\nidentified additions establish the fixed coherent-loss-cap threshold\n$\\Theta_\\ell(n^{-3/4})$ along square orders and the full measured-flag\nrank floor $q+1$ at every loss parameter.\n",
+  "abstract_format": "LaTeX, exact source substring including whitespace",
+  "description": "\nWe determine how loss and positive transport weights change the minimum\nenvironmental complexity of channels compatible with projective-plane\nincidence. For every prime power $q$, with $n=q^2+q+1$, the first loss\nthreshold is exactly $1/n$: the minimum successful and coherently completed\nKraus ranks fall from $q+1$ to $q$, and both optimum Choi spectra are explicit\non the entire one-sided collar. Equality forces a rank-one loss effect, with\na quantitative stability estimate. At bounded multiples of this threshold\nwe obtain a uniform entropy expansion and a rank plateau. A projection-defect\nidentity connects finite geometry to entropy, while signed collinear moments,\nrandom-frequency obstructions, and a positive-removal rank floor delimit\nseveral construction classes. For even orders we determine the complete\nloss-entropy curve and its R\\'enyi profile; odd square orders admit an interior\nquarter-logarithmic construction. A deterministic interlacing-polynomial\nbound gives finite-rank loss effects at every prime power. We distinguish\ncoherent completion, classical heralding, reset instruments, and independent\nerasure, including exact operational distances and a conservation-law\nboundary. Finally, binary-cost projective-plane Sinkhorn kernels have minimum\nentropy within explicit absolute constants of\n$(1-ne^{-1/\\lambda})_+\\log_2(q+1)$.\nMatched positive kernels show why temperature and sorted local probability\nlaws alone do not determine coherification complexity. Two separately\nidentified additions establish the fixed coherent-loss-cap threshold\n$\\Theta_\\ell(n^{-3/4})$ along square orders and the full measured-flag\nrank floor $q+1$ at every loss parameter.\n",
+  "keywords": [
+    "projective-plane erasure",
+    "loss-effect geometry",
+    "Sinkhorn scaling",
+    "temperature transitions",
+    "quantum channel rank"
+  ],
+  "keywords_status": "editorial suggestions derived from the existing title and abstract",
+  "subjects": [
+    {
+      "scheme": "arXiv",
+      "identifier": "quant-ph",
+      "status": "suggested_metadata_tag_not_author_submission_choice"
+    }
+  ],
+  "related_works": [
+    {
+      "manuscript_id": "M1",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M1"
+    },
+    {
+      "manuscript_id": "M2",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M2"
+    },
+    {
+      "manuscript_id": "M3",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M3"
+    },
+    {
+      "manuscript_id": "M4",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M4"
+    },
+    {
+      "manuscript_id": "M5",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M5"
+    },
+    {
+      "manuscript_id": "M6",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M6"
+    },
+    {
+      "manuscript_id": "M7",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M7"
+    },
+    {
+      "manuscript_id": "M8",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M8"
+    },
+    {
+      "manuscript_id": "M9",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M9"
+    },
+    {
+      "manuscript_id": "M10",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M10"
+    },
+    {
+      "manuscript_id": "M11",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M11"
+    },
+    {
+      "manuscript_id": "M12",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M12"
+    }
+  ],
+  "related_identifiers": [],
+  "related_identifiers_note": "The 12 companion placeholders are in related_works. No fake DOI is submitted as an assigned related identifier.",
+  "source_binding": {
+    "tex_filename": "M13_v2_repaired.tex",
+    "tex_sha256": "e94bfc2c96f3ecba3b99ae7415bf43d32746ddbcd08c7258a2f16db6f5b12d28",
+    "abstract_byte_start": 1376,
+    "abstract_byte_end": 3058,
+    "abstract_sha256": "4ce43ade9dbb383f50f21e8a20edcceb718355a333f1e96b344554c74731b678"
+  },
+  "deposit_pending": [
+    "author licence selection and rights confirmation",
+    "12 companion Concept DOI values",
+    "repository-specific import validation and any required full calendar date"
+  ],
+  "validation_scope": "Local JSON parsing and exact source extraction only. No repository/API/network validation or upload; not represented as an accepted deposit payload."
+}

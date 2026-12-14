@@ -1,0 +1,88 @@
+{
+  "title": "Quantitative Finite-Ancilla Factorizability of Quantum Channels: Spectral Floors, Graph-Dimension Exponents, and Nonuniform Environments",
+  "creators": [
+    {
+      "name": "Mehta, Harsh Paresh",
+      "given_name": "Harsh Paresh",
+      "family_name": "Mehta"
+    }
+  ],
+  "publication_date": "2026-12",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": null,
+  "description": "\r\nWe quantify the error of implementing a fixed quantum channel with a finite discarded\r\nbath. For complete dephasing and depolarization the exact flat-bath half-diamond\r\nerror is $(1-s^2/R)_+$ at bath dimension $s$ and Choi rank $R$. For thermal\r\ndephasing we give a sharp energy-shell bound in a rank regime, a qutrit partition\r\nobstruction, and the exact qutrit error at each operator-norm commutator tolerance\r\nfor a two-level bath. A localized support obstruction yields the sharp $d/(d+1)$\r\nbath exponent on matching-covered rectangle-free Birkhoff faces of dimension $d$. Twisted Weyl relations give matched bath growth\r\n$\\Theta_k(\\varepsilon^{-k/4})$, with exponent $5/4$ realized on $M_{36}$ at Choi\r\nrank $16$. A Schur channel of rank $393$ carries a nearly exponential profile.\r\n\r\nEvery tracial four-unitary Gram has a scalar phase representation preserving two\r\nrelative spectral laws. On the Dykema--Juschenko ray we determine the exact algebraic\r\nboundary and prove bath exponent $1/2$ for approximation at the boundary and exact\r\nequal-weight synthesis approaching it from inside. A six-coordinate Schur\r\nchannel outside the mixed-unitary class admits strict qubit-bath return.\r\nAt positive tolerance a one-slot real device can match a transition table\r\nwhose coherent width grows as $\\sqrt m$ on stars or at least $n^{1/4}$ on\r\nstrictly positive plane tables. For fixed $n\\ge3$ both worst-case widths\r\ngrow as $\\Theta_n(\\varepsilon^{-1})$. For partial data we give a pinned-face\r\ncriterion and finite-shot tests, including the exact three-cycle threshold\r\nof $364\\,448$ shots at cap thirteen.\r\nIn the unital, trace-preserving Hermiticity-preserving affine space, an explicit equal-weight depolarizing ball has radius $1/(1056n^2)$,\r\nwith optimal inverse-radius exponent two, and uses $32n^2(n^2-1)$\r\nslots. Its $O(n^3)$ flat-bath realization gives a quantitative bound\r\nfor exact synthesis on noisy rays.\r\n",
+  "keywords": [
+    "quantum channels",
+    "finite ancillas",
+    "tracial factorization",
+    "Schur multipliers",
+    "finite-shot certification",
+    "MSC 2020 81P45",
+    "MSC 2020 46L60",
+    "quant-ph",
+    "math.OA"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "<M1_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M3_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M4_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M5_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M6_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M7_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M8_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M9_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M10_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M11_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M12_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M13_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    }
+  ]
+}

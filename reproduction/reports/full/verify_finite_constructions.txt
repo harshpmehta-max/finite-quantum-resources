@@ -1,0 +1,54 @@
+{
+  "python": "3.12.16",
+  "affine_completion": {
+    "field_order": 4,
+    "matrix_shape": [
+      16,
+      16
+    ],
+    "orthogonal_exact": true,
+    "every_column_TV": "21/64"
+  },
+  "projective_plane": {
+    "order": 4,
+    "points_and_lines": 21,
+    "degree": 5,
+    "incidence_gram_exact": true,
+    "warm_rank_one_ratio": "1/36",
+    "critical_loss": "1/21",
+    "row_effect_rank": 4,
+    "global_row_effect_sum_plus_loss_is_identity": true
+  },
+  "headline_values": {
+    "q128_inputs": 16513,
+    "loss_ranks": [
+      128,
+      129,
+      16642
+    ],
+    "qubit_encodings": [
+      7,
+      8,
+      15
+    ],
+    "rank_ratio": "8321/64",
+    "norm_cap_affine_rank_ratio": 64,
+    "norm_cap_floor_TV": "32385/2097152",
+    "qubit_channel_rate_bits_per_use": 0.7743974703476992,
+    "R2_thermal_examples": {
+      "1/10": {
+        "lower_ceiling": 52,
+        "ladder_dimension": 1023
+      },
+      "1/20": {
+        "lower_ceiling": 26215,
+        "ladder_dimension": 1048575
+      },
+      "1/100": {
+        "lower_ceiling": 6338253001141147007483516027,
+        "ladder_dimension": 1267650600228229401496703205375
+      }
+    }
+  },
+  "status": "All stated finite checks passed"
+}

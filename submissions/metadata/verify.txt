@@ -1,0 +1,11 @@
+Title: What Quantum Observations Establish about a Finite Implementation
+Author: Harsh Paresh Mehta
+ORCID: https://orcid.org/0009-0002-6027-9982
+
+Abstract:
+An observed quantum behaviour supports a resource claim only relative to a specified implementation and measurement model. We connect auxiliary dimension, operational error, unitary correlations and finite observation budgets. Exact size--error laws calibrate flat baths, while an explicit neighborhood of depolarization admits a common finite implementation. A four-coordinate representation theorem and a sharp eight-overlap threshold delimit what correlation measurements can distinguish from classical phase mixtures. A minimax formula converts witnesses into channel-distance certificates, including a closed-form six-port visibility floor. Two complete statistical tests illustrate different measurement costs: a five-level protocol excludes flat bath dimension at most two using 396 independent calls, while a specified three-level channel has an exact cap-thirteen threshold of 364,448 calls. Their comparison classes and ideal preparation and readout assumptions are explicit. Retention rules, projection classifications and physical finite-moment examples identify further limits and uses of incomplete evidence. The paper provides test specifications, constructions, local proofs and reproducible finite certificates for evaluating finite-resource claims.
+
+Suggested comments:
+Includes mathematical appendices; source mathematics and finite verification accompany the research package.
+
+License: CC BY 4.0

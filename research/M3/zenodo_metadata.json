@@ -1,0 +1,112 @@
+{
+  "title": "Locality and Arithmetic in Sequential Quantum Memory",
+  "creators": [
+    {
+      "name": "Harsh Paresh Mehta",
+      "given_name": "Harsh Paresh",
+      "family_name": "Mehta"
+    }
+  ],
+  "publication_date": "2026-12",
+  "resource_type": "preprint",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": null,
+  "abstract": "\r\nA finite bath at a fixed spatial port must retain information between uses and bring it to the system at the rate set by the circuit depth. For an explicit rank-sixteen channel on \\(M_{36}\\) defined by irrational Weyl relations, we obtain matching bounds \\(e^{-\\Theta(D^2)}\\) on the memory-rate excess above half the maximal complementary entropy in a two-dimensional depth-\\(D\\) circuit. The converse allows arbitrary initial bath spectra and the construction has vanishing adaptive error. At a qubit leaf, all channels of Choi rank two are feasible at depth two. Nonunital rank-two channels attain their optimal compression rate there; the unital compression statement assumes the specified flat-qubit construction. A port-cut rank bound limits the refreshes possible at depth three, although three bath qubits suffice for two exact adaptive uses of every Pauli channel at that depth. For Clifford+T gates with a counted, reusable eigenprogram, a phase is finitely exactly programmable precisely when it is integral over \\(\\mathbb Z[1/2]\\) and every conjugate has modulus one. Every other algebraic unit phase has fixed-error depth \\(\\Theta_z(\\sqrt{\\ln\\ln t})\\) for \\(t\\) uses. A computable transcendental example has the same order.\r\n",
+  "description": "\r\nA finite bath at a fixed spatial port must retain information between uses and bring it to the system at the rate set by the circuit depth. For an explicit rank-sixteen channel on \\(M_{36}\\) defined by irrational Weyl relations, we obtain matching bounds \\(e^{-\\Theta(D^2)}\\) on the memory-rate excess above half the maximal complementary entropy in a two-dimensional depth-\\(D\\) circuit. The converse allows arbitrary initial bath spectra and the construction has vanishing adaptive error. At a qubit leaf, all channels of Choi rank two are feasible at depth two. Nonunital rank-two channels attain their optimal compression rate there; the unital compression statement assumes the specified flat-qubit construction. A port-cut rank bound limits the refreshes possible at depth three, although three bath qubits suffice for two exact adaptive uses of every Pauli channel at that depth. For Clifford+T gates with a counted, reusable eigenprogram, a phase is finitely exactly programmable precisely when it is integral over \\(\\mathbb Z[1/2]\\) and every conjugate has modulus one. Every other algebraic unit phase has fixed-error depth \\(\\Theta_z(\\sqrt{\\ln\\ln t})\\) for \\(t\\) uses. A computable transcendental example has the same order.\r\n",
+  "keywords": [
+    "quantum channel simulation",
+    "circuit depth",
+    "Weyl channels",
+    "Clifford+T",
+    "quantum programming"
+  ],
+  "subjects": [
+    {
+      "scheme": "arXiv",
+      "identifier": "quant-ph"
+    },
+    {
+      "scheme": "MSC2020",
+      "identifier": "81P68"
+    },
+    {
+      "scheme": "MSC2020",
+      "identifier": "11R06"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M1",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M2",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M4",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M5",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M6",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M7",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M8",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M9",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M10",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M11",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M12",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M13",
+      "scheme": "doi",
+      "relation": "references"
+    }
+  ],
+  "source": {
+    "edition": "Thread1_Final_Release_Review_v3",
+    "manuscript": "M3",
+    "tex_sha256": "bb76943af3cd1b1bc6aec7449c9a015c38ad9a5ab373c5674550a108a0ea8092",
+    "pdf_sha256": "cfd952843f4eae5fab455e5802fef1d1653805a8b9f372c6020e480d94f6fac6"
+  },
+  "deposit_status": {
+    "license": "Pending author selection and redistribution confirmation.",
+    "related_identifiers": "The twelve tokens are placeholders for companion Concept DOIs.",
+    "publication_date": "Month supplied by the author. Supply the confirmed day if the deposit form requires one.",
+    "subjects": "Suggested deposit tags."
+  }
+}

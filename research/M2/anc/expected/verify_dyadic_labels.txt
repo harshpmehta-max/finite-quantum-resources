@@ -1,0 +1,8 @@
+{
+  "anchors": 72,
+  "triangles": 82,
+  "system_dimension": 236,
+  "occupied_slots": 400,
+  "class_count": 40,
+  "ones_in_ordered_gram": 16638
+}

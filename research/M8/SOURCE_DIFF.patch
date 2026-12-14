@@ -1,0 +1,386 @@
+--- a/M8_Paper_E1_v2.tex
++++ b/M8_v2_repaired.tex
+@@ -1194,18 +1194,51 @@
+ bounds $\tau\log_2R$ and $2\tau\log_2R$ in the respective
+ fibres.
+ 
+-For the upper bounds use the uniform-rectangle constructions
+-recorded in the source and in M12. With only the input marginal
+-fixed, a rectangle has entropy at most
+-$(\log_2k-\log_2m)_++1$: the expanding direction has a
+-flat-modulus isometry, and the contracting direction is
+-partitioned into square Fourier blocks and a remainder.
+-Requiring both marginals replaces this by
+-$|\log_2k-\log_2m|+3$, using Euclidean recursion on the
+-remainder. The self-loops have a single diagonal Kraus
+-operator. Keeping the three branch labels separate costs at
+-most $\log_2 3$ further bits. Proposition~\ref{res:ER01}
+-adds at most one bit for KMS symmetry.
++For completeness, the uniform-rectangle constructions used for the
++upper bounds are given here from \cite[\S4]{S1} and
++\cite[Lemma S13]{M12}. Normalize an $m\times k$ rectangle to total
++mass one, so every cell has squared modulus $1/(mk)$. With only
++the input marginal fixed, partition the $k$ input columns into
++groups of at most $m$. In each group take that many distinct
++columns of the $m$-dimensional Fourier matrix and scale their
++entries to modulus $1/\sqrt{mk}$. Give different groups separate
++environment labels. Orthogonality of the Fourier columns makes
++the input marginal $I_k/k$; the group of size $t$ has mass $t/k$.
++There are $\lceil k/m\rceil$ groups when $k>m$, giving entropy at
++most $\log_2\lceil k/m\rceil\le\log_2(k/m)+1$. When $k\le m$,
++one group gives a pure lift. Thus the one-marginal cost is at most
++$[\log_2(k/m)]_++1$.
++
++For both marginals transpose if necessary so that $k\ge m$, and
++write $k=dm+s$, $0\le s<m$. Use a Fourier square on each of the
++$d$ full $m\times m$ pieces, with separate labels, and apply the
++same construction recursively to the remaining $m\times s$
++rectangle after transposition. Every square has both partial
++traces diagonal; the prescribed cell moduli therefore give the
++uniform marginals $I_m/m$ and $I_k/k$ after all pieces are assembled.
++The full squares have mass $m/k$ each and the remainder has mass
++$s/k$. If $F_{\rm Euc}(k,m)$ is the entropy of this lift, the
++mixture formula gives
++\[
++ F_{\rm Euc}(k,m)\le\log_2(k/m)
++   +\frac sk\log_2(m/s)+\frac skF_{\rm Euc}(m,s).
++\]
++The last two terms vanish for $s=0$. Otherwise $s/k<1/2$ and
++$(s/k)\log_2(m/s)\le1/(e\ln2)$. Induction on $k+m$ gives
++\[
++ F_{\rm Euc}(k,m)\le
++ |\log_2(k/m)|+\frac4{e\ln2}
++ <|\log_2(k/m)|+3:
++\]
++the two logarithmic remainder terms cost at most $2/(e\ln2)$,
++and at most half the inductive additive constant is retained.
++This is a finite construction because the Euclidean recursion
++strictly decreases the dimensions.
++
++Apply these lifts to the two transported rectangles. The self-loops
++have a single diagonal Kraus operator. Keeping the three branch
++labels separate costs at most $\log_2 3$ further bits.
++Proposition~\ref{res:ER01} adds at most one bit for KMS symmetry.
+ 
+ Finally $\tau=(1+e^{|\beta\Delta-\ln R|})^{-1}$.
+ Substitution proves the gap formula \cite[\S3.2]{ER}.
+@@ -3319,9 +3352,9 @@
+ diverging-cost substitute: \[
+ \ln s_{\rm flat}=\tfrac12\ln(1/\epsilon)+O(1),\qquad
+ \ln s_{\rm thermal}=\tfrac14\ln(1/\epsilon)+O(1).
+-\] It does not reproduce the rank-\(393\) example's much stronger
+-near-exponential dimension growth. That stronger claim retains its
+-external group-approximation dependency.
++\] It does not reproduce the rank-\(393\) example's conditional
++near-exponential dimension growth. That stronger claim is subject to
++the quantitative hypothesis in Remark~\ref{scope:M8-A8}.
+ 
+ The thermal construction fixes \(\beta>0\). At \(\beta=0\), the bath is
+ flat; the exponent is \(1/2\). No uniform joint temperature limit is
+@@ -4512,10 +4545,65 @@
+ \noindent\textbf{Primary package A8.} 3K.4, 1.7, C.2--C.3 \cite{srcJKL,srcaudit,srcc4}.
+ 
+ \begin{proposition}[Finite versus approximable tracial no-mismatch regimes]\phantomsection\label{rec:M8-A8}
+-For the band-dephased, label-preserving branch-Schur class of the preceding subsection, exact finite weighted tracial representations of all occupied normalized branch symbols give $\ln s_{\rm thermal}=O(\ln(1/\epsilon))$ when $\ell_*=\infty$. The particular approximable rank-393 group construction has the separate bounds below, conditional on its explicitly imported quantitative group-approximation estimates; abstract tracial realizability by itself is not the needed approximation hypothesis.
++For the band-dephased, label-preserving branch-Schur class of the preceding subsection, exact finite weighted tracial representations of all occupied normalized branch symbols give $\ln s_{\rm thermal}=O(\ln(1/\epsilon))$ when $\ell_*=\infty$. The rank-393 example has the separate conditional resource bounds below under the full quantitative hypothesis $H_\Gamma$ in Remark~\ref{scope:M8-A8}. Abstract tracial realizability alone supplies neither that finite flat-bath approximation hypothesis nor its rate.
+ \end{proposition}
+-\begin{remark}[Explicit quantitative dependency]\label{scope:M8-A8}
+-The displayed rank-393 rates import Paper 2, Theorem 5.2(i), and Douglas--Mghirbi, Theorem 3.3(b)--(c)~\cite{DouglasMghirbi}, with fixed separation and normalized Hilbert--Schmidt defect $O(\sqrt\epsilon)$; the logarithmic exponent is $\kappa=6+\log_2 107$. The archive recovery report identifies the primary theorem and confirms its required small-defect and fixed-separation assumptions. This integration retains that named dependency rather than claiming a self-contained group-approximation proof. The component selection needs both small relation error and fixed separation: the mass of components with $x_e\le1/4$ is at least $(1-4C'\epsilon)/5$; Markov selection gives $R_e=O(\epsilon)$ there, and corner rounding gives real distinguished trace at most $3/8+o(1)$.
++\begin{remark}[Quantitative flat-bath hypothesis and external dependency]\label{scope:M8-A8}
++Fix the symbol $C_\Gamma$ of Paper 2, Theorem 5.2(i), its finite
++size $N$, and its fixed axis, triangle and group-relation data
++\cite{P2}. Put $\kappa=6+\log_2 107$. The two quantitative inputs
++required below, denoted together by $H_\Gamma$, are the following.
++\begin{enumerate}[label=(\roman*),leftmargin=*]
++\item \emph{Separated matrix-model lower bound.}
++For the fixed relation system extracted in that theorem, suppose
++unitary matrices on $\mathbb C^d$ have every required relator
++defect at most $\eta$ in
++$\|X\|_{2,d}=(d^{-1}\Tr X^\dagger X)^{1/2}$ and the
++distinguished word satisfies $\|u_a^2u_c^4-I\|_{2,d}\ge1$.
++The required input is that, for all sufficiently small $\eta>0$,
++\[
++ \ln d\ge
++ \frac{c_0}{\eta^2[\ln(1/\eta)]^{2\kappa}},
++\]
++with $c_0>0$ fixed by that relation system. In its application,
++$\eta=O(\sqrt\epsilon)$; a small relation defect without the
++fixed separation is insufficient.
++\item \emph{Complete flat-bath upper approximation hypothesis.}
++There are constants $A,\delta_0>0$ such that, for every
++$0<\delta<\delta_0$, there exist a finite integer $d_\delta$ and
++exact unitaries $V_{1,\delta},\ldots,V_{N,\delta}\in M_{d_\delta}$
++whose normalized full-matrix-trace Gram
++\[
++ \widetilde C_{\delta,xy}
++   =d_\delta^{-1}\Tr(V_{x,\delta}V_{y,\delta}^\dagger)
++\]
++satisfies
++\[
++ d_\diamond(\mathcal S_{\widetilde C_\delta},
++             \mathcal S_{C_\Gamma})\le\delta,
++ \qquad
++ \ln d_\delta\le A\delta^{-1}\ln(1/\delta).
++\]
++The implementing bath is the single flat state $I_{d_\delta}/d_\delta$;
++$d_\delta$ counts its full dimension. In the proposed group-model
++route this includes all three corners. This assumes approximation of the
++fixed full channel at every sufficiently small tolerance.
++\end{enumerate}
++All constants may depend on the fixed construction, not on the
++accuracy or bath dimension. Paper 2 attributes these inputs to
++Douglas--Mghirbi, Theorem 3.3(b)--(c)~\cite{DouglasMghirbi}.
++Its proposed upper route uses, for every sufficiently large $r$,
++a permutation model of the fixed finite label-and-product chunk:
++each required product equality fails on at most $O(1/r)$ of the
++points, distinct labels agree on at most $O(1/r)$ of them, and the
++logarithm of the number of points is $O(r\ln r)$. Its exact
++three-corner reflections then give Gram-entry and fixed-$N$
++diamond errors $O(1/r)$, which would imply (ii).
++The recovered audit explicitly records that the full external
++theorem was not independently inspected, and the later recovery
++text supplies no replacement proof \cite[\S1.7]{srcaudit}
++\cite[Block C.3]{srcc4}. Thus (i), (ii), and both ensuing resource
++rates remain conditional here. The weighted-component selection
++and the implication from these inputs are retained below.
+ \end{remark}
+ \subsubsection*{3K.4 The no-mismatch coherent regime: a sufficient
+ condition and a counterexample to its weaker
+@@ -4563,17 +4651,19 @@
+ normalized branch symbols is therefore a sufficient condition. It is not
+ claimed necessary for nonsaturated, probabilistic branches.
+ 
+-\subsubsection*{Abstract tracial realizability is not
+-sufficient}\label{src:A8:abstract-tracial-realizability-is-not-sufficient}
+-
+-\textbf{{[}PROVED{]}} If ``tracially realizable'' means realizable in an
+-arbitrary tracial von Neumann algebra, rather than in a fixed
+-finite-dimensional weighted algebra, the logarithmic no-mismatch
+-assertion is false.
++\subsubsection*{Abstract tracial realizability alone: conditional
++counterexample}\label{src:A8:abstract-tracial-realizability-is-not-sufficient}
++
++\textbf{[CONDITIONAL ON $H_\Gamma$]} The following counterexample
++to the logarithmic no-mismatch assertion uses both parts of
++Remark~\ref{scope:M8-A8}. An exact realization in an arbitrary
++tracial von Neumann algebra is not itself the finite approximation
++hypothesis.
+ 
+ Take the rank-393 Schur symbol \(C_\Gamma\) from Paper 2, Theorem
+-5.2(i), and its flagged KMS construction. Assign distinct energies to
+-the coherent register labels, while keeping the flag degenerate.
++5.2(i), and the flagged KMS channel $\Xi_{C_\Gamma}$ defined in
++Section~\ref{sec:rec-A6}. Assign distinct energies to the coherent
++register labels, while keeping the flag degenerate.
+ 
+ The channel preserves the entire energy distribution of every input, so
+ 
+@@ -4581,22 +4671,32 @@
+ \ell_Q=\infty.
+ \]
+ 
+-Its symbol admits an exact abstract tracial realization in the group
+-algebra used by the paper and arbitrarily accurate finite matrix
+-approximations. Nevertheless,
++Its symbol has the paper's abstract group-tracial realization.
++Hypothesis $H_\Gamma$(ii) additionally supplies the finite matrix
++approximations with the stated rate. Conditional on $H_\Gamma$,
++the inherited flat-bath cost and the transferred thermal cost both
++obey the following bounds, with constants allowed to differ:
+ 
+ \[
+ \boxed{
+ \frac{c}
+ {\epsilon[\ln(1/\epsilon)]^{2\kappa}}
+ \le
+-\ln s_{\mathrm{thermal}}(\epsilon)
++\ln \mathcal R(\epsilon)
+ \le
+ C\epsilon^{-1}\ln(1/\epsilon),
+ \qquad
+ \kappa=6+\log_2 107.
+ }
+ \]
++\[
++ \mathcal R(\epsilon)\in
++ \bigl\{s_{\rm flat}(\mathcal S_{C_\Gamma};\epsilon),\
++ s_{\rm thermal}(\Xi_{C_\Gamma},H_S,\beta;\epsilon)\bigr\}.
++\]
++Here $s_{\rm flat}$ minimizes the counted normalized-matrix-bath
++dimension over all channel approximants in half-diamond distance,
++and $H_S$ and $\beta>0$ are fixed for the thermal cost.
+ 
+ \subsubsection*{Why arbitrary Gibbs weights do not erase the group
+ obstruction}\label{src:A8:why-arbitrary-gibbs-weights-do-not-erase-the-group-obstruction}
+@@ -4626,9 +4726,16 @@
+ \sum_e w_ex_e=O(\epsilon).
+ \]
+ 
+-For sufficiently small \(\epsilon\), a fixed positive component mass
+-satisfies \(x_e\le1/4\). Markov's inequality allows a component in this
+-mass with \(R_e=O(\epsilon)\).
++Write $q=\sum_{e:x_e\le1/4}w_e$. If
++$|\sum_e w_ex_e|\le C'\epsilon$, then
++\[
++ C'\epsilon\ge\sum_e w_ex_e
++ \ge-q+\tfrac14(1-q),
++ \qquad q\ge\frac{1-4C'\epsilon}{5}.
++\]
++Thus for sufficiently small \(\epsilon\), a fixed positive component
++mass satisfies \(x_e\le1/4\). Markov's inequality allows a component
++in this mass with \(R_e=O(\epsilon)\).
+ 
+ In that single component, the complete corner-projection,
+ symmetry-rounding and relation-extraction argument of Paper 2 applies.
+@@ -4636,16 +4743,30 @@
+ nonidentity group word has real part at most \(3/8+o(1)\). This supplies
+ the required fixed separation from identity.
+ 
+-Douglas--Mghirbi's group dimension obstruction therefore forces the
+-dimension of that component, and hence the total weighted tracial
+-dimension, to obey the stated lower bound. The original paper's finite
+-permutation construction supplies the upper bound.
+-
+-Finally, the linear-in-error tracial extraction proved in §3K.2
+-transfers both bounds to the physical Gibbs bath model.
+-
+-\textbf{{[}PROVED{]}} Thus the coherent no-mismatch regime contains at
+-least three subregimes:
++Since $2-2\operatorname{Re}\tau(u_a^2u_c^4)>1$ for sufficiently
++small error, the rounded component has the fixed separation required
++by $H_\Gamma$(i). Conditional on that input, its dimension, and
++hence the total weighted tracial dimension, obeys the stated
++lower bound. The linear-in-error extraction of
++Section~\ref{sec:rec-A7}, specialized to the degenerate reciprocal
++flag, transfers this lower bound to arbitrary finite Gibbs simulators.
++It does not supply an upper construction.
++
++For the upper bound, $H_\Gamma$(ii) gives the controlled unitary
++$\sum_x|x\rangle\langle x|\otimes V_{x,\delta}$ on a flat bath.
++It commutes with the diagonal register Hamiltonian. Use it in one
++flag direction and its adjoint in the other, together with one
++counted flat qubit to dephase the flag, as in the construction above.
++This realizes $\Xi_{\widetilde C_\delta}$ with bath dimension
++$2d_\delta$ and error at most $\delta$: the two diagonal flag
++branches are the Schur maps of $\widetilde C_\delta$ and its
++complex conjugate, and the off-diagonal flag blocks are discarded.
++Thus $H_\Gamma$(ii) implies the displayed thermal upper rate.
++All flag and bath factors are counted.
++
++The no-mismatch regimes are therefore as follows; the rank-393
++middle example and its quantitative rate are conditional on
++$H_\Gamma$:
+ 
+ \begin{longtable}[]{@{}
+   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+@@ -4662,9 +4783,9 @@
+ \endlastfoot
+ Exact finite-dimensional tracial compatibility & Finite bath possible;
+ logarithmic upper bound in the specified branch class \\
+-Abstract tracial compatibility but growing finite approximation
+-dimension & Polynomial inverse-error growth of log-dimension is
+-possible \\
++Abstract tracial compatibility with the quantitative finite
++approximation hypothesis $H_\Gamma$ & Conditional rank-393 example:
++polynomial inverse-error growth of log-dimension \\
+ Positive tracial separation & Strictly positive thermal error floor \\
+ \end{longtable}
+ 
+@@ -4816,8 +4937,9 @@
+ \(\epsilon+\delta_{\mathrm{env}}\); its linear-in-\(\epsilon\)
+ specialization requires a degenerate register or an independently
+ controlled environment mismatch. For fixed register and positive
+-temperature the Gibbs inverse weights enter its constant. \#\#\# Step 3
+---- Polar rounding is linear for the reduced channel
++temperature the Gibbs inverse weights enter its constant.
++
++\subsubsection*{Step 3 --- Polar rounding is linear for the reduced channel}
+ 
+ \textbf{{[}PROVED{]}} Complete the polar factor of each square
+ contraction \(T_u\) to a unitary \(V_u\) on the same padded joint shell.
+@@ -4903,9 +5025,34 @@
+ simulator would supply a finite weighted tracial realization of
+ \(\Lambda_{\mathrm{WH}}\) with error at most \(C\epsilon\).
+ 
+-Haagerup--Musat's factorizability obstruction gives its distance from
+-the tracially factorizable class as \(2/27\) in half-diamond norm, in
+-the convention already retained by Thread 1.
++The precise imported result is Haagerup--Musat
++\cite[Theorem 5.6(2)]{HaagerupMusat2015}:
++\[
++ \inf_{T\in\mathcal{FM}(M_3)}
++       \|W_3^--T\|_{\rm cb}=\frac4{27},
++ \qquad W_3^-=\Lambda_{\rm WH}.
++\]
++Here $\mathcal{FM}(M_3)$ consists of the unital trace-preserving
++factorizable maps through finite von Neumann algebras with faithful
++normal tracial states, so it includes every finite weighted tracial
++bath. The cb norm is the amplified operator norm. For any linear map
++$L$, trace/operator-norm duality on each matrix amplification gives
++$\|L\|_\diamond=\|L^\dagger\|_{\rm cb}$. The class
++$\mathcal{FM}(M_3)$ is closed under Hilbert--Schmidt adjoints:
++in an exact unitary factorization, replace the unitary by its adjoint.
++Since $(W_3^-)^\dagger=W_3^-$, it follows that
++\[
++ \inf_{T\in\mathcal{FM}(M_3)}
++ d_\diamond(\Lambda_{\rm WH},T)
++ =\frac12\inf_{T\in\mathcal{FM}(M_3)}
++       \|\Lambda_{\rm WH}-T^\dagger\|_{\rm cb}
++ =\frac2{27}.
++\]
++Theorem 5.6(1) gives an attaining map
++$(2/27)W_3^++(25/27)W_3^-$ through $M_3\otimes M_3$,
++where $W_3^+(X)=(\tr(X)I+X^\top)/4$.
++Thus the same gap holds when the comparison is restricted to finite
++weighted matrix baths.
+ 
+ Thus
+ 
+@@ -5042,7 +5189,7 @@
+ C=20,
+ \]
+ 
+-so the tracial gap \(2/27\) yields the explicit cross-energy thermal
++so $20\epsilon\ge2/27$ yields the explicit cross-energy thermal
+ error floor
+ 
+ \[
+@@ -6327,9 +6474,10 @@
+ The operator shell criterion in Theorem~\ref{res:E04} makes the
+ energy-conservation obligation explicit; it does not derive a
+ dimension upper bound from independent branchwise tracial symbols.
+-The rank-393 thermal translation and golden-ratio counted extension
+-are supplied in their dedicated recovered proof packages rather than inferred
+-from Paper 2 alone.
++The rank-393 thermal translation is conditional on
++Remark~\ref{scope:M8-A8}; its weighted-component implication and
++the golden-ratio counted extension are supplied in their dedicated
++recovered proof packages.
+ 
+ \subsection{M10, M12, and M13: disjoint result allocations}
+ 
+@@ -6369,7 +6517,7 @@
+ Harsh Paresh Mehta,
+ \emph{Stochastic--Quantum Phase Laws},
+ primary Thread 3 report,
+-\texttt{Stochastic\_Quantum\_Phase\_Laws.pdf}, \S8.
++\texttt{Stochastic\_Quantum\_Phase\_Laws.pdf}, \S\S4,8.
+ Allocated entries S25--S26; the stationary/rectangular and
+ loss/temperature entries are assigned to M12 and M13.
+ 
+@@ -6419,6 +6567,15 @@
+ Rectangular Compression, and Universal Simplex Profiles}.
+ Frozen M12/Paper H, 78 allocated entries; rectangular assembly and
+ stationary-prior tools are cited without duplicate allocation.
++
++\bibitem{HaagerupMusat2015}
++Uffe Haagerup and Magdalena Musat,
++\emph{An Asymptotic Property of Factorizable Completely Positive Maps
++and the Connes Embedding Problem},
++Communications in Mathematical Physics \textbf{338} (2015), 721--752,
++Theorem 5.6.
++\url{https://doi.org/10.1007/s00220-015-2325-9};
++preprint \url{https://arxiv.org/abs/1408.6476}.
+ 
+ \bibitem{M13}
+ Harsh Paresh Mehta,

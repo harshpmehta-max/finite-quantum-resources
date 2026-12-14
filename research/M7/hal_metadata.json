@@ -1,0 +1,83 @@
+{
+  "title": "Exact Word-Support Thresholds and K3 Picard Descent on Free-Group Moment Cones",
+  "creators": [
+    {
+      "name": "Harsh Paresh Mehta",
+      "given_name": "Harsh Paresh",
+      "family_name": "Mehta"
+    }
+  ],
+  "publication_date": "2026-12",
+  "resource_type": "preprint",
+  "license": null,
+  "language": "en",
+  "abstract": "\r\nWe determine the least word support of cyclic sums of Hermitian squares for two sharp five-port forms in the degree-two ball of a free group. The four-cycle requires ten words; all sixteen minimum supports have a unique Gram matrix of rank five. The transitive form requires eight words and has minimum rank four on minimum supports. On arbitrary supports in the ball we exclude transitive rank two by computing the geometric Picard lattice of a real K3 surface: it has rank eleven, discriminant \\(128\\), and every conjugation-invariant class descends. A nuclear-norm dual detects failure of cyclic lifting.\r\n",
+  "keywords": [
+    "free-group moments",
+    "word-support thresholds",
+    "cyclic sums of squares",
+    "K3 surfaces",
+    "Picard descent"
+  ],
+  "subjects": {
+    "MSC2020": [
+      "14J28",
+      "12D15",
+      "46L10"
+    ],
+    "arXiv": [
+      "math.AG",
+      "math.OA"
+    ]
+  },
+  "related_works": [
+    {
+      "manuscript": "M1",
+      "concept_doi": "<M1_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M2",
+      "concept_doi": "<M2_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M3",
+      "concept_doi": "<M3_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M4",
+      "concept_doi": "<M4_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M5",
+      "concept_doi": "<M5_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M6",
+      "concept_doi": "<M6_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M8",
+      "concept_doi": "<M8_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M9",
+      "concept_doi": "<M9_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M10",
+      "concept_doi": "<M10_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M11",
+      "concept_doi": "<M11_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M12",
+      "concept_doi": "<M12_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M13",
+      "concept_doi": "<M13_CONCEPT_DOI>"
+    }
+  ]
+}

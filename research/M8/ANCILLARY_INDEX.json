@@ -1,0 +1,72 @@
+{
+  "paper": "M8",
+  "scope": "Inventory and presence checks only; existing scientific statuses and prior receipts are unchanged. Historical generation/search code is retained as existing data, not executed.",
+  "groups": [
+    {
+      "result": "ER03 / Proposition 5.3",
+      "description": "Uniform-rectangle source proof excerpt",
+      "files": [
+        "evidence/S1_uniform_rectangles_pp9-10.pdf"
+      ],
+      "existing_reader_command": null,
+      "execution_this_pass": "NOT_RUN"
+    },
+    {
+      "result": "A8 / conditional rank-393 branch",
+      "description": "Actual Paper 2 source excerpt; dependency remains conditional as printed",
+      "files": [
+        "evidence/DEPENDENCIES.md",
+        "evidence/Paper2_Theorem5_2_pp12-14.pdf"
+      ],
+      "existing_reader_command": null,
+      "execution_this_pass": "NOT_RUN"
+    },
+    {
+      "result": "ER06 and A3",
+      "description": "Previously finalized verification supplement",
+      "files": [
+        "evidence/M8-verification-supplement.md"
+      ],
+      "existing_reader_command": null,
+      "execution_this_pass": "NOT_RUN"
+    },
+    {
+      "result": "A13 / M9 endpoint antecedents",
+      "description": "Existing handoff only; no M9 manuscript edits",
+      "files": [
+        "evidence/M9_Endpoint_Antecedents_Handoff_v1.md",
+        "evidence/M9_Endpoint_Antecedents_Handoff_v1.pdf",
+        "evidence/M9_Endpoint_Antecedents_Handoff_v1.tex"
+      ],
+      "existing_reader_command": null,
+      "execution_this_pass": "NOT_RUN"
+    }
+  ],
+  "all_existing_python_and_certificate_files": [
+    {
+      "path": "MANIFEST_SHA256.json",
+      "size_bytes": 1682,
+      "sha256": "5f1f620f5053395507aee1808705ffe855bd7e6f0f2541eb1c083ac5beebd824",
+      "maps_to": [
+        "existing provenance / manifest / earlier receipt; not an additional theorem"
+      ]
+    },
+    {
+      "path": "THEOREM_LABEL_MAP.csv",
+      "size_bytes": 1107,
+      "sha256": "9a1c1325c4e17ec6180b2fcd4d28db393d88fda749562b685625b8428a020bc0",
+      "maps_to": [
+        "existing provenance / manifest / earlier receipt; not an additional theorem"
+      ]
+    },
+    {
+      "path": "checks/LIMITED_QA.json",
+      "size_bytes": 3929,
+      "sha256": "78a4afde038de3bf84285e92cee450128e442e4fd6ab5602249ec7a2ecb02129",
+      "maps_to": [
+        "existing provenance / manifest / earlier receipt; not an additional theorem"
+      ]
+    }
+  ],
+  "literal_manuscript_script_json_references": []
+}

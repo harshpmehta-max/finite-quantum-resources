@@ -1,0 +1,89 @@
+{
+  "title": "Multi-Port Unitary Correlation Cones, Minimal Nonclassicality, and Tracial Positivstellensätze",
+  "creators": [
+    {
+      "name": "Mehta, Harsh Paresh",
+      "given_name": "Harsh Paresh",
+      "family_name": "Mehta"
+    }
+  ],
+  "publication_date": "2026-12",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": null,
+  "description": "\r\nEight measured overlaps are necessary and sufficient for a family of unitary correlations to admit a separating linear inequality from classical phase mixtures. At five ports, a degree-four tracial extension forces classicality on every four-port principal block, and a rational example shows that these five local tests are strictly weaker. A singular four-port block forces the entire tracial five-port Gram to be classical. For a general base the remaining question is an explicit trace-norm inequality with a thirteen-atom scalar extremum. We prove phase domination for rank-one cuts, a seven-atom criterion for independent leaves, and dimension-independent stability estimates governed by the intersection of two projective circles. We also give the scalar phase classification on the anchored four-cycle sector, cyclic certificates on specified regions, and an unrestricted commutative sum-of-squares theorem at finite contact. Schur--tracial minimax duality gives an exact five-port visibility threshold with a certified positive distance bound beyond it. At six ports the equatorial ray has an exact distance formula, while the Pauli ray has zero tracial distance even beyond its classical endpoint. Bounds under loss and post-selection depend on the retention model. The unrestricted equality of the five-port phase and tracial bodies remains open.\r\n",
+  "keywords": [
+    "unitary correlations",
+    "tracial moment cones",
+    "cyclic sums of squares",
+    "semidefinite programming",
+    "visibility thresholds",
+    "MSC 2020 46L10",
+    "MSC 2020 90C22",
+    "MSC 2020 81P45",
+    "math.OA",
+    "quant-ph"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "<M1_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M2_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M3_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M4_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M5_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M7_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M8_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M9_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M10_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M11_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M12_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M13_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    }
+  ]
+}

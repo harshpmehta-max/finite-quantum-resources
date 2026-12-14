@@ -1,0 +1,2368 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.3em}
+\setlength{\tabcolsep}{4pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{counterexample}[theorem]{Counterexample}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\PG}{PG}
+\newcommand{\status}[1]{\par\noindent{\normalfont\footnotesize\textsf{[#1]}}\par\smallskip}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\title{Projective-Plane Erasure Cliffs, Loss-Effect Geometry,\\
+and Sinkhorn Temperature Transitions}
+\author{Harsh Paresh Mehta}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{center}\textbf{Paper I --- Manuscript M13, repaired version 2}\end{center}
+
+\begin{abstract}
+We determine how loss and positive transport weights change the minimum
+environmental complexity of channels compatible with projective-plane
+incidence. For every prime power $q$, with $n=q^2+q+1$, the first loss
+threshold is exactly $1/n$: the minimum successful and coherently completed
+Kraus ranks fall from $q+1$ to $q$, and both optimum Choi spectra are explicit
+on the entire one-sided collar. Equality forces a rank-one loss effect, with
+a quantitative stability estimate. At bounded multiples of this threshold
+we obtain a uniform entropy expansion and a rank plateau. A projection-defect
+identity connects finite geometry to entropy, while signed collinear moments,
+random-frequency obstructions, and a positive-removal rank floor delimit
+several construction classes. For even orders we determine the complete
+loss-entropy curve and its R\'enyi profile; odd square orders admit an interior
+quarter-logarithmic construction. A deterministic interlacing-polynomial
+bound gives finite-rank loss effects at every prime power. We distinguish
+coherent completion, classical heralding, reset instruments, and independent
+erasure, including exact operational distances and a conservation-law
+boundary. Finally, binary-cost projective-plane Sinkhorn kernels have minimum
+entropy within explicit absolute constants of
+$(1-ne^{-1/\lambda})_+\log_2(q+1)$.
+Matched positive kernels show why temperature and sorted local probability
+laws alone do not determine coherification complexity. Two separately
+identified additions establish the fixed coherent-loss-cap threshold
+$\Theta_\ell(n^{-3/4})$ along square orders and the full measured-flag
+rank floor $q+1$ at every loss parameter.
+\end{abstract}
+
+\tableofcontents
+
+\section{Main contributions and architectural overview}\label{sec:introduction}
+
+The object of study is a classical transition table together with a specified
+quantum realization model. The table fixes the squared norms of Stinespring
+cell vectors. Their directions determine which overlaps cancel, the Choi
+spectrum, and the required pure-environment dimension. For point--line
+incidence, uniqueness of the line through a pair makes this cancellation
+especially explicit: a single loss effect determines every successful row
+Gram. Positive Sinkhorn perturbations produce a different problem, because
+their weak cells can cancel overlaps throughout the table.
+
+\subsection{Headline results}
+
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textbf{Exact all-order erasure cliff.}
+Theorem~\ref{res:L02} gives the exact spectra and ranks for
+$0\le\delta\le1/n$ at every prime power. Theorem~\ref{res:L05} determines the
+bounded-$n\delta$ entropy law and rank plateau. Proposition~\ref{res:L03}
+identifies the unique critical loss geometry and its stability.
+
+\item \textbf{Loss-effect geometry and entropy.}
+Lemmas~\ref{res:L01}, \ref{res:L04}, and \ref{res:L08} give the line-effect
+reduction, exact projection defect, projection arithmetic, and the
+defect-to-entropy bridge. Theorems~\ref{res:S17} and \ref{res:L07} respectively
+give the full even-order curve and the odd-square interior cusp.
+Theorem~\ref{res:L15} gives an all-order rank construction with the explicit
+integer choice in \eqref{eq:mss-radical}.
+
+\item \textbf{Operationally distinct loss models.}
+Theorem~\ref{res:ER12} and Propositions~\ref{res:ER14}--\ref{res:ER16}
+separate the coherent, flagged, reset, and independent-erasure resources.
+Counterexample~\ref{res:ER13} shows that basis loss $1/n$ can coexist with
+certain erasure of one coherent input. Theorem~\ref{res:S15} and
+Corollary~\ref{res:S16} quantify fixed basis loss for general tables.
+
+\item \textbf{Separately identified additions.}
+Proposition~\ref{add:M13-cap} proves the fixed coherent-loss-cap order
+$\Theta_\ell(n^{-3/4})$ on square orders, with an all-order converse.
+Proposition~\ref{add:M13-flag} gives the all-loss measured-flag rank floor
+and its exact equality parameters. These are two authorized additions,
+listed separately from the original 33 source records.
+
+\item \textbf{A sharp temperature collar with structural counterexamples.}
+Theorem~\ref{res:S23} bounds the projective-plane Sinkhorn entropy between
+$\Lambda_n-5/\ln2$ and $\Lambda_n+1$, where
+$\Lambda_n=(1-ne^{-1/\lambda})_+\log_2d$.
+Theorem~\ref{res:S22} supplies a universal necessary contrast condition,
+and Counterexample~\ref{res:S24} supplies matched positive tables with
+different leading costs. Gaussian-sign prescription and exact positive
+completion are stated separately in Lemma~\ref{bridge:S21}.
+\end{enumerate}
+
+The main proof chain is the row-Gram correspondence, the line-effect
+identity, and simultaneous spectral alignment. The loss constructions use
+maximal arcs, restricted Singer frames, affine Fourier occupancies, and
+signed symplectic involutions. The temperature lower bound uses a global
+Frobenius estimate and Ky Fan capacities, so it allows coherent
+cancellation across the whole positive table.
+
+\subsection{Resource conventions and scope}
+
+All entropies use $\log_2$; $\ln$ denotes the natural logarithm. We set
+$0\log 0=0$, write $u_r$ for the uniform law on $r$ coordinates, and use
+$x^{[r]}$ for an eigenvalue repeated $r$ times. Zero eigenvalues are omitted
+from displayed probability lists. For a probability vector $p$,
+\[
+ H_\alpha(p)=\frac{\log_2\sum_jp_j^\alpha}{1-\alpha},
+ \quad H_0(p)=\log_2|\operatorname{supp}p|,
+ \quad H_\infty(p)=-\log_2\max_jp_j,
+\]
+with the continuous value $H_1=H$. Also
+$h_2(x)=-x\log_2x-(1-x)\log_2(1-x)$.
+Majorization is denoted by $\prec$.
+
+For a channel with $n$ input dimensions,
+\[
+ |\Omega_n\rangle=\frac1{\sqrt n}\sum_{j=1}^n|j,j\rangle,
+ \qquad J_\Phi=(\Phi\otimes\mathrm{id})(|\Omega_n\rangle\langle\Omega_n|).
+\]
+Thus $\tr J_\Phi=1$. The Kraus rank is $\rank J_\Phi$, equivalently the
+minimum dimension of a \emph{pure} Stinespring environment. A mixed-bath
+dimension is a different resource. Operational distances in
+Section~\ref{sec:instruments} use
+$d_\diamond(\Phi,\Psi)=\tfrac12\|\Phi-\Psi\|_\diamond$.
+Neither a table error nor a normalized-Choi trace distance is silently
+identified with this metric.
+
+The reference projective table is $W_{Lj}=1/d$ on incident point--line
+pairs and zero otherwise, with $n=q^2+q+1$, $d=q+1$.
+The lossy table has successful entries $tW_{Lj}$ and one additional
+loss row $\delta$, where $t=1-\delta$.
+The full coherent fibre permits output coherence between success and loss.
+Classical flagging imposes a dephasing of those output sectors.
+Post-selected entropy always means entropy after conditioning the
+\emph{maximally entangled input}; it does not assert a linear conditional
+channel on arbitrary states.
+
+\begin{lemma}[Row-Gram realization convention]\phantomsection\label{lem:row-gram}
+\status{Established in the supplied source}
+For prescribed cell vectors $v_{ij}$, the map
+$V|j\rangle=\sum_i|i\rangle v_{ij}$ is an isometry exactly when
+\[
+ G_i=(\langle v_{ij},v_{ik}\rangle)_{jk}\succeq0,
+ \qquad \sum_iG_i=I_n.
+\]
+The diagonal of $G_i$ is the observed row of the table. The normalized
+environment covariance
+$n^{-1}\sum_{i,j}v_{ij}v_{ij}^*$ has the nonzero spectrum of $J_\Phi$.
+For fixed row Grams, factorization in a common environment of dimension
+$\max_i\rank G_i$ is possible; aligning their decreasing eigenvalue lists
+maximizes every spectral prefix simultaneously.
+\end{lemma}
+\begin{proof}
+The first identity is $V^*V=I_n$. Applying $V$ to half of
+$|\Omega_n\rangle$ gives a pure state whose channel and environment
+marginals have the same nonzero spectrum. Independent environment rotations
+of the row factors preserve every $G_i$ and hence preserve $V^*V=I_n$.
+Ky Fan subadditivity and common ordered eigenvectors prove the alignment
+claim. This is the inherited row-Gram tool of Paper~1~\cite{P1}.
+\end{proof}
+
+Unless displayed otherwise, $O(1)$ and $\Theta(1)$ constants are absolute.
+Subscripts record parameter dependence. Fixed-$c$ asymptotics, the joint
+window $1\ll c\ll q$, fixed loss, and the regime
+$\delta=n^{-\beta}$ with fixed $\beta$ are distinct limits.
+No all-odd-order interior cusp is asserted. Each retained statement is
+tagged by its established scope. The final appendix maps the 33 allocated
+source IDs to manuscript labels; the reproduced S21 bridge is not counted
+as a new M13 allocation.
+
+\section{Exact mathematical answers}\label{sec:answers}
+
+The tables distinguish exact optima, uniform estimates, and feasible
+constructions. Put $a=\delta+t/d$ and $b=(1-n\delta)/d$.
+
+\begin{center}\small
+\begin{tabular}{P{0.25\linewidth}P{0.34\linewidth}P{0.15\linewidth}P{0.14\linewidth}}
+\toprule
+Model & Exact optimum spectrum on $0<\delta\le1/n$
+ & Rank, $0<\delta<1/n$ & Rank, $\delta=1/n$\\
+\midrule
+Successful branch & $t^{-1}(a^{[q]},b)$ & $q+1$ & $q$\\
+Coherent full completion & $(a+\delta,a^{[q-1]},b)$ & $q+1$ & $q$\\
+Classical heralded flag & $(a^{[q]},b,\delta)$ & $q+2$ & $q+1$\\
+Independent flagged loss & $t u_d\oplus\delta u_n$ & $n+q+1$ & $n+q+1$\\
+Specified reset instrument & Entropy bracket in Proposition~\ref{res:ER14}
+ & $q+2$ & $q+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At zero loss ($\delta=0$), the successful, coherently completed,
+classically flagged, specified-reset, and independent-erasure models all
+have minimum Kraus rank $q+1$. The positive-loss rank column above does
+not include this endpoint.
+
+\small
+\begin{longtable}{P{0.26\linewidth}P{0.48\linewidth}P{0.18\linewidth}}
+\toprule
+Quantity and hypotheses & Retained answer & Status and location\\
+\midrule\endfirsthead
+\toprule Quantity and hypotheses & Retained answer & Status and location\\
+\midrule\endhead
+First loss threshold, all prime powers & $\delta_*=1/(q^2+q+1)$; post-selected entropy $\log_2q$ & Exact; \ref{res:L02}\\
+Full cliff spectrum & $((q+2)/n,((q+1)/n)^{[q-1]})$ & Exact; \ref{res:L02}\\
+Flagged cliff entropy & $h_2(1/n)+(1-1/n)\log_2q$ & Exact; \ref{res:ER12}\\
+Critical-scale rank plateau & Both ranks $q$ on $1\le n\delta\le2$ for sufficiently large $q$ & Exact in range; \ref{res:L05}\\
+Bounded $c=n\delta$ & $q\ln2[\log_2d-E(c/n)]\to c+(1-\{c\})\ln(1-\{c\})$ & Limit; \ref{res:L05}\\
+Even-order full loss curve & $E_{\rm full}=\delta\log_2n+t\log_2[1/(\delta+1/d)]+O(1)$ & Uniform; \ref{res:S17}\\
+Even-order minimum rank & $\Theta(\max\{d,n\delta\})$ & Order bound; \ref{res:S17}\\
+Odd square $q=s^2$ & At $\delta_0=(s+1+1/s)^{-1}$, $\rank B=qs+d$; at $n^{-1/4}$, $E_{\rm full}=\tfrac14\log_2n+O(1)$ & Feasible rank; sharp entropy; \ref{res:L07}\\
+Prime $n$; exact loss projection & Possible ranks $0,1,n$ only & Exact; \ref{res:L04}\\
+Even-order purity and top eigenvalue & $\sup\tr J^2\asymp t^2/R+\delta/n$; $\sup\lambda_{\max}(J)\asymp\max\{t/R,1/n\}$, $R=\max\{1,t/a\}$ & Two-sided order bounds; \ref{res:S19}\\
+Fixed-loss R\'enyi coefficients & $1$ below order one; $\delta$ at one; $0$ above one & Exact leading coefficients; \ref{res:S16}\\
+Nonnegative collinear-triangle trace & Post purity at most $2/d$ and entropy at least $\log_2d-1$ & Lower-bound certificate; \ref{res:L10}\\
+All-odd fixed-loss construction & $\delta=(q-1)/(2q)$, $\rank B=q(q-1)/2+d$, ordinary success-row rank two & Feasible construction; \ref{res:L13}\\
+All-order loss-effect rank & $O(\min\{n,1+c+c^2/d\})$, $0<\delta\le1/2$ & Feasible upper bound; \ref{res:L15}\\
+Full cross-line coherence saturation & Requires $\delta\ge t(\sqrt{1+4q}-1)/(2d)$ & Necessary threshold; \ref{res:L16}\\
+Positive-removal loss rank & At least $n(q+1)/(2q+1)$ & Lower bound; \ref{res:L12}\\
+Coherent versus measured cliff & Maximum half-diamond distance $1/2$ & Exact; \ref{res:ER15}\\
+Cliff versus independent flagged loss & Half-diamond distance at least $1-1/n$ & Lower bound; \ref{res:ER13}\\
+Fixed coherent cap $0<\ell<1$ & Least loss $\Theta_\ell(n^{-3/4})$
+& Square-order upper; all-order lower; addition~\ref{add:M13-cap}\\
+All-loss measured flag & Rank $\ge q+1$; equality only at $0,1/n$
+& Exact floor and endpoints; addition~\ref{add:M13-flag}\\
+Sinkhorn entropy collar & $\Lambda_n-5/\ln2\le E_{\rm unr}\le E_u\le\Lambda_n+1$ & Two-sided bound; \ref{res:S23}\\
+Warm Sinkhorn rank & Rank one at $r_0=(q+\sqrt q)^{-2}$; at most two for $e^{-1/\lambda}\ge r_0$ & Exact point / feasible bound; \ref{res:S23}\\
+Affine-frequency finite witnesses & Six exact rational tuples in Proposition~\ref{res:L18} & Source-certified feasible bounds\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+
+\section{Uniform basis loss and spectral order}\label{sec:general-loss}
+
+\begin{theorem}[Row-sum majorizer and fixed-loss comparison; S15]\phantomsection\label{res:S15}
+\status{Established in the supplied source}
+Let $W$ be an $m\times n$ column-stochastic table, let $0<\delta<1$, and put $t=1-\delta$. Append one loss output to $tW$, with probability $\delta$ in every column. Write
+\[
+ s_i=t\sum_jW_{ij}\quad(1\le i\le m),\qquad s_0=n\delta,
+ \qquad \sum_{a=1}^{\ell}b_a=\frac1n\sum_{i=0}^m\min\{\ell,s_i\}.
+\]
+These prefix sums define a decreasing probability vector $b$. Define
+\[
+ r_\delta=\left\lceil(t^{-1/2}-1)^{-2}\right\rceil,\qquad
+ K_\delta=\left\lceil\max\left\{\delta^{-1},1+\frac{r_\delta}{t}\right\}\right\rceil.
+\]
+The minimum entropy over the unrestricted coherent-completion fibre obeys
+\[
+ H(b)\le E_\delta(W)\le H(b)+\log_2K_\delta.
+\]
+The same constructed channel satisfies, simultaneously for every nonnegative R\'enyi order, including $0$ and $\infty$,
+\[
+ H_\alpha(b)\le\inf_\Phi H_\alpha(J_\Phi)
+ \le H_\alpha(b)+\log_2K_\delta.
+\]
+More precisely, if $p$ is its decreasing Choi spectrum and $p'$ groups successive $K_\delta$ coordinates, then, after zero padding,
+\[
+ b\otimes u_{K_\delta}\prec p'\otimes u_{K_\delta}\prec p\prec b.
+\]
+\end{theorem}
+\begin{proof}
+Each row Gram satisfies $0\preceq G_i\preceq I_n$ and $\tr G_i=s_i$. Ky Fan subadditivity therefore bounds every feasible spectral prefix by $n^{-1}\sum_i\min\{\ell,s_i\}$.
+
+For the upper bound, set $u_i=\sum_jW_{ij}$ and $r_i=\lceil r_\delta u_i\rceil$, omitting zero rows. Sample $r_i$ independent vectors for row $i$, with independent fair signs and coordinates $\pm\sqrt{W_{ij}/r_i}$. Their total expected outer product is $I_n$, and each squared norm is $u_i/r_i\le1/r_\delta$. The Marcus--Spielman--Srivastava theorem \cite[Theorem 1.4]{MSS} supplies one realization whose sum has norm at most $(1+r_\delta^{-1/2})^2$. After multiplication by $t$, the successful row Grams have the prescribed diagonals and sum at most $I_n$. Their positive residual $G_0$ has diagonal $\delta\mathbf1$.
+
+Every successful row rank is at most $r_i\le1+r_\delta s_i/t\le K_\delta\max\{1,s_i\}$; the loss row has rank at most $n\le K_\delta\max\{1,s_0\}$. Align all row spectra. The top $K_\delta\ell$ eigenvalues of row $i$ then carry at least
+\[
+ s_i\min\{1,K_\delta\ell/\rank G_i\}\ge\min\{\ell,s_i\}.
+\]
+Consequently $p'$ majorizes $b$. Averaging within each group gives $p'\otimes u_{K_\delta}\prec p$, and the row-sum bound gives $p\prec b$. Schur concavity and $H_\alpha(b\otimes u_K)=H_\alpha(b)+\log_2K$ prove the claims. This is the construction of \cite[\S5.1]{S1}.
+\end{proof}
+
+\begin{corollary}[Universal fixed-loss collapse; S16]\phantomsection\label{res:S16}
+\status{Established in the supplied source}
+For every doubly stochastic $n\times n$ table $W$ and fixed $0<\delta<1$,
+\[
+ \delta\log_2(n\delta)\le E_\delta(W)
+ \le h_2(\delta)+\delta\log_2n+t\log_2\min\{r_\delta,n\}.
+\]
+Thus $E_\delta(W)=\delta\log_2n+O_\delta(1)$ uniformly in $W$. At fixed loss, the coefficients of $\log_2n$ in the minimum R\'enyi entropy are $1$ for $0\le\alpha<1$, $\delta$ for $\alpha=1$, and $0$ for $1<\alpha\le\infty$.
+\end{corollary}
+\begin{proof}
+The loss contribution has trace $\delta$ and norm at most $1/n$ in the environment state. Its normalized entropy is at least $\log_2(n\delta)$, so entropy concavity gives the lower bound. In Theorem~\ref{res:S15}, each successful row has rank at most $r_\delta$; diagonal successful Grams alternatively give rank at most $n$. Aligning the successful rows and separating the loss contribution proves the upper bound. The simultaneous majorization sandwich gives the R\'enyi statement; its remainder may depend on the fixed loss and order. See \cite[\S5.1]{S1}.
+\end{proof}
+
+\begin{lemma}[Denniston maximal-arc Fourier projection; S18]\phantomsection\label{res:S18}
+\status{Established in the supplied source}
+Let $q$ be a power of two and let $H\le(\mathbb F_q,+)$ have size $k\in\{1,2,4,\ldots,q\}$. In $\mathbb F_{q^2}$ set
+\[
+ A=\{z:N_{q^2/q}(z)\in H\},\qquad N_A=q(k-1)+k,\qquad \delta_k=N_A/q^2.
+\]
+Then $|A|=N_A$, and every affine line meets $A$ in either $0$ or $k$ points. The Fourier projection on the $q^2$ affine points with frequency set $A$, together with $\delta_k I_d$ on the $d=q+1$ points at infinity, is a feasible loss effect. On the $q$ affine coordinates of a physical line its nonzero eigenvalues equal $k/q$, with zero multiplicity $q/k-1$. The successful Gram on an affine physical line has rank at most $q/k$.
+\end{lemma}
+\begin{proof}
+Each nonzero norm value has $q+1$ preimages, giving $|A|=1+(q+1)(k-1)$. Parameterize a line as $b(c+s)$, $s\in\mathbb F_q$. If $c\in\mathbb F_q$, the norm is a scaled bijective square map. Otherwise $T=\Tr_{q^2/q}c\ne0$ and
+\[
+ N(b(c+s))=N(b)T^2\bigl((s/T)^2+s/T+N(c)/T^2\bigr).
+\]
+The last constant has absolute trace one, so the values form the nonzero coset of an additive hyperplane, each attained twice. Its intersection with the additive subgroup $H$ has size zero or $k/2$, proving the line intersections, including the $k=1$ case. This is the maximal-arc argument recorded in \cite[\S5.2]{S1}.
+
+Identify the affine plane with its character dual using a nondegenerate $\mathbb F_q$-bilinear pairing and the absolute trace. Restricting a normalized plane character to a line gives squared norm $1/q$. The restriction fibres are affine lines in the dual plane, with occupancy zero or $k$, so the compression eigenvalues are zero or $k/q$. Moreover
+\[
+ \delta_k+\frac{1-\delta_k}{d}=\frac{k}{q}.
+\]
+The line-effect formula in Lemma~\ref{res:L01} therefore leaves rank $q/k-1$ on the affine part and at most one additional eigenvalue $t/d$ at infinity. All diagonals and off-diagonal cancellations agree with the reference table.
+\end{proof}
+
+\begin{theorem}[Uniform even-order loss curve; S17]\phantomsection\label{res:S17}
+\status{Established in the supplied source}
+For normalized incidence of $\PG(2,q)$ with $q$ a power of two, uniformly in $0\le\delta\le1$,
+\[
+ E_{\mathrm{full}}(\delta)=\delta\log_2n+t\log_2\frac1{\delta+1/d}+O(1),\qquad
+ r_{\min}(\delta)=\Theta\bigl(\max\{d,n\delta\}\bigr).
+\]
+The constants are absolute. If $\delta=n^{-\beta}$ with fixed $\beta>0$, the entropy coefficient is $\min\{\beta,1/2\}$; if $\delta\in(0,1)$ is fixed, it is $\delta$.
+\end{theorem}
+\begin{proof}
+The successful row Grams have trace $t$ and norm at most $a=\delta+t/d$; the loss Gram has trace $n\delta$ and norm at most one. Entropy concavity gives
+\[
+ E_{\mathrm{full}}(\delta)\ge\delta\log_2(n\delta)+t\log_2(t/a).
+\]
+Its difference from the asserted lower expression is bounded by an absolute constant.
+
+At the parameters $\delta_k$ of Lemma~\ref{res:S18}, align the successful Grams. The affine successful rows have rank at most $q/k$, while the single line at infinity has rank at most $d$. The mixture bound is
+\[
+ h_2(\delta_k)+\delta_k\log_2n+(1-\delta_k)
+ \left[h_2(1/n)+(1-1/n)\log_2(q/k)+\frac{\log_2d}{n}\right].
+\]
+For $\delta_k\le\delta<\delta_{2k}$, scale the successful Grams by $t/(1-\delta_k)$ and use the positive residual as loss effect. Since $\delta+1/d\le4k/q$, this proves the entropy upper bound with an absolute remainder. For $\delta<\delta_1=q^{-2}$, diagonal successful Grams suffice. At $\delta=1$ only $B=I_n$ remains.
+
+The rank lower bound is
+\[
+ r_{\min}(\delta)\ge\max\left\{n\delta,\frac{t}{\delta+t/d}\right\},
+\]
+which is a constant multiple of $\max\{d,n\delta\}$, by splitting at $\delta=1/d$. For the rank upper bound, interpolate entire feasible Gram tuples at adjacent $\delta_k,\delta_{2k}$, and include the lossless tuple below $\delta_1$. The loss rank is at most the sum of the two arc sizes plus $d$, hence $O(d+n\delta)$ because $q^2\delta_{2k}=2q^2\delta_k+q$. The successful row ranks are at most $d$, and common-environment factorization completes the proof. The rank statement is a uniform order estimate, not an exact minimum-rank formula. See \cite[\S5.2]{S1}.
+\end{proof}
+
+\begin{proposition}[R\'enyi profile, purity and largest eigenvalue; S19]\phantomsection\label{res:S19}
+\status{Established in the supplied source}
+Under the hypotheses of Theorem~\ref{res:S17}, set
+\[
+ R=\max\{1,t/a\},\qquad T_\alpha=t^\alpha R^{1-\alpha}+\delta n^{1-\alpha}.
+\]
+For each fixed $0<\alpha<\infty$, $\alpha\ne1$, uniformly in $n$ and $\delta$,
+\[
+ \inf_\Phi H_\alpha(J_\Phi)=\frac{\log_2 T_\alpha}{1-\alpha}+O_\alpha(1),
+ \quad \sup_\Phi\tr J_\Phi^2\asymp t^2/R+\delta/n,
+ \quad \sup_\Phi\lambda_{\max}(J_\Phi)\asymp\max\{t/R,1/n\}.
+\]
+\end{proposition}
+\begin{proof}
+Split the environment state into successful and loss contributions of traces $t,\delta$ and norms at most $t/R,1/n$. Their spectral caps, eigenvalue monotonicity and the Schatten triangle inequality give the required one-sided power-sum bounds. For the reverse bounds use the interpolated tuples from Theorem~\ref{res:S17}: the aggregate affine successful part has rank $O(R)$ and mass $t(1-1/n)$; the infinity row has rank $d$ and mass $t/n$; the loss part has rank $O(d+n\delta)$. For $\delta\le1/d$ these ranks are $O(d)=O(R)$, with $t$ bounded below. For $\delta\ge1/d$ the loss rank is $O(n\delta)$, and the exceptional infinity contribution is absorbed by $\delta n^{1-\alpha}$. Applying the rank power bound separately to these components gives the reverse estimates. The same ranks and caps give the operator-norm statement. This is the componentwise argument of \cite[\S5.3]{S1}.
+\end{proof}
+
+\begin{proposition}[Loss on every superposition; S20]\phantomsection\label{res:S20}
+\status{Established in the supplied source}
+For $0<\delta<1$, if loss probability is prescribed to equal $\delta$ on every pure input, its effect is $B=\delta I_n$. In the coherent-completion model with this additional constraint,
+\[
+ \delta\log_2n+tE_0(W)\le E^{\mathrm{all}}_\delta(W)
+ \le\delta\log_2n+tE_0(W)+h_2(\delta).
+\]
+If the successful support is $C_4$-free, the exact majorizing spectrum is
+\[
+ \delta u_n+\frac{t}{n}\sum_iW_{i,\cdot}^{\downarrow},
+\]
+with zero padding. For projective-plane incidence and fixed loss, its entropy coefficient is $\delta+t/2$, whereas basis-prescribed loss has coefficient $\delta$.
+\end{proposition}
+\begin{proof}
+Polarization of $\langle\psi,B\psi\rangle=\delta$ gives $B=\delta I_n$. Dividing the successful row Grams by $t$ produces a trace-preserving successful-channel tuple. Entropy concavity proves the lower bound, and a separate loss environment proves the upper bound. On $C_4$-free support every off-diagonal input pair occurs in at most one successful row; it must vanish because the loss Gram is diagonal. Thus each successful row Gram is diagonal, and simultaneous row-spectrum alignment gives the displayed majorizer. See \cite[\S5.4]{S1}.
+\end{proof}
+
+\section{Exact loss effects and the all-order rank-one cliff}
+\label{sec:loss-effects}
+
+Throughout this section, $q$ is a prime power, the incidence structure is
+$\operatorname{PG}(2,q)$, and
+\[
+ n=q^2+q+1,\qquad d=q+1,\qquad
+ 0\le\delta<1,\qquad t=1-\delta,\qquad a=\delta+\frac{t}{d}.
+\]
+Each successful row is indexed by a projective line $L$ and has probability
+$t/d$ on its $d$ incident inputs.  The additional loss row has probability
+$\delta$ on every basis input.  We regard a line matrix as an $n\times n$
+matrix by extending it by zero off the line.  For a successful operation
+$\mathcal S$, its loss effect is $B=I-\mathcal S^\dagger(I)$.
+$E_{\rm post}$ is the minimum entropy of the successful Choi state divided
+by its trace $t$; $E_{\rm full}$ is the minimum entropy of the normalized
+Choi state including a \emph{coherent} loss output.  Neither definition
+asserts that state-dependent post-selection is a trace-preserving channel.
+
+\begin{lemma}[Line-effect reduction and simultaneous spectral alignment]
+\phantomsection\label{res:L01}
+\status{Established in the supplied source}
+A basis-prescribed loss realization exists if and only if
+\[
+ B\succeq0,\qquad B_{jj}=\delta,\qquad
+ G_L=aI_L-B[L]\succeq0\quad\text{for every line }L.
+ \tag{L01.1}
+\]
+These conditions imply $B\preceq I$ and
+$\sum_LG_L+B=I$.  For fixed feasible effects, write $\lambda^\downarrow$
+for a decreasing eigenvalue list padded with zeros.  The vectors
+\[
+ p_{\rm post}(B)=\frac1{nt}\sum_L\lambda^\downarrow(G_L),
+ \qquad
+ p_{\rm full}(B)=\frac1n\left(
+       \sum_L\lambda^\downarrow(G_L)+\lambda^\downarrow(B)\right)
+ \tag{L01.2}
+\]
+majorize every attainable successful and full environmental spectrum,
+respectively.  One common choice of row factors attains both lists.
+\end{lemma}
+\begin{proof}
+Every point lies on $d$ lines, and every pair of distinct points lies on
+exactly one line.  Trace preservation therefore fixes the diagonal of
+$G_L$ to $t/d$ and its off-diagonal entries to $-B_{jk}$.
+This is exactly (L01.1).  Conversely, the diagonal of
+$\sum_LG_L+B$ is $d(t/d)+\delta=1$, and each off-diagonal entry cancels
+once.  Thus the sum is $I$; positivity gives $B\preceq I$.
+Factor each positive row effect into environmental vectors.  The
+environmental density operator of the normalized Choi vector is the sum
+of the row environmental covariances divided by $n$, with the success
+normalization additionally divided by $t$.  Each covariance has the
+nonzero spectrum of its row effect.  Ky Fan subadditivity gives (L01.2).
+Independently rotate the environmental factor of every row so that its
+eigenvectors occupy the same decreasingly ordered environmental axes.
+This attains both sums without changing any row Gram or trace-preserving
+constraint.  This is the row-Gram alignment mechanism of \cite{P1}, used
+here in the form recorded in \cite[\S9]{Q4} and \cite[\S7]{C5}.
+\end{proof}
+
+\begin{theorem}[Exact all-prime-power loss collar and rank cliff]
+\phantomsection\label{res:L02}
+\status{Established in the supplied source}
+For $0\le\delta\le1/n$, put $b=(1-n\delta)/d$.  The exact majorizing
+spectra, and hence the entropy-minimizing spectra, are
+\[
+ p_{\rm post}=\frac1t(a^{[q]},b),\qquad
+ p_{\rm full}=(a+\delta,a^{[q-1]},b).
+ \tag{L02.1}
+\]
+Both are attained by $B=\delta\mathbf1\mathbf1^\dagger$.
+The minimum Kraus ranks in both conventions equal $q+1$ for
+$0\le\delta<1/n$ and $q$ at $\delta_*=1/n$.
+At the endpoint,
+\[
+ E_{\rm post}(\delta_*)=\log_2q,\qquad
+ p_{\rm full}(\delta_*)=
+ \left(\frac{q+2}{n},\left(\frac{q+1}{n}\right)^{[q-1]}\right).
+ \tag{L02.2}
+\]
+Thus the post-selected entropy drop from zero loss is exactly
+$\log_2(1+1/q)$.  The full entropy drop exceeds it by
+$D_{\rm KL}(p_{\rm full}(\delta_*)\Vert u_q)=\Theta(q^{-3})$ bits.
+\end{theorem}
+\begin{proof}
+The proposed effect is positive with top eigenvalue $n\delta\le1$.
+On every line, $G_L$ has eigenvalues $(a^{[q]},b)$.
+For an arbitrary feasible effect, $0\preceq G_L\preceq aI_L$ and
+$\operatorname{tr}G_L=t$.  The most concentrated list with that trace
+and cap is $(a^{[q]},b)$ on the stated interval.  The normalized loss
+row has total mass $\delta$, so its contribution is majorized by
+$(\delta,0,\ldots)$.  Lemma~\ref{res:L01} proves the two simultaneous
+optimal spectra.  Their number of nonzero entries proves the rank
+statements.  The first mass in (L02.2) is
+$1/q+(q-1)/(qn)$, and the remaining masses are $1/q-1/(qn)$.
+Taylor's formula for relative entropy about $u_q$ gives the stated
+$\Theta(q^{-3})$ excess.  See \cite[\S9]{Q4} and \cite[\S7]{C5}.
+\end{proof}
+
+\begin{proposition}[Uniqueness and stability of the critical loss effect]
+\phantomsection\label{res:L03}
+\status{Established in the supplied source}
+At $\delta=1/n$, every minimum-rank realization and every
+entropy-minimizing realization, in either convention, has a rank-one
+loss effect $B=ww^\dagger$, where $|w_j|=n^{-1/2}$.
+For any feasible effect at this loss, let
+\[
+ e_L=\lambda_{\min}(G_L),\qquad
+ \bar e=\frac1n\sum_Le_L.
+\]
+Then
+\[
+ ae_L\le a^2-\operatorname{tr}B[L]^2\le2ae_L,
+ \qquad
+ d\bar e\le1-\operatorname{tr}B^2\le2d\bar e.
+ \tag{L03.1}
+\]
+If a realization has environmental spectral mass at most $\varepsilon$
+outside its largest $q$ eigenvalues, then $\bar e\le t\varepsilon$ in
+the post-selected convention and $\bar e\le\varepsilon$ in the full
+convention.  In either case some flat unit vector $w$ satisfies
+\[
+ \frac12\|B-ww^\dagger\|_1\le2\sqrt{d\varepsilon}.
+ \tag{L03.2}
+\]
+\end{proposition}
+\begin{proof}
+At the cliff, $\operatorname{tr}B=1$ and
+$\operatorname{tr}B[L]=a=d/n$.  Rank at most $q$ for $G_L$ forces
+$B[L]$ to have eigenvalue $a$, and hence to have rank one.
+Every pair of points lies on a line, so every pair of Gram vectors for
+$B$ is proportional.  Their common squared norm is $1/n$.
+The entropy assertion follows from strict Schur concavity and the
+attainable rank-$q$ majorizers of Theorem~\ref{res:L02}.
+If $\lambda_{\max}(B[L])=a-e_L$, then the remaining eigenvalues
+have total mass $e_L$.  Comparing their squared sum with $0$ and
+$e_L^2$, and using
+$\operatorname{tr}B[L]^2\le(a-e_L)\operatorname{tr}B[L]$, proves the
+first two-sided estimate.  Ordered-pair counting proves the second.
+Ky Fan subadditivity gives the two tail implications.
+Let $(\lambda,u)$ be a top eigenpair of $B$.  Since
+$\operatorname{tr}B=1$, one has $\lambda\ge\operatorname{tr}B^2$;
+the prescribed diagonal gives $|u_j|\le1/\sqrt{n\lambda}$.
+Choose $w$ with the phases of $u$.  Then
+$|\langle u,w\rangle|\ge\sqrt\lambda$ and
+$\langle w,Bw\rangle\ge\lambda^2$.
+The trace-distance bound against a pure state yields
+$\frac12\|B-ww^\dagger\|_1\le\sqrt{1-\lambda^2}
+\le2\sqrt{d\varepsilon}$.  These are the equality and stability
+arguments of \cite[\S9.1]{Q4}.
+\end{proof}
+
+\begin{lemma}[Projection-defect identity and exact projection arithmetic]
+\phantomsection\label{res:L04}
+\status{Established in the supplied source}
+For every feasible loss effect, define $D_B=\operatorname{tr}(B-B^2)$.
+Then
+\[
+ D_B=\sum_L\operatorname{tr}\bigl(B[L](aI_L-B[L])\bigr)
+     =\sum_L\operatorname{tr}\bigl(G_L(aI_L-G_L)\bigr).
+ \tag{L04.1}
+\]
+For the projection statement, also allow the endpoint $\delta=1$.
+If $B$ is an exact projection of rank $r$ and $\delta=r/n$, then
+\[
+ u=\frac{t}{a}=\frac{d(n-r)}{n+qr}\in\{0,1,\ldots,d\},
+ \qquad
+ r=\frac{n(d-u)}{d+qu}.
+ \tag{L04.2}
+\]
+If $n=q^2+q+1$ is prime, the only possible ranks of exact feasible loss
+projections are $0,1,n$, and each of these is attained.
+\end{lemma}
+\begin{proof}
+Every off-diagonal ordered pair occurs in one line, while each diagonal
+point occurs in $d$ lines.  Consequently
+\[
+ \sum_L\operatorname{tr}B[L]^2
+   =\operatorname{tr}B^2+(d-1)n\delta^2,
+ \qquad
+ \sum_L\operatorname{tr}B[L]=dn\delta.
+\]
+Since $ad-(d-1)\delta=1$, these identities imply (L04.1).
+For a projection, the nonnegative summands vanish; every $B[L]$ is
+$a$ times a projection.  Its complementary good effect has integer
+rank $t/a$, proving (L04.2).
+Suppose $n$ is prime and $1\le u<q$.
+The integer rank equation implies $d+qu\mid nd^2$.
+Because $d+qu<n$ and $\gcd(q,d+qu)=1$, primality gives
+$d+qu\mid d^2$.  The quotient $d^2/(d+qu)$ is $1$ modulo $q$,
+but lies strictly between $1$ and $q+1$, a contradiction.
+The remaining values $u=d,q,0$ give $r=0,1,n$.
+The restriction concerns exact projections, not positive effects with
+small nonzero defect; see \cite[\S9]{Q4} and \cite[\S7.4]{C5}.
+\end{proof}
+
+\section{Critical-scale asymptotics and an odd-square interior construction}
+\label{sec:critical-asymptotics}
+
+\begin{theorem}[Uniform bounded-loss asymptotics and the rank plateau]
+\phantomsection\label{res:L05}
+\status{Established in the supplied source}
+Fix $C<\infty$.  Uniformly for $\delta=c/n$, $0\le c\le C$, as $q$
+tends to infinity through prime powers, put
+\[
+ h=\frac at,\qquad
+ v=\left(h^{[\lfloor1/h\rfloor]},
+                  1-h\lfloor1/h\rfloor\right),
+\]
+omitting zero entries.  Then
+\[
+ 0\le E_{\rm post}(c/n)-H(v)
+       =O_C(q^{-3/2}\log q),\qquad
+ |E_{\rm full}(c/n)-H(v)|=O_C(q^{-3/2}\log q).
+ \tag{L05.1}
+\]
+For each fixed $c\ge0$, in either convention,
+\[
+ \lim_{q\to\infty}q\ln2\,
+       [\log_2d-E(c/n)]
+   =c+(1-\{c\})\ln(1-\{c\}),
+ \tag{L05.2}
+\]
+with the continuous convention $0\ln0=0$.
+For every fixed $C\ge1$ and sufficiently large $q$, both minimum ranks
+are at most $q$ on $1\le c\le C$, and both are exactly $q$ on
+$1\le c\le2$.
+\end{theorem}
+\begin{proof}
+The cap $\lambda_{\max}(\rho_{\rm post})\le h$ gives $H(v)$ as a
+lower bound.  Identify the points with the Singer group
+$\mathbb F_{q^3}^{\times}/\mathbb F_q^{\times}$ of order $n$.
+Lines are translates of a $d$-element difference set: each nonidentity
+ordered difference occurs once.  Hence every nontrivial character
+has line sum of magnitude $\sqrt q$.
+
+Set $R=\lceil C\rceil+2$.  Choose $R$ distinct normalized global
+characters and assign them nonnegative weights $w_j$, greedily filled
+to the ceiling
+\[
+ s=\frac{d}{d+(R-1)\sqrt q},\qquad \sum_jw_j=c.
+\]
+For sufficiently large $q$ this is possible.  The resulting $B$ has
+diagonal $c/n$ and lies between $0$ and $I$.  Its line restrictions
+have nonzero spectra equal to those of a weighted $R\times R$ Gram
+matrix: the diagonal is $dw_j/n$ and each off-diagonal magnitude is
+at most $s\sqrt q/n$.  Gershgorin gives
+$\|B[L]\|\le d/n\le a$ when $c\ge1$; for $c<1$, use
+Theorem~\ref{res:L02}.  Translated lines have the same spectrum.
+
+The deficit list obtained by greedily removing total mass $d\delta$
+from $(a^{[d]})$ produces $tv$.  It differs coordinatewise by
+$O_C(1/n)$ from $d/n$ times greedy filling of mass $c$ with ceiling
+one.  The weights $w_j$ differ from that latter filling by
+$O_C(q^{-1/2})$, uniformly also near integer $c$.  Weyl's inequality
+changes their line eigenvalues by at most $O_C(\sqrt q/n)$.
+Only $R$ coordinates differ, giving total variation
+$O_C(q^{-3/2})$ after normalization.  Entropy continuity proves the
+post-selected upper estimate.  For the full state, use
+\[
+ tE_{\rm post}\le E_{\rm full}
+   \le tE_{\rm post}+h_2(\delta)+\delta\log_2n.
+ \tag{L05.3}
+\]
+The additional terms are smaller than the error in (L05.1).
+
+For (L05.2), evaluate $qD(v\Vert u_d)$ with natural logarithms.
+The full coordinates contribute $c+o(1)$ because
+$dh=1+c/q+O_C(q^{-2})$; the sole residual coordinate contributes
+$(1-\{c\})\ln(1-\{c\})+o(1)$.  At integer $c$ its limiting
+contribution is zero from both sides.  The error in (L05.1) is
+$o(q^{-1})$.
+
+For the rank assertion and $c>1$, the preceding spread weights give
+$\|B[L]\|<a$.  Instead put weight one on the first character and
+$(c-1)/(R-1)$ on each remaining character.  The normalized first
+restricted character has Rayleigh quotient
+$[d+(c-1)q/d]/n=a$, but is not an eigenvector: all pair overlaps are
+nonzero, and the restricted characters are independent once
+$(R-1)\sqrt q<d$.  Thus the top eigenvalue is greater than $a$.
+Along the segment between these two weight lists, the common line
+norm reaches $a$, giving every good row rank at most $d-1=q$.
+The loss has rank at most $R\le q$.  The lower rank bound is
+$\lceil t/a\rceil$, which is at least $q$ for
+$c<2n/(q^2+1)$, in particular on $[1,2]$.
+This is the restricted-character construction of \cite[\S9.2]{Q4}.
+\end{proof}
+
+\begin{theorem}[The wider all-order small-loss window]
+\phantomsection\label{res:L06}
+\status{Established in the supplied source}
+If $q$ tends to infinity through prime powers and
+$1\ll c=n\delta\ll q$, then in both conventions
+\[
+ \log_2d-E(c/n)=(1+o(1))\frac{c}{q\ln2}.
+ \tag{L06.1}
+\]
+The assertion is a joint-limit statement with $c\to\infty$ and
+$c/q\to0$.
+\end{theorem}
+\begin{proof}
+On a fixed Singer line, the normalized restricted character vectors
+$u_\chi\in\mathbb C^d$ have norm one and mean outer product $I/d$.
+Choose
+\[
+ R=\left\lceil\frac{c}{(1-\sqrt{c/d})^2}\right\rceil,
+ \qquad R/c\longrightarrow1.
+\]
+The finite-support vector theorem of Marcus--Spielman--Srivastava,
+in the form used in \cite[\S9.2]{Q4}, gives a selection with
+\[
+ \left\|\sum_{j=1}^Ru_ju_j^\dagger\right\|
+       \le(1+\sqrt{R/d})^2.
+\]
+The upper bound is below two for large $q$, so no selected character
+is repeated.  Assign the global characters equal loss weight $c/R$.
+For every translated line,
+\[
+ \frac nd\|B[L]\|
+       \le\left(\sqrt{c/R}+\sqrt{c/d}\right)^2\le1,
+\]
+and hence the loss effect is feasible.
+On $d-R$ coordinates, the normalized success spectrum is
+$(1+\epsilon)/d$, where $\epsilon=d\delta/t\sim c/q$.
+Writing the remaining eigenvalues as $z_j/d$, their average is
+$1-(d-R)\epsilon/R=o(1)$.  Their contribution to relative entropy
+is bounded below by
+$(R/d)\bar z\ln\bar z=o(c/q)$ by Jensen's inequality.
+The other coordinates contribute $(1+o(1))c/q$ nats.
+The norm cap gives the matching upper bound $\ln(1+\epsilon)\sim c/q$.
+Equation (L05.3) changes entropy by only
+$O(\delta\log n)=o(c/q)$, proving the full-output assertion.
+\end{proof}
+
+\begin{theorem}[Odd-square subfield construction and the quarter-log cusp]
+\phantomsection\label{res:L07}
+\status{Established in the supplied source}
+Let $q=s^2$ be an odd square prime power and put
+\[
+ \delta_0=\frac{q}{ds+q}=\frac1{s+1+1/s}.
+\]
+There is a feasible loss effect $B_0$ such that
+\[
+ \operatorname{rank}B_0=qs+d
+       =(1+O(s^{-1}))n\delta_0,
+ \qquad D_{B_0}=O(n\delta_0/s).
+ \tag{L07.1}
+\]
+At the exact target $\delta_*=n^{-1/4}$,
+\[
+ E_{\rm full}(\delta_*)=\frac14\log_2n+O(1).
+ \tag{L07.2}
+\]
+The interpolation realizing this exact target has full loss-effect
+rank; (L07.2) is an entropy law, not an exact-target near-minimal-rank law.
+\end{theorem}
+\begin{proof}
+Use affine coordinates $(x,y)\in\mathbb F_q^2$ and fix a nonsquare
+$C\in\mathbb F_q$.  On $y=Ax+b$, use the Fourier projection onto
+$T_A=CA^2+\mathbb F_s$, scaled by $\sigma=tq/(ds)$, and add
+$t/d$ at the line's infinity point.  Vertical lines and the infinity
+line have diagonal good effects $(t/d)I_L$.
+The affine diagonal is $t/d$.  In the full affine Fourier basis the
+total good effect has eigenvalue
+\[
+ \frac td+\sigma N(u,v),\qquad
+ N(u,v)=\#\{A:u+Av\in CA^2+\mathbb F_s\}.
+\]
+Completing the square gives
+$N=s-\sum_{h\in\mathbb F_s}\chi_q(z-h)$.
+For $z\in\mathbb F_s$, this is $1$; otherwise it is $s+1$.
+Indeed, in the latter case the norm
+$(z-h)(z^s-h)$ is a monic quadratic with nonzero discriminant over
+$\mathbb F_s$, and its quadratic character sum is $-1$.
+The identity follows directly by counting
+$Y^2=X^2-D$, $D\ne0$, through
+$(X-Y)(X+Y)=D$.
+
+At $\delta_0$, the success multiplier for $N=s+1$ is one.
+The remaining affine loss eigenvalue is $q(1-\delta_0)/d$,
+with multiplicity $qs$; the infinity block is $\delta_0 I_d$.
+This proves (L07.1).  Scaling success down remains feasible for
+$\delta\ge\delta_0$, and alignment gives
+\[
+ \begin{split}
+ E_{\rm full}(\delta)\le{}&h_2(\delta)+\delta\log_2n\\
+ &+t\left\{h_2(d/n)+(1-d/n)\log_2(s+1)
+                           +(d/n)\log_2d\right\}.
+ \end{split}
+ \tag{L07.3}
+\]
+Since $n^{-1/4}>\delta_0$, this upper bound and the universal
+line-norm lower bound give (L07.2).
+More explicitly, put
+$\epsilon=(\delta_* -\delta_0)/(1-\delta_0)=O(q^{-1})$ and
+$B=(1-\epsilon)B_0+\epsilon I$.
+Then $B$ has full rank, and the $1$-Lipschitz property of $x(1-x)$
+on $[0,1]$ gives
+$D_B\le D_{B_0}+n\epsilon=O(n\delta_*/s)$.
+See \cite[\S9.3]{Q4} and \cite[\S7.4]{C5}.
+\end{proof}
+
+\begin{lemma}[Defect-to-entropy bridge]
+\phantomsection\label{res:L08}
+\status{Established in the supplied source}
+Let $B$ be feasible with $0<\delta<1$.  There is an aligned realization
+with
+\[
+ E_{\rm post}\le
+ \log_2\max\{1,2t/a\}+1
+   +\frac{2D_B}{ant}\log_2d.
+ \tag{L08.1}
+\]
+For every realization with normalized successful state $\rho_{\rm post}$,
+\[
+ \operatorname{tr}\rho_{\rm post}^2
+       \le\frac at-\frac{D_B}{nt^2},\qquad
+ S(\rho_{\rm post})-\log_2(t/a)
+       \ge-\log_2\left(1-\frac{D_B}{nta}\right).
+ \tag{L08.2}
+\]
+In the interior scaling $\delta=n^{-\beta}$, $0<\beta<1/2$,
+$D_B=o(n\delta)$ suffices for the leading entropy cusp, in both
+conventions.  A feasible effect of rank at most
+$(1+o(1))n\delta$ has this small-defect property.
+Approaching the norm-cap lower bound within $o(1)$ bits requires
+$D_B=o(n\delta)$; attaining only its leading logarithmic coefficient
+does not impose that condition on every witnessing effect.
+\end{lemma}
+\begin{proof}
+For $0\le g<a/2$, one has $g\le2g(a-g)/a$.
+By Lemma~\ref{res:L04}, the normalized successful mass in these
+eigenvalues is at most $2D_B/(ant)$.
+Each row has at most $2t/a$ eigenvalues at least $a/2$.
+Aligning the row spectra, splitting into these two groups, and using
+the binary entropy bound gives (L08.1).
+The environmental state is an average of row states with nonzero
+spectra $G_L/t$.  Convexity of squared Hilbert--Schmidt norm yields
+\[
+ \operatorname{tr}\rho_{\rm post}^2
+ \le\frac1{nt^2}\sum_L\operatorname{tr}G_L^2
+ =\frac at-\frac{D_B}{nt^2}.
+\]
+Use $S(\rho)\ge-\log_2\operatorname{tr}\rho^2$ for the second
+inequality.  In the stated interior scaling $nta\sim n\delta$,
+giving the necessity for an additive $o(1)$ gap and the sufficiency
+for the leading coefficient.  Finally,
+$\operatorname{tr}B^2\ge(\operatorname{tr}B)^2/\operatorname{rank}B$
+gives the rank implication.  The distinction between additive-gap
+and leading-coefficient statements is retained from
+\cite[\S10]{Q4} and \cite[\S7.5]{C5}.
+\end{proof}
+
+\section{Interior loss: signed geometry and construction barriers}
+\label{sec:interior-geometry}
+
+Throughout this section, $q$ is a prime power,
+$n=q^2+q+1$, $d=q+1$, $0<\delta<1$, $t=1-\delta$,
+$a=\delta+t/d$, and $c=n\delta$. A feasible loss effect has
+$0\preceq B\preceq I_n$, diagonal $\delta\mathbf 1$, and
+$G_L=aI_L-B[L]\succeq0$ on every projective line. We write
+$D_B=\operatorname{tr}(B-B^2)$.
+
+\begin{counterexample}[Leading entropy does not force a small defect in every witness; L09]
+\phantomsection\label{res:L09}
+\status{Counterexample to the proposed claim}
+Let a feasible channel have loss effect $B$, and let $s\ge1$ be an
+integer. There is a mixture of $s$ diagonal-sign input conjugates of
+this channel, with loss effect $\widetilde B$, such that
+\begin{equation}
+ \frac{D_{\widetilde B}}{c}\ge 1-\frac1s-\delta,
+ \qquad
+ \operatorname{rank}\widetilde B\ge
+ \frac{c}{s^{-1}+\delta}.
+ \label{eq:sign-mixture-defect}
+\end{equation}
+Its post-selected and coherent-full Choi entropies are at most the
+corresponding original entropies plus $\log_2s$. Consequently, at
+polynomially vanishing loss, $s=\lceil\ln n\rceil$ preserves any
+existing leading entropy coefficient while allowing
+$D_{\widetilde B}/c\to1$. This does not exclude a different small-defect
+realization at the same loss.
+\end{counterexample}
+\begin{proof}
+Let $D_1,\ldots,D_s$ be independent diagonal matrices with independent
+uniform signs on their diagonals, and set
+$\widetilde B=s^{-1}\sum_{j=1}^sD_jBD_j$. Each conjugate remains
+feasible and has the same Choi spectrum as the original. Entropy of
+a mixture gives the stated $\log_2s$ overhead in either convention.
+Independence removes off-diagonal terms in cross products, giving
+\[
+ \mathbb E\operatorname{tr}\widetilde B^2
+ =\frac1s\operatorname{tr}B^2+
+   \left(1-\frac1s\right)n\delta^2
+ \le c(s^{-1}+\delta).
+\]
+Choose a sign list no larger than this expectation. Its trace is $c$;
+the defect formula and
+$\operatorname{rank}\widetilde B\ge
+c^2/\operatorname{tr}\widetilde B^2$ prove
+\eqref{eq:sign-mixture-defect}. This is the scope of the construction
+in \cite[Section 7.5]{C5}.
+\end{proof}
+
+\begin{proposition}[Signed collinear-triangle obstruction; L10]
+\phantomsection\label{res:L10}
+\status{Established in the supplied source}
+Set
+\[
+ X_L=B[L]-\delta I_L=\frac{t}{d}I_L-G_L,
+ \qquad
+ M_j=\frac1n\sum_L\operatorname{tr}G_L^j.
+\]
+If $\sum_L\operatorname{tr}X_L^3\ge0$, every normalized successful
+Choi state associated with $B$ satisfies
+\begin{equation}
+ \operatorname{tr}\rho_{\rm post}^2\le\frac2d,
+ \qquad
+ S(\rho_{\rm post})\ge\log_2d-1.
+ \label{eq:signed-triangle-purity}
+\end{equation}
+The coherent-full entropy is at least
+$t(\log_2d-1)+\delta\log_2\max(1,n\delta)$.
+In the same nonnegative-triangle class,
+\begin{equation}
+ \frac{\operatorname{rank}B}{n\delta}
+ \ge\frac{\delta}{\delta^2+t^2/d}.
+ \label{eq:nonnegative-triangle-rank}
+\end{equation}
+This ratio diverges if $\delta\to0$ and $q\delta\to\infty$.
+More generally, put
+\[
+ Z=\frac{dM_2}{t^2},\qquad
+ K_3=-\frac{d^2}{nt^3}\sum_L\operatorname{tr}X_L^3.
+\]
+Then
+\begin{equation}
+ Z^2\le3Z-2+K_3.
+ \label{eq:collinear-cubic-bound}
+\end{equation}
+A post-selected entropy at most $\log_2d-u$, with $u\ge1$, therefore
+requires $K_3\ge(2^u-1)(2^u-2)$.
+
+If $\delta\to0$, $q\delta\to\infty$, and $D_B=o(n\delta)$, then for
+every fixed integer $j\ge2$,
+\begin{equation}
+ \frac1n\sum_L\operatorname{tr}X_L^j
+ =(-1)^j\delta^{j-1}(1+o(1)).
+ \label{eq:all-collinear-moments}
+\end{equation}
+In particular, the total signed collinear-triangle trace must be
+$-(1+o(1))n\delta^2$.
+\end{proposition}
+\begin{proof}
+Each $X_L$ has zero diagonal and trace. Expanding its cube gives
+\[
+ M_3=3\frac{t}{d}M_2-2\frac{t^3}{d^2}
+       -\frac1n\sum_L\operatorname{tr}X_L^3.
+\]
+Cauchy--Schwarz on all line eigenvalues gives $M_2^2\le tM_3$.
+This proves \eqref{eq:collinear-cubic-bound}; when the signed trace is
+nonnegative it gives $1\le Z\le2$. The successful environment state
+is the average of normalized row-environment states with spectra
+$G_L/t$. Convexity of squared Hilbert--Schmidt norm gives
+$\operatorname{tr}\rho_{\rm post}^2\le M_2/t^2$, proving
+\eqref{eq:signed-triangle-purity}. Entropy is at least the order-two
+R\'enyi entropy. Conversely, entropy at most $\log_2d-u$ requires
+purity at least $2^u/d$, hence $Z\ge2^u$; substitution proves the
+quantitative requirement. The full-state lower bound follows from
+entropy concavity and from $\|B\|\le1$, which gives loss entropy at
+least $\log_2\max(1,n\delta)$.
+Pair counting gives
+$\operatorname{tr}B^2=n\delta^2+n(M_2-t^2/d)
+\le n(\delta^2+t^2/d)$. The bound
+$\operatorname{rank}B\ge(n\delta)^2/\operatorname{tr}B^2$
+then gives \eqref{eq:nonnegative-triangle-rank}.
+
+For $j\ge2$, factoring $a^{j-1}-g^{j-1}$ at each eigenvalue
+$0\le g\le a$ proves
+\[
+ 0\le ta^{j-1}-M_j
+ \le(j-1)a^{j-2}\frac{D_B}{n}.
+\]
+Thus $M_j\sim\delta^{j-1}$ in the stated regime. In the binomial
+expansion of $X_L^j=((t/d)I_L-G_L)^j$, every term except $(-G_L)^j$
+is smaller by powers of $(d\delta)^{-1}$, which proves
+\eqref{eq:all-collinear-moments}.
+
+Finally, $\operatorname{tr}X_L^3$ is the sum of
+$6\operatorname{Re}(B_{xy}B_{yz}B_{zx})$ over unordered collinear
+triples. It is invariant under diagonal phase conjugation. In
+particular, the nonnegative-triangle obstruction includes entrywise
+nonnegative effects and all their diagonal-unitary conjugates. This
+is an obstruction for the specified sign class, not for arbitrary
+complex effects \cite[Section 7.2]{C5}.
+\end{proof}
+
+\begin{proposition}[Uniform Singer selections fail the whole-line test; L11]
+\phantomsection\label{res:L11}
+\status{Established in the supplied source}
+Identify projective points with the cyclic Singer group. Select a
+uniform $r$-element subset of its characters, where
+$c\le r\le n/2$ and $r\ge d$, and put weight $c/r$ on each selected
+normalized global Fourier character. For the resulting loss effect,
+\begin{equation}
+ \mathbb P(B\text{ is feasible})
+ \le \min\left\{1,C\frac{dr}{c^2}\right\}
+ \label{eq:random-singer-failure}
+\end{equation}
+with an absolute constant $C$.
+Nevertheless, with probability $1-o(1)$,
+\begin{equation}
+ \max_{i\ne j}|B_{ij}|=
+ O\!\left(\delta\sqrt{\frac{\ln n}{r}}\right).
+ \label{eq:random-singer-pairwise}
+\end{equation}
+At $r=(1+o(1))n\delta$ and $\delta=n^{-\beta}$,
+$0<\beta<1/2$, all two-point positivity tests can therefore pass
+while a whole-line cap fails with probability tending to one.
+The claim concerns uniform, equal-weight spectral subsets; it does
+not exclude deterministic selections or adapted fractional weights.
+\end{proposition}
+\begin{proof}
+The normalized restrictions $u_j\in\mathbb C^d$ to a fixed Singer
+line satisfy
+\[
+ \sum_{j=1}^n u_ju_j^*=\frac nd I_d,
+ \qquad
+ |\langle u_i,u_j\rangle|^2=\frac q{d^2}\quad(i\ne j).
+\]
+For $Y=\sum_{j\in S}(u_ju_j^*-I_d/d)$, these identities give
+\[
+ \operatorname{tr}Y^2
+ =r\left(1-\frac1d\right)\frac{n-r}{n-1}\ge\frac r4.
+\]
+Feasibility on this one line requires
+$\lambda_{\max}(Y)\le rnt/(cd^2)\le r/c$. Since $\operatorname{tr}Y=0$,
+$\operatorname{tr}|Y|\le2dr/c$, and H\"older's inequality yields
+\[
+ \operatorname{tr}Y^4\ge
+ \frac{(\operatorname{tr}Y^2)^3}{(\operatorname{tr}|Y|)^2}
+ \ge\frac{rc^2}{256d^2}.
+\]
+For independent draws with replacement, let $H=u_ju_j^*-I_d/d$.
+Then $\mathbb EH=0$, $\mathbb EH^2=(1-1/d)I_d/d$, and
+$\operatorname{tr}H^4\le1$. Expansion of the fourth moment gives
+$\mathbb E\operatorname{tr}Y^4\le r+3r(r-1)/d$.
+The same upper bound holds without replacement: condition on a
+uniform $r$-subset, pad the multiplicity list of an independent
+sample with zeros to length $r$, randomly assign that list to it, and apply Jensen to the fourth power of
+the Schatten four-norm. Markov's inequality now proves
+\eqref{eq:random-singer-failure}.
+
+For a nonidentity point difference, the relevant matrix entry is
+$(\delta/r)\sum_{\chi\in S}\chi(x)$. The same multiplicity coupling
+bounds exponential moments by independent sampling. The real and
+imaginary parts are bounded mean-zero populations. Their
+exponential-moment bounds, followed by a union bound over the
+$n-1$ differences, prove \eqref{eq:random-singer-pairwise}
+\cite[Sections 7.3--7.4]{C5}.
+\end{proof}
+
+\begin{proposition}[Positive-removal rank floor; L12]
+\phantomsection\label{res:L12}
+\status{Established in the supplied source}
+Suppose two feasible losses satisfy $\delta_2>\delta_1$ and
+$G_L(\delta_2)\preceq G_L(\delta_1)$ on every line. Then
+\begin{equation}
+ \operatorname{rank}B_2\ge\frac{n(q+1)}{2q+1}.
+ \label{eq:positive-removal-floor}
+\end{equation}
+This applies to every positive increment, however small; it does
+not constrain a redesign in which some good-line effects increase.
+\end{proposition}
+\begin{proof}
+Write $\Delta=\delta_2-\delta_1>0$,
+$R_L=G_L(\delta_1)-G_L(\delta_2)\succeq0$, and
+$C=\sum_LR_L=B_2-B_1$. Each $R_L$ has trace $\Delta$ and diagonal
+$\Delta/d$ on its support. Distinct projective lines meet in one
+point, so
+\[
+ \operatorname{tr}R_LR_M=(\Delta/d)^2\quad(L\ne M),
+ \qquad \operatorname{tr}R_L^2\le\Delta^2.
+\]
+Consequently,
+\[
+ \operatorname{rank}B_2\ge\operatorname{rank}C
+ \ge\frac{(n\Delta)^2}
+ {n\Delta^2+n(n-1)\Delta^2/d^2}
+ =\frac{n(q+1)}{2q+1}.
+\]
+Here $B_2\succeq C\succeq0$ justifies the first inequality
+\cite[Section 7.4]{C5}.
+\end{proof}
+
+\begin{proposition}[Signed symplectic involution at fixed odd-order loss; L13]
+\phantomsection\label{res:L13}
+\status{Established in the supplied source}
+Let $q$ be odd and let $\psi$ be a nontrivial additive character of
+$\mathbb F_q$. On affine points $x,y\in\mathbb F_q^2$, define
+\[
+ U_{xy}=q^{-1}\psi(\det(x,y)).
+\]
+Then $U=U^*=U^{-1}$. At
+$\delta=(q-1)/(2q)$, the block-diagonal loss effect
+\begin{equation}
+ B_{\rm aff}=\frac{I-U}{2},\qquad B_\infty=\delta I_d
+ \label{eq:odd-signed-effect}
+\end{equation}
+is feasible. Every ordinary successful line has rank two, the
+infinity-line success effect has rank $d$, and
+\[
+ \operatorname{rank}B=\frac{q(q-1)}2+d,
+ \qquad D_B=d\delta(1-\delta),
+ \qquad E_{\rm post}=O(1).
+\]
+\end{proposition}
+\begin{proof}
+Antisymmetry of the determinant gives $U^*=U$; summing a nontrivial
+additive character gives $U^2=I$. Also $\operatorname{tr}U=q$, so
+the negative eigenspace has dimension $q(q-1)/2$.
+On an affine line $x=x_0+sv$, $y=x_0+tv$, the character in $U_{xy}$
+separates into a function of $s$ times its conjugate in $t$.
+Thus the line compression of $U$ is a rank-one projection.
+At the stated loss, $a=1/2$. The affine part of a good-line effect
+is half that projection; its infinity coordinate is $1/(2q)$.
+This proves positivity and rank two. The infinity-line good effect
+is $I_d/(2q)$. The affine loss block is a projection and hence has
+zero defect; the stated defect comes entirely from $B_\infty$.
+Aligning the rank-two line spectra, and separating the single
+infinity line, bounds the successful entropy by
+$h_2(1/n)+(1-1/n)\log_22+(1/n)\log_2d=O(1)$
+\cite[Section 7.4]{C5}.
+\end{proof}
+
+\begin{proposition}[Unshifted signed-involution obstruction; L14]
+\phantomsection\label{res:L14}
+\status{Established in the supplied source}
+For odd $q$, put
+$U_j(x,y)=q^{-1}\psi(j\det(x,y))$, $j\in\mathbb F_q^*$.
+If
+\[
+ B_{\rm aff}=bI-\sum_{j\ne0}w_jU_j\succeq0,
+ \qquad w_j\in\mathbb R,
+ \qquad\operatorname{diag}B_{\rm aff}=\delta\mathbf1,
+\]
+then
+\begin{equation}
+ \|B_{\rm aff}\|\le\frac{2\delta}{1-1/q}.
+ \label{eq:unshifted-norm-ceiling}
+\end{equation}
+Consequently this unshifted family cannot have rank
+$(1+o(1))n\delta$ at vanishing loss. Translated modulations are not
+covered by this assertion.
+\end{proposition}
+\begin{proof}
+Let $D_jf(x)=f(jx)$. Then $U_j=D_jU_1$ and
+$U_1D_j=D_j^{-1}U_1$. Decompose the dilation representation into
+multiplicative-character spaces. On each nonreal character pair,
+$C=\sum_jw_jU_j$ has an off-diagonal Hermitian block and symmetric
+spectrum. On the real nontrivial quadratic-character space it is
+a scalar multiple of $U_1$, whose trace there is zero: indeed
+$\operatorname{tr}(D_jU_1)=q$ for all $j$, and the character sum
+vanishes. On the trivial-character space it is
+$(\sum_jw_j)U_1$; both signs occur because $U_1$ interchanges the
+origin basis vector and the normalized all-ones vector.
+It follows that $\|C\|=\lambda_{\max}(C)$. Positivity gives
+$\|C\|\le b$. Its common diagonal is $(\sum_jw_j)/q$, whose
+absolute value is at most $b/q$. Hence
+$b\le\delta/(1-1/q)$ and
+$\|B_{\rm aff}\|\le b+\|C\|\le2b$.
+The rank conclusion follows from trace divided by operator norm;
+it concerns precisely the displayed representation-theoretic
+family \cite[Section 7.4]{C5}.
+\end{proof}
+
+\section{Finite-rank constructions and affine occupancy tests}
+\label{sec:finite-rank-loss}
+
+\begin{theorem}[All-order MSS loss-effect rank guarantee; L15]
+\phantomsection\label{res:L15}
+\status{Established in the supplied source}
+For every prime power $q$ and $0<\delta\le1/2$, there is a feasible
+loss effect of rank
+\begin{equation}
+ O\!\left(\min\{n,1+c+c^2/d\}\right),\qquad c=n\delta.
+ \label{eq:mss-loss-rank}
+\end{equation}
+An explicit sufficient number of Singer-character draws is
+\begin{equation}
+ K_{\rm MSS}=\frac{nt}{d^2},\qquad
+ R=\left\lceil
+ \frac{c\bigl(\sqrt{c/d+K_{\rm MSS}}+\sqrt{c/d}\bigr)^2}
+ {K_{\rm MSS}^2}
+ \right\rceil.
+ \label{eq:mss-radical}
+\end{equation}
+Repeated draws are allowed and add their spectral weights. The
+constant in \eqref{eq:mss-loss-rank} is absolute on the stated range.
+\end{theorem}
+\begin{proof}
+The normalized restrictions $u_\chi\in\mathbb C^d$ of global
+Singer characters to one line have mean outer product $I_d/d$.
+The finite-support vector theorem of Marcus, Spielman and
+Srivastava \cite[Theorem 1.4]{MSS}, applied to $R$ independent draws
+rescaled by $\sqrt{d/R}$, supplies a selection with
+\[
+ \left\|\sum_{j=1}^Ru_ju_j^*\right\|
+ \le\left(1+\sqrt{R/d}\right)^2.
+\]
+Give each selected global normalized character weight $c/R$, with
+multiplicity. Translation of a Singer line changes restricted
+characters only by phases, so every line obeys
+\[
+ \frac nd\|B[L]\|
+ \le\left(\sqrt{c/R}+\sqrt{c/d}\right)^2,
+ \qquad \frac nd a=\frac cd+K_{\rm MSS}.
+\]
+The choice \eqref{eq:mss-radical} is exactly the sufficient inequality
+$\sqrt{c/R}\le\sqrt{c/d+K_{\rm MSS}}-\sqrt{c/d}$, after
+rationalizing its positive right side. Every good-line effect is
+therefore positive. The identity $\sum_LG_L+B=I_n$ then gives
+$B\preceq I_n$ as well, even when a character was drawn repeatedly.
+On $0<\delta\le1/2$, $K_{\rm MSS}$ is bounded above and below by
+absolute positive constants, so $R=O(1+c+c^2/d)$. The alternative
+$B=\delta I_n$ gives rank $n$ \cite[Section 7.6]{C5}.
+\end{proof}
+
+\begin{proposition}[Cross-line coherence budget; L16]
+\phantomsection\label{res:L16}
+\status{Established in the supplied source}
+For distinct parallel affine lines $X,Y$, each of size $q$,
+\begin{equation}
+ \|B_{XY}\|_F^2\le aq\delta.
+ \label{eq:cross-line-budget}
+\end{equation}
+For $\lambda>0$ and $t>0$, at most a fraction
+$\min\{1,a\delta d^2/(q\lambda^2t^2)\}$ of their $q^2$ cross
+pairs can carry successful coherence of magnitude at least
+$\lambda t/d$. In particular, saturation at magnitude $t/d$ on
+every cross pair requires
+\begin{equation}
+ \delta\ge\frac{t\bigl(\sqrt{1+4q}-1\bigr)}{2d}.
+ \label{eq:cross-line-radical}
+\end{equation}
+Thus complete saturation is impossible along
+$\delta=n^{-\beta}$ for every fixed $\beta>1/4$ and sufficiently
+large $q$.
+\end{proposition}
+\begin{proof}
+Factor $B=V^*V$. Both $B_X$ and $B_Y$ are compressions of
+projective-line blocks and have norm at most $a$. Consequently,
+\[
+ \|B_{XY}\|_F^2
+ =\operatorname{tr}(V_XV_X^*V_YV_Y^*)
+ \le\|B_X\|\operatorname{tr}B_Y\le aq\delta.
+\]
+The unique successful line containing any cross pair has the
+negative of the corresponding loss entry. Counting entries above
+the threshold proves the fraction bound. Complete saturation
+would require $q^2(t/d)^2\le aq\delta$. With
+$u=d\delta/t$, this becomes $u^2+u\ge q$, which is precisely
+\eqref{eq:cross-line-radical} \cite[Section 7.7]{C5}.
+\end{proof}
+
+\begin{proposition}[Affine Fourier occupancy criterion; L17]
+\phantomsection\label{res:L17}
+\status{Established in the supplied source}
+Let $S\subset\mathbb F_q^2$ be nonempty, with $N=|S|$ and maximum
+affine-line occupancy $K_{\rm occ}$. Put equal spectral weight
+$\gamma>0$ on its normalized affine Fourier characters, no weight
+on other affine frequencies, and use the independent block
+$\delta I_d$ at infinity, where $\delta=\gamma N/q^2$. This loss
+effect is feasible if and only if
+\begin{equation}
+ \gamma\le\frac{q}{(q+1)K_{\rm occ}-N}.
+ \label{eq:occupancy-feasible}
+\end{equation}
+Moreover,
+\begin{equation}
+ N\le1+(q+1)(K_{\rm occ}-1).
+ \label{eq:arc-deficit}
+\end{equation}
+At maximal feasible weight,
+\[
+ \frac1\gamma
+ =1+\frac{1+(q+1)(K_{\rm occ}-1)-N}{q}.
+\]
+The complete loss effect has rank $N+d$. Its affine rank divided
+by its affine trace is $1/\gamma$.
+\end{proposition}
+\begin{proof}
+Upon restricting to a physical affine line, frequencies on the
+same dual affine line coalesce. Fourier diagonalization gives one
+eigenvalue $\gamma r/q$ for each dual-line occupancy $r$.
+The good-line cap is therefore $\gamma K_{\rm occ}/q\le a$.
+Substituting $a=\delta+(1-\delta)/(q+1)$ and
+$\delta=\gamma N/q^2$ gives \eqref{eq:occupancy-feasible}.
+The infinity coordinate contributes the already nonnegative good
+effect $t/d$; the infinity-line effect is also positive.
+For a selected frequency, the $q+1$ lines through it partition all
+other selected frequencies into groups of size at most
+$K_{\rm occ}-1$. This proves \eqref{eq:arc-deficit}, in particular
+that the weight ceiling is at most one. The last identity is a
+rearrangement of the ceiling \cite[Section 7.7]{C5}.
+\end{proof}
+
+\begin{proposition}[Source-certified rational affine-frequency witnesses; L18]
+\phantomsection\label{res:L18}
+\status{Established in the supplied source}
+The affine-frequency constructions recorded in \cite[Section 7.7]{C5}
+have the following parameters and feasible full loss-effect ranks:
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$q$ & $K_{\rm occ}$ & $N$ & $\gamma$ & $\delta$ & $\operatorname{rank}B$\\
+\midrule
+$5$ & $3$ & $11$ & $5/7$ & $11/35$ & $17$\\
+$7$ & $3$ & $15$ & $7/9$ & $5/21$ & $23$\\
+$11$ & $4$ & $29$ & $11/19$ & $29/209$ & $41$\\
+$13$ & $4$ & $32$ & $13/24$ & $4/39$ & $46$\\
+$17$ & $5$ & $56$ & $1/2$ & $28/289$ & $74$\\
+$19$ & $5$ & $58$ & $19/42$ & $29/399$ & $78$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are feasible constructions, not minimum-rank assertions.
+\end{proposition}
+\begin{proof}[Certificate implication and evidence scope]
+The source records selected frequency sets followed by enumeration
+of every dual line. For each recorded $(q,K_{\rm occ},N)$, direct
+substitution gives
+$\gamma=q/((q+1)K_{\rm occ}-N)$,
+$\delta=\gamma N/q^2$, and $\operatorname{rank}B=N+q+1$.
+Proposition~\ref{res:L17} is the exact acceptance implication.
+The six original frequency lists are supplied unchanged in
+\nolinkurl{anc/l18/L18_original_affine_loss.json}; the inherited exact
+occupancy record is supplied alongside them. The bounded reader check is
+\begin{verbatim}
+python3 -I -B anc/l18/verify_l18.py --check-expected
+\end{verbatim}
+It enumerates the $q$ vertical lines $x=s$ and the $q^2$ lines
+$y=ux+s$, compares every occupancy with the stored record, and verifies
+$\gamma K_{\rm occ}/q=a$, $\delta=\gamma N/q^2$, and the rank $N+q+1$
+using exact integers and fractions. There are $1086$ line checks across
+the six supplied sets. This is acceptance of the recorded witnesses,
+not a new search or an optimality computation.
+\end{proof}
+
+\begin{counterexample}[Full projectivity invariance cannot yield the interior cusp; L21]
+\phantomsection\label{res:L21}
+\status{Counterexample to the proposed claim}
+If a loss effect is invariant under all projectivities of
+$\mathrm{PG}(2,q)$, then it has the form $B=bI+vJ$, with real $v$,
+$b+v=\delta$, and necessarily
+\begin{equation}
+ -\frac{\delta}{n-1}\le v\le\frac{t}{d(d-1)}.
+ \label{eq:projectivity-interval}
+\end{equation}
+Its successful line spectrum is
+\begin{equation}
+ \left((t/d+v)^{[q]},\ t/d-qv\right).
+ \label{eq:projectivity-spectrum}
+\end{equation}
+Along vanishing loss, this fully invariant ansatz cannot produce
+a successful entropy coefficient below $1/2$ on $\log_2n$.
+This is a restriction on full projectivity invariance, not on
+affine-translation-invariant or subfield constructions.
+\end{counterexample}
+\begin{proof}
+The projectivity action is doubly transitive on ordered distinct
+point pairs, so its invariant matrices have constant diagonal and
+constant off-diagonal entry. Positivity on the constant vector
+gives the lower inequality in \eqref{eq:projectivity-interval};
+good-line positivity on its constant vector gives the upper one.
+The displayed spectrum follows by diagonalizing $J_d$. Under
+\eqref{eq:projectivity-interval}, its largest entry is $O(q^{-1})$
+when $\delta\to0$. After normalization by $t\to1$, every
+successful environment state has norm $O(q^{-1})$, because it is
+an average of row environments with that norm bound. Its entropy
+is therefore at least $\log_2q-O(1)$
+\cite[Section 9.3]{Q4}.
+\end{proof}
+
+\paragraph{Scope of the odd-order interior problem.}
+The all-prime-power cliff, the odd-square quarter-exponent
+construction, the fixed-loss signed construction, and the
+all-order rank guarantee do not establish the full vanishing-loss
+cusp for arbitrary odd orders and every $0<\beta<1/2$.
+The independent projection arithmetic, random-selection,
+positive-removal, and unshifted-symmetry obstructions retain their
+stated construction-class scopes. The Weyl--MUB reduction and its
+projection divisibility test (source IDs L19--L20) belong to the
+companion manuscript \cite{M11}; they are cross-referenced here
+and are not counted again in the present traceability index.
+
+\section{Coherent completion, classical flags and reset instruments}\label{sec:instruments}
+
+The loss effect determines probabilities on arbitrary inputs by
+$p_{\mathrm{loss}}(\rho)=\tr(B\rho)$. The diagonal requirement
+$B_{jj}=\delta$ describes basis measurements only. Throughout this section,
+$\mathcal S$ is the successful trace-nonincreasing operation with the prescribed
+projective-plane table, and $0<\delta\le1/n$ unless another range is stated.
+
+\begin{theorem}[Classical flagging and the entropy cliff; ER12]\phantomsection\label{res:ER12}
+\status{Established in the supplied source}
+For the classical flagged channel
+\[
+ \mathcal F_B(\rho)=\mathcal S(\rho)\oplus\tr(B\rho)|e\rangle\langle e|,
+\]
+the exact identities are
+\[
+ r_{\mathrm{flag}}=r_{\mathcal S}+\rank B,\qquad
+ S(J_{\mathrm{flag}})=h_2(\delta)+tS(J_{\mathrm{post}})
+       +\delta S\!\left(\frac{B}{n\delta}\right).
+\]
+Put $b=(1-n\delta)/d$. The exact optimum flagged spectrum on the cliff collar is
+\[
+ (a^{[q]},b,\delta),
+\]
+with minimum rank $q+2$ for $0<\delta<1/n$ and $q+1$ at $\delta=1/n$.
+State-independent flagged loss instead has optimum spectrum $t u_d\oplus\delta u_n$
+and minimum rank $n+q+1$ throughout this positive-loss collar. At the cliff,
+\[
+ E_{\mathrm{flag}}(1/n)=h_2(1/n)+(1-1/n)\log_2q,
+\]
+and
+\[
+ \log_2(q+1)-E_{\mathrm{flag}}(1/n)
+ =\log_2(1+1/q)+\frac{\log_2q}{n}-h_2(1/n)
+ =\frac1{q\ln2}+O\!\left(\frac{\log q}{q^2}\right).
+\]
+\end{theorem}
+\begin{proof}
+The two output sectors are orthogonal, so the Choi matrix is a direct sum of
+$J_{\mathcal S}$ and $B^{\mathsf T}/n$. Ranks add and the entropy of the direct
+sum gives the displayed identities. The rank-one effect
+$B=\delta\mathbf1\mathbf1^*$ attains the successful optimum of
+Theorem~\ref{res:L02} and gives zero normalized loss entropy. The flagged spectrum
+and ranks follow. If $B=\delta I_n$, every successful line Gram is $tI_L/d$;
+the success and loss ranks are respectively $d$ and $n$. Substitution at $1/n$
+and the elementary expansion of $h_2(1/n)$ give the entropy statement.
+These are the instrument-specific conclusions of \cite[\S\S2.2--2.3]{ER}.
+\end{proof}
+
+\begin{counterexample}[Basis-loss reliability and its quantitative boundary; ER13]\phantomsection\label{res:ER13}
+\status{Counterexample to the proposed claim}
+Correct basis loss does not imply independent erasure. At the rank-one cliff,
+after a diagonal phase gauge,
+\[
+ B=|u\rangle\langle u|,\qquad u=n^{-1/2}\sum_j|j\rangle.
+\]
+Every basis input has loss $1/n$, but $u$ has loss one and every vector orthogonal
+to $u$ has loss zero. For every state-independent flagged channel with the same
+nominal loss,
+\[
+ d_\diamond(\mathcal F_B,\mathcal F_{\mathrm{ind}})
+ \ge\|B-\delta I_n\|_\infty=1-1/n.
+\]
+More generally, suppose $0<\delta<1$ and
+$\|B-\delta I_n\|_\infty\le\zeta$. Then
+\[
+ G_L\succeq(t/d-\zeta)I_L,
+ \quad \zeta<t/d\Longrightarrow r_{\mathcal S}\ge d,
+ \quad \rank B\ge\left\lceil\frac{n\delta}{\delta+\zeta}\right\rceil.
+\]
+If $\zeta<\delta$, then $\rank B=n$. Consequently, when $\zeta<t/d$,
+\[
+ r_{\mathrm{flag}}\ge d+\left\lceil\frac{n\delta}{\delta+\zeta}\right\rceil,
+ \qquad
+ E_{\mathrm{post}}\ge
+ \max\left\{0,\log_2\frac{t}{t/d+\min\{\delta,\zeta\}}\right\}.
+\]
+\end{counterexample}
+\begin{proof}
+Measuring only the loss flag distinguishes the loss probabilities, giving the
+operator-norm lower bound. The line-effect identity gives
+$G_L=tI_L/d-(B[L]-\delta I_L)$ and hence the rank assertion. The trace of $B$ is
+$n\delta$, while each eigenvalue is at most $\delta+\zeta$, giving its rank floor;
+if $\zeta<\delta$ every eigenvalue is positive. Also
+\[
+ \|G_L\|\le\min\{a,t/d+\zeta\}=t/d+\min\{\delta,\zeta\}.
+\]
+After alignment or Ky Fan comparison, the normalized successful environment
+state has largest eigenvalue at most this quantity divided by $t$. The
+min-entropy lower bound proves the last assertion. The counterexample and
+robustness estimates are those of \cite[\S2.4]{ER}.
+\end{proof}
+
+\begin{proposition}[Unheralded reset is an instrument constraint; ER14]\phantomsection\label{res:ER14}
+\status{Established in the supplied source}
+For the specified reset instrument
+\[
+ \mathcal U_B(\rho)=\mathcal S(\rho)+\tr(B\rho)|\ell\rangle\langle\ell|,
+\]
+where $\ell$ is a visible output basis state, the exact minimum ranks are
+\[
+ r_{\mathrm{reset}}=
+ \begin{cases}q+2,&0<\delta<1/n,\\q+1,&\delta=1/n.\end{cases}
+\]
+For state-independent loss the minimum rank is $n+q+1$. Its entropy satisfies
+\[
+ tE_{\mathrm{post}}\le E_{\mathrm{reset}}
+ \le tE_{\mathrm{post}}+h_2(\delta).
+\]
+These assertions concern the displayed decomposition, not every channel whose
+observed table happens to equal its reset table.
+\end{proposition}
+\begin{proof}
+Project the Choi matrix away from output row $\ell$. At least one remaining
+successful line Gram has rank at least $d$ inside the collar and at least $q$
+at the cliff. The reset summand is supported in row $\ell$ and has rank
+$\rank B$. For positive matrices the rank of their sum is the dimension of the
+sum of their ranges. Projecting that sum away from row $\ell$ therefore gives
+the lower bound $d+\rank B$ or $q+\rank B$, respectively. The rank-one effect
+attains the bounds. For independent loss the same argument gives $d+n$.
+Entropy concavity gives the lower entropy bound. The rank-one loss construction,
+the optimum successful part, and the entropy-of-mixture inequality give the
+upper bound. See \cite[\S2.5]{ER}.
+\end{proof}
+
+\begin{proposition}[Coherent versus measured erasure; ER15]\phantomsection\label{res:ER15}
+\status{Established in the supplied source}
+Let $\mathcal C_B$ retain the coherence between success and erasure sectors, and
+let $\mathcal F_B$ be obtained by dephasing those sectors. Then
+\[
+ d_\diamond(\mathcal C_B,\mathcal F_B)
+ \le\max_\rho\sqrt{p_\rho(1-p_\rho)},\qquad p_\rho=\tr(B\rho).
+\]
+For the rank-one cliff construction, the maximum over coherent completions is
+exactly $1/2$, attained even by an entropy-optimal completion. If two flagged
+instruments have the same independent erasure branch, then
+\[
+ d_\diamond(\mathcal F_1,\mathcal F_2)
+ =t\,d_\diamond(\Phi_1,\Phi_2),
+\]
+where $\Phi_1,\Phi_2$ are their normalized successful channels.
+\end{proposition}
+\begin{proof}
+For a reference-assisted input, write the output in success--loss block form.
+Positivity bounds the trace norm of its off-diagonal block by
+$\sqrt{p_\rho(1-p_\rho)}$. The half trace norm of the change under dephasing is
+exactly that block norm. At the cliff choose $\psi\perp u$ and orient every
+successful row factor so that its image of $\psi$ lies in the environment
+direction used by the loss amplitude. All nonzero successful row eigenvalues
+are equal, so this orientation preserves the optimum spectrum. The input
+$(u+\psi)/\sqrt2$ attains $1/2$. Finally, the identical erasure blocks cancel
+in $\mathcal F_1-\mathcal F_2$, leaving $t(\Phi_1-\Phi_2)$ on the orthogonal
+success sector. See \cite[\S2.5]{ER}.
+\end{proof}
+
+\begin{proposition}[Number conservation forbids success--vacuum coherence; ER16]\phantomsection\label{res:ER16}
+\status{Established in the supplied source}
+Suppose the input occupies one excitation-number sector and the initial
+joint state is the product $\rho_S\otimes\sigma_E$, where
+$[\sigma_E,N_E]=0$. Suppose the joint interaction conserves
+$N_S\otimes I+I\otimes N_E$. The reduced output is block diagonal between different
+number sectors. In particular, a passive single-excitation model with vacuum
+as the loss state cannot realize coherence between success and loss under
+these assumptions.
+\end{proposition}
+\begin{proof}
+The product-state hypothesis gives
+\[
+[\rho_S\otimes\sigma_E,N_S\otimes I+I\otimes N_E]
+=[\rho_S,N_S]\otimes\sigma_E+\rho_S\otimes[\sigma_E,N_E]=0.
+\]
+A conserving unitary preserves that commutation, and partial trace gives
+invariance under the system's number rotations. Matrix entries between different number sectors
+therefore vanish. This is the conservation-law boundary in \cite[\S2.6]{ER}.
+\end{proof}
+
+\begin{remark}[Operational scope]
+The coherent rank drop $q+1\to q$ is a theorem about a coherent completion. It
+does not imply a full-channel rank saving for the classical flagged instrument,
+and Proposition~\ref{res:ER16} prevents its automatic transfer to a
+number-conserving success--vacuum model. For state-dependent loss, division by
+$\tr\mathcal S(\rho)$ is generally nonlinear in $\rho$. Thus $J_{\mathcal S}/t$
+is a normalized Choi state for entropy bookkeeping, not the Choi state of a
+deterministic channel obtained by state-independent post-selection.
+\end{remark}
+
+\section{Separately authorized additions: coherent caps and measured flags}
+\label{sec:authorized-additions}
+
+The following two propositions are additions to the frozen 33-record
+allocation. They are not renumbered as baseline source records and do not
+resolve the arbitrary odd-order interior entropy problem. Their complete
+proof-bearing source is the separately supplied follow-up text
+\cite{RecoveryM13}. We retain $n=q^2+q+1$, $d=q+1$, $t=1-\delta$,
+$a=\delta+t/d$, and the line-effect convention of Lemma~\ref{res:L01}.
+All ranks in this section are Kraus/Choi ranks of a pure-environment
+realization, not dimensions of mixed thermal baths.
+
+\begin{proposition}[Fixed coherent-loss cap on square orders; addition A]
+\phantomsection\label{add:M13-cap}
+\status{Established in the supplied source}
+Fix $0<\ell<1$. Along square prime powers, the least basis loss compatible
+with successful Kraus rank at most $q$ and a feasible loss effect satisfying
+$\|B\|\le\ell$ is $\Theta_\ell(n^{-3/4})$. The same order holds if the
+rank cap is imposed on the full coherent completion. At every prime power,
+the lower bound is
+\begin{equation}\label{eq:add-cap-lower}
+ \delta\ge \frac{(1-\ell)d}{n\sqrt q}.
+\end{equation}
+If $q=s^2$, the construction has
+\begin{equation}\label{eq:add-cap-construction}
+ \delta=\frac1{sd+1},\qquad
+ \rank B=q-s+1,\qquad
+ \|B\|=\frac{q+s+1}{sd+1},
+\end{equation}
+and both successful and full coherent ranks are exactly $q$. For each fixed
+cap $\ell$, this construction satisfies the cap for all sufficiently large
+square orders. No sharp asymptotic constant, every-size cap attainment, or
+nonsquare upper construction is asserted.
+\end{proposition}
+\begin{proof}
+Put $c=n\delta$, $v_j=B^{1/2}e_j$, $X_j=v_jv_j^*$ and
+\[
+ M_L=\frac nd\sum_{j\in L}X_j.
+\]
+Then $\sum_jX_j=B$, $\tr(X_j^2)=\delta^2$, and
+$\mathbb E_L M_L=B$, where the average is over the $n$ lines. Every
+point belongs to $d$ lines and every distinct pair belongs to one. Expanding
+the square therefore gives the exact incidence variance
+\begin{equation}\label{eq:add-incidence-variance}
+ \mathbb E_L\|M_L-B\|_F^2
+   =\frac q{d^2}\bigl(c^2-\tr B^2\bigr).
+\end{equation}
+The rank cap makes every successful line Gram $G_L=aI_L-B[L]$ singular.
+Thus $\lambda_{\max}(B[L])=a$ and
+$\lambda_{\max}(M_L)=\tau=na/d$. Since
+$a\le\tr B[L]=d\delta$, one has $\delta\ge1/n$ and
+\[
+ \tau=1+\frac{q(c-1)}{d^2}\ge1.
+\]
+The top-eigenvalue perturbation inequality gives
+\[
+ 1-\ell\le \tau-\|B\|\le\|M_L-B\|_F.
+\]
+After squaring, averaging and using \eqref{eq:add-incidence-variance},
+$1-\ell\le\sqrt q\,c/d$, which proves
+\eqref{eq:add-cap-lower}. Projecting onto the successful output cannot
+increase Kraus rank, so this converse also applies to the full coherent
+completion.
+
+For the construction, write $q=s^2$. The Singer--Baer partition
+\cite[Lemma 2.4]{NagyBaer} partitions the points into
+$m=q-s+1$ blocks of $b=q+s+1$ points. A line meets each block in either
+$1$ or $s+1$ points. Because $d-m=s$, exactly one block has the larger
+intersection. Let
+\[
+ \delta=(sd+1)^{-1},\qquad
+ B=\delta\,\diag(J_b,\ldots,J_b)
+\]
+with $m$ all-ones blocks. Its rank is $m\le q$ and its norm is $b\delta$.
+On every line, the top eigenvalue of $B[L]$ is simple and equals
+$(s+1)\delta=a$; the remaining eigenvalues are $\delta$ or zero.
+Consequently each $G_L=aI_L-B[L]$ is positive semidefinite of rank $q$.
+Extend these matrices by zero outside their lines. Every off-diagonal
+entry in $\sum_LG_L+B$ cancels by the unique-line property, and each
+diagonal entry is $d(t/d)+\delta=1$. Factor all these row effects in one
+$q$-dimensional environment. Their sum is $I_n$, so the resulting map is
+an isometry. The successful and full coherent maps both have rank exactly
+$q$, since each contains a row Gram of rank $q$. Finally,
+$\delta\sim n^{-3/4}$ and $b\delta=O(n^{-1/4})\to0$.
+\end{proof}
+
+\begin{remark}[Exact operational distinction for the cap construction]
+\phantomsection\label{rem:add-cap-effect}
+The binary loss-effect distance from independent erasure with the same
+basis loss is
+\[
+ \|B-\delta I\|=(b-1)\delta.
+\]
+It is attained by a uniform superposition on one Baer block, whereas the
+probability difference vanishes on every basis input. This is an exact
+binary-effect comparison, not an exact diamond-distance formula for the
+complete channels. At $q=4$, it gives $n=21$, $\delta=1/11$,
+$\|B\|=7/11$, effect distance $6/11$, loss-effect rank $3$, and both
+coherent ranks $4$.
+\end{remark}
+
+\begin{proposition}[All-loss measured-flag rank floor; addition B]
+\phantomsection\label{add:M13-flag}
+\status{Established in the supplied source}
+For classical measured loss flagging, the full Kraus rank is at least
+$q+1$ for every $\delta\in[0,1]$. This bound is attained at
+$\delta=0$ and $\delta=1/n$, and at no other positive loss. The result
+concerns the measured flag, not coherent completion or a specified reset
+instrument.
+\end{proposition}
+\begin{proof}
+The direct-sum identity in Theorem~\ref{res:ER12} gives
+$r_{\rm flag}=r_{\rm succ}+\rank B$. For $0\le\delta<1/n$,
+Theorem~\ref{res:L02} gives $r_{\rm succ}\ge d$. If $\delta>0$,
+the loss summand has rank at least one. For $\delta\ge1/n$, a successful
+row has trace $t$ and eigenvalues at most $a$, hence
+$r_{\rm succ}\ge t/a$. Also $0\preceq B\preceq I$ and
+$\tr B=n\delta$ give $\rank B\ge n\delta$. Therefore
+\begin{align}
+ r_{\rm flag}
+ &\ge n\delta+\frac{d(1-\delta)}{1+q\delta}\\
+ &=d+\delta\left[n-\frac{d^2}{1+q\delta}\right]\ge d.
+ \label{eq:add-flag-lower}
+\end{align}
+Here $d^2=n+q$. The final inequality is strict when $\delta>1/n$.
+It also covers $\delta=1$, when $B=I$ and the successful operation is
+zero. At $\delta=1/n$, the rank-one cliff effect has successful rank $q$
+and measured-flag rank $q+1$. At $\delta=0$, $B=0$ and a common
+$d$-dimensional environment attains successful rank $d$.
+\end{proof}
+
+The last proposition supersedes the weaker interim question concerning
+whether measured total rank at most $q$ was possible. It does not alter any
+claim about coherent erasure or the unresolved odd-order entropy curve.
+
+
+\section{Positive kernels and the Sinkhorn temperature collar}
+\label{sec:sinkhorn}
+
+This section concerns square bistochastic tables without an erasure output.
+For such a table $W$, write $E_{\mathrm{unr}}(W)$ and $E_u(W)$ for the
+minimum entropy of the normalized Choi state among compatible channels and
+compatible unital channels, respectively. The distinction between a
+Choi-mass estimate and a diamond-norm approximation estimate is maintained
+throughout. The supporting completion lemma below is the result indexed
+as S21 in Paper H; it is reproduced here to make the temperature argument
+self-contained, without adding an allocated result to this paper's index.
+
+\begin{lemma}[Gaussian-sign prescription and positive geometric completion]
+\phantomsection\label{bridge:S21}
+\status{Established in the supplied source}
+Let $W$ be a positive bistochastic $n\times n$ matrix, and put
+\[
+ a_0=n\min_{i,j}W_{ij},\qquad b_0=n\max_{i,j}W_{ij},\qquad K_0=b_0/a_0.
+\]
+There is a real compatible unital channel whose normalized Choi state is a
+convex sum $J=\sum_{\ell\ge1}2^{-\ell}J_\ell$, where every $J_\ell$ has the
+same diagonal $W_{ij}/n$ and rank at most $C K_0^2$, for an absolute constant
+$C$. Consequently,
+\[
+ S(J)\le 2\log_2K_0+C',\qquad
+ \sum_{j>C K_0^2M}\lambda_j^\downarrow(J)\le2^{-M}\quad(M\ge1),
+\]
+with an absolute constant $C'$. The last assertion is an estimate on
+Choi mass, not on diamond distance.
+\end{lemma}
+\begin{proof}
+The construction and its quantitative estimates are those of
+\cite[Section 6]{S1}. Set $\varepsilon_0=a_0/100$. We first prescribe an
+expected pair of marginal deviations $A,B$, where $A,B$ are real symmetric,
+have zero diagonal, and have operator norm at most $2\varepsilon_0$.
+For row $i$, let $D_i=\operatorname{diag}(\sqrt{W_{ij}})_j$ and set
+\[
+ F_i=\frac2nD_i^{-1}AD_i^{-1}.
+\]
+Then $F_i$ has zero diagonal and
+$\|F_i\|\le4\varepsilon_0/a_0<1/4$. The matrix
+\[
+ R_i=I+\sin^{\circ}(\pi F_i/2)
+\]
+is a positive correlation matrix. Indeed each Schur power is a compression
+of the corresponding tensor power, so
+$\|R_i-I\|\le\sinh(\pi\|F_i\|/2)<1/2$.
+If $g_i$ is a centered Gaussian with covariance $R_i$ and
+$s_i=\operatorname{sgn}(g_i)$ coordinatewise, the Gaussian sign identity
+\[
+ \mathbb E(s_{ij}s_{ik})=\frac2\pi\arcsin((R_i)_{jk})
+\]
+gives the required off-diagonal correlation $F_i$. Choose rows independently
+and multiply row $i$ by $D_i$. The expected input marginal deviation is
+$2A$, while the expected output deviation is zero. The transposed
+construction has deviations $0,2B$; equal mixing gives $A,B$.
+
+The concentration constants are uniform in dimension. To see this directly,
+write $g_i=z_i+h_i/\sqrt2$, where $h_i$ is standard Gaussian and independent
+of $z_i$, whose covariance is $R_i-I/2\preceq I$. Conditional on $z_i$, the
+signs are independent. Hoeffding's lemma controls their centered linear
+projections. The conditional mean of a projection in direction $v$ is
+$\sum_jv_j\operatorname{erf}(z_{ij})$, a centered function with Lipschitz
+constant at most $2\|v\|_2/\sqrt\pi$ relative to a standard Gaussian.
+Gaussian Lipschitz concentration therefore gives
+\[
+ \mathbb E e^{t v^{\mathsf T}s_i}\le
+ \exp(Ct^2\|v\|_2^2/2).
+\]
+Weighted rows consequently have sub-Gaussian proxy
+$\sigma^2I$, with $\sigma^2=Cb_0/n$.
+
+Take $r_0$ independent samples of each ensemble. For any fixed unit vector,
+the input quadratic-form error is an average of independent centered
+squares. Its tail at level $u$ is bounded by
+\[
+ 2\exp\{-c r_0n\min(u^2/b_0^2,u/b_0)\}.
+\]
+For the output form, an independent Bernoulli partition $I,I^c$ gives the
+identity
+\[
+ \sum_{i\ne h}v_iv_h\langle D_is_i,D_hs_h\rangle
+ =4\mathbb E_I\left\langle
+ \sum_{i\in I}v_iD_is_i,\sum_{h\notin I}v_hD_hs_h\right\rangle.
+\]
+The two vectors inside the inner product are independent. Conditioning and
+Gaussian linearization give the moment-generating bound
+$(1-16t^2\sigma^4)^{-n/2}$ on its permitted interval, and hence the same tail
+estimate after averaging samples. A real $1/4$-net has at most $9^n$ elements
+and controls the operator norm within a factor two. Choosing
+$r_0=\lceil C_0K_0^2\rceil$, with a sufficiently large absolute $C_0$, thus
+produces a $2r_0$-term positive layer whose actual marginal deviations differ
+from the prescribed pair by at most $\varepsilon_0$. Every sampled matrix
+has exactly the prescribed entry moduli, so the cell diagonal has no error.
+
+For exact completion, let $D^{(0)}=0$. At step $\ell$, prescribe the pair
+$2D^{(\ell-1)}$, let $M^{(\ell)}$ be the actual deviation pair of the
+resulting layer, and put
+\[
+ D^{(\ell)}=2D^{(\ell-1)}-M^{(\ell)}.
+\]
+Inductively $\|D^{(\ell)}\|\le\varepsilon_0$, and
+\[
+ \sum_{\ell=1}^M2^{-\ell}M^{(\ell)}=-2^{-M}D^{(M)}.
+\]
+Thus the geometric sum has both exact identity marginals. Its entropy is
+at most $H((2^{-\ell})_{\ell\ge1})+\log_2(2r_0)=2+\log_2(2r_0)$.
+The supports of its first $M$ layers span a subspace of dimension at most
+$2r_0M$ and capture mass at least $1-2^{-M}$, proving the final assertion.
+\end{proof}
+
+\begin{theorem}[Gauge-invariant contrast bound for Sinkhorn kernels]
+\phantomsection\label{res:S22}
+\status{Established in the supplied source}
+Let $C$ be a finite real cost matrix and let $W_\lambda$ be the bistochastic
+Sinkhorn scaling of $(e^{-C_{ij}/\lambda})$, with $\lambda>0$. Define
+\[
+ \Gamma=\max_{i,h,j,k}|C_{ij}+C_{hk}-C_{ik}-C_{hj}|.
+\]
+Then
+\[
+ E_u(W_\lambda)\le
+ \min\left\{\frac12\log_2 n+O(1),
+                 \frac{4\Gamma}{\lambda\ln2}+O(1)\right\},
+\]
+where both additive constants are absolute. In particular bounded
+$\Gamma/\lambda$ implies bounded coherification entropy, whereas an entropy
+of order $\log n$ requires $\Gamma/\lambda=\Omega(\log n)$.
+\end{theorem}
+\begin{proof}
+Sinkhorn diagonal scalings preserve all cross ratios. For two rows, the
+largest ratio $W_{ij}/W_{hj}$ over $j$ is at most $e^{\Gamma/\lambda}$ times
+the smallest. Equal row sums place one between these extremal ratios, so
+any such row ratio lies between $e^{-\Gamma/\lambda}$ and
+$e^{\Gamma/\lambda}$. The same argument applies to two columns. Moving
+between two cells by one row move and one column move yields
+\[
+ \frac{\max W_{ij}}{\min W_{ij}}\le e^{2\Gamma/\lambda}.
+\]
+Lemma~\ref{bridge:S21} gives the second upper bound. The first is the
+universal unital half-logarithmic bound of Paper~1,
+Theorem~5.2, pp.~13--16~\cite{P1}. Its exact statement, complete proof and
+bibliographic dependencies are supplied in
+\nolinkurl{anc/dependencies/M1_Theorem_5_2_proof.pdf}:
+original pp.~13--16 are supplement pp.~1--4, and the original references
+are supplement pp.~5--6. The input is an arbitrary bistochastic
+$n\times n$ table, the realizing channel is both trace-preserving and
+unital, and its Choi state is normalized to trace one; entropy is in bits.
+The bounded-remainder branch of that proof (original pp.~15--16) is what
+gives the absolute $O(1)$ used here. It uses leverage pruning, all the
+stated Gaussian-chaos flattening estimates, the positive geometric
+completion $G=\sum_{k\ge1}2^{-k}S_{B_k}$ with $P(G)=I$, and residual
+matching entropy. The earlier Bernstein estimate with a
+$\log\log n$ remainder alone is not the input to this theorem.
+\end{proof}
+
+\begin{theorem}[Projective-plane Sinkhorn collar and spectral transitions]
+\phantomsection\label{res:S23}
+\status{Established in the supplied source}
+Let $A$ be the incidence matrix of a projective plane of order $q$, and put
+$n=q^2+q+1$ and $d=q+1$. Give incidence cells cost zero and all other cells
+cost one. For $0\le r\le1$, set
+\[
+ h_r=\frac1{d+(n-d)r},\qquad
+ W(r)=h_r\bigl[A+r(\mathbf1\mathbf1^{\mathsf T}-A)\bigr],\qquad
+ \Lambda_n(r)=(1-nr)_+\log_2d.
+\]
+At positive temperature $r=e^{-1/\lambda}$; the endpoints denote limits.
+For every such plane and every $r\in[0,1]$,
+\begin{equation}
+ \Lambda_n(r)-\frac5{\ln2}
+ \le E_{\mathrm{unr}}(W(r))\le E_u(W(r))\le\Lambda_n(r)+1.
+ \label{eq:S23-collar}
+\end{equation}
+Every compatible channel also has Kraus rank at least
+$2^{-5/\ln2}d^{(1-nr)_+}$.
+A unital realization of Kraus rank at most two exists whenever
+$r\ge r_0=(q+\sqrt q)^{-2}$.
+For fixed $\gamma>1$ and $r=n^{-\gamma}$, both entropy minima equal
+$\tfrac12\log_2n+O(1)$; for fixed $0\le\gamma\le1$ both are bounded.
+At $r=c/n$ with fixed $c\ge0$, the Shannon coefficient on $\log_2n$ is
+$(1-c)_+/2$.
+
+For every fixed $\alpha>1$ and $\gamma>1$, the minimum R\'enyi entropy in
+either fibre satisfies
+\begin{equation}
+ \min H_\alpha
+ =\min\left\{\frac12,\frac{\alpha(\gamma-1)}{\alpha-1}\right\}
+       \log_2n+O_\alpha(1).
+ \label{eq:S23-renyi-cold}
+\end{equation}
+At $r=c/n$, $0<c<1$ fixed, the minima for $0\le\alpha<1$ are
+$\log_2d+O_{\alpha,c}(1)$, the Shannon minimum is
+$(1-c)\log_2d+O(1)$, and each fixed order $\alpha>1$ has bounded minimum.
+These are separate extremal assertions for each objective.
+\end{theorem}
+\begin{proof}
+Write $J_n=\mathbf1\mathbf1^{\mathsf T}$ and
+\[
+ O=q^{-1/2}A-\frac{q^{-1/2}}{q+1+\sqrt q}J_n.
+\]
+The identities $A^{\mathsf T}A=qI+J_n$ and $A\mathbf1=d\mathbf1$ show
+that $O$ is orthogonal. Its small-to-large squared-entry ratio is
+$r_0=(q+\sqrt q)^{-2}<1/n$, hence $W(r_0)=|O|^{\circ2}$.
+The family $W(r)$ lies on a line segment when parameterized by the total
+nonincidence mass in a column,
+\[
+ w(r)=(n-d)r h_r.
+\]
+For $r\ge r_0$, mixing conjugation by $O$ with conjugation by a discrete
+Fourier matrix gives rank at most two. For $r\le r_0$, the $d$-regular
+bipartite incidence graph decomposes into $d$ perfect matchings. Their
+uniform permutation mixture realizes $W(0)$ with entropy at most
+$\log_2d$. Mixing it with $O$ with weight
+\[
+ \sigma=\frac{w(r)}{w(r_0)}
+ =\frac r{r_0}\frac{d+(n-d)r_0}{d+(n-d)r}
+ \ge\frac r{r_0}\ge nr
+\]
+gives $E_u(W(r))\le1+(1-\sigma)\log_2d$, proving the upper bound.
+
+For the lower bound take an arbitrary compatible Stinespring isometry
+$V$, retain its nonincidence cells as $Z$, and put $V_s=V-Z$.
+Each column of $Z$ has squared norm $w=w(r)$, and $\|Z\|_F^2=nw$.
+On the incident column set $S_i$ of row $i$, let $G_i$ be the Gram matrix
+of the retained vectors. Then
+\[
+ G_i-h_rI_d
+ =\operatorname{off}_{S_i}(-V^*Z-Z^*V+Z^*Z).
+\]
+The unique-line axiom partitions all ordered off-diagonal column pairs
+among the sets $S_i$. Therefore
+\[
+ \frac1n\sum_i\|\operatorname{off}_{S_i}(V^*Z)\|_F
+ \le\frac1{\sqrt n}\|V^*Z\|_F\le\sqrt w,
+\]
+and the same bound holds for the adjoint term. Against a rank-$k$
+projection on $S_i$, a linear term contributes at most $\sqrt k$ times its
+Frobenius norm. Positivity bounds the quadratic term by
+$\operatorname{tr}((Z^*Z)_{S_i})=dw$. Adding the total weak mass $w$ gives
+for the normalized environment state $\rho_E$,
+\begin{equation}
+ K_k(\rho_E):=\sum_{j\le k}\lambda_j^\downarrow(\rho_E)
+ \le kh_r+2\sqrt{kw}+(d+1)w,\qquad 1\le k\le d.
+ \label{eq:S23-kyfan}
+\end{equation}
+The nonzero spectra of $\rho_E$ and the normalized Choi state coincide.
+For any decreasing probability list $\lambda_j$, one has $\lambda_j\le1/j$.
+Integration of the cumulative bound gives
+\[
+ S(\rho_E)\ge
+ \frac1{\ln2}\int_1^d\frac{1-K_{\lfloor u\rfloor}(\rho_E)}u\,du
+ \ge[1-(d+1)w]\log_2d-
+      \frac{dh_r+4\sqrt{dw}}{\ln2}.
+\]
+Here $(d+1)w\le nr$. If $r\le1/n$, both $dh_r$ and $dw$ are at most one.
+If $r>1/n$, entropy nonnegativity suffices. This proves
+\eqref{eq:S23-collar}, including the constant $5/\ln2$.
+
+For $\alpha>1$, use $2\sqrt{kw}\le k/d+dw$ in
+\eqref{eq:S23-kyfan}. It yields
+$K_k\le B+2k/d$, with $B=(2d+1)w$.
+The probability list with first entry $\min(1,B+2/d)$ and subsequent
+entries $2/d$, truncated at total mass one, majorizes every feasible
+spectrum. Consequently
+\[
+ \operatorname{tr}J^\alpha\le
+ C_\alpha\bigl((nr)^\alpha+d^{1-\alpha}\bigr).
+\]
+The constructed mixture has one eigenvalue at least $\sigma\ge nr$ and
+rank at most $d+1$, giving the reverse estimate up to an
+$\alpha$-dependent factor. This proves \eqref{eq:S23-renyi-cold}.
+At $r=c/n$, choose a sufficiently small fixed $\varepsilon(c)>0$ so that
+$c+\varepsilon+2\sqrt{\varepsilon c}<1$. Equation~\eqref{eq:S23-kyfan}
+leaves a fixed positive tail after $\lfloor\varepsilon d\rfloor$ entries.
+Each tail entry is at most $1/\lfloor\varepsilon d\rfloor$, which proves
+the lower R\'enyi bound for $0<\alpha<1$ and rank $\Omega_c(d)$ for
+$\alpha=0$. The constructive rank bound supplies the reverse bounds;
+a positive weight on one conjugation gives bounded entropy for
+$\alpha>1$.
+\end{proof}
+
+\begin{counterexample}[Matched positive kernels with different coherence costs]
+\phantomsection\label{res:S24}
+\status{Counterexample to the proposed claim}
+Dimension, cost gap, temperature, degree, and all sorted row and column
+probability lists do not determine the coherent-compression cost.
+Two explicit positive Sinkhorn families exhibit this failure.
+\begin{enumerate}
+\item In dimension $n=q^2+q+1$, degree $d=q+1$, replace plane incidence by
+$q-1$ complete $d\times d$ blocks and one $(d+1)\times(d+1)$ block containing
+all off-diagonal cells. At $r=c/n$, $0<c<1$ fixed, this comparator has a
+unital compatible channel with entropy $o(1)$, whereas the plane family
+has minimum entropy $(1-c)\log_2d+O(1)$ in both fibres.
+\item In dimension $n=q^2$, use the incidence matrix of the affine plane
+with one parallel class omitted, or use $q$ disjoint complete $q\times q$
+blocks. Set $r=q^{-4}$, equivalently $\lambda=1/(2\ln n)$. The block family
+admits a unital rank-two realization with entropy $o(1)$, while every
+compatible realization of the incidence family has entropy
+$\log_2q-O(1)$.
+\end{enumerate}
+In both comparisons the claimed matched data are exact at each parameter.
+The statement does not assert a universal temperature converse to
+Theorem~\ref{res:S22}.
+\end{counterexample}
+\begin{proof}
+For the first construction, the block sizes sum to
+$(q-1)d+d+1=qd+1=n$, and every row and column has degree $d$.
+At $r=0$, combine the complete components with one block-Fourier Kraus
+label; use $d$ cyclic displacements on the exceptional component. If
+$\epsilon=(d+1)/n$, the entropy is at most
+$h_2(\epsilon)+\epsilon\log_2d=o(1)$.
+At general $r$, mix with the flat Fourier table with weight
+\[
+ \sigma=\frac{nr}{d+(n-d)r}.
+\]
+The resulting entropy is at most
+$h_2(\sigma)+(1-\sigma)[h_2(\epsilon)+\epsilon\log_2d]$.
+For $r=c/n$, this tends to zero. All local table laws agree because both
+supports are $d$-regular and use the same two cell weights.
+
+For the second construction the two weights are
+$h=[q+(n-q)r]^{-1}$ and $\ell=rh$. The block table is a mixture of a
+block-Fourier and a flat-Fourier table, with flat weight
+$\epsilon=n\ell=O(q^{-3})$, proving the rank and entropy upper bounds.
+For the affine incidence table, let $G_i$ be any row Gram and $S_i$ its
+$q$ favored columns. Two distinct favored columns share only that favored
+row. Trace preservation and entrywise Cauchy--Schwarz give
+\[
+ |(G_i)_{jk}|
+ \le h\bigl[2(q-1)\sqrt r+(n-2q+1)r\bigr],\qquad j\ne k\in S_i.
+\]
+The absolute row-sum bound therefore gives
+$\|(G_i)_{S_iS_i}\|=O(1/q)$; the complementary compression has trace at
+most $n\ell=O(q^{-3})$. Factoring $G_i=X_i^*X_i$ and splitting its columns
+shows that its norm is at most the sum of the norms of these two principal
+compressions. Hence
+\[
+ \lambda_{\max}(J)\le\frac1n\sum_i\|G_i\|=O(1/q),
+\]
+so every compatible entropy is at least $\log_2q-O(1)$.
+The universal upper bound of Paper~1 matches this order.
+\end{proof}
+
+\section{Structural counterexamples and retained limitations}\label{sec:limitations}
+
+The counterexamples in this paper have specific conclusions and construction
+classes. They do not amount to general impossibility statements outside those
+classes.
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textbf{Entropy does not identify the witnessing loss geometry.}
+Counterexample~\ref{res:L09} preserves a leading entropy coefficient while
+making the relative projection defect tend to one. Lemma~\ref{res:L08} remains
+a sufficient construction criterion and an additive-$o(1)$ necessity; it is
+not a characterization of every leading-order witness.
+\item \textbf{Full projectivity symmetry is restrictive.}
+Counterexample~\ref{res:L21} rules out the interior entropy gain only for
+fully projectivity-invariant effects. It does not exclude the affine or
+subfield constructions in this paper. Similarly, Proposition~\ref{res:L14}
+concerns unshifted signed involutions, and Proposition~\ref{res:L11} concerns
+uniform unweighted Singer subsets. Neither covers all feasible effects.
+\item \textbf{Basis loss is not a reliability specification.}
+Counterexample~\ref{res:ER13} preserves every basis loss probability while
+erasing one coherent direction with certainty. Classical flagging and the
+specified reset instrument have the ranks in Section~\ref{sec:answers};
+the coherent rank cliff cannot be transferred to them unchanged.
+\item \textbf{Temperature alone is not a universal complexity invariant.}
+Counterexample~\ref{res:S24} matches dimension, degree, temperature, cost gap,
+and sorted row/column laws. Its entropy separation prevents a converse to
+Theorem~\ref{res:S22} based on those data alone.
+\end{enumerate}
+
+\paragraph{Existing open scope.}
+\status{OPEN}
+For arbitrary odd prime powers and every fixed $0<\beta<1/2$, the full
+interior identity $E_{\mathrm{full}}(n^{-\beta})=\beta\log_2n+o(\log n)$
+is not established here. The retained general entropy coefficients lie
+between $\beta$ and $\min\{2\beta,1/2\}$, as recorded in \cite[\S7]{C5}.
+Theorem~\ref{res:L07} establishes the odd-square case at $\beta=1/4$.
+Exact projection divisibility does not exclude fractional effects, and a
+failed random or symmetry-restricted construction is not a universal
+lower bound. No result in the present manuscript closes the companion
+norm-cap or harmonic-analysis open problems.
+
+\paragraph{Certificate evidence.}
+Proposition~\ref{res:L18} preserves the exact rational tuples and the
+certificate implication reported in \cite{C5}. The original six frequency
+lists and their exact line-occupancy acceptance checks are attached in
+the publication evidence supplement; the prior read-only check is reused,
+and no frequency search is repeated. The radicals in
+\eqref{eq:mss-radical} and Proposition~\ref{res:L16} retain the verified
+literal transcription of C5 page 14. The separate W26 archive belongs to
+M11 and the V14 moment-twin data belong to M12. Exact optima in the analytic
+cliff theorems do not depend on those archives. The two additions in
+Section~\ref{sec:authorized-additions} retain their own proof sources and
+do not enlarge the baseline traceability index.
+
+\section{Cross-domain connections and manuscript bridges}\label{sec:bridges}
+
+\begin{description}[leftmargin=0pt,labelsep=0pt,style=nextline]
+\item[Finite incidence geometry and quantum-channel spectra.]
+The unique-line identity turns an operator-valued loss effect into a complete
+compatible family of row Grams. Lemmas~\ref{res:L01}, \ref{res:L04}, and
+\ref{res:L08} identify the precise bridge: geometric pair counting gives a
+projection-defect identity, which controls entropy through spectral mass.
+The maximal-arc and affine-frequency constructions are exact realizations
+within that reduction.
+
+\item[Entropic transport and coherent compression.]
+The Sinkhorn kernel uses classical entropic transport scaling, while its
+quantum cost is the minimum Choi entropy in a prescribed channel fibre.
+Theorem~\ref{res:S23} relates these quantities on a specified incidence
+family; Counterexample~\ref{res:S24} records why that relationship cannot
+be generalized solely from temperature or local sorted laws.
+
+\item[Paper 1 and Paper 2.]
+Paper~1~\cite{P1} supplies the row-Gram correspondence, exact spectral
+alignment, and the universal unital half-logarithmic entropy bound.
+Paper~2~\cite{P2} concerns finite mixed-ancilla factorizability and
+energy-conserving shell restrictions. A pure-environment Kraus rank here
+does not by itself determine a Gibbs-bath dimension: a mixed bath of
+dimension $s$ and state rank $r_B$ only implies the general necessary
+bound $\rank J_\Phi\le sr_B$. Additional physical constraints must be
+stated separately.
+
+\item[M12/Paper H and M10/Paper F.]
+The stationary and rectangular foundations, including the original S21
+Gaussian-sign completion tool, are allocated to M12~\cite{M12}.
+Lemma~\ref{bridge:S21} reproduces the square version needed here without
+duplicating its inventory count. M10~\cite{M10} contains the norm-cap
+channel-cancellation and finite-source rigidity programme. This paper's
+projective-plane line-effect identities do not assert the stronger
+norm-cap incidence hypotheses used there.
+
+\item[M11/Paper G: the Weyl--MUB interface.]
+The exact odd-order contraction reduction and projection-divisibility test
+are allocated as L19--L20 to M11~\cite{M11}. Its W14 result translates
+contraction defect into projective loss defect. Explicitly, writing
+$\tau_K=\tr K=q\delta>0$ and $D_K=\tr(K-K^2)$, the Weyl construction gives
+\[
+ \frac{D_B}{n\delta}=\frac{q^2}{n}\frac{D_K}{\tau_K}
+       +\frac{d}{n}(1-\delta),\qquad
+ \rank B=q\rank K+d.
+\]
+Lemma~\ref{res:L08} then supplies the entropy-cusp implication. This is a
+reduction and implication; it does not assert the existence of all required
+near-projections. The present paper retains the full odd-order scope
+boundary stated in Section~\ref{sec:limitations}.
+
+\item[M8/Paper E1, Thread 1/M9, and Thread 2/M6.]
+M8~\cite{M8} treats energy-conserving finite Gibbs baths and Full-Bohr
+shell compatibility. Proposition~\ref{res:ER16} supplies the loss-model
+conservation boundary relevant to that comparison. Thread~1/M9's
+shrinking-Poisson law is the separate F07 result, located in its
+\S1M/\S1K sources~\cite{M9}; it is not counted or reproved here.
+Thread~2/M6~\cite{M6} concerns multi-port unitary moments and their
+metric-dependent witnesses. Its trace, entry, and moment metrics must not
+be substituted for the half-diamond metric in Counterexample~\ref{res:ER13}
+and Proposition~\ref{res:ER15}. These are cross-references between distinct resource
+models, not transfers of an unstated realization theorem.
+\end{description}
+
+\begin{thebibliography}{99}
+\bibitem{S1}
+\emph{Stochastic--quantum phase laws: Stationary lifts, loss and Sinkhorn
+temperature}. Thread 3 primary report,
+\texttt{Stochastic\_Quantum\_Phase\_Laws.pdf}, \S\S5--7.
+
+\bibitem{Q4}
+\emph{Quartic compression and projective-plane loss: Trace mass, restricted
+quartic lifts and erasure effects}. Thread 3 primary report,
+\texttt{Quartic\_Compression\_and\_Projective\_Loss.pdf}, \S\S9--10.
+
+\bibitem{C5}
+\emph{Cancellation width and projective-plane loss: Critical rectangular
+supports and the odd-order loss problem}. Thread 3 primary report,
+\texttt{Cancellation\_Width\_and\_Projective\_Loss.pdf}, \S7.
+
+\bibitem{ER}
+\emph{Thread 3 --- Operational quantum-information re-anchor},
+\S\S2.1--2.6. Audited propositions ER12--ER16.
+
+\bibitem{P1}
+\emph{Extremal Coherification Geometry of Doubly Stochastic Processes}.
+Original Paper 1, Theorem~5.2, pp.~13--16.
+The exact proof pages and original bibliography are included in
+\nolinkurl{anc/dependencies/M1_Theorem_5_2_proof.pdf}; their source hash
+and page map are recorded in the accompanying provenance file.
+
+\bibitem{P2}
+\emph{Quantitative Finite-Ancilla Factorizability of Quantum Channels}.
+Original Paper 2, supplied final manuscript.
+
+\bibitem{MSS}
+A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava,
+\emph{Interlacing families II: Mixed characteristic polynomials and the
+Kadison--Singer problem}, Theorem 1.4,
+\url{https://arxiv.org/abs/1306.3969}.
+
+\bibitem{M12}
+\emph{Stationary Gibbs-Preserving Coherification, Critical Rectangular
+Compression, and Universal Simplex Profiles}. Companion M12/Paper H;
+source ID S21 and the rectangular foundation results.
+
+\bibitem{M10}
+\emph{Universal Channel Cancellation, Norm-Cap Collapse, and Finite-Source
+Rank Rigidity}. Companion M10/Paper F.
+
+\bibitem{M11}
+\emph{Weyl--MUB Contractions, Cubic Airy Monodromy, and Additive-Combinatorial
+Obstructions}. Companion M11/Paper G; source IDs L19--L20 and W14.
+
+\bibitem{M8}
+\emph{Single-Use Energy-Conserving Finite-Bath Shells, Full-Bohr Coherent
+Hierarchy, and Thermal Memory Bounds}.
+Companion M8/Paper E1.
+
+\bibitem{M9}
+Thread 1, Manuscript M9, inventory F07;
+\emph{Thread 1 MN Frontier Proofs}, \S1M, and
+\emph{Thread 1 Poisson Pool and Exceptional Programs}, \S1K.
+
+\bibitem{M6}
+Thread 2, Manuscript M6, multi-port unitary-moment programme.
+Cross-reference only; no additional theorem or metric identification is
+imported here.
+
+\bibitem{RecoveryM13}
+\emph{M13: two proof-bearing follow-ups}, supplied primary integration
+text \nolinkurl{M13-two-proof-bearing-insertions.md} in
+\emph{Manuscript Proof and Certificate Recovery}.
+Incidence-variance source:
+\url{[private-conversation-link-removed]}.
+
+\bibitem{NagyBaer}
+Nagy, Lemma 2.4 (Singer--Baer partition),
+\url{https://doi.org/10.1002/jcd.21956}.
+This is the finite-geometric partition dependency identified by the
+supplied follow-up proof; the present version does not claim a new proof
+of that partition lemma.
+
+\end{thebibliography}
+
+\appendix
+\section{Complete 33-entry Source-ID Traceability Index}\label{app:index}
+
+Every allocated M13 source ID appears exactly once below. The original
+report locations remain visible. A source ID is an editorial inventory
+handle, not a replacement for its original theorem numbering. S21 is
+reproduced as Lemma~\ref{bridge:S21} solely as an M12 bridge and is not one
+of these 33 entries. L19--L20 and W14 are allocated to M11.
+
+\small
+\begin{longtable}{P{0.09\linewidth}P{0.39\linewidth}P{0.22\linewidth}P{0.21\linewidth}}
+\toprule
+ID & Result and primary location & Exact LaTeX label & Manuscript location\\
+\midrule\endfirsthead
+\toprule ID & Result and primary location & Exact LaTeX label & Manuscript location\\
+\midrule\endhead
+S15 & Row-sum majorizer and uniform erasure comparison; S1 \S5.1
+ & \texttt{res:S15} & Theorem~\ref{res:S15}\\
+S16 & Universal fixed-loss collapse and R\'enyi coefficients; S1 \S5.1
+ & \texttt{res:S16} & Corollary~\ref{res:S16}\\
+S17 & Uniform even-order entropy and rank curve; S1 \S5.2
+ & \texttt{res:S17} & Theorem~\ref{res:S17}\\
+S18 & Denniston maximal arc and Fourier projection; S1 \S5.2
+ & \texttt{res:S18} & Lemma~\ref{res:S18}\\
+S19 & R\'enyi, purity, and top-eigenvalue profile; S1 \S5.3
+ & \texttt{res:S19} & Prop.~\ref{res:S19}\\
+S20 & Loss on all superpositions and its exact majorizer; S1 \S5.4
+ & \texttt{res:S20} & Prop.~\ref{res:S20}\\
+S22 & Gauge-invariant Sinkhorn contrast bound; S1 \S6
+ & \texttt{res:S22} & Theorem~\ref{res:S22}\\
+S23 & Projective-plane temperature collar and spectral transitions; S1 \S7
+ & \texttt{res:S23} & Theorem~\ref{res:S23}\\
+S24 & Matched positive-kernel counterexamples; S1 \S7.1
+ & \texttt{res:S24} & Counterexample~\ref{res:S24}\\
+L01 & Line-effect reduction and spectral alignment; Q4 \S9; C5 \S7
+ & \texttt{res:L01} & Lemma~\ref{res:L01}\\
+L02 & Exact all-prime-power collar and rank cliff; Q4 \S9; C5 \S7
+ & \texttt{res:L02} & Theorem~\ref{res:L02}\\
+L03 & Rank-one rigidity and cliff stability; Q4 \S9.1
+ & \texttt{res:L03} & Prop.~\ref{res:L03}\\
+L04 & Projection-defect identity and divisibility; Q4 \S9; C5 \S7.4
+ & \texttt{res:L04} & Lemma~\ref{res:L04}\\
+L05 & Bounded-$c$ asymptotics and rank plateau; Q4 \S9.2
+ & \texttt{res:L05} & Theorem~\ref{res:L05}\\
+L06 & Wider window $1\ll c\ll q$; Q4 \S9.2
+ & \texttt{res:L06} & Theorem~\ref{res:L06}\\
+L07 & Odd-square subfield loss construction; Q4 \S9.3; C5 \S7.4
+ & \texttt{res:L07} & Theorem~\ref{res:L07}\\
+L08 & Defect-to-entropy bridge; Q4 \S10; C5 \S7.5
+ & \texttt{res:L08} & Lemma~\ref{res:L08}\\
+L09 & Leading entropy with large defect: counterexample; C5 \S7.5
+ & \texttt{res:L09} & Counterexample~\ref{res:L09}\\
+L10 & Signed collinear moments and cubic obstruction; C5 \S7.2
+ & \texttt{res:L10} & Prop.~\ref{res:L10}\\
+L11 & Random Singer whole-line failure; C5 \S\S7.3--7.4
+ & \texttt{res:L11} & Prop.~\ref{res:L11}\\
+L12 & Positive-removal rank floor; C5 \S7.4
+ & \texttt{res:L12} & Prop.~\ref{res:L12}\\
+L13 & Signed odd-order fixed-loss construction; C5 \S7.4
+ & \texttt{res:L13} & Prop.~\ref{res:L13}\\
+L14 & Unshifted signed-involution obstruction; C5 \S7.4
+ & \texttt{res:L14} & Prop.~\ref{res:L14}\\
+L15 & All-order MSS rank guarantee and exact radical; C5 \S7.6
+ & \texttt{res:L15} & Theorem~\ref{res:L15}\\
+L16 & Cross-line coherence budget and radical threshold; C5 \S7.7
+ & \texttt{res:L16} & Prop.~\ref{res:L16}\\
+L17 & Affine Fourier occupancy criterion; C5 \S7.7
+ & \texttt{res:L17} & Prop.~\ref{res:L17}\\
+L18 & Six source-certified rational feasible tuples; C5 \S7.7
+ & \texttt{res:L18} & Prop.~\ref{res:L18}\\
+L21 & Full-projectivity ansatz counterexample; Q4 \S9.3
+ & \texttt{res:L21} & Counterexample~\ref{res:L21}\\
+ER12 & Flagged ranks, spectra, and entropy cliff; ER \S\S2.2--2.3
+ & \texttt{res:ER12} & Theorem~\ref{res:ER12}\\
+ER13 & Basis-loss reliability counterexample and uniformity bounds; ER \S2.4
+ & \texttt{res:ER13} & Counterexample~\ref{res:ER13}\\
+ER14 & Specified reset-instrument ranks and entropy bracket; ER \S2.5
+ & \texttt{res:ER14} & Prop.~\ref{res:ER14}\\
+ER15 & Coherent--measured distance and independent-loss scaling; ER \S2.5
+ & \texttt{res:ER15} & Prop.~\ref{res:ER15}\\
+ER16 & Number-conservation boundary; ER \S2.6
+ & \texttt{res:ER16} & Prop.~\ref{res:ER16}\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Separate traceability of the two authorized additions}
+\label{app:additions}
+The frozen baseline remains 33 records. The following two additions are
+counted separately and are not aliases of baseline IDs.
+\begin{center}\small
+\begin{tabular}{p{.16\textwidth}p{.30\textwidth}p{.42\textwidth}}
+\toprule
+Addition & Result & Source and scope\\
+\midrule
+M13--A & Proposition~\ref{add:M13-cap}; \texttt{add:M13-cap}
+& Follow-up 1 in \cite{RecoveryM13}; square-order upper construction,
+all-prime-power lower bound, fixed $0<\ell<1$.\\
+M13--B & Proposition~\ref{add:M13-flag}; \texttt{add:M13-flag}
+& Follow-up 2 in \cite{RecoveryM13}; classical measured flag,
+$0\le\delta\le1$, equality only at $0,1/n$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

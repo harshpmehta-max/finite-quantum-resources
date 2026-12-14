@@ -1,0 +1,47 @@
+{
+  "original_archive": "Cycle_6_Spectra_and_Certificates.zip",
+  "original_archive_sha256": "b0328da43a060da1fdc1dcefbb0e8f07d07f5bcb9f7d47122c398f2255e711f7",
+  "archive_members": 443,
+  "archive_copy_members_unchanged_after_replay": true,
+  "originals_modified": false,
+  "optimization_or_search_run": false,
+  "replays": [
+    {
+      "original_entry_point": "mub/certify.py (without --build)",
+      "scope": "55 primary primal/tangent-linear-dual certificates",
+      "exit_code": 0,
+      "log": "thread3_publication_recovery_01/m11/certify_readonly_replay.log"
+    },
+    {
+      "original_entry_point": "exact_spectra.py (without --build)",
+      "scope": "55 stored spectra: 52 exact characteristic polynomials and 3 analytic parity entries",
+      "exit_code": 0,
+      "log": "thread3_publication_recovery_01/m11/exact_spectra_readonly_replay.log"
+    },
+    {
+      "original_entry_point": "mub/ranked.py (without --build)",
+      "scope": "55 stored rank factors; no rank search",
+      "exit_code": 0,
+      "log": "thread3_publication_recovery_01/m11/rank_readonly_replay.log"
+    },
+    {
+      "original_entry_point": "mub/ranked.verify called on existing altrank_*.npz",
+      "scope": "37 existing alternate rank factors",
+      "exit_code": 0,
+      "log": "thread3_publication_recovery_01/m11/alternate_rank_readonly_replay.log"
+    }
+  ],
+  "not_run": [
+    "verify.py",
+    "mub/verify_submission.py (writes primary_grid.json)",
+    "all --build modes",
+    "all optimizers/searches",
+    "cubic_phases searches"
+  ],
+  "not_claimed": [
+    "global purity optimum outside three analytic parity rows",
+    "minimum rank outside independently proved analytic classification",
+    "rational eigenvalue isolating intervals not found in stored payload",
+    "arbitrary-order asymptotic defect floor"
+  ]
+}

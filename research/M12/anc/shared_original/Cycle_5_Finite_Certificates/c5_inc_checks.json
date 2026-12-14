@@ -1,0 +1,133 @@
+{
+  "binary_exact": [
+    {
+      "spectrum": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "purity": "1/4",
+      "rank": 4,
+      "tail_area": "1",
+      "count_among_45_parameter_triples": 15,
+      "count_among_6561_ordered_draws": 1641
+    },
+    {
+      "spectrum": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/8",
+        "1/8"
+      ],
+      "purity": "7/32",
+      "rank": 5,
+      "tail_area": "3/4",
+      "count_among_45_parameter_triples": 30,
+      "count_among_6561_ordered_draws": 4920
+    }
+  ],
+  "greedy_packing": [
+    {
+      "q": 5,
+      "kind": "cubic",
+      "packed_copies": 125,
+      "covered_trace": "9/25",
+      "residual_cells": 2000,
+      "max_four_row_codegree": 1,
+      "row_residual_degree_histogram": {
+        "50": 15,
+        "125": 10
+      }
+    },
+    {
+      "q": 5,
+      "kind": "equipartition_seed_809",
+      "packed_copies": 189,
+      "covered_trace": "1701/3125",
+      "residual_cells": 1424,
+      "max_four_row_codegree": 5,
+      "row_residual_degree_histogram": {
+        "17": 2,
+        "29": 2,
+        "32": 2,
+        "35": 1,
+        "41": 2,
+        "44": 1,
+        "47": 1,
+        "53": 1,
+        "56": 1,
+        "62": 1,
+        "71": 2,
+        "74": 1,
+        "77": 1,
+        "80": 3,
+        "83": 2,
+        "86": 1,
+        "104": 1
+      }
+    },
+    {
+      "q": 7,
+      "kind": "cubic",
+      "packed_copies": 1568,
+      "covered_trace": "288/343",
+      "residual_cells": 2695,
+      "max_four_row_codegree": 1,
+      "row_residual_degree_histogram": {
+        "7": 35,
+        "49": 7,
+        "301": 7
+      }
+    },
+    {
+      "q": 7,
+      "kind": "equipartition_seed_809",
+      "packed_copies": 1287,
+      "covered_trace": "11583/16807",
+      "residual_cells": 5224,
+      "max_four_row_codegree": 6,
+      "row_residual_degree_histogram": {
+        "13": 1,
+        "19": 2,
+        "22": 2,
+        "25": 1,
+        "31": 1,
+        "34": 1,
+        "46": 1,
+        "52": 1,
+        "55": 1,
+        "61": 1,
+        "64": 1,
+        "70": 2,
+        "73": 1,
+        "79": 2,
+        "82": 1,
+        "97": 1,
+        "100": 2,
+        "103": 1,
+        "112": 1,
+        "118": 3,
+        "121": 1,
+        "124": 2,
+        "127": 1,
+        "130": 1,
+        "133": 2,
+        "136": 2,
+        "142": 1,
+        "148": 1,
+        "160": 1,
+        "166": 1,
+        "169": 1,
+        "172": 2,
+        "178": 1,
+        "181": 1,
+        "184": 1,
+        "190": 1,
+        "199": 1,
+        "217": 1
+      }
+    }
+  ]
+}

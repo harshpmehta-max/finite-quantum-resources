@@ -1,0 +1,26 @@
+[
+  {
+    "package": "submissions/arxiv/Master_Scientific_Overview_arXiv.zip",
+    "compiled": true,
+    "resolved_references": true,
+    "scope": "local isolated TeX build; not an arXiv processing or moderation result"
+  },
+  {
+    "package": "submissions/arxiv/Paper_III_Sustain_arXiv.zip",
+    "compiled": true,
+    "resolved_references": true,
+    "scope": "local isolated TeX build; not an arXiv processing or moderation result"
+  },
+  {
+    "package": "submissions/arxiv/Paper_II_Verify_arXiv.zip",
+    "compiled": true,
+    "resolved_references": true,
+    "scope": "local isolated TeX build; not an arXiv processing or moderation result"
+  },
+  {
+    "package": "submissions/arxiv/Paper_I_Construct_arXiv.zip",
+    "compiled": true,
+    "resolved_references": true,
+    "scope": "local isolated TeX build; not an arXiv processing or moderation result"
+  }
+]

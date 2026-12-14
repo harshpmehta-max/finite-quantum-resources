@@ -1,0 +1,613 @@
+--- baseline/M11/M11_Paper_G_v2.tex
++++ papers/M11/M11_v2_repaired.tex
+@@ -80,7 +80,7 @@
+ \maketitle
+ \begin{center}
+ \textbf{Paper G --- Manuscript M11}\\[0.4em]
+-\textbf{42 baseline results; versioned primary-proof integration}
++\textbf{42 baseline results; finite repair of saved version 2}
+ \end{center}
+ 
+ \begin{abstract}
+@@ -99,11 +99,14 @@
+ For quadratic-offset Airy alignment, exact rounding corrections,
+ shrinking zero-set estimates, and distinct-leaf star counts isolate
+ the surviving averaged-cancellation problem. Fourier--Deligne
+-inequivalence and exact binomial coefficient identities are kept
+-separate from the unproved fourfold invariant pairing rule. Its
+-harmonic consequences remain conditional. The manuscript binds the original finite certificates and fresh rational
+-spectral enclosures, without inferring global quadratic optimality from a
+-tangent linear dual. Recovered primary proofs establish the
++inequivalence and the uniform fourth-moment reduction are conditional on
++the explicit local Fourier hypothesis $H_F$: the stated generic ranks,
++lissity and tame behavior at zero, slope bound at infinity, and normalized
++pure trace realization. The exact binomial identities do not require
++that hypothesis. The fourfold invariant pairing rule and its harmonic
++consequences remain conditional. The manuscript retains the original finite
++certificates and the saved rational spectral enclosures as inherited evidence,
++without inferring global quadratic optimality from a tangent linear dual. Recovered primary proofs establish the
+ characteristic-$p\ge7$ quantitative nonnegativity bounds, the strict
+ prime-field subconstant range $\gamma_{\rm amp}<1/164$ under its quantitative
+ defect hypothesis, and fixed-amplitude prime-power exclusion for $p>3$.
+@@ -142,8 +145,9 @@
+ The upper-trace optima and prime projection ranks are exact.
+ The 55-label family in result~\ref{res:W26} consists of reported
+ feasible witnesses and tangent duals, not 55 proved global optima.
+-The original payload and prior exact replay records are now bound, and fresh
+-isolating intervals support a common 13-decimal-place display precision.
++The original payload, prior exact replay records, and saved fresh
++isolating intervals are retained as inherited evidence supporting a common
++13-decimal-place display precision; no numerical replay is claimed here.
+ Counterexample~\ref{res:W23} preserves the failure of the specified
+ degree-two moment relaxation.
+ 
+@@ -151,9 +155,11 @@
+ Lemmas~\ref{res:G01} and \ref{res:G02} retain the exact pair count
+ and Fourier rounding correction. The shrinking zero-set estimate
+ and star-count argument are results~\ref{res:G04}--\ref{res:G06}.
+-The Fourier--Deligne inequivalence statement \ref{res:G08} and
+-the coefficient identity, Lemma~\ref{res:G10}, do not imply the
+-missing tensor invariant rule. Results~\ref{res:G07},
++The Fourier--Deligne inequivalence statement \ref{res:G08} and the
++uniform reduction \ref{res:G14} are conditional on the explicit
++\hyperref[hyp:H_F]{$H_F$} input. The coefficient identity,
++Lemma~\ref{res:G10}, is independent of that input; neither it nor
++geometric inequivalence implies the missing tensor invariant rule. Results~\ref{res:G07},
+ \ref{res:G11}, and \ref{res:G12} appear together in the explicitly
+ conditional section.
+ \end{enumerate}
+@@ -359,7 +365,8 @@
+ All reported attainable ranks appear in
+ Table~\ref{tab:w:reported-ranks}. &
+ One exact-certificate family. Original inputs and prior exact replay
+-records are bound; fresh intervals support 13 displayed decimal places.
++records and saved fresh intervals are inherited unchanged; they support
++13 displayed decimal places.
+ No global optimum claim beyond W04.\\[0.5em]
+ G01--G02 &
+ $|G_\delta|\ge z^2-q\epsilon_f/\delta$;
+@@ -379,8 +386,9 @@
+ $r_k=k-\lfloor k/p\rfloor$, $p\ge7$;
+ $\mathcal G_k\not\cong\mathcal G_l$ for $k\ne l$,
+ including repeated generic ranks. &
+-Geometric inequivalence, not fourfold tensor independence;
+-the latter inference has a retained counterexample.\\[0.5em]
++G08 is conditional on \hyperref[hyp:H_F]{$H_F$}; its rank formula is an
++assumption. The G09 counterexample to inferring tensor independence is
++unchanged.\\[0.5em]
+ G10, G13 &
+ $B_M=16^{-M}[\frac12\binom{4M+2}{2M+1}
+ -\binom{2M+1}{M}^2]$;
+@@ -395,12 +403,12 @@
+ Under the specified invariant rule,
+ $\mathcal I_M=2B_M^2-c_{1,M}^4\sim4/(\pi M)$.
+ It gives $1/256,727/65536$ at $M=1,2$. &
+-Conditional general formula and moderate-defect energy
+-consequence. Agreement at low order does not prove the rule.\\[0.5em]
++Conditional pairing formula; its harmonic use and G12 also assume
++\hyperref[hyp:H_F]{$H_F$}. Agreement at low order does not prove the rule.\\[0.5em]
+ G14 &
+ $H_4(M)=q^3\mathcal I_M(q)+O(q^{5/2}M^2)$. &
+-Recovered uniform remainder and Frobenius normalization;
+-standalone local-monodromy rank derivation still unavailable.\\
++Conditional on \hyperref[hyp:H_F]{$H_F$}, including the rank and local
++conductor inputs. The local-monodromy derivation remains unavailable.\\
+ \midrule
+ Recovered G1--G3 proof groups &
+ $\mathcal E(B)-z^4/q,\mathcal E(J)-z^4/q
+@@ -1947,17 +1955,44 @@
+ They are not interchangeable.  In particular, repeated generic
+ ranks and rank-one twists cannot be discarded.
+ 
++\paragraph{Explicit local Fourier hypothesis $H_F$.}
++\phantomsection\label{hyp:H_F}
++Fix the cubic Airy setting and its normalizations as in
++Section~\ref{guard:fourth-uniformity}. For every $q=p^e$ with $p\ge7$
++and every integer $k\ge1$ used in the argument, assume all of the
++following, uniformly in these parameters:
++\begin{enumerate}[label=\textup{($H_F$\arabic*)},leftmargin=*]
++\item The normalized Fourier transform $\mathcal G_k$ of the normalized
++$\operatorname{Sym}^{2k}\mathrm{Ai}$ has generic rank
++$r_k=k-\lfloor k/p\rfloor>0$.
++\item It is lisse on $\mathbb G_m$ (there are no further finite
++singularities), it is tame at zero, and its infinity slopes are at most $3$.
++\item With the normalization used for the arithmetic trace, it is
++pointwise pure of weight zero on $\mathbb G_m$ and its trace is, up to
++a common sign,
++$F_k(u)=q^{-1/2}\widehat{U_{2k}}(u)$ for $u\ne0$; here $U_{2k}$ is the
++trace function of the normalized $\operatorname{Sym}^{2k}\mathrm{Ai}$.
++\end{enumerate}
++The exact local assertions retained from the source are the rank formula,
++``it is tame at zero, and its infinity slopes are at most $3$.'' They are
++hypotheses here, together with the stated lissity, purity and trace
++normalization needed for the cohomological argument. Their missing local
++Fourier derivation is not supplied. Theorem~\ref{res:G08} uses the positive
++rank part; Proposition~\ref{res:G14} uses all of $H_F$ to control the
++fourfold conductor and remainder. $H_F$ contains no tensor-independence or
++invariant-pairing assertion.
++
+ \begin{theorem}[Geometric inequivalence of the even symmetric-power transforms]
+ \phantomsection\label{res:G08}
+-\status{Established in the supplied source}
+-In the geometric cubic Airy setting of \cite[\S C3]{C7}, with
++\status{CONDITIONAL ON $H_F$}
++Assume \hyperref[hyp:H_F]{$H_F$}. In the geometric cubic Airy setting of \cite[\S C3]{C7}, with
+ characteristic $p\ge7$, let
+ \[
+  \mathcal G_k=\operatorname{FT}(\operatorname{Sym}^{2k}\mathrm{Ai}),
+  \qquad k\ge1,
+ \]
+-be the resulting geometric middle extensions.  Their generic ranks
+-are the source's local-monodromy values
++be the resulting geometric middle extensions. Their generic ranks
++are assumed in $H_F$, rather than proved here:
+ \begin{equation}
+  r_k=k-\lfloor k/p\rfloor>0.
+  \label{eq:g:generic-rank}
+@@ -1976,7 +2011,7 @@
+ $\mathrm{Sp}_2=\mathrm{SL}_2$ for $p\ge7$.  Hence every
+ $\operatorname{Sym}^{2k}\mathrm{Ai}$ is geometrically irreducible.
+ Fourier--Deligne transformation preserves irreducible perverse
+-sheaves \cite{Laumon}.  The positive generic rank
++sheaves \cite{Laumon}. Under $H_F$, the positive generic rank
+ \eqref{eq:g:generic-rank} rules out a punctual transform, so the
+ transform is an irreducible middle extension.
+ An isomorphism on $\mathbb G_m$ extends uniquely to the middle
+@@ -1985,10 +2020,10 @@
+ $2k+1$ and $2\ell+1$.  That is impossible when $k\ne\ell$.
+ The argument compares original ranks, not transformed ranks, and
+ therefore also covers $r_{pj-1}=r_{pj}$.
+-The formula \eqref{eq:g:generic-rank} and the Airy-monodromy input
+-are the local-monodromy dependencies recorded in C7; this argument
+-does not supply a missing conductor computation or fourfold
+-independence theorem.
++The formula \eqref{eq:g:generic-rank} is the explicit $H_F$ assumption;
++the Airy-monodromy theorem is the separate imported input just cited.
++This conditional argument supplies neither the missing local Fourier
++computation nor a fourfold independence theorem.
+ \end{proof}
+ 
+ \begin{counterexample}[Geometric inequivalence is not tensor independence]
+@@ -2069,8 +2104,10 @@
+ 
+ \begin{proposition}[Inherited fourfold-invariant reduction]
+ \phantomsection\label{res:G14}
+-\status{Established in the supplied source}
+-For $q=p^e$ with $p\ge7$ and integer $M\ge1$, with the normalized Fourier sheaves and inherited local rank/slope input specified in Section~\ref{guard:fourth-uniformity}, let
++\status{CONDITIONAL ON $H_F$}
++Assume \hyperref[hyp:H_F]{$H_F$} for all $1\le k\le M$.
++For $q=p^e$ with $p\ge7$ and integer $M\ge1$, with that normalized
++Fourier trace realization, let
+ \[
+  H_4(M)=\sum_{u\ne0}|\widehat{\Phi_M}(u)|^4.
+ \]
+@@ -2084,24 +2121,26 @@
+ $H_4(M)/q^3$ and not a count inferred merely from geometric
+ inequivalence.
+ \end{proposition}
+-\begin{proof}[Recovered uniform reduction and inherited local input]
+-The original Block B.5 proof is reproduced in
+-Section~\ref{guard:fourth-uniformity}. In characteristic $p\ge7$, set
++\begin{proof}[Uniform reduction conditional on $H_F$]
++The original Block B.5 argument is reproduced with its $H_F$ qualification
++in Section~\ref{guard:fourth-uniformity}. In characteristic $p\ge7$, set
+ $S_M=\sum_{k=1}^M k|c_{k,M}|$. For
+ $\mathcal R_{klmn}=\mathcal G_k\otimes\mathcal G_l^\vee
+-\otimes\mathcal G_m\otimes\mathcal G_n^\vee$, the recovered conductor
+-argument gives $\dim H_c^1\le4klmn$. Deligne's bound therefore gives
++\otimes\mathcal G_m\otimes\mathcal G_n^\vee$, $H_F$ gives rank
++at most $klmn$, tame ramification at zero, and infinity slopes at most $3$.
++Grothendieck--Ogg--Shafarevich and $\dim H_c^2\le\rank\mathcal R_{klmn}$
++then give $\dim H_c^1\le4klmn$. The weight-zero normalization in $H_F$
++and Deligne's bound therefore give
+ \[
+  |H_4(M)-q^3\mathcal I_M(q)|\le4q^{5/2}S_M^4
+  =O(q^{5/2}M^2),
+ \]
+ with $\mathcal I_M(q)$ the coefficient-weighted arithmetic Frobenius
+ trace on the geometric coinvariant spaces. This is uniform in integer
+-$M\ge1$ in the stated characteristic range under the recorded local
+-rank/slope input. The standalone derivation of
+-$r_k=k-\lfloor k/p\rfloor$ and the associated local description has not
+-been recovered; it remains an explicit inherited dependency, not a
+-newly supplied local-monodromy proof. Neither this bound nor geometric
++$M\ge1$ in the stated characteristic range only under $H_F$ uniformly
++for all indices involved. The rank formula, tame behavior at zero,
++infinity-slope bound and normalized pure trace realization are assumed
++explicitly; no local-monodromy proof is supplied. Neither this bound nor geometric
+ inequivalence proves the fourfold pairing rule.
+ \end{proof}
+ 
+@@ -2111,12 +2150,15 @@
+ The three allocated records G07, G11, and G12 are kept together in
+ this section.  Their sufficient implications are explicit, but the
+ required triple-intersection estimate and general fourfold
+-invariant bound remain unproved in the recovered source.  Agreement
+-with special cases does not remove these conditions.
++invariant bound remain unproved in the recovered source. The use of
++Proposition~\ref{res:G14} also requires \hyperref[hyp:H_F]{$H_F$}.
++The G07 counting implication requires only its displayed intersection
++hypothesis; it does not derive that hypothesis from $H_F$. Agreement
++with special cases does not remove any of these conditions.
+ 
+ \begin{proposition}[Conditional full-set triple-intersection exclusion]
+ \phantomsection\label{res:G07}
+-\status{OPEN}
++\status{CONDITIONAL / OPEN}
+ Suppose, for the full offset set $B$ and for
+ $\delta=O(q^{-1/2})$, one could prove
+ \begin{equation}
+@@ -2144,8 +2186,9 @@
+ 
+ \begin{proposition}[Conditional invariant pairing formula]
+ \phantomsection\label{res:G11}
+-\status{NARROWED SCOPE}
+-Assume that the normalized arithmetic invariant traces in the
++\status{CONDITIONAL ON THE INVARIANT RULE; HARMONIC USE ALSO ON $H_F$}
++For the sheaf interpretation assume \hyperref[hyp:H_F]{$H_F$}, and
++assume that the normalized arithmetic invariant traces in the
+ source's fourfold reduction satisfy
+ \begin{equation}
+  I_{klmn}=\delta_{kl}\delta_{mn}
+@@ -2162,7 +2205,9 @@
+ \end{equation}
+ The formula gives $\mathcal I_1=1/256$ and
+ $\mathcal I_2=727/65536$.  The general hypothesis
+-\eqref{eq:g:conditional-pairing-rule} remains unproved.
++\eqref{eq:g:conditional-pairing-rule} remains unproved. The coefficient
++calculation itself is algebraic under that rule; a conclusion about
++$H_4(M)$ additionally requires $H_F$.
+ \end{proposition}
+ \begin{proof}[Proof under the stated pairing rule]
+ The contribution is the sum of $I_{klmn}$ weighted by
+@@ -2188,8 +2233,9 @@
+ 
+ \begin{proposition}[Conditional moderate-defect energy consequence]
+ \phantomsection\label{res:G12}
+-\status{NARROWED SCOPE}
+-Assume a uniform bound $\mathcal I_M(q)=O(M^{-1})$ in the
++\status{CONDITIONAL ON $H_F$ AND THE INVARIANT BOUND}
++Assume \hyperref[hyp:H_F]{$H_F$} and a uniform bound
++$\mathcal I_M(q)=O(M^{-1})$ in the
+ admissible range of Proposition~\ref{res:G14}, together with the
+ original detector and alignment normalizations used in
+ \cite[\S C4]{C7}.  Then
+@@ -2210,10 +2256,10 @@
+ Here $\Delta_{\rm align}=E_{\rm align}/z^3$; the original detector,
+ coefficient bounds and uniform remainder are reproduced in
+ Sections~\ref{guard:nonnegativity} and \ref{guard:fourth-uniformity}.
+-The invariant hypothesis remains conditional.
++Both $H_F$ and the invariant hypothesis remain unproved inputs here.
+ \end{proposition}
+ \begin{proof}[Conditional deduction and inherited normalization boundary]
+-The remainder in \eqref{eq:g:fourfold-reduction} is at most the
++Under $H_F$, the remainder in \eqref{eq:g:fourfold-reduction} is at most the
+ scale $q^3/M$ when $M^3=O(\sqrt q)$.  This proves
+ \eqref{eq:g:conditional-H4-upper} under the assumed invariant bound.
+ The detector step is the Cauchy--Schwarz/Parseval fourth-moment
+@@ -2240,7 +2286,7 @@
+ $x\mapsto\Phi_M(-x)$ preserves the pair sum, its mean, and $H_4(M)$,
+ and gives the second bound.  No evenness assumption on $f_c$ is needed.
+ This explains the conditional implication stated in C7 without
+-asserting that the missing invariant estimate has been established.
++asserting that either $H_F$ or the missing invariant estimate has been established.
+ \end{proof}
+ 
+ 
+@@ -2254,8 +2300,8 @@
+ families. The original source files, hashes and line map accompany this
+ version. No numerical optimization or field search was rerun for this pass.
+ 
+-The exact unresolved boundary is limited to the standalone local-monodromy
+-derivation identified below, the general conditional invariant claims, and
++The retained unresolved boundary includes the explicit local Fourier
++hypothesis \hyperref[hyp:H_F]{$H_F$}, the general conditional invariant claims, and
+ the three distinct missing failed-route witness texts. An unavailable primary
+ passage is not treated as either a new theorem or a mathematical defect.
+ \subsection{Quantitative Sato--Tate nonnegativity energy theorem: Cycle 5 A.1--A.14}
+@@ -6251,18 +6297,20 @@
+ b(u)^2\overline{j(u)^2}.
+ \]
+ 
+-Except for the harmless zero-frequency term, the squared alignment predicts
++For $u\ne0$, the squared alignment predicts
+ 
+ \[
+ I_S\approx\chi(-1)M_S.
+ \]
+ 
+-More precisely, Cauchy--Schwarz, \(w_S\le1\), and the alignment budget give
++At $u=0$, $b(0)=j(0)=1$, so the isolated difference is exactly
++\((1-\chi(-1))w_S(0)\), whose absolute value is at most $2$.
++Cauchy--Schwarz, \(w_S\le1\), and the nonzero-mode alignment budget give
+ 
+ \[
+ \boxed{
+ M_S\le
+-|I_S|+1+2\sqrt{M_S\Delta_pz}.
++|I_S|+2+2\sqrt{M_S\Delta_pz}.
+ }
+ \]
+ 
+@@ -6340,7 +6388,7 @@
+ \boxed{
+ \frac zp\alpha^8n^2
+ \le
+-2np^{-\kappa}+2+4\Delta_pz.
++2np^{-\kappa}+4+4\Delta_pz.
+ }
+ \tag{3R.1}
+ \]
+@@ -7068,7 +7116,7 @@
+ \[
+ \boxed{
+ \frac zp\alpha^8n^2
+-\le2np^{-\kappa}+2+4\Delta_pz.
++\le2np^{-\kappa}+4+4\Delta_pz.
+ }
+ \]
+ 
+@@ -7113,10 +7161,13 @@
+ 
+ \[
+ |I_S-\chi(-1)M_S|
+-\le1+2\sqrt{M_S\Delta_pz}
+-\]
+-
+-with the isolated zero frequency bounded by one.
++\le2+2\sqrt{M_S\Delta_pz}
++\]
++
++because the isolated zero term is exactly
++\((1-\chi(-1))w_S(0)\), bounded in absolute value by two.
++This changes the downstream additive constant from $2$ to $4$;
++the asymptotic conclusion and every exponent are unchanged.
+ 
+ The product \(b(u)^2\overline{j(u)^2}\) is a characteristic function of a probability distribution. Expanding it averages the established cubic-convolution bound over linear phases. This introduces no cardinality loss.
+ 
+@@ -7966,7 +8017,14 @@
+ 
+ \label{recovered:G11}
+ 
+-\paragraph{Scope and source control.} The uniform remainder and Frobenius normalization are recovered below. The local-monodromy generic-rank formula remains an inherited input: its standalone derivation was not recovered. G07, G11 and G12 remain conditional; ordinary inequivalence does not imply tensor independence.
++\paragraph{Scope and source control.} The reproduced remainder argument
++and Frobenius normalization below are conditional on
++\hyperref[hyp:H_F]{$H_F$}, including the exact rank formula, lissity on
++$\mathbb G_m$, tame behavior at zero, infinity slopes at most $3$, and
++normalized pure trace realization. Those local assertions are not proved
++by the reproduced passage. G08 and G14 have the same qualification; G07,
++G11 and G12 remain conditional. Ordinary inequivalence does not imply
++tensor independence.
+ 
+ \subsubsection*{Original proof passage 11.1}
+ 
+@@ -8034,21 +8092,27 @@
+ \tag{B9}
+ \]
+ 
+-\paragraph{B5. The Deligne error can be justified; the invariant main term remains unresolved}
+-
+-The relevant imported tools are Laumon's stationary-phase theorem and its local slope transformation, together with Grothendieck--Ogg--Shafarevich and Deligne's weight bound. The local Fourier transform sends slope \(3/2\) to slope \(3\); the tame part contributes at zero.
+-
+-For characteristic \(p\ge7\), let \(\mathcal G_k\) be the normalized Fourier transform of the normalized \(\operatorname{Sym}^{2k}\mathrm{Ai}\). On \(\mathbb G_m\), its trace is, up to a common harmless sign, \[
++\paragraph{B5. The Deligne error conditional on $H_F$; the invariant main term remains unresolved}
++
++The relevant imported tools are Laumon's stationary-phase theorem,
++Grothendieck--Ogg--Shafarevich, and Deligne's weight bound. The source's
++local Fourier slope and tame-part assertions require the missing local
++calculation; they are used only through \hyperref[hyp:H_F]{$H_F$} here.
++The following local data are explicit assumptions, not consequences
++established by this passage.
++
++For characteristic \(p\ge7\), let \(\mathcal G_k\) be the normalized Fourier transform of the normalized \(\operatorname{Sym}^{2k}\mathrm{Ai}\). Under $H_F$, it is lisse and pointwise pure of weight zero on \(\mathbb G_m\), and its trace is, up to a common sign, \[
+ F_k(u)=q^{-1/2}\widehat{U_{2k}}(u).
+-\] Its rank is \[
++\] Its assumed rank is \[
+ r_k=k-\lfloor k/p\rfloor\le k,
+-\] it is tame at zero, and its infinity slopes are at most \(3\).
++\] and $H_F$ assumes verbatim the local assertions: it is tame at zero,
++and its infinity slopes are at most \(3\).
+ 
+ For \[
+ \mathcal R_{klmn}
+ =\mathcal G_k\otimes\mathcal G_l^\vee
+ \otimes\mathcal G_m\otimes\mathcal G_n^\vee,
+-\] the rank is at most \(klmn\), and \[
++\] $H_F$ gives rank at most \(klmn\), and hence \[
+ \dim H_c^1(\mathbb G_m,\mathcal R_{klmn})
+ \le4klmn.
+ \] Indeed, its Swan conductor is at most three times its rank, while its \(H_c^2\) dimension is at most its rank.
+@@ -8064,7 +8128,7 @@
+ S_M=\sum_{k=1}^Mk|c_{k,M}|=O(\sqrt M).
+ \]
+ 
+-\textbf{{[}Established in the supplied source{]}} \[
++\textbf{{[}CONDITIONAL ON $H_F${]}} \[
+ \boxed{
+ H_4(M)=q^3\mathcal I_M(q)+\mathcal R_M(q),
+ \qquad
+@@ -8106,7 +8170,7 @@
+ 
+ \paragraph{B6. Even the optimistic main term meets an \(M\asymp q^{1/6}\) barrier}
+ 
+-Assume temporarily that (B11) holds. Then \[
++Assume $H_F$ and, temporarily, that (B11) holds. Then \[
+ H_4(M)\lesssim q^3/M+q^{5/2}M^2.
+ \] Keeping the error within the main term requires \[
+ M^3\lesssim q^{1/2}.
+@@ -8115,11 +8179,11 @@
+ \frac{qM}{1+q^{-1/2}M^3},
+ \] whose optimum is \(q^{7/6}\) at \(M\asymp q^{1/6}\).
+ 
+-\textbf{{[}NARROWED SCOPE{]}} Even after proving the missing invariant estimate, this error bound alone would not improve the locked \(q^{5/4}\) floor at very small defect.
++\textbf{{[}NARROWED SCOPE{]}} Under $H_F$, even after proving the missing invariant estimate, this error bound alone would not improve the locked \(q^{5/4}\) floor at very small defect.
+ 
+ \textbf{{[}OPEN{]}} In a moderate-defect range with \[
+ M\asymp\Delta_{\rm align}^{-1}\ll q^{1/6},
+-\] it would conditionally give \(q\Delta_{\rm align}^{-1}\), doubling the defect exponent. That conclusion is not promoted because (B11) remains open.
++\] it would conditionally give \(q\Delta_{\rm align}^{-1}\), doubling the defect exponent. That conclusion remains conditional on $H_F$ and the open estimate (B11).
+ 
+ The unconditional estimate available from the locked Fourier bound is only \[
+ \boxed{
+@@ -8154,11 +8218,12 @@
+   Characteristic \(3\) is outside the cubic formulas, and characteristic \(5\) is outside the infinite-monodromy argument used here.
+ \end{itemize}
+ 
+-\textbf{{[}Established in the supplied source{]}} For \(p\ge7\), the geometric middle extensions \[
++\textbf{{[}CONDITIONAL ON $H_F${]}} Assume \hyperref[hyp:H_F]{$H_F$}.
++For \(p\ge7\), the geometric middle extensions \[
+ \mathcal G_k=\operatorname{FT}(\operatorname{Sym}^{2k}\mathrm{Ai})
+ \] are pairwise non-isomorphic for \(k\ne l\).
+ 
+-Cubic Airy monodromy is \(\mathrm{SL}_2\), and its symmetric powers are geometrically irreducible. Fourier--Deligne transformation preserves irreducible perverse sheaves. The transform has positive generic rank \[
++Cubic Airy monodromy is \(\mathrm{SL}_2\), and its symmetric powers are geometrically irreducible. Fourier--Deligne transformation preserves irreducible perverse sheaves. Under $H_F$, the transform has the assumed positive generic rank \[
+ r_k=k-\lfloor k/p\rfloor,
+ \] so it is an irreducible middle extension rather than a punctual sheaf. An isomorphism on \(\mathbb G_m\) would extend uniquely; inverse Fourier transformation would then identify original sheaves of different ranks \(2k+1\).
+ 
+@@ -8177,7 +8242,10 @@
+ 
+ \paragraph{C4. An exact conditional formula for \(\mathcal I_M\)}
+ 
+-\textbf{Consistency check.} The coefficient calculation can be completed without assuming the missing monodromy theorem. Its conclusion must remain conditional on the fourfold invariant rule.
++\textbf{Consistency check.} The coefficient calculation is algebraic
++under the fourfold invariant rule. Its harmonic use additionally requires
++$H_F$ for the sheaf realization and uniform remainder; neither hypothesis
++is proved by geometric inequivalence.
+ 
+ \textbf{{[}Established in the supplied source{]}} Define \[
+ c_{k,M}=(-1)^k4^{-M}\binom{2M+1}{M-k},
+@@ -8196,7 +8264,8 @@
+ \tag{C10}
+ \]
+ 
+-\textbf{{[}NARROWED SCOPE{]}} Suppose the normalized fourfold invariant traces satisfy \[
++\textbf{{[}CONDITIONAL{]}} For the sheaf interpretation assume $H_F$.
++Suppose the normalized fourfold invariant traces satisfy \[
+ I_{klmn}
+ =
+ \delta_{kl}\delta_{mn}
+@@ -8233,14 +8302,16 @@
+ \mathcal I_M(q)=O(M^{-1})
+ \] has not been certified. Nor has faster growth from extra invariants been established. The exact unresolved object is the weighted contribution of the \textbf{non-pairing fourfold invariants}.
+ 
+-\textbf{{[}NARROWED SCOPE{]}} If (C12), or merely a uniform \(O(M^{-1})\) upper bound, is established, the locked reduction \[
++\textbf{{[}CONDITIONAL ON $H_F$ AND THE INVARIANT BOUND{]}} Assuming
++$H_F$, if (C12), or merely a uniform \(O(M^{-1})\) upper bound, is
++established, the conditional reduction \[
+ H_4(M)=q^3\mathcal I_M(q)+O(q^{5/2}M^2)
+ \] gives \[
+ H_4(M)\ll q^3/M
+ \qquad\text{for }M\ll q^{1/6}.
+ \] The resulting \[
+ E(B),E(J)\gtrsim q\,\Delta_{\mathrm{align}}^{-1}
+-\] would then hold in the corresponding moderate-defect range \(\Delta_{\mathrm{align}}\gg q^{-1/6}\). It is not promoted to an unconditional theorem here.
++\] would then hold in the corresponding moderate-defect range \(\Delta_{\mathrm{align}}\gg q^{-1/6}\). It remains conditional on $H_F$ and the invariant bound here.
+ 
+ 
+ \subsection{Retained failed-route counterexamples and exact certificate archives}
+@@ -8869,8 +8940,11 @@
+ square-root error. It does not rule out a signed or averaged
+ estimate over the full offset set.
+ 
+-Counterexample~\ref{res:G09} separates ordinary geometric
+-inequivalence from fourfold tensor independence. Rank-one twists,
++Theorem~\ref{res:G08} and Proposition~\ref{res:G14} depend on the
++explicit local Fourier hypothesis \hyperref[hyp:H_F]{$H_F$}; their
++rank, local conductor and normalized pure trace inputs are not established
++in this manuscript. Counterexample~\ref{res:G09} separates ordinary
++geometric inequivalence from fourfold tensor independence. Rank-one twists,
+ dual twists, repeated generic ranks, determinant factors, and
+ arithmetic Frobenius contributions cannot be dropped from the
+ invariant question. Results~\ref{res:G07}, \ref{res:G11}, and
+@@ -9083,8 +9157,9 @@
+ in this index. Source-guard boxes are not additional allocated
+ results. G07, G11, and G12 retain their explicit conditional status.
+ W26 is a reported certificate family without an independently
+-new optimization or global quadratic optimum. G14 retains its original inherited
+-uniformity dependency.
++new optimization or global quadratic optimum. G08 and G14 are explicitly
++conditional on \hyperref[hyp:H_F]{$H_F$}; G11's harmonic interpretation
++and G12 retain that dependency in addition to their invariant hypotheses.
+ 
+ \small
+ \begin{longtable}{P{0.09\linewidth}P{0.19\linewidth}P{0.22\linewidth}P{0.42\linewidth}}
+@@ -9131,13 +9206,13 @@
+ G05 & \texttt{res:G05} & Lemma~\ref{res:G05} & C7 (C6)\\
+ G06 & \texttt{res:G06} & Counterexample~\ref{res:G06} & C7 (C7)--(C8)\\
+ G07 & \texttt{res:G07} & Proposition~\ref{res:G07} & C7 (C9), conditional/open\\
+-G08 & \texttt{res:G08} & Theorem~\ref{res:G08} & C7 \S C3, sheaf inequivalence\\
++G08 & \texttt{res:G08} & Theorem~\ref{res:G08} & C7 \S C3, sheaf inequivalence conditional on $H_F$\\
+ G09 & \texttt{res:G09} & Counterexample~\ref{res:G09} & C7 \S C3, tensor counterexample\\
+ G10 & \texttt{res:G10} & Lemma~\ref{res:G10} & C7 (C10)\\
+-G11 & \texttt{res:G11} & Proposition~\ref{res:G11} & C7 (C11)--(C12), conditional\\
+-G12 & \texttt{res:G12} & Proposition~\ref{res:G12} & C7 \S C4, conditional\\
++G11 & \texttt{res:G11} & Proposition~\ref{res:G11} & C7 (C11)--(C12), conditional pairing rule; harmonic use also requires $H_F$\\
++G12 & \texttt{res:G12} & Proposition~\ref{res:G12} & C7 \S C4, conditional on $H_F$ and invariant bound\\
+ G13 & \texttt{res:G13} & Lemma~\ref{res:G13} & C7 Block D3, exact-check identity\\
+-G14 & \texttt{res:G14} & Proposition~\ref{res:G14} & C7 \S C4; recovered matrix Block B.5; local rank input inherited\\
++G14 & \texttt{res:G14} & Proposition~\ref{res:G14} & C7 \S C4; matrix Block B.5, conditional on $H_F$\\
+ \end{longtable}
+ \normalsize
+ 
+@@ -9201,7 +9276,9 @@
+ individual status. Section-13 source attachments remain explicit
+ and do not create extra IDs. In particular, the separate G07
+ triple-intersection requirement, the general fourfold invariant rule
+-and its G11/G12 consequences, and the W26 distinction between feasibility and global optimality have not
++and its G11/G12 consequences, the $H_F$ qualification of G08/G14 and
++their harmonic uses, and the W26 distinction between feasibility and global
++optimality have not
+ been promoted or silently filled. Thread 1 and
+ Thread 2 are cross-referenced only; their separate frozen counts
+ are not included in 211.
+@@ -9211,30 +9288,35 @@
+ The authenticated original archive is \texttt{Cycle\_6\_Spectra\_and\_Certificates.zip},
+ SHA-256 \texttt{\detokenize{b0328da43a060da1fdc1dcefbb0e8f07d07f5bcb9f7d47122c398f2255e711f7}}.
+ Its original primal matrices, tangent duals, rank factors and exact spectral
+-polynomials are distinct from the newly supplied interval file
++polynomials are distinct from the saved interval file inherited from v2,
+ \texttt{M11-W26-fresh-rational-intervals.json}. The earlier exact read-only
+-replay receipt is retained in the evidence supplement. This integration
+-pass reuses it; it does not claim another optimization or a new global
+-quadratic-purity certificate.
+-
+-The fresh interval construction evaluates the integer characteristic
+-polynomials by exact Horner arithmetic, deflates the two known repeated
+-factors, verifies disjoint real brackets and complete degree coverage,
+-and bounds irrational trace shifts by integer root grids. Three upper-trace
+-parity cases use their exact eigenvalue formulas. Eigensolver values only
+-select candidate endpoints; they are not acceptance evidence. The supplied
++replay receipt is retained in the evidence supplement. This finite repair
++inherits that receipt and the saved precision acceptance; it performs no
++certificate replay, interval recovery, optimization, or eigensolver run.
++It does not claim a new global quadratic-purity certificate.
++
++The inherited fresh interval construction evaluated the integer characteristic
++polynomials by exact Horner arithmetic, deflated the two known repeated
++factors, verified disjoint real brackets and complete degree coverage,
++and bounded irrational trace shifts by integer root grids. Three upper-trace
++parity cases used their exact eigenvalue formulas. In that construction,
++eigensolver values only selected candidate endpoints; they were not
++acceptance evidence. The saved
+ file has 55 trace-label rows, 1,031 rational intervals and 1,055 eigenvalues
+ counted with multiplicity. The labels represent 53 distinct parameter pairs.
+ 
+-For each interval $[\ell,u]$, this pass checks by exact rational arithmetic
+-that it lies strictly inside the rounding cell
++For each interval $[\ell,u]$, the inherited v2 precision receipt records
++an exact rational check that it lies strictly inside the rounding cell
+ \[
+  ((2N-1)/(2\cdot10^{13}),(2N+1)/(2\cdot10^{13}))
+ \]
+-of the displayed value $N/10^{13}$. Every interval passes. Five entries do
++of the displayed value $N/10^{13}$. That saved check accepted every interval. Five entries do
+ not have the same certified containment at 14 places, so all decimal spectra
+ below and in the CSV use only 13 decimal places. The full rational endpoints
+-remain in the accompanying machine-readable evidence. These decimal values
++remain unchanged in the accompanying machine-readable evidence, and the
++five rejected 14-place cells are not restored. Reader paths and bounded
++fixture checks are documented in \path|BUILD.md| and
++\path|evidence/README.md|. These decimal values
+ are displays of enclosed eigenvalues, not substitutes for the exact
+ intervals. Rank and purity witnesses need not be the same matrix.
+ 

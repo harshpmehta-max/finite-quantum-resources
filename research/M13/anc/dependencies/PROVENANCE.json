@@ -1,0 +1,19 @@
+{
+  "source": "Paper_1_Final.pdf",
+  "source_sha256": "181aefdfa3774baa707cc05e582d00398791b95aa13c92365fa9e8e4a5f79420",
+  "original_pdf_pages": [
+    13,
+    14,
+    15,
+    16,
+    35,
+    36
+  ],
+  "theorem": "Theorem 5.2, upper-bound proof pp.14\u201316; bibliography pp.35\u201336",
+  "supplement_pdf_pages": {
+    "1-4": "original pp.13\u201316",
+    "5-6": "original bibliography pp.35\u201336"
+  },
+  "operation": "unchanged original page extraction; no proof reconstruction",
+  "used_for": "M13 S22 / Theorem 10.2 universal unital entropy upper bound"
+}

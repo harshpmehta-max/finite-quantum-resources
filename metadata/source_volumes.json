@@ -1,0 +1,106 @@
+[
+  {
+    "id": "M1",
+    "title": "Stochastic tables and coherent channel design",
+    "source_root": "research/M1",
+    "main_tex": "research/M1/main.tex",
+    "main_pdf": "research/M1/paper.pdf",
+    "original_root": "audit_inputs/Paper_1_Seven_Port_Release"
+  },
+  {
+    "id": "M2",
+    "title": "Finite matrix baths and quantitative resource tests",
+    "source_root": "research/M2",
+    "main_tex": "research/M2/Paper_2_Final.tex",
+    "main_pdf": "research/M2/Paper_2_Final.pdf",
+    "original_root": "audit_inputs/Paper_2_Final_Release"
+  },
+  {
+    "id": "M3",
+    "title": "Local circuits and reusable digital programs",
+    "source_root": "research/M3",
+    "main_tex": "research/M3/main.tex",
+    "main_pdf": "research/M3/paper.pdf",
+    "original_root": "audit_inputs/M3_Locality_and_Arithmetic_Release"
+  },
+  {
+    "id": "M4",
+    "title": "Memory for sequential quantum channels",
+    "source_root": "research/M4",
+    "main_tex": "research/M4/main.tex",
+    "main_pdf": "research/M4/paper.pdf",
+    "original_root": "audit_inputs/M4_Single_Letter_Sequential_Bath_Memory_Release"
+  },
+  {
+    "id": "M5",
+    "title": "Catalytic return and reset accounting",
+    "source_root": "research/M5",
+    "main_tex": "research/M5/main.tex",
+    "main_pdf": "research/M5/paper.pdf",
+    "original_root": "audit_inputs/M5_Finite_Bath_Quantum_Catalysis_Release"
+  },
+  {
+    "id": "M6",
+    "title": "Unitary correlations and finite verification",
+    "source_root": "research/M6",
+    "main_tex": "research/M6/M6_Paper_D1.tex",
+    "main_pdf": "research/M6/M6_Paper_D1_v5.pdf",
+    "original_root": "audit_inputs/M6_Paper_D1_Release"
+  },
+  {
+    "id": "M7",
+    "title": "Certificate support and algebraic rank obstructions",
+    "source_root": "research/M7",
+    "main_tex": "research/M7/M7_word_support_K3.tex",
+    "main_pdf": "research/M7/M7_word_support_K3_v5.pdf",
+    "original_root": "audit_inputs/M7_word_support_K3_Release"
+  },
+  {
+    "id": "M8",
+    "title": "Energy-conserving finite thermal operations",
+    "source_root": "research/M8",
+    "main_tex": "research/M8/M8_v2_repaired.tex",
+    "main_pdf": "research/M8/M8_v2_repaired.pdf",
+    "original_root": "audit_inputs/M8_v2_repaired_Release/M8_v2_repaired_Release"
+  },
+  {
+    "id": "M9",
+    "title": "Sequential thermal memory",
+    "source_root": "research/M9",
+    "main_tex": "research/M9/main.tex",
+    "main_pdf": "research/M9/paper.pdf",
+    "original_root": "audit_inputs/M9_Sequential_Finite_Bath_Thermal_Memory_Release"
+  },
+  {
+    "id": "M10",
+    "title": "Cancellation and finite-source rank geometry",
+    "source_root": "research/M10",
+    "main_tex": "research/M10/M10_v2_repaired.tex",
+    "main_pdf": "research/M10/M10_v2_repaired.pdf",
+    "original_root": "audit_inputs/M10_v2_repaired_Release/M10_v2_repaired_Release"
+  },
+  {
+    "id": "M11",
+    "title": "Weyl contractions and harmonic constraints",
+    "source_root": "research/M11",
+    "main_tex": "research/M11/M11_v2_repaired.tex",
+    "main_pdf": "research/M11/M11_v2_repaired.pdf",
+    "original_root": "audit_inputs/M11_v2_repaired_Release/M11_v2_repaired_Release"
+  },
+  {
+    "id": "M12",
+    "title": "Stationary priors and rectangular compression",
+    "source_root": "research/M12",
+    "main_tex": "research/M12/M12_v2_repaired.tex",
+    "main_pdf": "research/M12/M12_v2_repaired.pdf",
+    "original_root": "audit_inputs/M12_v2_repaired_Release/M12_v2_repaired_Release"
+  },
+  {
+    "id": "M13",
+    "title": "Coherent loss and erasure specifications",
+    "source_root": "research/M13",
+    "main_tex": "research/M13/M13_v2_repaired.tex",
+    "main_pdf": "research/M13/M13_v2_repaired.pdf",
+    "original_root": "audit_inputs/M13_v2_repaired_Release/M13_v2_repaired_Release"
+  }
+]

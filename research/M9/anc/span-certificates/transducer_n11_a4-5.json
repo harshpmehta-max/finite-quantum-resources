@@ -1,0 +1,13 @@
+{
+  "t": 3,
+  "N": 11,
+  "a": "4/5",
+  "exact": {
+    "estimate": 0.0,
+    "dual": "0",
+    "primal": "0",
+    "matched": true,
+    "variables": 821
+  },
+  "tag": "transducer_n11_a4-5"
+}

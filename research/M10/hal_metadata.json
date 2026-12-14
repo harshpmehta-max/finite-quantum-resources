@@ -1,0 +1,130 @@
+{
+  "metadata_status": "draft_deposit_sidecar_pending_author_license_and_companion_DOIs",
+  "intended_repositories": [
+    "HAL"
+  ],
+  "title": "Universal Channel Cancellation, Norm-Cap Collapse, and Finite-Source Rank Rigidity",
+  "title_tex_verbatim": "Universal Channel Cancellation, Norm-Cap Collapse,\\\\\nand Finite-Source Rank Rigidity",
+  "creator": "Harsh Paresh Mehta",
+  "creators": [
+    {
+      "name": "Harsh Paresh Mehta"
+    }
+  ],
+  "publication_date": "2026-12",
+  "publication_date_precision": "month",
+  "publication_date_provenance": "User-specified deposit month; the manuscript contains an empty date command. No publication event is asserted.",
+  "resource_type": "preprint",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": null,
+  "license_status": "NOT_SELECTED_IN_FINALIZED_INPUTS — author decision required; no licence granted by packaging",
+  "abstract": "\nWe study the environment dimension and Choi spectrum of quantum channels\nwhose basis transition probabilities are prescribed by finite incidence\ntables. A triangle criterion characterizes universal cubic cancellation\non codegree-two supports. On the characteristic-two norm-cap family it\ngives exact minimum entropy $\\frac58\\log_2k-1$, maximum purity\n$2k^{-5/8}$, and minimum Kraus rank $k^{5/8}/2$ in both rectangular\nfibres. An affine-plane replacement preserves every output-row pair\ncodegree while lowering the rank to $k^{1/2}$.\nFinite models separate the geometric assumptions responsible for this\nrigidity: scalar quadratic incidence has exact rank $q$ in even\ncharacteristic, whereas even planar caps attain rank $cq^2/2$.\nFor the four-cap over $\\mathbb F_3$, a global Clifford obstruction\nexcludes saturation at rank $18$ and gives the bracket $[19,24]$.\nRational-polar certificates provide genuinely noncovariant, vector-valued\nfinite-noise realizations below the corresponding zero-noise lower\nbounds. We retain exact covariant parity calculations, radial-template\nobstructions, and explicit clipping and paired-cubic lower curves with\ntheir distinct scopes. A separate trace-cube bound gives rank rigidity\nunder half-diamond channel approximation and a reciprocal\nKMS-symmetric embedding. The unrestricted norm-cap table-noise exponent\nwindow remains open. Recovered primary proofs establish the general weighted\ncharge law, the explicit dual-PSD rank curve, the log-free constructive\nbound, and the exact dimensional-floor noise threshold. All spectral-tail\nimprovements and restricted-construction barriers retain their stated scopes.\n",
+  "abstract_format": "LaTeX, exact source substring including whitespace",
+  "description": "\nWe study the environment dimension and Choi spectrum of quantum channels\nwhose basis transition probabilities are prescribed by finite incidence\ntables. A triangle criterion characterizes universal cubic cancellation\non codegree-two supports. On the characteristic-two norm-cap family it\ngives exact minimum entropy $\\frac58\\log_2k-1$, maximum purity\n$2k^{-5/8}$, and minimum Kraus rank $k^{5/8}/2$ in both rectangular\nfibres. An affine-plane replacement preserves every output-row pair\ncodegree while lowering the rank to $k^{1/2}$.\nFinite models separate the geometric assumptions responsible for this\nrigidity: scalar quadratic incidence has exact rank $q$ in even\ncharacteristic, whereas even planar caps attain rank $cq^2/2$.\nFor the four-cap over $\\mathbb F_3$, a global Clifford obstruction\nexcludes saturation at rank $18$ and gives the bracket $[19,24]$.\nRational-polar certificates provide genuinely noncovariant, vector-valued\nfinite-noise realizations below the corresponding zero-noise lower\nbounds. We retain exact covariant parity calculations, radial-template\nobstructions, and explicit clipping and paired-cubic lower curves with\ntheir distinct scopes. A separate trace-cube bound gives rank rigidity\nunder half-diamond channel approximation and a reciprocal\nKMS-symmetric embedding. The unrestricted norm-cap table-noise exponent\nwindow remains open. Recovered primary proofs establish the general weighted\ncharge law, the explicit dual-PSD rank curve, the log-free constructive\nbound, and the exact dimensional-floor noise threshold. All spectral-tail\nimprovements and restricted-construction barriers retain their stated scopes.\n",
+  "keywords": [
+    "quantum channel cancellation",
+    "norm-cap incidence",
+    "Kraus rank",
+    "finite-field constructions",
+    "coherent rank rigidity"
+  ],
+  "keywords_status": "editorial suggestions derived from the existing title and abstract",
+  "subjects": [
+    {
+      "scheme": "arXiv",
+      "identifier": "quant-ph",
+      "status": "suggested_metadata_tag_not_author_submission_choice"
+    }
+  ],
+  "related_works": [
+    {
+      "manuscript_id": "M1",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M1"
+    },
+    {
+      "manuscript_id": "M2",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M2"
+    },
+    {
+      "manuscript_id": "M3",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M3"
+    },
+    {
+      "manuscript_id": "M4",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M4"
+    },
+    {
+      "manuscript_id": "M5",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M5"
+    },
+    {
+      "manuscript_id": "M6",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M6"
+    },
+    {
+      "manuscript_id": "M7",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M7"
+    },
+    {
+      "manuscript_id": "M8",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M8"
+    },
+    {
+      "manuscript_id": "M9",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M9"
+    },
+    {
+      "manuscript_id": "M11",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M11"
+    },
+    {
+      "manuscript_id": "M12",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M12"
+    },
+    {
+      "manuscript_id": "M13",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M13"
+    }
+  ],
+  "related_identifiers": [],
+  "related_identifiers_note": "The 12 companion placeholders are in related_works. No fake DOI is submitted as an assigned related identifier.",
+  "source_binding": {
+    "tex_filename": "M10_v2_repaired.tex",
+    "tex_sha256": "9af15d31695cf8bdd431b00b6dae352da99e28f54d053dc921c6b6d330146829",
+    "abstract_byte_start": 1940,
+    "abstract_byte_end": 3590,
+    "abstract_sha256": "c3f8b3f524c673628f92c344236e44e4bedbb45ea43cc01d7f1e749e620b6a64"
+  },
+  "deposit_pending": [
+    "author licence selection and rights confirmation",
+    "12 companion Concept DOI values",
+    "repository-specific import validation and any required full calendar date"
+  ],
+  "validation_scope": "Local JSON parsing and exact source extraction only. No repository/API/network validation or upload; not represented as an accepted deposit payload.",
+  "format_note": "Platform-neutral preparation fields; no claim that HAL accepts a generic JSON upload. Values and pending choices are the same as zenodo_metadata.json."
+}

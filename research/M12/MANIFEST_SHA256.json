@@ -1,0 +1,210 @@
+{
+  "BUILD.md": {
+    "size_bytes": 3240,
+    "sha256": "d85a9ea463f0fcf60972c7024ba175a2ad201d96786038709b7f51dc01d12a72"
+  },
+  "CHANGES.md": {
+    "size_bytes": 6215,
+    "sha256": "19e30b6c39c91ef02535d7170c66068c359e711cdddab695f6a3cf2fb0050011"
+  },
+  "M12_v2_repaired.pdf": {
+    "size_bytes": 888588,
+    "sha256": "58ea4cfbcb0e2138d0d853a1fcd09502a70a4d8216a0ac53b3b7c5ee5b73bf47"
+  },
+  "M12_v2_repaired.tex": {
+    "size_bytes": 256662,
+    "sha256": "0e8936bf6b960c7ecc29aa5d52d69f837a9c7baa75c44d719ba6c52625f6eb12"
+  },
+  "README.md": {
+    "size_bytes": 1986,
+    "sha256": "88dc59cb991e6a0c958599bce456dcd4d7d04fb1ca7a6f558c24466b62213a22"
+  },
+  "SOURCE_DIFF.patch": {
+    "size_bytes": 12310,
+    "sha256": "325ae5526047971e134f36ad80dd969480c2dbd0f2aacb75e5c3613093795453"
+  },
+  "THEOREM_LABEL_MAP.csv": {
+    "size_bytes": 1657,
+    "sha256": "56e3b52a802561685c319f97caddc2b9df2119f58fb06469546d92326f5da765"
+  },
+  "build_logs/M12_v2_repaired.log": {
+    "size_bytes": 30365,
+    "sha256": "8a0be02df04fc04dbe4606a159cd521e68ef884ce45dc81b559e09eaa4c538e1"
+  },
+  "build_logs/build_stdout.txt": {
+    "size_bytes": 19318,
+    "sha256": "586518c7b63f9ef59fbc70d72e8b51aeb2befb842aaaef544128b4baf59da9e3"
+  },
+  "checks/BUILD_QA.json": {
+    "size_bytes": 2508,
+    "sha256": "d20d7acc8108417fd4b4de5c3b0e098232191b8369e516e7442ad45f83a62271"
+  },
+  "checks/EVIDENCE_BINDINGS.json": {
+    "size_bytes": 1866,
+    "sha256": "374f9fb29eebe8a934e18c2cc3910bca0d9fd2a0719f4aa35505c56e2c8d29ff"
+  },
+  "evidence/FILE_MANIFEST.json": {
+    "size_bytes": 9989,
+    "sha256": "15b8ce1d2e7268a3403f1fa192a3a183a300dde0c5873f849a1dcf0080ea9a23"
+  },
+  "evidence/README.md": {
+    "size_bytes": 6664,
+    "sha256": "ab2ba9796ca2251ce1b5e6d516b8b9cb044373811932d7f90984dfcc1498c156"
+  },
+  "evidence/check-file-bindings.py": {
+    "size_bytes": 3857,
+    "sha256": "aa5916b47b8a6bc5cdfacab7990a8b78ed08cda8b529fcb96e6b1c499cf923a2"
+  },
+  "evidence/original/Cycle_6_Spectra_and_Certificates.zip": {
+    "size_bytes": 3744482,
+    "sha256": "b0328da43a060da1fdc1dcefbb0e8f07d07f5bcb9f7d47122c398f2255e711f7"
+  },
+  "evidence/original/prime_and_moments.json": {
+    "size_bytes": 4940,
+    "sha256": "a9fe8c1153c41cde0964ca9957dabf1d4494d25846b28d73c1185e73eb8ed9ce"
+  },
+  "evidence/original/prime_and_moments.py": {
+    "size_bytes": 2707,
+    "sha256": "7d1c539e35b6534721fff33fc5e2cd9f0eb6e081532bc667231c0f38d7208160"
+  },
+  "evidence/original/rectangular/cert_3_211.json": {
+    "size_bytes": 533,
+    "sha256": "40598454123d05feb96bbdcf2c952745d8c263cc3960f4ea9c8881c2a765318b"
+  },
+  "evidence/original/rectangular/cert_3_809.json": {
+    "size_bytes": 533,
+    "sha256": "8cbb84c2f802e9fa79720c3d7d6499a5e7bf41bbc4ca011f1f709c7af3e73864"
+  },
+  "evidence/original/rectangular/cert_4_211.json": {
+    "size_bytes": 537,
+    "sha256": "09c0a466d2f2c700dfae0a26686e5513d633ad39c05270ebbfe5050e87dbfe8c"
+  },
+  "evidence/original/rectangular/cert_4_809.json": {
+    "size_bytes": 536,
+    "sha256": "96c831543dcf0fc4166b1ca097a6a3820bc153404c3a5413fa564028b7fbdd85"
+  },
+  "evidence/original/rectangular/cert_5_211.json": {
+    "size_bytes": 542,
+    "sha256": "01f7d57fe626df82f1898f0b5f673590e9308d842e0060076e3fdac59b62a931"
+  },
+  "evidence/original/rectangular/cert_5_809.json": {
+    "size_bytes": 542,
+    "sha256": "ea5888ca110eb8359a9610b87d6ec830faa3a057a18b9d3f0672053846d9f4ff"
+  },
+  "evidence/original/rectangular/certify_rect.py": {
+    "size_bytes": 6923,
+    "sha256": "8878fdf118b2487967a6ceb17844ca4d053b877f410c2291b8d1caff8d0b53ff"
+  },
+  "evidence/original/rectangular/grams_3_211.npz": {
+    "size_bytes": 5668,
+    "sha256": "53913a1a2ce3c0f9c7702b3a114fde2e851f7f62c0c37cadcc5cc2c26ade99e0"
+  },
+  "evidence/original/rectangular/grams_3_809.npz": {
+    "size_bytes": 9915,
+    "sha256": "885309e80b8134b0d8461aa55fdb4c3dfac70cd627fced08e3653015aaf2d9fe"
+  },
+  "evidence/original/rectangular/grams_4_211.npz": {
+    "size_bytes": 116909,
+    "sha256": "d8c4eecfc67dceb95b4ee86d578ca235b58b2e82d21ee993c35e73ccb76f42b1"
+  },
+  "evidence/original/rectangular/grams_4_809.npz": {
+    "size_bytes": 113171,
+    "sha256": "9ac6f3a22feccc74cb259ed3f3856e9217deb08831f2ba706727f770ad4284a7"
+  },
+  "evidence/original/rectangular/grams_5_211.npz": {
+    "size_bytes": 718814,
+    "sha256": "03fda5da627b72533fb89cb40545c2e83c36b97924fd41ef76d822546c9c84ed"
+  },
+  "evidence/original/rectangular/grams_5_809.npz": {
+    "size_bytes": 719878,
+    "sha256": "6082ece61d1bc9d6c502aedec68c0bee2c25b74dc023e07d423191aa29b20143"
+  },
+  "evidence/original/rectangular/rect_opt.py": {
+    "size_bytes": 5998,
+    "sha256": "1c88a85b6e813c64951b9e80ed7a088f55ddc81ad67e387d74e2965b6ae0830a"
+  },
+  "evidence/original/rectangular/spectra_3_211.npz": {
+    "size_bytes": 5265,
+    "sha256": "a9e79ef99f444f07d3cd1b5c828018daf908c8ae58175058d5632c0da565b13c"
+  },
+  "evidence/original/rectangular/spectra_3_809.npz": {
+    "size_bytes": 5257,
+    "sha256": "29c0ae2828c1a7872d716ef66c0d92e06b8bfb0cda4cd5bd0f14f24dc2481ea5"
+  },
+  "evidence/original/rectangular/spectra_4_211.npz": {
+    "size_bytes": 17942,
+    "sha256": "be19c67938243d0b183d7800472012f23bdfbc7661721333449c4abb40694e04"
+  },
+  "evidence/original/rectangular/spectra_4_809.npz": {
+    "size_bytes": 17699,
+    "sha256": "755535419f272c8990b2c15a01a5079b1e56d7e35a15b4fb4581e60b2c722fd6"
+  },
+  "evidence/original/rectangular/spectra_5_211.npz": {
+    "size_bytes": 49130,
+    "sha256": "b496c7364fccc1cc1f036b230defc9f863944e5f471229afaf790eebce0626e5"
+  },
+  "evidence/original/rectangular/spectra_5_809.npz": {
+    "size_bytes": 49286,
+    "sha256": "9ebb60574f774cfd2318f7ed5cdd5060402a4304049ee88d555a0223717ab773"
+  },
+  "evidence/recovered/M12-V14-directed-enclosures.json": {
+    "size_bytes": 297,
+    "sha256": "a50b60a176ea24d1f867cb831baf00aecbcc1d9087364be85437460afc0be4ff"
+  },
+  "evidence/recovered/M12-rounded-eigenvectors-3-211.npz": {
+    "size_bytes": 23018,
+    "sha256": "c50080932f664834e9628bdeb9ca6483b68e14c2fbd461182316f6687997222e"
+  },
+  "evidence/recovered/M12-rounded-eigenvectors-3-809.npz": {
+    "size_bytes": 40698,
+    "sha256": "ef729b41af8514a30c61d24c01db19b044933fb019460008e0337b0a26955b56"
+  },
+  "evidence/recovered/M12-rounded-eigenvectors-4-211.npz": {
+    "size_bytes": 453060,
+    "sha256": "b5b3983f8ce9167008fd86bd91bc94bb2762720a2fdc6521135392415e6699f6"
+  },
+  "evidence/recovered/M12-rounded-eigenvectors-4-809.npz": {
+    "size_bytes": 449764,
+    "sha256": "5ffa2b55826b7d0851727bcacbf644ab7bd290ad13175818b6f7127fcc84c51c"
+  },
+  "evidence/recovered/M12-rounded-eigenvectors-5-211.npz": {
+    "size_bytes": 2661726,
+    "sha256": "565346d6f766b712f87128d0b55196210aa4de25f47cea852b308fdf14853a61"
+  },
+  "evidence/recovered/M12-rounded-eigenvectors-5-809.npz": {
+    "size_bytes": 2661503,
+    "sha256": "434cd92526bbc5a990974cd12b43eed1b6dc80e410509935e27df872604b0385"
+  },
+  "evidence/recovered/M12-six-gram-replay.jsonl": {
+    "size_bytes": 3362,
+    "sha256": "2c6cb7b780bd1315e0ff541a27590c691c1fc27245153993568e156c02f5b438"
+  },
+  "evidence/recovered/V14_prior_original_symbolic_acceptance.json": {
+    "size_bytes": 2943,
+    "sha256": "b1b67242d111b729d6dd2d1c0c957c50a2a886b4c11bde5d7c7296c6a9e95e49"
+  },
+  "evidence/recovered/check-V14-directed.py": {
+    "size_bytes": 1925,
+    "sha256": "09a9a4231cf3bba35caa7cd9ee949ce9256c250466ffe8dec9871245e973f7ff"
+  },
+  "evidence/recovered/replay-six-grams.py": {
+    "size_bytes": 3029,
+    "sha256": "fbef53fa8806b91521eac5010c28c77d4a312920f3ebfb0a714ebd7174b6fc5f"
+  },
+  "supporting_proofs/M10_required_primary_proofs.pdf": {
+    "size_bytes": 152938,
+    "sha256": "a65f09eeef0bc345e771440ef1327aeedd3f370c388002ad8831e4697e64abe1"
+  },
+  "supporting_proofs/M1_required_proofs.pdf": {
+    "size_bytes": 280713,
+    "sha256": "a828421e277d622c918241350d674174ecc690a7c8583496e74553fc7fe18225"
+  },
+  "supporting_proofs/README.md": {
+    "size_bytes": 2910,
+    "sha256": "e9cbd8ec5c2e9b9cbf0050d1af9f3010bba6bed4643b495155fb15a02100a255"
+  },
+  "supporting_proofs/SOURCE_PAGE_MAP.json": {
+    "size_bytes": 3568,
+    "sha256": "5451747728a29fc140d97ed406e11eb0c377dafd95bd10cac3191423dc291e63"
+  }
+}

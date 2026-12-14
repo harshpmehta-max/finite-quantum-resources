@@ -1,0 +1,43 @@
+thread_id,manuscript,label,compiled_number,compiled_page,title,kind,old_number,old_page,primary_source_status
+T3-L19,M11,res:L19,2.1,6,Odd-order Weyl loss-effect reduction,proposition,2.1,6,Retained original baseline; see recovered source groups for additional dependencies
+T3-L20,M11,res:L20,2.2,7,Projection cap saturation and divisibility,proposition,2.2,7,Retained original baseline; see recovered source groups for additional dependencies
+T3-W01,M11,res:W01,3.1,7,Linear dual certificates and the quadratic-objective distinction,proposition,3.1,7,Retained original baseline; see recovered source groups for additional dependencies
+T3-W02,M11,res:W02,3.2,8,MUB reconstruction and exact deficit identities,lemma,3.2,8,Retained original baseline; see recovered source groups for additional dependencies
+T3-W03,M11,res:W03,3.3,8,Universal cap-fill purity certificate,proposition,3.3,8,Retained original baseline; see recovered source groups for additional dependencies
+T3-W04,M11,res:W04,3.4,9,Exact odd-parity upper-trace branch,theorem,3.4,9,Retained original baseline; see recovered source groups for additional dependencies
+T3-W05,M11,res:W05,4.1,9,Complete exact-projection classification at odd primes,theorem,4.1,9,Retained original baseline; see recovered source groups for additional dependencies
+T3-W06,M11,res:W06,4.2,10,Rational-overlap boundary structure,proposition,4.2,10,Retained original baseline; see recovered source groups for additional dependencies
+T3-W07,M11,res:W07,4.3,10,Effective finite defect below the parity rank,proposition,4.3,10,Retained original baseline; see recovered source groups for additional dependencies
+T3-W08,M11,res:W08,4.4,11,Cyclotomic irreducibility forces strict cap filling,proposition,4.4,11,Retained original baseline; see recovered source groups for additional dependencies
+T3-W09,M11,res:W09,4.5,11,Radon variance and missing-line strictness,lemma,4.5,11,Retained original baseline; see recovered source groups for additional dependencies
+T3-W10,M11,res:W10,5.1,12,Centered-hole-frame rounding,lemma,5.1,12,Retained original baseline; see recovered source groups for additional dependencies
+T3-W11,M11,res:W11,5.2,13,Discrete mask/projection certificate,proposition,5.2,13,Retained original baseline; see recovered source groups for additional dependencies
+T3-W12,M11,res:W12,5.3,13,Rank-one total-support equality,proposition,5.3,13,Retained original baseline; see recovered source groups for additional dependencies
+T3-W13,M11,res:W13,5.4,13,Independent uniform masks cannot yield interior near-projections,proposition,5.4,13,Retained original baseline; see recovered source groups for additional dependencies
+T3-W14,M11,res:W14,6.1,14,Exact loss-defect transfer and interior cusp implication,proposition,6.1,14,Retained original baseline; see recovered source groups for additional dependencies
+T3-W15,M11,res:W15,6.2,15,Signed phase-space parity expansion,lemma,6.2,15,Retained original baseline; see recovered source groups for additional dependencies
+T3-W16,M11,res:W16,6.3,15,Signed-weight necessity for small defect,proposition,6.3,15,Retained original baseline; see recovered source groups for additional dependencies
+T3-W17,M11,res:W17,6.4,16,Directional and displacement-commuting exclusions,proposition,6.4,16,Retained original baseline; see recovered source groups for additional dependencies
+T3-W18,M11,res:W18,7.1,16,Cubic-chirp reduction and exact linear-oracle averaging,proposition,7.1,16,Retained original baseline; see recovered source groups for additional dependencies
+T3-W19,M11,res:W19,7.2,17,Characteristic-three lifted cubic phase,proposition,7.2,17,Retained original baseline; see recovered source groups for additional dependencies
+T3-W20,M11,res:W20,7.3,17,Uniform shifted third moment of squared Birch sums,lemma,7.3,17,Retained original baseline; see recovered source groups for additional dependencies
+T3-W21,M11,res:W21,7.4,18,One-sided third-moment variance inequality,lemma,7.4,18,Retained original baseline; see recovered source groups for additional dependencies
+T3-W22,M11,res:W22,7.5,18,Cubic-diagonal exclusion away from the square-root trace,theorem,7.5,18,Retained original baseline; see recovered source groups for additional dependencies
+T3-W23,M11,res:W23,7.6,18,Degree-two MUB relaxation with a spurious projection optimum,counterexample,7.6,18,Retained original baseline; see recovered source groups for additional dependencies
+T3-W24,M11,res:W24,7.7,19,Physical entropy bounds for the tested symmetry classes,proposition,7.7,19,Retained original baseline; see recovered source groups for additional dependencies
+T3-W25,M11,res:W25,8.1,20,Nonsplit-torus linear-oracle reduction,proposition,8.1,20,Retained original baseline; see recovered source groups for additional dependencies
+T3-W26,M11,res:W26,8.2,20,"Reported 55-label primal, tangent-dual, and rank certificate family",proposition,8.2,20,Original payload/prior exact replay retained; supplied fresh intervals; 13-place common precision; no global purity optimum
+T3-G01,M11,res:G01,9.1,22,Exact nonnegative pair-count bound,lemma,9.1,22,Retained original baseline; see recovered source groups for additional dependencies
+T3-G02,M11,res:G02,9.2,22,Exact Fourier alignment rounding correction,lemma,9.2,22,Retained original baseline; see recovered source groups for additional dependencies
+T3-G03,M11,res:G03,9.3,23,Sato--Tate small-value distribution,proposition,9.3,23,Retained original baseline; see recovered source groups for additional dependencies
+T3-G04,M11,res:G04,9.4,23,Shrinking zero-set upper bound from the detector,proposition,9.4,23,Retained original baseline; see recovered source groups for additional dependencies
+T3-G05,M11,res:G05,9.5,23,Distinct-leaf stars forced by a dense difference graph,lemma,9.5,23,Retained original baseline; see recovered source groups for additional dependencies
+T3-G06,M11,res:G06,9.6,24,Accumulation barrier for separate square-root errors,counterexample,9.6,23,Retained original baseline; see recovered source groups for additional dependencies
+T3-G07,M11,res:G07,11.1,26,Conditional full-set triple-intersection exclusion,proposition,11.1,26,CONDITIONAL / OPEN; no promotion
+T3-G08,M11,res:G08,10.1,24,Geometric inequivalence of the even symmetric-power transforms,theorem,10.1,24,Inequivalence proof retained; standalone local-monodromy generic-rank derivation unresolved
+T3-G09,M11,res:G09,10.2,25,Geometric inequivalence is not tensor independence,counterexample,10.2,24,Retained original baseline; see recovered source groups for additional dependencies
+T3-G10,M11,res:G10,10.3,25,Exact binomial coefficient square-sum identity,lemma,10.3,25,Retained original baseline; see recovered source groups for additional dependencies
+T3-G11,M11,res:G11,11.2,26,Conditional invariant pairing formula,proposition,11.2,26,CONDITIONAL / OPEN; no promotion
+T3-G12,M11,res:G12,11.4,27,Conditional moderate-defect energy consequence,proposition,11.4,27,CONDITIONAL / OPEN; no promotion
+T3-G13,M11,res:G13,10.4,25,Exact first-detector fourth Fourier moment,lemma,10.4,25,Retained original baseline; see recovered source groups for additional dependencies
+T3-G14,M11,res:G14,10.5,26,Inherited fourfold-invariant reduction,proposition,10.5,25,Original uniform-remainder proof recovered; inherited local rank/slope input retained; no pairing rule

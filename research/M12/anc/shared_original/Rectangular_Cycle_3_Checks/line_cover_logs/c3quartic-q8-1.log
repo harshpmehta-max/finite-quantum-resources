@@ -1,0 +1,1 @@
+{"q": 8, "c": 1, "sl": "c", "status": 1, "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)", "objective": null, "active": null, "A_shape": [520, 512], "sol": null}

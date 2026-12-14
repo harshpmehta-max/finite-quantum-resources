@@ -1,0 +1,18 @@
+{
+  "status": "accepted",
+  "arithmetic": "Arb/Acb ball arithmetic",
+  "precision_bits": 360,
+  "python_flint": "0.9.0",
+  "word_blocks": [
+    31,
+    31
+  ],
+  "invariant_real_coordinates": 13,
+  "nonconstant_system_size": 12,
+  "eight_atom_entries": 36,
+  "maximum_contact_residual_enclosure": "< 2^-300 and contains zero",
+  "positive_margin": "Both Q + I - P > I/25",
+  "generator_data": "Printed in Paper II and in closure_octa_exact.py",
+  "optimizer_used": false,
+  "scope": "Specified equatorial endpoint certificate only"
+}

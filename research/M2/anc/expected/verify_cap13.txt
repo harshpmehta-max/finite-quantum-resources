@@ -1,0 +1,64 @@
+{
+  "certificate": {
+    "precision_decimal_digits": 54,
+    "radius": 5500,
+    "minimum_shots": 364448,
+    "guards": [
+      "8/13",
+      "5/8"
+    ],
+    "accepted_in_full": [
+      224760,
+      227298
+    ],
+    "randomized_count": 224759,
+    "tie_accept": "7789/10000",
+    "randomized": {
+      "target_miss": [
+        "0.0499999535898693",
+        "0.0499999535898694"
+      ],
+      "false_at_8_over_13": [
+        "0.0499999757093416",
+        "0.0499999757093417"
+      ],
+      "false_at_5_over_8": [
+        "0.0497536703988239",
+        "0.0497536703988240"
+      ]
+    },
+    "ordered_tie_accept": [
+      "0.7788297668364515",
+      "0.7788297668364516"
+    ],
+    "ordered": {
+      "target_miss": [
+        "0.0499999783128903",
+        "0.0499999783128904"
+      ],
+      "false_at_8_over_13": [
+        "0.0499999510742186",
+        "0.0499999510742187"
+      ],
+      "false_at_5_over_8": [
+        "0.0497536703988239",
+        "0.0497536703988240"
+      ]
+    },
+    "lower_bound_shots": 364447,
+    "lower_dual_cut": 224758,
+    "optimum_single_guard_tie": [
+      "0.3948291571956114",
+      "0.3948291571956115"
+    ],
+    "optimum_single_guard_miss": [
+      "0.0500005262937602",
+      "0.0500005262937603"
+    ]
+  },
+  "repeat": {
+    "digits": 38,
+    "radius": 4600
+  },
+  "agreement_at_16_decimal_places": true
+}

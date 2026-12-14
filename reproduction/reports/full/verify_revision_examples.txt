@@ -1,0 +1,32 @@
+{
+  "pauli_fixtures": 10,
+  "pauli_max_error": 4.163336342344337e-17,
+  "signed_permutation": {
+    "arithmetic": "Exact SymPy rational/surd matrices",
+    "joint_dimension": 6,
+    "bath_dimension": 2,
+    "unitary": true,
+    "populations_equal": true,
+    "retained_coherences_equal": true,
+    "support_leakage": "1/3",
+    "target_transfer": "1/2",
+    "comparator_transfer": "0"
+  },
+  "beta_swap_fixtures": 24,
+  "common_shell": {
+    "arithmetic": "Exact rational conditional tables",
+    "shell_scores": [
+      "1",
+      "4",
+      "4",
+      "4",
+      "4",
+      "4",
+      "4",
+      "-1"
+    ],
+    "average_score": "3",
+    "physical_upper": "2*sqrt(2)",
+    "interpretation": "Nonphysical comparison table, not a realizable CHSH violation"
+  }
+}

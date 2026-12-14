@@ -1,0 +1,251 @@
+\input{common}
+\newcommand{\runningtitle}{Finite resources · Scientific overview}
+\begin{document}
+
+\papertitle{Master scientific overview}{Finite Resources in Quantum Processing:\\What Can Be Built, Verified, and Reused?}{A quantum device has finite auxiliary memory, restricted interactions and a specified way of preparing, returning or discarding its environment. Including those resources in the problem produces design opportunities that a transition table or channel rank alone cannot identify. This overview connects constructive compression, observation-based resource tests and repeated-use operation through twelve scientific messages and concrete examples. It explains when global support structure reduces an implementation, how small experiments can exclude a source model, why reusable control depends on arithmetic, and how energy conservation changes accuracy costs. A shared resource glossary and practical decision table connect the mathematics to channel synthesis, verification software, finite circuits and thermal architectures. The intended readers are quantum-information researchers, experimentalists, engineers and mathematicians entering a neighbouring area. Three companion papers provide selected local proofs and executable checks. A catalogue preserves the wider mathematical programme and its individually stated conditions. The examples establish theoretical constructions and test specifications; they do not report experimental hardware demonstrations.}
+
+\section{The scientific question}
+A quantum operation is often specified as a mathematical map. To implement it, a device must realize that map using an actual auxiliary system: prepared in an allowed state, coupled by allowed interactions and either retained, returned or discarded. Once that system is finite, several questions that look similar become different.
+
+How small can an implementation be if only its routing probabilities are fixed? How much larger must it be if coherent inputs must also be preserved? Can observed correlations establish that a proposed resource is necessary? Can the same auxiliary system keep working across a long sequence? What changes if that system is thermal and every interaction conserves energy?
+
+The programme gives exact answers to selected instances and broad laws for several families. Its contribution is a set of mathematical design and verification tools for finite quantum processing. The results identify which resource savings are possible, which specifications make them possible, and which measurements could establish them. Explicit finite constructions and tests make several of these laws directly usable as software benchmarks and experiment designs.
+
+\impact{Central impact}{Finite auxiliary systems can be designed rather than treated as unspecified reservoirs. Their capacity, initialization, access, return and conservation constraints can be put into the same quantitative question as the target operation.}
+
+\subsection{A way into the work}
+\begin{center}\begin{tabular}{@{}p{.17\linewidth}p{.37\linewidth}p{.38\linewidth}@{}}\toprule
+Paper & Reader's question & Scientific outcome\\\midrule
+\textbf{Construct} & What finite realization is possible for my task? & Exact constructions and resource optima that depend on the required operation, support, prior and loss model.\\
+\textbf{Verify} & What does my observation or certificate establish? & Resource witnesses, sharp measurement thresholds, finite-shot tests and tests of global physical compatibility.\\
+\textbf{Sustain} & What must be supplied to keep the device operating? & Repeated-use memory laws, local-depth and digital-program tradeoffs, return/reset accounting and thermal costs.\\\bottomrule
+\end{tabular}\end{center}
+These are three publication questions, not a claim that the research has only three kinds of impact. Hardware size, reusable memory, architecture, networking and loss, thermodynamics, verification, specification, constructive synthesis and robustness all appear across the three papers. 
+
+
+\subsection{Resources and errors at a glance}
+\begin{center}\small\begin{tabular}{@{}p{.17\linewidth}p{.40\linewidth}p{.35\linewidth}@{}}\toprule
+Quantity & What is counted or compared & The decision it informs\\\midrule
+Pure environment $r$ & Minimum isometric environment dimension; equals channel Kraus rank. & Exact rank budget; $\lceil\log_2r\rceil$ qubits can store it.\\
+Flat bath $s$ & Initially maximally mixed source $I_s/s$ used with a joint unitary. & Attainable accuracy in that source model.\\
+Thermal bath $s_{\rm thermal}$ & Gibbs-initialized dimension with exact energy conservation. & Required spectrum, degeneracy and dimension.\\
+Choi entropy $S(J_\Phi)$ & Entropy of the normalized channel state on an entangled probe. & A spectral resource; it does not fix rank.\\
+Table error $\eta$ & Largest total-variation error over basis-input columns. & Accuracy of classical routing behaviour.\\
+Channel/process error $\epsilon$ & Half diamond distance, or half strategy distance for adaptive calls. & Preservation of coherent inputs, references and feedback.\\\bottomrule
+\end{tabular}\end{center}
+These quantities belong to different physical questions. The papers state the relevant one at each result; dimension ratios are translated into qubits separately.
+
+\section{Twelve scientific messages}
+\subsection{A specification determines which resource savings are real}
+A transition table fixes what happens to basis labels. A channel fixes what happens to every superposition and to entangled references. The first leaves much more design freedom. For a concrete qubit example, the table can be realized without a bath at every horizon, while exact repeated implementation of the full channel requires bath dimension $2^t$. Its fixed-error asymptotic rate is about $0.7744$ bath qubits per use. Both statements are exact within their respective tasks; they describe different obligations.
+
+\textbf{Scientific implications.} A proposed compression cannot be assessed until the preserved information is specified. This result helps simulator and network researchers decide whether a workload needs a full channel guarantee or only a classical record guarantee. It also tells a verifier why testing basis frequencies alone may miss an implementation's largest resource requirement. The complete comparison is in Construct, Appendix C~\cite{construct}.
+
+\subsection{Coherent design creates a universal entropy saving}
+For every square bistochastic routing table, one can choose a compatible quantum channel whose Choi entropy is at most one half of $\log_2n$, up to a universal additive constant. Matching examples force that leading coefficient. The same leading law holds when the channel must be unital. The construction is based on globally compatible row factors and positive corrections of both marginals.
+
+\textbf{Scientific implications.} This supplies a universal synthesis benchmark without assuming a favourable table. However, entropy and dimension answer different questions: the worst minimum pure-environment rank is $n-1$ in the unrestricted problem. A low-entropy state can have many occupied directions. The result therefore supports spectrum-aware synthesis rather than a claim that all routing tasks need only half as many physical qubits~\cite{construct}.
+
+\subsection{Global structure can matter when all pairwise summaries agree}
+Two finite-field routing families have identical dimensions, degrees and every output-row pair codegree, yet exact minimum ranks $q^5/2$ and $q^4$. Their ratio grows as $q/2$. The extra obstruction is visible in triples: a cubic cancellation law distinguishes globally compatible patterns from collections that merely look compatible in pairs.
+
+\textbf{Scientific implications.} Pairwise statistics, local Gram tests and low-order summaries are useful, but their sufficiency must be proved. The programme also contains physical moment twins and cancellation-width examples that separate global compression behaviour from selected finite summaries. This informs both architecture screening and the information a synthesis algorithm must retain. The norm-cap and affine constructions are proved locally in Construct; the broader summary-sufficiency results remain indexed in the evidence catalogue~\cite{construct,catalogue}.
+
+\subsection{An error budget can unlock the absolute dimension floor}
+For the norm-cap task, exact realization requires $q^5/2$ auxiliary directions. At maximum-column probability error $2/q-3/q^2+1/q^3$, an explicit orthogonal completion and reuse of environment labels achieve $q^4$. No channel from $q^8$ inputs to $q^4$ outputs can use fewer pure-environment directions, because an isometry needs enough total output dimension.
+
+\textbf{Scientific implications.} This is a constructive accuracy--size exchange with a provable endpoint. It can be used to compare a proposed approximate realization against the true dimensional minimum. It does not settle the entire interpolation between zero error and this endpoint, and it is a table-error result rather than a bound for every prescribed coherent channel~\cite{construct}.
+
+\subsection{Nonuniform stationary traffic can be harder than uniform traffic}
+Preserving a stationary prior fixes an additional marginal. The worst required weighted channel entropy can then reach $\log_2n$. For a prior with one distinguished state and otherwise uniform weight, the leading coefficient follows an explicit tent law: it rises to one and falls to one half as the distribution changes. A reversible star attains the global peak exactly.
+
+\textbf{Scientific implications.} A uniform-input benchmark can misrepresent a processor intended for biased traffic or equilibrium populations. Construct now gives the full stationary transport formula with a sharp $O(\log\log n)$ remainder. It also proves that adding the second marginal costs less than two entropy bits when $m^2\le k$. The broader programme gives further rectangular compression bounds and spectral-tail objectives. These results suggest synthesis tools whose input includes the actual prior rather than only the number of labels. Gibbs preservation here is a marginal condition; strict thermal implementability is an additional question~\cite{construct,catalogue}.
+
+\subsection{The physical meaning of loss can dominate the optimum}
+At one projective-plane threshold, coherent completion, a measured erasure flag and input-independent erasure require respectively $q$, $q+1$ and $q^2+2q+2$ environment dimensions. All can have the same basis loss probability. The coherent optimum loses one special superposition with certainty, whereas independent erasure must treat every input alike.
+
+\textbf{Scientific implications.} A network or photonic proposal cannot describe loss only by an average percentage. The successful operation, the failure flag, the input set and the required phase reference determine the allowed savings. The programme also treats all-input erasure guarantees, finite loss effects and changes produced by softening a routing cost. These are opportunities for model-specific design, not a model-free advantage for dropping events~\cite{construct,catalogue}.
+
+\subsection{Some observations cannot answer the claimed question}
+Every four-unitary tracial correlation matrix admits a classical random-phase representation. Across all measurement graphs, a separating objective needs at least eight measured overlaps, and an explicit eight-edge configuration suffices. This concerns the number and arrangement of measured pair means, not the number of experimental trials.
+
+\textbf{Scientific implications.} One can rule out an uninformative experimental layout before collecting data. The constructive coupling also shows which classical model must be excluded. More elaborate five-port and six-port results distinguish phase mixtures, tracial operators and truncated moments. Their comparison sets remain visible because a separation from classical phases need not be a separation from tracial quantum implementations~\cite{verify,catalogue}.
+
+\subsection{A resource claim can become an exact experimental decision}
+For dephasing and depolarization, flat-bath dimension $s$ produces the exact optimum error $(1-s^2/R)_+$, with $R=n$ or $n^2$. More demanding channels have different accuracy exponents. A five-level basis test uses 396 calls to exclude stationary fresh flat-bath dimension at most two, with false exclusion below $4.5218\%$ and target power above $97.451064\%$. For a different three-level golden-ratio mixture, exactly 364,448 calls are necessary and sufficient against dimension at most thirteen at two five-percent error constraints.
+
+\textbf{Scientific implications.} The two protocols specify inputs, readout, acceptance and exact probability checks. Their different observation budgets make both inexpensive and demanding resource tests visible. Their ideal preparation and readout assumptions define the next step for laboratory calibration~\cite{verify}.
+
+\subsection{Verification has a mathematical resource cost of its own}
+The programme distinguishes positivity on selected words from realizability by actual unitary operators. Exact support minima of ten and eight are obtained for specified consistency targets. A separate arithmetic-geometric route uses reductions over finite fields and divisor descent to obstruct a rank-two certificate independently of a chosen word support. Complete mutually unbiased measurements give another exact test: at odd prime dimension the only nontrivial feasible projection rank in the specified capped-overlap problem is $(p-1)/2$.
+
+\textbf{Scientific implications.} These results concern the strength and size of the evidence an algorithm must produce. They can guide word-list selection, expose false low-rank solutions, and provide exact fixtures for numerical solvers. The specialized arithmetic conclusions retain the certificate-replay qualifications in the catalogue; they are not silently used as premises of the three papers. The prime-dimensional projection classification is proved in Verify~\cite{verify,catalogue}.
+
+\subsection{Repeated use has a memory law and an architectural price}
+The unrestricted closed-device rate is governed by maximal complementary entropy and irreversibility. The literature baseline is $(H+\Delta)/2$~\cite{douglas}. The programme adds a universal fixed-error interval, an explicit sharpness example at error one half, and a matched local tradeoff for a specified irrational-Weyl channel. On a two-dimensional nearest-neighbour grid its excess memory rate is $e^{-\Theta(d^2)}$ at fixed depth $d$.
+
+\textbf{Scientific implications.} Increasing local depth can buy a controlled approach to the best memory rate, and allowing a small fixed error does not always buy a positive rate saving. The same programme separates an independently intervened sequence from a single open-system endpoint: a compact realization of the latter need not simulate the former. Port-cut bounds and finite two-use circuits add concrete interface constraints~\cite{sustain,catalogue}.
+
+\subsection{Arithmetic decides exact reusable digital control}
+With Clifford+T gates and a counted eigenprogram of arbitrary initial amplitudes, exact repeated phase programming is possible precisely for algebraic unit phases integral over $\mathbb Z[1/2]$ whose conjugates all lie on the unit circle. Every other fixed algebraic unit phase has optimal local depth of order $\sqrt{\ln\ln t}$ at fixed full-process error. Finite reflection products supply the upper construction.
+
+\textbf{Scientific implications.} Number theory becomes a classification of a physical control resource: which phases can be supplied forever by one exact finite program, and how much the local processor must grow otherwise. The initialization assumption is essential. Preparing the eigenprogram exactly from clean digital states is a separate resource problem. The effective degree--height estimates and transcendental examples in the wider programme further delimit the reach of the classification~\cite{sustain,catalogue}.
+
+\subsection{Return, reset and temperature impose different obligations}
+On a concrete qutrit ray, zero irreversibility starts at noise $1/9$ but universal catalytic return starts at $1/2$. A stationary faithful return theorem rules out some apparently weaker repeated-input promises. Counted reset inequalities prevent an unreported fresh supply from carrying away the information that the live bath appears to erase. Under strict energy conservation, an exchange channel of Kraus rank $2R$ can require thermal bath dimension exponential in $1/\epsilon$.
+
+\textbf{Scientific implications.} A finite thermal machine needs more than a small unconstrained dilation. Its spectrum, energy shells, coherence transfers, return conditions and supply must fit together. The programme gives full shell equations, exact exchange constructions, thermal memory crossovers, ordered-return exclusions and common-shell correlation tests. Some stronger ordered moment and arithmetic extensions remain conditional or need additional executable payloads; the completed special cases already give useful design rules~\cite{sustain,catalogue}.
+
+\section{Five comparisons that make the impact tangible}
+\subsection{A. The same basis loss, three resource requirements}
+Take $q=128$, so $n=16\,513$ and the basis loss threshold is $1/16\,513$. Coherent completion needs 128 pure-environment dimensions, a measured flag needs 129, and independent erasure needs 16,642. The corresponding minimum register encodings are 7, 8 and 15 qubits. The roughly 130-fold dimension ratio must not be described as 130 times fewer qubits.
+
+\begin{figure}[ht]\centering\includegraphics[width=.88\linewidth]{../figures/loss_architectures.pdf}\caption{An exact separation caused by the loss requirement. The retained basis probabilities do not identify the all-input operation. Construct supplies the full spectra and the critical loss effect. Deterministic plotting code was prepared with AI assistance.}\end{figure}
+The small coherent realization is useful only if its input-dependent loss is acceptable. A protocol promising the same erasure probability for an arbitrary unknown state must use the stricter model. This example is therefore a decision rule, not merely a large ratio.
+
+\subsection{B. The same pairwise geometry, different exact ranks}
+For the norm-cap and affine-plane tables, $k=q^8$, $m=q^4$, and every output-pair codegree agrees. At $q=128$ the rank ratio is 64. The differing higher incidence structure is operationally visible even though the pair summaries are identical. Allowing the explicit norm-cap table tolerance then reaches the affine family's dimensional floor.
+
+\begin{figure}[ht]\centering\includegraphics[width=.96\linewidth]{../figures/geometry_and_prior.pdf}\caption{Left: exact minimum rank costs of two families with identical pairwise support data. Right: the leading entropy coefficient for the one-spike stationary prior. The right-hand curve is a leading law with bounded additive error. Its uniform endpoint denotes the asymptotic limit; the finite-$n$ uniform prior has $\delta=(n-1)/n$. Deterministic plotting code was prepared with AI assistance.}\end{figure}
+
+\subsection{C. The same transition table, radically different long-run tasks}
+The qubit table with stay probability $3/4$ is realized by a unitary rotation without an auxiliary system. The specified noisy channel with that table has Choi probabilities $(5/8,1/8,1/8,1/8)$ and requires $2^t$ bath dimensions for exact sequential simulation. At fixed overall error below one its rate is half the Shannon entropy of those probabilities. The saving available to table synthesis is therefore not a saving for the full-channel simulator.
+
+\subsection{D. Two simple-looking phases, different reuse classes}
+The phases $(1+i\sqrt{15})/4$ and $(3+4i)/5$ both lie on the unit circle. Their primitive minimal polynomials have Mahler measures 2 and 5. The first admits one finite exact eigenprogram under the stated digital model. The second forces growing depth as the number of calls grows, with a matched double-logarithmic order. This is not a ranking of how easily their amplitudes can be prepared; it is a classification conditional on allowing the initialized program.
+
+\subsection{E. A rank-four channel with a large thermal requirement}
+Set $R=2$ in the balanced exchange family. The channel has pure-environment rank four, but the thermal source must approximate a translation of its own Gibbs energy distribution. For tolerances $1/10$, $1/20$ and $1/100$, the following bounds hold:
+\begin{center}\begin{tabular}{@{}lll@{}}\toprule
+Tolerance & Necessary bath dimension & Explicit ladder dimension\\\midrule
+$1/10$ & at least $52$ & $1\,023$\\
+$1/20$ & at least $26\,215$ & $1\,048\,575$\\
+$1/100$ & at least $\lceil2^{99}/100\rceil$ & $2^{100}-1$\\\bottomrule
+\end{tabular}\end{center}
+These are conservative finite bounds bracketing an exact asymptotic law. Their logarithms have common leading value $1/\epsilon$ bits. The comparison shows why a Kraus rank is not an estimate of a strictly conserving thermal bath's dimension.
+
+\section{Connections that create usable scientific tools}
+\subsection{Geometry becomes a synthesis method}
+Row-Gram geometry, finite fields and support cancellation translate probability constraints into compatible isometries. This connection gives both impossibility certificates and actual amplitudes. The constructive side includes cap pairings, Fourier compression, exact orthogonal completions, matching decompositions and stationary-flow constructions. It is useful whenever independently chosen local amplitudes must be assembled into one operation without losing trace preservation or the required output marginal.
+
+\subsection{Operator moments become experimental witnesses}
+Unitary moment geometry describes which observed overlaps belong to a comparison model. The Schur minimax identity then converts a geometric gap into a reference-assisted channel-distance lower bound. Retention and finite-shot analysis describe how much of that gap survives the observation procedure. This connects an abstract separation to a test with explicit normalization and statistical obligations. It does not make a moment relaxation physically sufficient.
+
+\subsection{Arithmetic becomes a resource classification}
+Exact finite matrix traces impose rational spectral weights; discrete digital circuits impose arithmetic restrictions on eigenvalues. Diophantine approximation quantifies the cost of approaching a forbidden exact value. These mechanisms explain the four-mode bath-size exponent and the reusable phase-program criterion. Arithmetic geometry enters a different part of the programme by limiting certificate rank. These are related uses of algebraic structure, but they do not share one interchangeable physical model.
+
+\subsection{Entropy becomes accounting across time}
+Two experiments use the same initial bath spectrum with opposite signs. One measures available entropy capacity; the other measures information that must remain in the joint output and reference. Combining them produces the repeated-use rate. A local causal cone, a terminal return condition or an external reset supply changes a specific term in that accounting. An explicit two-call Pauli circuit puts the reuse question on a four-qubit line, with six matching layers and no intermediate measurement. This identifies where a proposed saving comes from and where an omitted register would conceal its cost.
+
+\subsection{Thermal probabilities become operator compatibility}
+Energy conservation partitions the unitary into total-energy shells. Gibbs weights link shell multiplicities to probabilities, while equal energy gaps determine which coherence transfers can coexist. The shell-translation argument turns a small accuracy target into a large spectrum requirement. Common-shell tests constrain multi-round records more strongly than separate forward and reverse scalar tests. A qutrit target has a bath-independent half-diamond floor of $1/1764$ at the degenerate Hamiltonian, despite sharing populations and retained coherences with an explicit physical comparator. This provides a concrete route from a population model to a test of coherent thermal compatibility.
+
+
+\section{Practical decisions and experiment specifications}
+The following starting points are completely specified mathematical constructions or tests. Hardware realization requires the stated initialization and measurement model; the table distinguishes those prerequisites from checks that can already be executed in software.
+\begin{center}\small\begin{tabular}{@{}p{.20\linewidth}p{.30\linewidth}p{.41\linewidth}@{}}\toprule
+User and task & Construction or protocol & Available result and implementation requirement\\\midrule
+Small-system experimentalist & Five-level, 396-call resource test & Basis inputs and readout; exact false-exclusion and power bounds. Requires a stationary channel, fresh flat-bath alternatives and calibrated preparation/readout.\\
+Circuit researcher & Two Pauli calls on $S-B_0-T_1-T_2$ & Initial bath state and all seven gates are explicit. Six matching layers use continuous two-qubit gates; translate these to the chosen native gate set.\\
+Network experimentalist & Eight-edge overlap witness with retention rule & A fixed graph and score separate phase mixtures. Record per-edge retention and uncertainty; the disk threshold is a sufficient inference bound.\\
+Thermal researcher & Qutrit coherence-transfer witness and qubit beta-swap & The former tests a dimension-independent floor; the latter has an exact size--error curve. Specify energy spectrum, bath temperature and conserving operations.\\
+Compiler developer & Row factors, finite-field constructions and stationary transport & Generate valid channels with explicit marginals and error budgets; compare against exact rank and entropy benchmarks.\\
+Verification developer & Flat-bath curves, equatorial distance, projection and moment fixtures & Exact optima and deliberately insufficient summaries test what a solver's output actually certifies.\\
+Architecture researcher & Reuse, locality, fresh supply and Gibbs-bath calculators & Compare workloads under one process-error convention. Count initialization, retained registers, reset supply and access restrictions separately.\\\bottomrule
+\end{tabular}\end{center}
+\textbf{From a mathematical protocol to an experiment.} First reproduce the finite target and acceptance rule; then add the preparation, native gates and readout model of a chosen platform. Recompute the guarantee under those errors before treating the ideal sample count or matching depth as a laboratory performance claim. The finite scripts in the accompanying package provide the first step.
+
+\section{Preserving the breadth without overloading the papers}
+The complete inventory has 457 source IDs and 456 distinct records because one inherited result has two inventory IDs. These are coverage counts, not a claim of 456 independent new theorems. The thirteen source manuscripts are the evidence base. They do not prescribe thirteen submissions or a merger of every page into three. The three research papers contain selected claims together with the local arguments used to establish them. The overview shows the scientific connections. The accompanying catalogue keeps every original entry and all 55 families visible, including results whose natural audience is arithmetic geometry, finite-field analysis, operator algebras or optimization.
+
+In particular, the certificate-rank and K3 results, the richer five-port contact geometry, cancellation width, universal prior profiles, finite-moment twins, cubic Airy and additive-combinatorial methods, thermal hierarchies and ordered catalytic walls remain part of the programme. Their status is preserved individually. A conditional theorem is not changed into an unconditional one to make an abstract stronger; an unreplayed certificate is not reported as newly verified; an open optimum is not replaced by an attractive numerical value.
+
+The selected papers can be read separately. Construct defines the table and loss models it uses. Verify defines its bath, correlation and statistical alternatives. Sustain defines its sequential, local, digital, return and thermal models. Their appendices reproduce the programme-specific mathematics used for their central selected conclusions; standard external mathematical inputs are cited at the point of use. The overview is an explanatory entry point and cites those proofs rather than duplicating them.
+
+\section{Reading map of the complete research programme}
+The following map preserves all fifty-five capability families. A family can contain constructions, supporting identities, limits and counterexamples; its inclusion here does not make every historical clause an unconditional theorem. The evidence catalogue gives the exact statements, assumptions and source qualifications. The three papers develop selected connected contributions from these families with local proofs.
+\subsection{Construct: realizing a specified operation}
+\begin{longtable}{@{}p{.94\linewidth}@{}}\toprule Capability or decision supported\\\midrule\endhead
+Size and construct channels from a required stochastic table\\
+Compress collective realizations without confusing behaviour with the full operation\\
+Reduce auxiliary rank for seven-port routing tasks\\
+Guarantee a unitary satisfying sufficiently few linear constraints\\
+Budget compression under permitted probability-table error\\
+Design routing support with demonstrably different finite-source requirements\\
+Construct globally compatible small-rank finite-field routing tables\\
+Repair an approximate design into a globally valid channel\\
+Design for nonuniform stationary traffic and preserved equilibrium distributions\\
+Calculate compression costs for arbitrary priors and rectangular tasks\\
+Choose finite-field structure for rectangular compression\\
+Budget how widely cancellation must coordinate a channel design\\
+Use a global spectral-tail objective instead of incomplete local summaries\\
+Exploit and understand sharp coherent loss thresholds\\
+Choose an appropriate erasure guarantee and budget its resources\\
+Distinguish coherent loss, measured flags and independent erasure\\
+Predict how softening a routing cost changes coherence requirements\\
+\bottomrule\end{longtable}
+\subsection{Verify: establishing what a model or observation permits}
+\begin{longtable}{@{}p{.94\linewidth}@{}}\toprule Capability or decision supported\\\midrule\endhead
+Select an environment architecture and predict its attainable accuracy\\
+Determine when observed overlaps admit a classical phase implementation\\
+Quantify the operational gap to tracially implementable channels\\
+Recognize structures that do not require nonclassical phase resources\\
+Reduce and certify independent-leaf correlation optimization\\
+Solve a continuous family of phase optimization tasks\\
+Obtain certificates for scalar-valid forms and reduce the search for counterexamples\\
+Choose verification word lists with known continuum guarantees\\
+Characterize multiple optimizer contacts and stability of certificates\\
+Distinguish classical visibility from exact finite hardware realization\\
+Calibrate exact visibility and operational distance on explicit test channels\\
+Determine when incomplete measurements can support a nonclassical claim\\
+Benchmark relaxations against genuine unitary models\\
+Measure minimal certificate size on specific fixed consistency tests\\
+Prove an algebraic lower bound that does not depend on a chosen support\\
+Determine feasible contraction and loss-effect spectra from measurement constraints\\
+Diagnose false measurement designs and restrict unsuccessful ansatz classes\\
+Use additive structure to screen proposed nearly optimal measurement designs\\
+Identify what mathematical evidence is missing for stronger measurement bounds\\
+Identify when finite summaries cannot determine compression behaviour\\
+\bottomrule\end{longtable}
+\subsection{Sustain: operating with retained and constrained resources}
+\begin{longtable}{@{}p{.94\linewidth}@{}}\toprule Capability or decision supported\\\midrule\endhead
+Budget a closed reused bath over a long sequence\\
+Diagnose irreversibility rather than assume distance alone determines cost\\
+Trade memory cost against local circuit depth\\
+Budget information through a small processor interface\\
+Determine which phase operations admit exact reusable digital programs\\
+Separate entropy-efficient operation from genuine auxiliary return\\
+Rule out certain ordered reuse protocols and quantify gaps in relaxation\\
+Account for bath spectrum and approximate-return error\\
+Quantify a permutation/covariant teleportation verification problem\\
+Charge resets and fresh ancillary entropy in throughput\\
+Translate finite-dimensional exclusions to certain energy-limited modes\\
+Size a reused Gibbs bath near a difficult operation\\
+Select bath spectral and scheduling classes for repeated thermal processing\\
+Budget energy span and test multi-round shell compatibility\\
+Test complete physical thermal realizability rather than populations alone\\
+Choose temperature, bath size and error model for thermal implementations\\
+Use energy-gap structure to allocate coherent channel resources\\
+Measure the extra cost of reversibility and Markovian restrictions\\
+\bottomrule\end{longtable}
+\section{The developments this research can support}
+The clearest next outputs are finite-source synthesis routines that return a valid channel with a resource certificate; workload-specific memory and thermal-budget calculators; witness selection that incorporates actual retention and preparation errors; and exact benchmark instances for moment and rank optimization. Each would make a different part of the mathematics usable by a different community.
+
+Several research frontiers remain concrete. The dense seven-port unital rank is six or seven. The full noisy norm-cap curve has an unresolved intermediate regime. The general local compiler requires its own complete proof beyond the Weyl construction. The unrestricted fixed-intensity thermal small-error order is not determined by the bounds for calibrated spectra. The full physical repeated-return catalytic frontier is not settled by feasible pseudomoments. The stronger Fourier--Airy and intersection conclusions retain their explicit hypotheses. These questions should be attacked using the connections above, but none is declared solved merely because the tools appear compatible.
+
+The programme's scientific value is already visible in its completed comparisons: finite quantum processing admits nontrivial constructive savings, those savings depend strongly on what must be preserved, and the same mathematics can specify how to verify them and what it costs to sustain them. That is the basis for further hardware and algorithmic work.
+
+
+\section*{Author contributions and AI Use Disclosure}
+Harsh Paresh Mehta supplied the research corpus and directed the scientific scope, impact priorities and revision. ChatGPT (OpenAI, GPT-6 Astra Pro, December 2026) assisted with scientific organization, explanatory writing, source and policy checks, mathematical and computational checks, LaTeX and deterministic plotting code. Author-supplied Gemini feedback informed the revision; its model version was not supplied. Human scientific responsibility remains with the author. The companion package records the calculations actually executed; this overview does not assert independent human verification of every historical result.
+
+\begin{thebibliography}{99}
+\bibitem{catalogue} H. P. Mehta, \emph{Mathematical Evidence Catalogue: 55 Families and 457 Inventory Entries}, accompanying source and status catalogue (12 December 2026).
+\bibitem{construct} H. P. Mehta, \emph{Construct: Designing Quantum Processes with Finite Sources}, accompanying research draft (12 December 2026).
+\bibitem{douglas} S. Douglas, \emph{Bath dimension and initial entropy for closed repeated use of a quantum channel}, arXiv:2609.18267 (2026), version 1.
+\bibitem{sustain} H. P. Mehta, \emph{Sustain: The Cost of Reusing Finite Quantum Resources}, accompanying research draft (12 December 2026).
+\bibitem{verify} H. P. Mehta, \emph{Verify: What Quantum Observations Establish about a Finite Implementation}, accompanying research draft (12 December 2026).
+\end{thebibliography}
+\section*{Research materials}
+\ResearchArchiveNotice
+\end{document}

@@ -1,0 +1,273 @@
+{
+  "paper": "M10",
+  "status": "exact existing files, original canonical filenames preserved",
+  "finalized_input": {
+    "canonical_stem": "M10_v2_repaired",
+    "finalized_input_archive": "M10_v2_repaired.zip",
+    "input_archive_sha256": "2628551ece51b97e7419173ae530c6ecd30156795d93e0cf72ddc98a4bdaba83",
+    "input_archive_bytes": 2574300,
+    "original_member_count": 25
+  },
+  "files": [
+    {
+      "path": "BUILD.md",
+      "canonical_filename": "BUILD.md",
+      "size_bytes": 826,
+      "sha256": "e10061af353202bf6bab6b910a323643d3d13e82a02a7e519e6dc34ed18e9208",
+      "origin": {
+        "source_file": "papers/M10/BUILD.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "CHANGES.md",
+      "canonical_filename": "CHANGES.md",
+      "size_bytes": 1214,
+      "sha256": "fe4824c8198a0216c4cf3652b59ee4e8d7a52616135bd3f00ae3697c04ad3578",
+      "origin": {
+        "source_file": "papers/M10/CHANGES.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "M10_v2_repaired.pdf",
+      "canonical_filename": "M10_v2_repaired.pdf",
+      "size_bytes": 933494,
+      "sha256": "b0ac373f1416c1713dab9e3fbcb6a91081e0ab8903579ad0463434cb9b70d4d8",
+      "origin": {
+        "source_file": "papers/M10/M10_v2_repaired.pdf"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "M10_v2_repaired.tex",
+      "canonical_filename": "M10_v2_repaired.tex",
+      "size_bytes": 285039,
+      "sha256": "9af15d31695cf8bdd431b00b6dae352da99e28f54d053dc921c6b6d330146829",
+      "origin": {
+        "source_file": "papers/M10/M10_v2_repaired.tex"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "MANIFEST_SHA256.json",
+      "canonical_filename": "MANIFEST_SHA256.json",
+      "size_bytes": 3566,
+      "sha256": "3f05b728aa86ed0f2b2639d3be1856053458c658b252eef69e60ce12749008c9",
+      "origin": {
+        "source_file": "papers/M10/MANIFEST_SHA256.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "README.md",
+      "canonical_filename": "README.md",
+      "size_bytes": 524,
+      "sha256": "67aed7d7df67e3036761bee37687d59360702d8b2f493fd191dab03c47fb548e",
+      "origin": {
+        "source_file": "papers/M10/README.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "SOURCE_DIFF.patch",
+      "canonical_filename": "SOURCE_DIFF.patch",
+      "size_bytes": 4586,
+      "sha256": "210b12adb0ab7f01835f57e45dc67f63764b9eb377df97e3618205793b2f11b1",
+      "origin": {
+        "source_file": "papers/M10/SOURCE_DIFF.patch"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "THEOREM_LABEL_MAP.csv",
+      "canonical_filename": "THEOREM_LABEL_MAP.csv",
+      "size_bytes": 764,
+      "sha256": "49c35769f5171e030e3c6bae83cb78156c2f87e087409e3f25d1de316960deee",
+      "origin": {
+        "source_file": "papers/M10/THEOREM_LABEL_MAP.csv"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/README.md",
+      "canonical_filename": "README.md",
+      "size_bytes": 1434,
+      "sha256": "8b72be6fd34e424a0ec60ac5a8c226e2899fc8de51d5444f54fcd1df4c8a3c0f",
+      "origin": {
+        "source_file": "papers/M10/anc/README.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/cycle8_certificate/CYCLE8_RESULTS.md",
+      "canonical_filename": "CYCLE8_RESULTS.md",
+      "size_bytes": 9556,
+      "sha256": "bdaf19385bb3e145ca419f830580d859405bcb67189d485560838f0d069a4254",
+      "origin": {
+        "source_file": "papers/M10/anc/cycle8_certificate/CYCLE8_RESULTS.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/cycle8_certificate/README.md",
+      "canonical_filename": "README.md",
+      "size_bytes": 4112,
+      "sha256": "4ff7d1fcb70fce5a05f5c32ab089a83c921bfddd5999ae116895a77ad55dacbd",
+      "origin": {
+        "source_file": "papers/M10/anc/cycle8_certificate/README.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/cycle8_certificate/README_mini2_certificate.md",
+      "canonical_filename": "README_mini2_certificate.md",
+      "size_bytes": 4462,
+      "sha256": "42a1cb9474edbcbd9e8b837abe9aa978ab55731c5dd401ea51d78ec1925cff76",
+      "origin": {
+        "source_file": "papers/M10/anc/cycle8_certificate/README_mini2_certificate.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/cycle8_certificate/SHA256.json",
+      "canonical_filename": "SHA256.json",
+      "size_bytes": 971,
+      "sha256": "701a6888fd7d963b51d44658453cebea8ed047ec1ced69da993f84f75a72a4ef",
+      "origin": {
+        "source_file": "papers/M10/anc/cycle8_certificate/SHA256.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/cycle8_certificate/mini1_q3_rank6_data.json",
+      "canonical_filename": "mini1_q3_rank6_data.json",
+      "size_bytes": 49145,
+      "sha256": "64c2402725830059866dc0abf0fbeaf7dd732fdca07f013d706b6630527245e8",
+      "origin": {
+        "source_file": "papers/M10/anc/cycle8_certificate/mini1_q3_rank6_data.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/cycle8_certificate/mini2_q3_c3_r13_rational.npz",
+      "canonical_filename": "mini2_q3_c3_r13_rational.npz",
+      "size_bytes": 552527,
+      "sha256": "53bd72d299d5df27bc5fd48217482f3dcab7b19acf57af39dbe3723cfa9bc804",
+      "origin": {
+        "source_file": "papers/M10/anc/cycle8_certificate/mini2_q3_c3_r13_rational.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/cycle8_certificate/mini2_q3_c4_r17_rational.npz",
+      "canonical_filename": "mini2_q3_c4_r17_rational.npz",
+      "size_bytes": 964621,
+      "sha256": "ec0ff55b5f486c9d871416083a019f945785aada23458595739f69bc97f3877a",
+      "origin": {
+        "source_file": "papers/M10/anc/cycle8_certificate/mini2_q3_c4_r17_rational.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/cycle8_certificate/mini2_verified_report.json",
+      "canonical_filename": "mini2_verified_report.json",
+      "size_bytes": 3798,
+      "sha256": "b7923fc1482e23eb0a8e85008d9c1b79c9b8f9edcd580cd6cf1480dc8a2d0f87",
+      "origin": {
+        "source_file": "papers/M10/anc/cycle8_certificate/mini2_verified_report.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/cycle8_certificate/verify_cycle8_algebra.py",
+      "canonical_filename": "verify_cycle8_algebra.py",
+      "size_bytes": 2185,
+      "sha256": "abf0edeb649e876c8e15ddf23e4c2e90e65107e5acca4c03117d1fb8087a5441",
+      "origin": {
+        "source_file": "papers/M10/anc/cycle8_certificate/verify_cycle8_algebra.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/cycle8_certificate/verify_mini1_q3_rank6.py",
+      "canonical_filename": "verify_mini1_q3_rank6.py",
+      "size_bytes": 5389,
+      "sha256": "eabb4d6a7b34cac47fa4f78af848eba7493d92d1c42d9895d54f48158dfc75e0",
+      "origin": {
+        "source_file": "papers/M10/anc/cycle8_certificate/verify_mini1_q3_rank6.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/cycle8_certificate/verify_mini2_exact.py",
+      "canonical_filename": "verify_mini2_exact.py",
+      "size_bytes": 7737,
+      "sha256": "ac200baf2667c6c4f9679fd0f3d66983e326de756eb059c9bf84f00bf2f623d0",
+      "origin": {
+        "source_file": "papers/M10/anc/cycle8_certificate/verify_mini2_exact.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "checks/BUILD_AND_ACCEPTANCE.json",
+      "canonical_filename": "BUILD_AND_ACCEPTANCE.json",
+      "size_bytes": 574,
+      "sha256": "b3e029ee429bfd0cdb91c252a5722f2fb48eaa9f49f01a00bf88f3f31d916c24",
+      "origin": {
+        "source_file": "papers/M10/checks/BUILD_AND_ACCEPTANCE.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "checks/cycle8_algebra.txt",
+      "canonical_filename": "cycle8_algebra.txt",
+      "size_bytes": 191,
+      "sha256": "80b60d733708b28923ef4b8b22474193f6a695618ac7d4488823bd0d3d0900b8",
+      "origin": {
+        "source_file": "papers/M10/checks/cycle8_algebra.txt"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "checks/latexmk.txt",
+      "canonical_filename": "latexmk.txt",
+      "size_bytes": 69038,
+      "sha256": "46b867edb2c06b6feee4af4c811ced39e05bd19026455f82c7ea0b06930f039a",
+      "origin": {
+        "source_file": "papers/M10/checks/latexmk.txt"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "checks/mini1_rank6.txt",
+      "canonical_filename": "mini1_rank6.txt",
+      "size_bytes": 372,
+      "sha256": "26fc9dd84028fb7f91c276b3549be5ba049f75b3a5a7b4d77d1cfe10ebab5836",
+      "origin": {
+        "source_file": "papers/M10/checks/mini1_rank6.txt"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "checks/mini2_exact.json",
+      "canonical_filename": "mini2_exact.json",
+      "size_bytes": 3798,
+      "sha256": "b7923fc1482e23eb0a8e85008d9c1b79c9b8f9edcd580cd6cf1480dc8a2d0f87",
+      "origin": {
+        "source_file": "papers/M10/checks/mini2_exact.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/original_archives/Thread_3_Cycle_8_Exact_Certificates.zip",
+      "canonical_filename": "Thread_3_Cycle_8_Exact_Certificates.zip",
+      "size_bytes": 1548546,
+      "sha256": "cfb16b0de65d67760687355bc924d7be294c60814338096ffcd22866525f5c3f",
+      "origin": {
+        "source_file": "baseline/evidence/original/Thread_3_Cycle_8_Exact_Certificates.zip"
+      },
+      "status": "unchanged_existing_input"
+    }
+  ]
+}

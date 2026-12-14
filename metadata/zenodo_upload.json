@@ -1,0 +1,19 @@
+{
+  "title": "Finite Quantum Resources: Construction, Verification and Sustained Processing",
+  "resource_type": "Dataset / research compendium",
+  "creators": [
+    {
+      "name": "Harsh Paresh Mehta",
+      "orcid": "https://orcid.org/0009-0002-6027-9982"
+    }
+  ],
+  "version": "1.0.0",
+  "description": "Research papers, complete supplied mathematical source volumes, a 55-family/457-ID compendium, and finite verification code. Source qualifications and unresolved branches are preserved. Original code is MIT licensed; papers, documentation and original data are CC BY 4.0. Third-party notices remain applicable. No laboratory measurements are claimed.",
+  "licenses": [
+    "MIT (original code)",
+    "CC BY 4.0 (papers, documentation and original data)"
+  ],
+  "github_url": null,
+  "reserved_or_published_version_doi": null,
+  "publication_date": "Use the actual publication date in Zenodo, not the package-preparation date."
+}

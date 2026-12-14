@@ -1,0 +1,7 @@
+# M8: Energy-conserving finite thermal operations
+
+This is a supporting source volume for the mathematical compendium. The four papers in `papers/` are the current concise presentation. This directory preserves the supplied mathematical arguments, examples, scripts and finite inputs, including qualified or unfinished branches. Its inclusion does not certify all original claims.
+
+Main source: `M8_v2_repaired.tex`. Main PDF: `M8_v2_repaired.pdf`. Original theorem labels and source-line counts are retained where editorial normalization is applied. Private conversation URLs and status-banner wording are normalized; mathematical conditions, counterexamples and unresolved dependencies remain explicit.
+
+Consult `catalogue/results.csv` and `catalogue/completion_actions.csv` for statement-level qualifications. Historical executable environments and full-certificate acceptance are not automatically revalidated by the selected checks in `verification/`.

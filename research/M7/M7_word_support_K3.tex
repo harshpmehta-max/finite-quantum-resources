@@ -1,0 +1,509 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{prelimproposition}{Proposition}
+\renewcommand{\theprelimproposition}{1.A}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Herm}{Herm}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\WC}{\mathcal W}
+\newcommand{\Cph}{\mathcal C}
+\newcommand{\Gtr}{\mathcal G}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Eell}{\mathcal E}
+\newcommand{\cyc}{\mathrel{\sim_{\mathrm{cyc}}}}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\QR}{\mathbb H}
+\newcommand{\op}{\mathrm{op}}
+\title{Exact Word-Support Thresholds and K3 Picard Descent\\on Free-Group Moment Cones}
+\author{Harsh Paresh Mehta}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the least word support of cyclic sums of Hermitian squares for two sharp five-port forms in the degree-two ball of a free group. The four-cycle requires ten words; all sixteen minimum supports have a unique Gram matrix of rank five. The transitive form requires eight words and has minimum rank four on minimum supports. On arbitrary supports in the ball we exclude transitive rank two by computing the geometric Picard lattice of a real K3 surface: it has rank eleven, discriminant \(128\), and every conjugation-invariant class descends. A nuclear-norm dual detects failure of cyclic lifting.
+\end{abstract}
+
+\section{Main contributions}\label{sec:overview}
+Consider four free unitaries \(U_1,\ldots,U_4\), with an additional port \(U_0=1\).
+A degree-two square factor may involve any of the 65 reduced words of length at most two. Its squared modulus is tested through degree four. Even on this one fixed list, minimizing the number of active words and minimizing the number of squares are different problems.
+
+Let \(S_{\rm c}\) be the real skew matrix with entries \(+1\) on the four arrows \(1\to2\to3\to4\to1\), \(-1\) on their reversals, and zero elsewhere. Let \(S_{\rm t}\) have \(+1\) above and \(-1\) below the diagonal. Write
+\[
+ d(U)=(1-U_1,\ldots,1-U_4)^t,\qquad
+ f_{\rm c}=d(U)^*(I+\ii\sigma S_{\rm c})d(U),\qquad
+ f_{\rm t}=d(U)^*(I+\ii\rho S_{\rm t})d(U).
+\]
+The sharp positive multipliers from the scalar supporting problems of Proposition~\ref{prop:sharp-multipliers} are
+\begin{equation}
+ x=\sqrt{\sqrt5-2},\qquad \sigma=\frac{1+x^2}{4x(1-x^2)} .
+ \label{eq:cycle-root}
+\end{equation}
+\begin{equation}\begin{gathered}
+ 205379\rho^{10}-236163\rho^8+52486\rho^6-2718\rho^4+23\rho^2+1=0,\\
+ 0.45403663742763548199<\rho<0.45403663742763548200 .
+\end{gathered}\label{eq:rho}\end{equation}
+The raw skew matrices have spectral norms \(2\) and \(1+\sqrt2\), respectively. Thus the parameters for unit-norm skews are \(2\sigma\) and \((1+\sqrt2)\rho\). The convention called unit Hessian in the source reports sets the real coefficient matrix to \(I_4\); the actual angular Hessian of the slack at the ground is \(2I_4\).
+
+\begin{theorem}[Sharp support and rank on minimum supports]\label{res:F12}
+On the full reduced degree-two word list \(\WC_{65}\), the smallest active support of a cyclic PSD Gram for \(f_{\rm c}\) has cardinality ten. Exactly sixteen ten-word supports admit a certificate, each with a unique Gram of rank five. For \(f_{\rm t}\) the smallest cardinality is eight. The least rank achievable using eight words is four; rank at most three is impossible on every eight-word support. On the entire list the respective minimum ranks belong to \(\{3,4,5\}\) and \(\{3,4\}\).
+\end{theorem}
+
+The proof and command index for the finite-support results is \path{anc/README.txt}. The upper bounds use an explicit four-cycle matrix and a certified four-column transitive factor. The lower bounds separate bounded scalar supports by truncated functionals, restore word order with cyclic coefficient equations, and test rank on the resulting Gram faces. The transitive exclusion of rank two on arbitrary supports uses a different argument. Proposition~\ref{res:L17} converts two complex squares into a ternary rational-square condition. Theorem~\ref{res:S27} disproves that condition on a single specialization by integral Picard descent. The support and rank statements are assembled in Section~\ref{sec:support}.
+
+\begin{prelimproposition}[Sharp scalar skew multipliers]\label{prop:sharp-multipliers}
+For \(S=S_{\rm c}\) or \(S=S_{\rm t}\), let
+\[
+ f_{S,\lambda}(z)=(1-z)^*(I+\ii\lambda S)(1-z),\qquad z\in\TT^4,\quad\lambda\ge0.
+\]
+The largest \(\lambda\) for which \(f_{S,\lambda}\) is nonnegative on \(\TT^4\) is \(\sigma\) of \eqref{eq:cycle-root} for the cycle and \(\rho\) of \eqref{eq:rho} for the transitive skew.
+\end{prelimproposition}
+
+\begin{proof}
+Write \(f_{S,\lambda}=a+\lambda b\), with \(a=\sum_j|1-z_j|^2\). For the cycle set \(m=\arccos x\) and take \(d\in(0,m)\) with \(\cos d=2x/(1+x^2)\). The character with angle vector \((-m+d,m-d,m+d,-m-d)\) has value zero at \(\sigma\). This follows by substitution, using \(\sin d=(1-x^2)/(1+x^2)\) and \(x^4+4x^2-1=0\). Its cyclic translates and the all-one character also have value and angular gradient zero.
+
+For the transitive form use \(z_j=(t_j+\ii)/(t_j-\ii)\) on the chart with cotangents \(t=(u,v,-v,-u)\). Let \(u\) be the root of
+\[
+ 59u^{10}-4u^8-270u^6-100u^4+299u^2+64=0
+\]
+in \((1.43265844419127,1.43265844419128)\). Set
+\begin{align*}
+ v&=\frac{u}{330544}(265441u^8+81301u^6-1071071u^4-733081u^2+755274),\\
+ \rho&=-\frac{u}{165272}(4956u^8+22379u^6-21683u^4-88843u^2-60145).
+\end{align*}
+Here is an exact polynomial check. With \(p_j=1+t_j^2\), multiply the slack by \((1+u^2)^2(1+v^2)^2/8\) to obtain the polynomial
+\[
+ (1+u^2)^2(1+v^2)^2
+ \left(\sum_j\frac1{2p_j}+\rho\sum_{i<j}\frac{t_j-t_i}{p_i p_j}\right).
+\]
+This polynomial and its two partial derivatives in \(u,v\), taken at fixed \(\rho\), reduce to zero modulo the polynomial of \(u\) after the displayed substitutions. Substituting into the polynomial of \(\rho\) in \eqref{eq:rho} likewise gives zero remainder. Real root isolation gives the stated \(\rho\)-interval. The slack is invariant under conjugation followed by reversal of the four coordinates. Its gradient at a fixed character therefore vanishes in the complementary tangent directions as well.
+
+For each of these two exact slacks use the stored 65-word contact-centered Gram. Here is how the bundled certificate proves the inequality. Let \(P\) be the orthogonal projection off the span of the contact evaluation columns (in the conjugated convention of the coefficient map \(A\)). On Hermitian matrices supported by \(P\), the coefficient map is \(B\colon Q\mapsto AQ\). Its image lies in the kernel of the contact value and angular derivative map \(J_{\rm ct}\). The checker verifies \(BB^*+J_{\rm ct}^*J_{\rm ct}\succeq sI\) for a positive rational \(s\), using outward error bounds on a rational approximation. Thus \(B\) surjects onto \(\ker J_{\rm ct}\) with a right inverse of norm at most \(s^{-1/2}\), with the Frobenius and Euclidean norms. The target and the projected approximate Gram both have zero contact jets. The exact correction for the coefficient residual is therefore supported on \(P\); its norm bound is strictly smaller than the checked floor of the projected Gram on \(P\). This gives a positive semidefinite cyclic Gram with exactly the target coefficients. Evaluation at commuting phases gives \(f_{S,\lambda}\ge0\) at the claimed endpoint. The original fixed Grams and the check of these hypotheses, including the real root isolator and polynomial remainders, are in \path{anc/support/extension/}; the entry point is \path{check_sharp_multipliers.py} in that directory.
+
+Finally, at each displayed nonground zero \(z_*\), \(a(z_*)>0\) and \(b(z_*)=-a(z_*)/\lambda<0\). Increasing the multiplier violates scalar positivity at \(z_*\); smaller nonnegative multipliers give convex combinations of the endpoint and \(a\).
+\end{proof}
+
+\section{Cyclic coefficients, abelianization and positivity}\label{sec:cyclic}
+Take the empty word, the eight letters and the freely reduced length-two words on \(U,V,W,Z\) and their inverses, in that order of degrees. This gives \(\WC_{65}\). Adjoining \(UV^*W,UV^*Z\) gives \(\WC_{67}\). A tracial word Gram has entries \(L(w_i^*w_j)\), \(L(1)=1\); free reduction, cyclic rotation and adjunction identify its entries (conjugating under adjunction). The bodies \(\FF_5^{(2)},\FF_5^{(2+)}\) are their projections to the five measured coordinates. With \(\pi(w)\in\ZZ^4\) the exponent vector, \(\pi(\WC_{65})=\{e:\|e\|_1\le2\}\) has 41 elements. The bounded 50-word list retains those free rows of \(\WC_{65}\) with last exponent 0 or 1. The quaternionic operator-unitarity relaxation is separate.
+
+For a list \(\WC=(w_i)\) of distinct reduced words define \(A:\Herm_{|\WC|}\to V_{\rm cyc}\) by collecting the coefficients of \(\sum_{ij}Q_{ij}w_i^*w_j\) in cyclic classes. Thus equality in this space, written \(\cyc\), gives equality under every trace. Use one constant coordinate and conjugate pairs of other classes, with their real and imaginary coordinates. Let \(J\) group the resulting coefficients by abelian exponent. Adjoints of these real maps use the trace pairing on Hermitian matrices and the dual coefficient pairing. The cyclic constant is \(f_\varnothing\). A Gram is \emph{sharp} for a sharp nonnegative slack if \(AQ=f\), \(Q\succeq0\), with no relaxation of its constant. Its active support is the set of rows with positive diagonal; the PSD condition kills every row with zero diagonal.
+
+\begin{lemma}[Real dimensions lost under abelianization]\label{res:L15}
+For either of the two indicated free-word lists the real ranks and nullities are as follows.
+\begin{center}\begin{tabular}{rrrrrrr}\toprule
+Rows & Exponents & \(\rank A\) & \(\rank JA\) & \(\dim\ker A\) & \(\dim\ker JA\)& Loss\\\midrule
+65&41&781&321&3444&3904&460\\
+67&43&953&369&3536&4120&584\\\bottomrule
+\end{tabular}\end{center}
+The last column is \(\dim(\ker JA/\ker A)\).
+\end{lemma}
+\begin{proof}
+For each ordered pair of rows, reduce \(w_i^{-1}w_j\), cyclically reduce it, and take its rotations. Pair the class with that of its inverse. Each nonconstant pair contributes two real coordinates: a chosen upper entry and its conjugate can set them independently. Distinct inverse-pairs can be chosen on disjoint matrix entries. The empty class contributes one. The same enumeration replacing reduction by subtraction of exponent vectors counts the ranks of \(JA\). In order, the numbers of nonconstant inverse-pairs are \(390,476\) cyclically and \(160,184\) after abelianization. Subtracting the real ranks from \(65^2,67^2\) gives the nullities. Distinct nonidentity rows can have equal exponents, so that the abelian constant can receive off-diagonal contributions. The cyclic constant is precisely \(\Tr Q\) \cite{FP}.
+\end{proof}
+
+\begin{proposition}[Cyclic nuclear-norm obstruction]\label{res:S26}
+For \(f\in\operatorname{im}A\) self-adjoint and either list, the minimum negative eigenvalue mass over Hermitian representatives is
+\[
+ \nu_{\WC}(f)=\tfrac12\left(\min_{AQ=f}\|Q\|_{S_1}-f_\varnothing\right)
+ =\tfrac12\left(\max_{\|A^*y\|_{\op}\le1}\langle y,f\rangle-f_\varnothing\right).
+\]
+It is zero exactly when \(f\) has a cyclic PSD Gram. If \(Q_0\) represents its abelianization, the admissible corrections satisfy \(AE=f-AQ_0,\ JAE=0,\ Q_0+E\succeq0\).
+\end{proposition}
+\begin{proof}
+The affine fiber is closed, and the nuclear norm is coercive. The dual of the quotient norm is the operator norm of \(A^*y\). For a Hermitian \(Q\) its nuclear norm minus its trace is twice the sum of the absolute values of the negative eigenvalues. The trace is fixed on the fiber by Lemma~\ref{res:L15}. For a strict dual excess set \(M=I-A^*y\succeq0\). Since \(A^*e_\varnothing=I\), this is the word matrix of the consistent functional \(e_\varnothing-y\). Its diagonal \(1-y_\varnothing\) is positive: zero diagonal would force \(M=0\) and preclude strict excess. Division by \(1-y_\varnothing\) gives a normalized truncated moment with negative value on \(f\). Actual tracial realization would additionally require extension of the moments. Finally applying \(J\) to the correction equation gives the stated condition.
+\end{proof}
+
+
+\section{Minimum supports and finite rank certificates}\label{sec:support}
+
+\subsection{Contacts and the first support exclusions}
+Both target forms have cyclic constant eight. The four-cycle has the ground and four cyclically related Morse contacts. In the angle order of \eqref{eq:cycle-root}, put \(m=\arccos x\), \(\cos d=2x/(1+x^2)\), \(\alpha=m-d\), \(\beta=m+d\) with \(0<d<m\). The four translates of \((-\alpha,\alpha,\beta,-\beta)\) are the nonground contacts. At these points the skew multiplier is sharp: in the two-angle variables stationarity gives \(2\cos m=\cos d(1+\cos^2 m)\) and \(x^4+4x^2-1=0\). The transitive form has the ground and one further Morse contact, specified in Proposition~\ref{res:L18}. The order-two positive Gram on the contact complement proves global nonnegativity in each case. For the cycle its five evaluation columns are independent already on signed singletons (evaluation Gram determinant \(>5269\)); interpolation on these rows and their translates by a generator excludes any further zero. The same interpolation applies to the transitive pair: its two evaluation columns on signed singletons have nonsingular Gram, and multiplying those rows by any generator gives rows of degree at most two. A character in the kernel must thus coincide with one of the two contacts. The full complementary Grams, the evaluation determinants and the Hessian minors for both forms are checked by \path{anc/support/extension/check_contacts.py}. At the ground the Hessian is \(2I_4\); the four other Hessians have positive leading minors and determinant \(>20\) \cite{MN,UL}.
+
+A sharp Gram annihilates every scalar evaluation column. On the abelian restriction of an active support \(S\), entries with a unique exponent difference are fixed by the target coefficient. All its nonzero frequencies must occur in \(S-S\). At most five exponents cannot suffice: the four spoke differences span dimension four, so five such exponents would be affinely independent. The edges providing the four spoke differences form a tree. Each cyclically successive pair of spokes has to be incident to provide the corresponding rim difference, which forces the tree to be a star. The spoke signs at its center must agree. Translation and total negation then give the linear simplex \(\{0,e_1,e_2,e_3,e_4\}\), contradicting the strict gap on the elliptope. Both forms have the required four rim coefficients.
+
+For six and seven rows, translation and total negation followed by the difference test leave respectively \(205,9568\) cycle shapes and \(139,5668\) transitive shapes \cite{UL}. Each surviving shape has a rational truncated scalar functional with unit constant and a positive definite difference matrix but strictly negative target expectation. The moments are integer multiples of \(2^{-32}\); checking the integer realification by principal minors and enclosing the target coefficient pairing establishes the exclusion. The upper bounds on the expectations for all seven-row shapes are \(<-0.2178\) and \(<-0.0332\), respectively. Padding permits the same lower-bound argument for fewer rows. A support obstruction uses only positivity on that support.
+
+\subsection{An explicit ten-word cycle Gram}
+Consider
+\[
+ \mathcal S=(1,U,V,W,Z,UV,UZ,UW^*,WV,WZ).
+\]
+Write \(v=\ii x,\ t=2-v^2,\ a=(t-1)/8,\ b=(t+1)/8,\ c=1/2-2a,\ R=t/4\), and
+\[
+ s=-\frac{1-v^2}{4v(1+v^2)},\qquad j=-v^2s,\qquad g=(7-3t)/2+a .
+\]
+The source Gram uses the following transpose convention:
+\[
+ f_{\rm c}\cyc\sum_{ik}Q_{ki}w_i^*w_k .
+\]
+Thus the Gram for \(A\) is \(Q^t\). The upper rows of \(Q\), starting at their diagonals, are
+\[
+\begin{array}{l}
+(g,-c,-c,-c,-c,0,0,a,a,a)\\
+(1+b,-s,-b,s,-b+j,-b-j,0,0,0)\\
+(1+b,-s,-b,-b-j,0,0,-b+j,0)\\
+(1+b,-s,0,0,0,-b-j,-b+j)\\
+(1+b,0,-b+j,0,0,-b-j)\\
+(R,R/2-j/2,-a,1/8+j/2,0)\\
+(R,-a,0,1/8-j/2)\\
+(a,0,0)\\
+(b,1/8+j/2)\\
+(b).
+\end{array}
+\]
+Conjugation acts by \(v\mapsto-v\). Coefficient matching in the quartic field and Hermitian elimination give five positive pivots and zero residual rows at skipped pivots \cite{FP}. This proves feasibility and rank five on the displayed support.
+
+\subsection{Exhaustion of minimum supports}
+The following table gives the finite cycle enumeration of \cite{FP}. The first column of counts uses literal subsets of the 41-exponent ball satisfying the necessary difference condition. The quotient uses translation, negation and the cycle dihedral action, with coefficient conjugation for a reflected orientation.
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+Rows & Literal & Quotient & Row jets & Full contact system & After moment tests\\\midrule
+8&409932&25467&3&3&0\\
+9&4994685&314131&42&19&0\\
+10&43052528&2704051&1966&992&2\\\bottomrule
+\end{tabular}
+\end{center}
+Here is the full traversal behind the first two columns. Index the integer vectors of \(\ell_1\)-norm at most two in lexicographic order. Recursing on strictly increasing indices visits each \(k\)-subset exactly once, also when \(k=10\). A bit mask records which of the required signed differences occur up to sign. For an accepted set the program sorts its encoded exponents after each allowed symmetry and subtracts the first integer. The encoding \(v_1+9v_2+81v_3+729v_4\) is injective on differences in \([-4,4]^4\). Equality of two sorted, shifted lists is therefore exactly equality up to translation after the chosen symmetry. Discarding a nonminimal literal mask under a symmetry retains a representative of the same orbit. The cycle uses its dihedral action and total negation. The transitive calculation uses only reversal of the ordered indices and total negation.
+
+The entries in \path{anc/support/extension/} reproduce this traversal and the subsequent reductions. The regenerated ordered lists agree with the inputs to the fixed-certificate tests: the row sieve leaves \(3,42,1966\) cycle shapes, the full contact equations leave \(3,19,992\), and the two-contact transitive test leaves \(2837\). The two surviving ten-exponent shapes are expanded into all placements and all word orders. Direct enumeration of six- and seven-element subsets reproduces the actual keys of the four smaller certificate lists. The archive README gives the comparisons, including the stage at which each necessary condition is used.
+
+To obtain the row test, impose the five evaluation-kernel equations on each row after fixing unique differences. In the full test both row and column kernels are imposed; even the complexified linear problem may be inconsistent. A nonzero augmented minor of full column rank proves inconsistency when its rank exceeds the number of coefficient variables. In the homogeneous row test, forced vanishing of the diagonal excludes an active row. Nonzero minors can be witnessed at
+\[
+  x\longmapsto101,\qquad \ii\longmapsto20,\qquad \sqrt2\longmapsto53
+              \quad\text{in }\mathbb F_{401}.
+\]
+Here \(\sqrt{1-x^2}=(1+x^2)/\sqrt2\); the real root has degree four, its nonnormal root field has unique quadratic subfield \(\QQ(\sqrt5)\), and the indicated divisions have nonzero denominators. The modular checks give rank lower bounds in characteristic zero. The remaining scalar exclusions use positive definite rational moment matrices with strictly negative target expectation.
+
+The two surviving exponent shapes give sixteen literal placements and 512 free supports after restoring word order. Cyclic coefficient matching eliminates 496. In each of the sixteen other cases an exact quartic-field PSD Gram is feasible and the map on the five-dimensional contact complement has real rank 25. This proves uniqueness. A ten-word list with a repeated exponent would have at most nine distinct scalar rows. The lower table therefore also covers that case.
+
+For the transitive upper bound take
+\(\mathcal T=(1,U,V,W,Z,U^*V,U^*W,U^*Z)\).
+Here the contact complement projector \(P_0\) removes two character columns. The rank-four factor construction writes \(Q=ZZ^*\) with \(P_0Z=Z\). Of 39 real coefficient equations, the two contacts give ten value and gradient relations. On 29 factor directions the inverse Jacobian for 29 selected coefficients has Frobenius norm \(<41\), and its product with the residual has norm \(<7\cdot10^{-11}\). In a ball of radius \(10^{-7}\) the fixed-inverse correction has derivative bound \(2\cdot16\cdot41\cdot10^{-7}<1/2\); it maps the ball strictly into itself. The ten remaining coefficients are recovered by the invertible jet minor \cite{CS}. This proves existence of an exact factor on \(\mathcal T\).
+
+For the lower rank on eight words, all ten unoriented target differences must occur. There are 222032 literal eight-exponent candidates, or 52584 modulo translation, total negation and index reversal. Unique-difference row equations and the two contact constraints leave 2837 shapes, and rational moment obstructions exclude 2800. The remaining 37 give 2304 free supports in 288 eight-member orbits. Of these, 88 lack a required cyclic class, and 165 have a strictly negative truncated functional. For the remaining 35 orbits consider the graph of nonorthogonal active factor columns. Unique target coefficients require their edges, unique zero coefficients forbid theirs, and a repeated zero class cannot contain exactly one nonzero term. Different closed neighborhoods imply nonproportional columns. In rank three all common orthogonals to two independent columns lie on one line. In rank two all nonzero orthogonals to a single column lie on one line. A chordal elimination using only translated linear-simplex cliques would produce a degree-one scalar SOS, contrary to the elliptope gap. Schur elimination also allows a zero pivot, whose entire PSD row is zero.
+
+These tests eliminate all rank-two graphs and leave 826 rank-three patterns across 18 orbits. For 824 patterns the coefficient and contact equations \(Mx=b\), together with \(\|x\|_\infty\le8\) from \(\Tr Q=8\), contradict an integer separating vector:
+\[
+                       |y^tb|>8\|M^ty\|_1 .
+\]
+In each of the last two patterns three mutually orthogonal active columns form a basis in rank three. Expansion in that basis gives three clique squares. A single rational functional is positive on all three clique matrices and negative on the target in each pattern \cite{FP}. This proves that no eight-word certificate has rank below four. It also explains the role of cyclic constraints after exponent collisions have been checked.
+
+\begin{proposition}[One- and two-row extensions of specified parents]\label{res:E20}
+For \(f_{\rm c}\), every one of the 856 distinct eleven-word supersets of a minimum support has minimum rank five. So does each of the 1485 twelve-word supersets of \(\mathcal S\). For \(f_{\rm t}\), all 57 single-word extensions of \(\mathcal T\) have minimum rank four when zero rows are permitted, and none admits a rank-three Gram. The 33 distinct single-exponent extensions of the abelian parent already exclude rank three on their nine exponents.
+\end{proposition}
+\begin{proof}
+Every cycle Gram kills five independent contact columns. The complexified contact coefficient problem on \(k\) rows therefore has \((k-5)^2\) unknowns before cyclic identities. The nonzero-minor bounds in \(\mathbb F_{401}\), together with the known padded solutions, yield the complete counts below \cite{C4}.
+\begin{center}\begin{tabular}{rlr}\toprule
+Rows&Description on the permitted support&Count\\\midrule
+11&Unique padded Gram&832\\
+11&Segment of padded Grams&24\\
+12&Unique padded Gram&1317\\
+12&Segment of padded Grams&156\\
+12&Triangle of padded Grams&3\\
+12&Rank exclusion by interval minors&9\\\bottomrule
+\end{tabular}\end{center}
+An exclusive diagonal for each segment or triangle vertex forces nonnegative barycentric weights; every convex combination has rank at least that of each positively weighted PSD summand. In the nine remaining cases one solves 49 independent equations in the seven-dimensional contact kernel, including the first new diagonal \(t\). The resulting pencil \(Q_0+tQ_1\) has \(0\le t\le8\) under positivity. The respective additional index pairs are
+\[
+ (5,7),(6,8),(13,28),(15,29),(37,39),(47,63),(49,61),(49,63),(52,53).
+\]
+The certified interval covers have \(130,57,298,304,319,6,6,9,324\) pieces. A \(5\times5\) minor excludes zero on each piece. Zero-based indexing here and below lists \(1\), the eight letters in the order \(U,V,W,Z,U^*,V^*,W^*,Z^*\), then the reduced ordered pairs in that alphabet.
+
+For the proper Laurent sublists in this proposition, \path{anc/support/extension/c7_laurent_sub.py} reconstructs all \(8670\) nonempty proper sets. Missing frequencies exclude \(8331\), graph tests exclude \(290\), and strict separations exclude the remaining masks on \(49\) sets.
+
+For the transitive parent the indices are \(0,1,2,3,4,37,38,39\). In 22 extensions the added row is forced to vanish by the two contact equations, class multiplicities and a nonzero evaluation minor. In the other 35, the graph rules above leave 93 masks for appended index 9, 141 apiece for indices \(10,11,12\), two apiece for \(21,22,28,29,35,36\), and none on the other 25 extensions. An outward-checked strict integer separation \( |y^tb|>8\|M^ty\|_1 \) excludes all 528 masks. Inactive rows reduce to the already settled eight-row bound. Padding gives the upper bound and makes no assertion that all nine rows can be active. On the abelian side the 33 exact nine-exponent supports and their 8670 distinct proper nonempty subsets were checked. Of the proper subsets 8331 miss a required coefficient, 290 close by graph rules and 49 by linear checks \cite{C7}.
+\end{proof}
+
+For the remaining cycle lower bound, two complex squares would give a smooth map \(\TT^4\to\RR^4\) with five regular zeros, since their squared norm has a positive Hessian at each zero. Its compactification into \(S^4\) omits infinity and has degree zero; hence its regular zero count is even. This contradiction gives rank at least three \cite{UL}. Together with the cycle Gram, the transitive construction and Theorem~\ref{res:S27} below, this completes the proof of Theorem~\ref{res:F12}.
+
+\section{From two complex factors to a ternary-square problem}\label{sec:disc}
+The finite-support arguments use the entries of a Gram. Restricting a hypothetical factorization to scalar unitaries instead forgets word order and retains a rational-function obstruction that applies to every support.
+
+\begin{proposition}[Rational-square reduction and specialization]\label{res:L17}
+Suppose a five-port Hermitian form restricts to \(f=a+2\Re(bz_4)\) with \(a\) real on the three-phase base. Write \(z_j=(t_j+\ii)/(t_j-\ii)\), \(K=\RR(t_1,t_2,t_3)\), \(A=a+2\Re b\ne0,\ B'=-4\Im b,\ C=a-2\Re b\).
+Then \(f\) is a sum of four squares over \(K(t_4)\) if and only if \(A\) is a four-square norm over \(K\) and \(\delta=a^2-4|b|^2\) is a sum of three squares over \(K\). Any two complex cyclic squares restrict to such a four-square representation. At a regular specialization with formally real residue field a sum-of-squares identity specializes in the same number of squares.
+\end{proposition}
+\begin{proof}
+One has \((1+t_4^2)f=At_4^2+B't_4+C\). The multiplier \(1+t_4^2\) is a nonzero quaternion norm. The Cassels--Pfister theorem for polynomial values of an anisotropic quadratic form over \(K\) replaces a rational representation of this polynomial by a polynomial representation \cite{Rost}. Formal reality forces the representing quaternion polynomial to have degree at most one. Write it \(pt_4+q\). The three identities are
+\[
+ N(p)=A,\qquad 2\Re(\bar p q)=B',\qquad
+ N(\Im(\bar p q))=AC-(B')^2/4=\delta .
+\]
+Conversely, for a pure quaternion \(u\) of norm \(\delta\), take \(N(p)=A\) and solve \(\bar p q=B'/2+u\). Multiplicativity recovers the quadratic; division by the quaternion norm recovers \(f\). For specialization, choose a local parameter at the slice. A pole in any summand of maximal pole order would have a nonzero sum of leading coefficient squares in the residue field. This contradicts regularity of the target. Reduction then preserves the identity. For a rational parametrized slice the same argument uses a generic transverse parameter to avoid denominators vanishing identically.
+\end{proof}
+
+\begin{proposition}[The transitive discriminant]\label{res:L18}
+For \(\rho\) as in \eqref{eq:rho}, put \((x,y,z)=(t_1,t_2,t_3)\), \(p_j=1+t_j^2\), and set
+\[
+ P=p_1p_2p_3,\quad L=\sum_j P/p_j,\quad M=\sum_j t_j P/p_j,\qquad
+ N=L+2\rho\sum_{i<j}(t_j-t_i)P/(p_ip_j).
+\]
+For the form \(f_{\rm t}\) one has
+\[
+ A=4N/P,\quad \widetilde\delta=P^2\delta=16F,\qquad
+ F=N^2+(P-2\rho M)N-\rho^2L^2 .
+\]
+The polynomial \(F\) is absolutely irreducible of multidegree \((4,4,4)\), total degree ten, with 101 monomials. The complex branch curves on \(z=0\) and \(z=-y\) have geometric genera 7 and 11, respectively.
+\end{proposition}
+\begin{proof}
+Since \(1-z_j=2(1-\ii t_j)/p_j\), the energy with the fourth phase set to one is \(4N/P\). In the last-phase elimination \(b=-1-\ii\rho\sum_{j=1}^3\overline{(1-z_j)}\), \(a=4N/P-2\Re b\). Substitution proves the identity. Expansion gives the stated degree and count; the leading homogeneous term is \(x^2y^2z^2(x^2y^2+x^2z^2+y^2z^2)\).
+
+For the \((4,4)\) slice \(g=F(x,y,0)\), use closed rational differentials \((B\,dx+C\,dy)/g\) with numerator bidegrees at most \((3,4),(4,3)\). Closedness is the linear equation \(g(B_y-C_x)-Bg_y+Cg_x=0\). A nonzero 39-column minor on 40 unknowns gives a one-dimensional kernel, since \(dg/g\) belongs to it. Distinct irreducible factors give independent logarithmic differentials. For a proper power \(h^k\), the two differentials \(dh/h,dh/h^2\) give the same contradiction. The bidegrees in \(x,y\) persist on specialization, so a factor specializing to a constant could depend only on \(z\). The nonzero resultant in \(z\) of \(F(0,0,z)\) and \(F(1,2,z)\) excludes it \cite{C5}. In particular an odd valuation on this real prime excludes a complex norm, equivalently a sum of two real rational squares.
+
+On the ordinary slice the discriminant of the binary quartic in \(x\) is proportional to \((1+y^2)^4D_{16}\), with \(D_{16}\) squarefree of degree 16 and coprime to \(1+y^2\). At each of \(y=\pm\ii\) there are two double-root clusters of discriminant orders one and three. They contribute two ramification points at each value. The sixteen simple values contribute sixteen; infinity is unramified. Riemann--Hurwitz for the degree-four projection gives genus seven. On \(z=-y\) the corresponding discriminant is proportional to \((1+y^2)^9D_8^2D_{12}\). There are eight simultaneous-transposition values from \(D_8\), ten simple ramification points from \(D_{12}\), and one ramification contribution at each of \(\pm\ii\). The real node has no ramification contribution, nor does the order-two cluster at infinity. The branch curve is irreducible by the rank-75 differential test on 76 coefficients, and the total ramification 28 gives genus eleven. The multiple root of \(D_{12}\) forces \(\Disc_yD_{12}=0\); factoring in the indeterminate \(\rho\) gives exactly one irreducible factor meeting the locked isolator, the polynomial in \eqref{eq:rho}. The coprimality and cluster checks are over that number field \cite{C5}. The field computations, differential minors and signed-Gram checks are supplied in \path{anc/branch/}.
+\end{proof}
+
+In \((\mathbb{RP}^1)^3\) the two real projected contacts are the ground at \((\infty,\infty,\infty)\) and \((x_0,y_0,-y_0)\), where
+\[
+ 1.43265844419127<x_0<1.43265844419128,\qquad
+ 0.66038755612328<y_0<0.66038755612329 .
+\]
+The eliminated fourth cotangent at the second contact is \(-x_0\). Indeed \(\delta=(a+2|b|)\min_{z_4}f\), and \(a=b=0\) would give a whole contact circle. Both quadratic parts are nondegenerate. In the finite chart they follow by taking the Schur complement of the last entry of the angular Hessian and changing to cotangent coordinates. At the ground the quadratic term of the multihomogeneous representative in reciprocal variables \(u_j=1/t_j\) is \(16\sum_j u_j^2\). In particular the ordinary slice misses both real contact projections.
+
+\section{The real K3 surface and its Picard group}\label{sec:k3}
+Let \(X\) be the minimal resolution of \(w^2=-F(x,y,0)\), compactified as the double cover of \(\mathbb P^1\times\mathbb P^1\) branched over the binary \((4,4)\) form. The order-three clusters give a pair of conjugate ordinary cusps, with local covering singularity \(uv=t^3\) over each. All other branch points are smooth. The double-cover canonical bundle pulls back from \(\mathcal O(-2,-2)\otimes\mathcal O(2,2)\), and the direct-image structure sheaf is \(\mathcal O\oplus\mathcal O(-2,-2)\). The rational double points preserve trivial canonical bundle and \(H^1(\mathcal O)=0\) on resolution. Thus \(X\) is a K3 surface. The branch form is strictly positive on the real base, including infinity, and the exceptional fibers are nonreal; hence \(X(\RR)=\varnothing\).
+
+\begin{theorem}[Picard descent and support-independent transitive rank exclusion]\label{res:S27}
+The geometric Picard lattice of \(X\) has rank 11 and signed discriminant 128. Its conjugation-invariant lattice has rank seven and every invariant class descends to \(\RR\). The polynomial \(F(x,y,0)\) is not a sum of three squares in \(\RR(x,y)\). Consequently \(f_{\rm t}\) has no rank-two cyclic SOS on any support of \(\WC_{65}\).
+\end{theorem}
+
+\begin{lemma}[Signed divisors, primitive saturation and real descent]\label{res:L19}
+The rulings, exceptional components and six signed rational curves described below generate a primitive geometric lattice \(L_{11}\) with discriminant group \(\ZZ/4\oplus\ZZ/4\oplus\ZZ/8\). The sublattices obtained from the two whole signed divisors or the two conjugate residual components have ranks seven and eight with signed discriminants 96 and \(-160\). Every conjugation-invariant class in \(L_{11}\) descends.
+\end{lemma}
+\begin{proof}
+On \(z=0\) write \(T_0=P-2\rho M\), \(A=N+T_0/2,\ B=T_0/2,\ D=\rho L\). Here \(F=A^2-B^2-D^2\). Put \(u=w-\ii A,\ v=w+\ii A,\ a=B+\ii D,\ b=B-\ii D\). Then
+\[
+ uv=ab,\quad a=(x-\ii)(y-\ii)R,\qquad
+ R=(1/2+\ii\rho)(x+\ii)(y+\ii)-\rho(x+y+2\ii).
+\]
+The \((1,1)\) coefficient matrix of \(R\) has determinant \(-\rho^2\), so \(R=0\) is smooth rational. On \(u=0\), let \(X_+,Y_+,C_+\) be the strict transforms over \(x=\ii,y=\ii,R=0\); the minus curves are their conjugates on \(v=0\). The conjugate of a component also conjugates its base curve. Let \(F_1,F_2\) denote fibers at constant \(x,y\), and \(E_a,E_b\) and \(e_a,e_b\) the two exceptional chains at \((\ii,\ii)\) and its conjugate. Choose \(E_a\) to meet the plus coordinate lines.
+
+Here is the full intersection matrix in pairing form. The fibers have square zero and mutual product two. Every signed or exceptional curve has square \(-2\). Within each chain the intersection is one. The degrees against \((F_1,F_2)\) are \((0,1),(1,0),(1,1)\) on \(X_\pm,Y_\pm,C_\pm\), respectively; the exceptional curves pair to zero with the fibers. The other nonzero off-diagonal products, all equal to one, are
+\[
+\begin{gathered}
+ E_aX_+,\ E_aY_+,\ e_bC_+,\quad e_aX_-,\ e_aY_-,\ E_bC_-,\\
+ C_+X_+,\ C_+Y_+,\ C_-X_-,\ C_-Y_- .
+\end{gathered}
+\]
+Indeed \(R\) avoids the plus cusp and meets the minus cusp with tangent \(dx+dy=0\). There \(A_{\rm lin}=2(2\rho-\ii)\,dx+2(4\rho-\ii)\,dy\) is nonzero in each of the two coordinate and the antidiagonal directions. The blowup of the tangent cone \((w-\ii A_{\rm lin})(w+\ii A_{\rm lin})=0\) separates these directions; the strict branches meet the specified lines transversely away from their intersection. Opposite signed sheets could meet over \(A=a=b=0\) only at a cusp. The remaining same-sheet intersections follow from bidegree; the self-intersections follow by adjunction.
+
+Write \(S=X_++Y_++C_+\) and \(\bar S=X_-+Y_-+C_-\). Start with \(K_0=U(2)\oplus A_2(-1)\oplus A_2(-1)\) in the basis \(F_1,F_2,E_a,E_b,e_a,e_b\), where the first summand has off-diagonal pairing 2. The extensions by \(C_+,C_-\) and by \(S,\bar S\) have lower-right block \(-2I_2\). The respective pairs of cross columns are
+\[
+ \begin{gathered}
+ (1,1,0,0,0,1)^t,\ (1,1,0,1,0,0)^t,\\
+ (2,2,2,0,0,1)^t,\ (2,2,0,1,2,0)^t.
+ \end{gathered}
+\]
+Reduction of the intersection matrices to Smith form gives
+\begin{center}\begin{tabular}{lrrl}\toprule
+Added curves & Rank & Signed discriminant & Nontrivial invariant factors\\\midrule
+\(S,\bar S\)&7&96&\(2,2,24\)\\
+\(C_+,C_-\)&8&\(-160\)&\(4,40\)\\
+All six signed curves&11&128&\(4,4,8\)\\\bottomrule
+\end{tabular}\end{center}
+The only relation is \(S+E_a=\bar S+e_a\), realized by the principal divisor below. Use the first six basis elements followed by \(X_+,Y_+,C_+,X_-,Y_-\) for an integral basis of the lattice generated by the curves. Taking both sheets above \(R=0\) instead would add only one rank, since their sum is \(F_1+F_2-e_a-e_b\).
+
+For saturation, let \(K\) be the resulting eleven-dimensional Gram matrix. In \(K^{-1}\ZZ^{11}/\ZZ^{11}\) enumerate the subgroups isotropic for \(v^tKv\bmod 2\ZZ\); test conjugation using the single relation to eliminate \(C_-\). There are 25 isotropic subgroups, of which 19 are stable, with counts \(1,7,7,4\) at orders \(1,2,4,8\), respectively. For the rank-seven lattice of discriminant \(96\) all eight isotropic subgroups are stable: one has order one, five have order two, and two have order four. For the rank-eight lattice of discriminant \(-160\) the trivial subgroup and the subgroup of order two are both stable. At rank eleven the counts before the conjugation test, in orders \(1,2,4,8\), are \(1,7,13,4\). The stable-subgroup tables and the checked enumeration of the three integral forms accompany the electronic supplement. The seven fixed order-two classes and root numerators below are in the stated one-based basis; the first column lists the odd positions of the numerator.
+\begin{center}\small\begin{tabular}{ll}\toprule
+Odd positions & Root numerator \(w\)\\\midrule
+\(7,8,10,11\)&\((0,2,0,0,-2,-2,1,-1,0,-1,-1)\)\\
+\(4,6,8,11\)&\((0,2,2,1,-2,-1,2,1,0,-2,-1)\)\\
+\(4,6,7,10\)&\((0,2,0,-1,-2,-1,1,0,0,-1,-2)\)\\
+\(1,2,5,9,10,11\)&\((1,1,0,0,-3,-2,0,0,-1,-1,-1)\)\\
+\(1,2,5,7,8,9\)&\((-1,1,0,0,-1,0,1,-1,1,0,-2)\)\\
+\(1,2,4,5,6,8,9,10\)&\((-1,1,2,1,-3,-1,2,1,1,-1,-2)\)\\
+\(1,2,4,5,6,7,9,11\)&\((1,1,-2,-1,-1,-1,-1,-2,-1,0,-1)\)\\\bottomrule
+\end{tabular}\end{center}
+In every row, \(w^tKw=-8\) and \(w\cdot F_2=0\). If \(w/2\) were integral, Riemann--Roch would make one of \(\pm w/2\) effective. It is vertical in the \(y\)-fibration. The only reducible geometric fibers are at \(y=\pm\ii\); at the other sixteen branch values the quartic has one double and two simple roots and gives an irreducible nodal fiber. Infinity is smooth. Both strict sheets and both exceptional components above each special value belong to \(L_{11}\) (subtract known components from the whole fiber). Every vertical divisor thus belongs to \(L_{11}\), contrary to the nontrivial coset. Any nonzero stable subgroup of this 2-group has a fixed element of order two: conjugation on its nonzero two-torsion is unipotent. This proves primitive saturation. The two smaller lattices are primitive submodules by the displayed bases and the relation with unit coefficient \cite{C6}.
+
+Finally the integral invariant basis is
+\[
+ F_1,\ F_2,\ E_a+e_a,\ E_b+e_b,\ X_++X_-,\ Y_++Y_-,\ S+E_a .
+\]
+Subtract the coefficient of \(C_+\) times the last class from an invariant vector. What remains lies in a permutation lattice with the first six indicated generators of invariants. The first six classes descend as divisors. Put \(s=u/b\); then \(\bar s=1/s\). Its zero and pole divisors are \(S+E_a\) and \(\bar S+e_a\), respectively. At the plus cusp the orders of \(a,b\) are two and one, and the orders of \(u\) on the exceptional components are two and one, giving the extra zero on \(E_a\). Conjugation gives the pole. The zero divisor of \(s-1\) is conjugation-invariant, and represents the pole class of \(s\), hence the last invariant generator. This gives an actual real divisor. The weaker parity filter would allow a descent obstruction, since all invariant squares here are \(0\bmod 4\).
+\end{proof}
+
+\begin{proposition}[Good reductions and Frobenius discriminants]\label{res:E19}
+For the indicated degree-one places of \(\QQ(\rho)\), the smooth resolved reductions have the following geometric Picard ranks and signed discriminants modulo rational squares.
+\begin{center}\begin{tabular}{rrrr}\toprule
+\(p\)&\(\rho\bmod p\) used for the traces&Rank&Discriminant class\\\midrule
+11&1&16&\(-2\)\\
+53&6&14&\(-393\)\\
+59&7&12&\(-15\)\\
+73&32&12&\(-85\)\\\bottomrule
+\end{tabular}\end{center}
+The two rank-twelve reductions force characteristic-zero geometric rank at most eleven.
+\end{proposition}
+\begin{proof}
+At the four primes the good degree-one places have residue roots \(\pm1,\pm6,\pm7,\pm32\), respectively. The roots are simple. For the displayed model the smaller candidates 2 and 3 fail: the first gives an inseparable double cover and the second gives an extra singularity. At each good place the binary quartic discriminant in \(x\) retains the factorization \((1+y^2)^4D_{16}\) up to scale, with the same degree and coprimality checks as in characteristic zero. At \(y=\ii\) the quartic becomes
+\[
+ -(x-\ii)^2\bigl((3\rho+\ii)x+\ii\rho-1\bigr)^2 .
+\]
+The \(y\)-derivative at the second root is
+\(-192\ii\rho^4(2\rho+\ii)^2/(3\rho+\ii)^4\ne0\).
+The cluster orders are one and three; conjugation gives the other cusp. The discriminant at infinity is nonzero. Blowing up the two cusp sections gives the good resolved models. Their exceptional lines split over the field containing \(\ii\).
+
+Write \(T_k=\Tr(\operatorname{Frob}_p^k\mid H^2_{\rm et})\) in the convention \(\#X(\mathbb F_{p^k})=1+p^{2k}+T_k\). The recorded integer traces are
+\begin{center}\small\begin{tabular}{rrrrr}\toprule
+\(k\)&\(p=11\)&\(p=53\)&\(p=59\)&\(p=73\)\\\midrule
+1&28&597&162&771\\
+2&1246&37031&43944&46941\\
+3&7597&2051565&83355&5479608\\
+4&169486&93666255&109370368&360156381\\
+5&712843&5972453857&4291975782&22007980231\\
+6&27942601&323429042159&628317291429&2469473881974\\\bottomrule
+\end{tabular}\end{center}
+Here is the finite coefficient computation \cite{C6}. At \(q=p^k\) one has \(T_k=2q+\sum\chi_q(-F)+4q\,\id_{q\equiv1\bmod4}\), where the sum uses the homogeneous charts of \((\mathbb P^1)^2\). The correction replaces each rational singular point by its two exceptional lines. On a torus stratum of dimension \(b\) let \(g=-F\) be its face polynomial. At Teichm\"uller points \(t\), put
+\[
+ D(t)=\prod_{a=0}^{k-1}g(t^{p^a})^{(p-1)/2},\qquad
+ s=k+\min\{h:p^h>44\}.
+\]
+This agrees with the quadratic character modulo \(p\). The lift modulo \(p^s\) is
+\[
+ D\sum_{j=0}^{s-1}\binom{-1/2}{j}(D^2-1)^j .
+\]
+This is the lifted sign for a unit. At a zero all conjugate factors have positive valuation before exponentiation and \(k(p-1)/2\ge s\). For every odd power \(l\) in the expression form the matrix
+\[
+ M_l(u,v)=[t^{pv-u}]g^{l(p-1)/2},\qquad u,v\in\{0,\ldots,2l\}^b.
+\]
+The sum of \(D^l\) on this stratum is \((q-1)^b\Tr(M_l^k)\): character orthogonality retains exponent sums divisible by \(q-1\) coordinatewise, precisely the sums with the integral cyclic carries \(pv-u\). Add the nine strata. Since \(p^s>44q\), the Weil interval \([-22q,22q]\) isolates the integer \(T_k\).
+
+For normalized Frobenius divide eigenvalues by \(p\). The known lattice contributes \((t-1)^{11}\) for \(p=1\bmod4\), and \((t-1)^7(t+1)^4\) for \(p=3\bmod4\). The remaining degree-eleven factor has symmetry \(c_{11-j}=\epsilon c_j\); its first six traces determine the leading coefficients by Newton identities and give \(\epsilon=c_6/c_5\), \(c_5\ne0\). At \(59,73\) the factor is \((t+1)P_p(t)/p\), with \(P_p\) reciprocal of degree ten. In descending order its leading half, including its middle coefficient, is
+\[
+ (59,-44,-2,41,19,-82),\qquad (73,-41,128,-167,155,-232).
+\]
+At 11 the remaining factor is
+\[
+ (t-1)^2(t+1)(t^2+t+1)
+ (11t^6+5t^5+16t^4+8t^3+16t^2+5t+11)/11 .
+\]
+At 53 it is \((t-1)^3P_{53}/53\) with reciprocal octic leading half \((53,145,220,244,248)\). Each remaining noncyclotomic factor is irreducible and its monic normalization is nonintegral, ruling out a root of unity. Tate's theorem for K3 surfaces in these characteristics gives the geometric ranks after passage to a field of definition of the geometric classes \cite[Theorem~1]{TateK3}. Apply Artin--Tate after extensions of degrees \(m=6,1,2,2\), respectively, to make all geometric divisor classes rational \cite{TateK3,ArtinTate}. The finite Brauer order is a square; the signed discriminant class is
+\[
+ (-1)^{r-1}p^m\prod_{\lambda^m\ne1}(1-\lambda^m)
+ \quad\bmod (\QQ^\times)^2
+\]
+for normalized eigenvalues and reduction rank \(r\). In particular \(P_{59}(1)=P_{73}(1)=64\), \(P_{59}(-1)=240\), \(P_{73}(-1)=1360\). The decisive discriminants have ratio \(15/85=3/17\), a nonsquare. A characteristic-zero rank-twelve lattice would specialize at finite index at both primes, forcing equality of their discriminant square classes. The rank is therefore at most eleven.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{res:S27}]
+Lemma~\ref{res:L19} produces eleven independent geometric classes and proves saturation. Proposition~\ref{res:E19} proves the matching upper bound. Consequently \(\Pic(X_{\CC})=L_{11}\) and every invariant class descends. For this smooth projective geometrically connected real surface the Picard descent criterion and the quadratic-extension criterion \cite[Lemmas~3.1--3.2]{Benoist} give
+\[
+ F(x,y,0)\in\textstyle\sum_{j=1}^3\RR(x,y)^2
+ \ \Longleftrightarrow\
+ \Pic(X)\longrightarrow\Pic(X_{\CC})^{\Gal(\CC/\RR)}
+ \text{ fails to be onto}.
+\]
+Indeed the potential obstruction is the Hamilton quaternion class in the real Brauer group; the function field is \(\RR(x,y)(\sqrt{-F(x,y,0)})\). Descent leaves the quaternion nonsplit there. It follows that \(F(x,y,0)\) is not a ternary rational square sum. A ternary representation of \(\widetilde\delta=16F\) would specialize at \(z=0\) by Proposition~\ref{res:L17}. Thus the necessary condition for two complex factors fails before any word-support constraint is imposed.
+\end{proof}
+
+\paragraph{Arithmetic and finite-certificate evidence.}
+The six integers at each decisive prime are fixed inputs. Direct character
+sums independently check degrees one and two. Two executions of the same
+coefficient algorithm supplied the higher traces. Exact deductions from
+these six integers can be checked without repeating the higher counts:
+run \path{anc/picard/check_traces.py}. Since
+\(\varphi(n)^2/n=\prod_{p^a\parallel n}p^{a-2}(p-1)^2\ge1/2\),
+a cyclotomic factor of degree at most ten has order at most 200.
+The checker also tests the reciprocal polynomials, the exceptional
+eigenvalues, and the discriminant square classes. The other reader entry
+points in \path{anc/README.txt} verify the subgroup tables, vertical roots
+and supplied cycle Grams. A missing-class exclusion requires explicitly
+computing the absent cyclic coefficient. An assertion raised by a
+positivity or score test proves no such exclusion. Finite certificate
+tables and an exhaustive enumeration have different evidentiary roles.
+The source data for the earlier strict deletion witnesses do not all
+accompany this edition.
+
+\section{Structural counterexamples and limitations}\label{sec:limits}
+
+\begin{proposition}[Smooth squares, a twisted complement and a signed section]\label{res:X14}
+For the transitive and four-cycle forms above:
+\begin{enumerate}
+\item The two regular zeros of the transitive form permit two \emph{smooth} complex squares. The five regular zeros of the cycle permit three smooth complex squares.
+\item For a prospective three-complex-square cycle factorization, write \((1+t^2)f_{\rm c}=At^2+Bt+C\) over \(K=\RR(t_1,t_2,t_3)\), \(A\ne0\). If \(q_6(p)=A\) for \(q_6=\sum_{j=1}^6X_j^2\), the discriminant condition uses the five-dimensional form \(Aq_6|_{p^\perp}\). For this cycle coefficient it is not isometric to the standard five-square form.
+\item The transitive signed determinant section does not give a positive ternary-square identity. On its ordinary slice the determinant cubic has no rational two-torsion even over \(\CC(y)\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For part 1 choose Morse coordinates at the two transitive zeros with opposite orientations. The normalized coordinate maps on the boundary three-spheres have degrees \(+1,-1\). They extend to the complement with target \(S^3\), which is 2-connected: the top relative obstruction on the four-manifold is their degree sum. Smooth the extension relative to the boundary and multiply by \(\sqrt f\) off the Morse neighborhoods to obtain the smooth squares. For three complex factors at the cycle zeros the target is \(S^5\), which is 4-connected. Neither argument supplies Laurent polynomials.
+
+For part 2, pair six coordinates into three complex numbers. Multiplication and division in each pair by \(1+\ii t\) transfers six-square representability across \(1+t^2\). Univariate Cassels--Pfister gives a linear polynomial \(pt+q\) in six components. Projecting \(q\) orthogonally to \(p\) gives the exact condition
+\[
+ q_6(p)=A,\qquad AC-B^2/4\ \text{is represented by }Aq_6|_{p^\perp}.
+\]
+Conversely add \((B/2A)p\) back. By Witt cancellation the complement is standard precisely when \(Aq_6\simeq q_6\), since the remaining one-dimensional summand is \(\langle A^2\rangle\). Its Hasse invariant requires \((A,A)^{15}=(A,-1)\) to split, or \(A\) to be a sum of two rational squares. Conversely a two-square norm acts by similarity on each of the three coordinate pairs. On setting the third and fourth phases to one, the actual coefficient becomes
+\[
+ 4\frac{(x-\sigma)^2+(y+\sigma)^2+2(1-\sigma^2)}
+         {(1+x^2)(1+y^2)} .
+\]
+Here \(0<\sigma<1\). The denominator is a complex norm; the numerator after removing 4 is a smooth absolutely irreducible conic, with homogeneous determinant \(2(1-\sigma^2)\ne0\). Its odd valuation forbids a two-square norm. Specialization in the reciprocal third-phase chart would preserve such a norm. The equality and the conic determinant are also checked by \path{anc/branch/c5_cycle_twist.py}. This establishes the twist; it leaves representation of the particular discriminant by the twisted form undecided.
+
+For part 3 view \(F=\sum_{j=0}^4a_jx^j\) over \(k=\RR(y,z)\). A ternary-square representation gives a polynomial one in \(x\), and matching coefficients of the three quadratics gives
+\[
+ G(u)=\begin{pmatrix}a_0&a_1/2&u\\a_1/2&a_2-2u&a_3/2\\u&a_3/2&a_4\end{pmatrix}
+ =T^tT
+\]
+for some \(T\in M_3(k)\). The identity \(F=(N+T_0/2)^2-(T_0/2)^2-(\rho L)^2\) gives a rational point on \(v^2=\det G(u)\), with signed Gram of signature \((1,2)\) at the regular test \(y=2\) on each of the two slices. The positive definite Gram interval for the strictly positive binary quartic lies on the bounded oval. The signed section lies on the component containing infinity and its multiples stay there at this real place. A determinant square alone is insufficient.
+
+On \(z=0\), a two-block quotient of the four-sheeted branch cover could ramify only at \(y=\pm\ii\). A single transposition preserving a partition into two pairs acts within a block. The only possible connected double cover is obtained by adjoining \(\sqrt{1+y^2}\), since the projective line has no connected unramified double cover. After \(y=(t^2-1)/(2t)\) the cleared \((4,8)\) form is still absolutely irreducible, by the rank-75 differential minor. Thus no pairing of the four roots is invariant. The three singular Gram quadrics correspond to the three pairings, so the determinant cubic has no rational root over \(\CC(y)\). These exclusions precede the integral descent computation \cite{C4,C5,C6}.
+\end{proof}
+
+\paragraph{Open problems {\normalfont[OPEN]}.}
+On the entire 65-word list the minimum rank remains in \(\{3,4,5\}\) for the cycle and \(\{3,4\}\) for the transitive form. For example, on a larger scalar support, several inner products can contribute to the same exponent difference, so the graph exclusions for one parent do not decide the whole list. Two-variable formally real rational function fields over \(\RR\) have Pythagoras number four; a two-variable specialization cannot exclude six squares on that ground. Failure of one restricted Gram space gives no tracial realization.
+
+\section{Exact answers}\label{sec:atlas}
+Table~\ref{tab:answers} distinguishes exact extrema, isolating intervals and bounds. The finite-field traces in Proposition~\ref{res:E19} use unnormalized Frobenius on the resolved surfaces; its reciprocal polynomials use Frobenius divided by \(p\).
+
+\begin{table}[htbp]\centering\small
+\caption{Certificate complexity and arithmetic invariants on the specified supports.}\label{tab:answers}
+\begin{tabular}{@{}p{.29\linewidth}p{.64\linewidth}@{}}\toprule
+Quantity & \raggedright Exact value, certified interval or remaining possibilities\tabularnewline\midrule
+Cycle parameter & \raggedright \(x=\sqrt{\sqrt5-2}\), \(x^4+4x^2-1=0\), \(0<x<1\). Raw multiplier \((1+x^2)/(4x(1-x^2))\).\tabularnewline 
+Transitive parameter & \raggedright Raw root in \eqref{eq:rho}; unit-skew parameter in \((1.09614140789207319562,1.09614140789207319564)\).\tabularnewline 
+Projected finite contact & \raggedright \(x_0\in(1.43265844419127,1.43265844419128)\), \(y_0\in(0.66038755612328,0.66038755612329)\).\tabularnewline 
+Cycle support and rank & \raggedright Minimum 10, sixteen minimum supports, rank 5 and unique on each. Full-list rank \(3,4\) or \(5\).\tabularnewline 
+Transitive support and rank & \raggedright Minimum 8, least rank on minimum supports 4. Full-list rank \(3\) or \(4\).\tabularnewline 
+Finite extension families & \raggedright Cycle 856 eleven-word supersets, 1485 twelve-word supersets of the specified parent. Transitive 57 nine-word supersets of its specified parent, 33 abelian extensions.\tabularnewline 
+Cyclic coefficient losses & \raggedright 460 on 65 words and 584 on 67 words. The abelian row counts are 41 and 43, respectively.\tabularnewline 
+Discriminant & \raggedright \(\widetilde\delta=16F\); multidegree \((4,4,4)\), total degree 10, 101 monomials; branch genera 7 and 11.\tabularnewline 
+Signed lattices & \raggedright \((\rank,\Disc)=(7,96),(8,-160),(11,128)\); invariant rank 7 for the geometric lattice.\tabularnewline 
+Saturation & \raggedright Group factors \(4,4,8\) at rank 11; 25 isotropic subgroups, 19 stable, 7 nonzero fixed order-two classes.\tabularnewline 
+Two-prime comparison & \raggedright Reduction ranks 12 at 59 and 73; classes \(-15,-85\); ratio \(3/17\). Geometric rank in characteristic zero is 11.\tabularnewline\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{MN} Thread 2, \emph{Grounded forms, extreme ranks and word supports}, report 2M, and report 2N on five-port visibility and lifts.
+\bibitem{UL} Thread 2, \emph{Universal Lift 2: Tracial distance, sparse certificates and retention}, Sections A1, A3 and B1--B2.
+\bibitem{CS} Thread 2, closure strike (CS), Section B1 on the fixed eight transitive words and Section C on the six-port equatorial endpoint.
+\bibitem{FP} Thread 2, final push (FP), Sections A2 and B1--B2, cyclic lifting and minimum-support certificates.
+\bibitem{C4} Thread 2, closure series C4, Sections B1--B2, rational-square necessity and larger-support certificates.
+\bibitem{C5} Thread 2, closure series C5, Sections B1--B2, transitive discriminant, branch curves and the twisted five-square test.
+\bibitem{C6} Thread 2, closure series C6, Sections A1--A4, divisor lattice, good reductions and descent.
+\bibitem{C7} Thread 2, closure series C7, Section B, one-word extensions.
+\bibitem{Rost} M. Rost, \href{https://www.math.uni-bielefeld.de/~rost/data/cassels-pfister.pdf}{On the Cassels--Pfister theorem}, Proposition 2.
+\bibitem{Benoist} O. Benoist, \href{https://arxiv.org/abs/1706.02053}{Sums of three squares and Noether--Lefschetz loci}, Lemmas 3.1--3.2.
+\bibitem{CT} J.-L. Colliot-Th\'el\`ene, \href{https://www.numdam.org/article/CM_1993__86_2_235_0.pdf}{The Noether--Lefschetz theorem and sums of 4 squares in the rational function field \(\RR(x,y)\)}, Lemma 1.2, \emph{Compositio Mathematica} 86 (1993).
+\bibitem{TateK3} K. Madapusi Pera, \emph{The Tate conjecture for K3 surfaces in odd characteristic}, \href{https://arxiv.org/abs/1301.6326}{arXiv:1301.6326}.
+\bibitem{ArtinTate} A.-S. Elsenhans and J. Jahnel, \href{https://doi.org/10.1112/S1461157012000022}{Kummer surfaces and the computation of the Picard group}, LMS J. Comput. Math. 15 (2012), 84--100, Section~1, Conjecture~1.12 and Remarks~1.13(ii)--(iii).
+\end{thebibliography}
+
+\end{document}

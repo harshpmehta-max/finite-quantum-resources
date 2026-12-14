@@ -1,0 +1,1729 @@
+{
+  "paper": "M12",
+  "status": "exact existing files, original canonical filenames preserved",
+  "finalized_input": {
+    "canonical_stem": "M12_v2_repaired",
+    "finalized_input_archive": "M12_v2_repaired.zip",
+    "input_archive_sha256": "663faa7fa25c9a8123e27d7dcb88b3ee9546ad2f5734bc2b6cf8a63b552b4c16",
+    "input_archive_bytes": 13213040,
+    "original_member_count": 53
+  },
+  "files": [
+    {
+      "path": "BUILD.md",
+      "canonical_filename": "BUILD.md",
+      "size_bytes": 3240,
+      "sha256": "d85a9ea463f0fcf60972c7024ba175a2ad201d96786038709b7f51dc01d12a72",
+      "origin": {
+        "source_file": "papers/M12/BUILD.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "CHANGES.md",
+      "canonical_filename": "CHANGES.md",
+      "size_bytes": 6215,
+      "sha256": "19e30b6c39c91ef02535d7170c66068c359e711cdddab695f6a3cf2fb0050011",
+      "origin": {
+        "source_file": "papers/M12/CHANGES.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "M12_v2_repaired.pdf",
+      "canonical_filename": "M12_v2_repaired.pdf",
+      "size_bytes": 888588,
+      "sha256": "58ea4cfbcb0e2138d0d853a1fcd09502a70a4d8216a0ac53b3b7c5ee5b73bf47",
+      "origin": {
+        "source_file": "papers/M12/M12_v2_repaired.pdf"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "M12_v2_repaired.tex",
+      "canonical_filename": "M12_v2_repaired.tex",
+      "size_bytes": 256662,
+      "sha256": "0e8936bf6b960c7ecc29aa5d52d69f837a9c7baa75c44d719ba6c52625f6eb12",
+      "origin": {
+        "source_file": "papers/M12/M12_v2_repaired.tex"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "MANIFEST_SHA256.json",
+      "canonical_filename": "MANIFEST_SHA256.json",
+      "size_bytes": 8202,
+      "sha256": "8168a83986f444886865e2c16d243a53b0c2829af11551821e154657da3123e6",
+      "origin": {
+        "source_file": "papers/M12/MANIFEST_SHA256.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "README.md",
+      "canonical_filename": "README.md",
+      "size_bytes": 1986,
+      "sha256": "88dc59cb991e6a0c958599bce456dcd4d7d04fb1ca7a6f558c24466b62213a22",
+      "origin": {
+        "source_file": "papers/M12/README.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "SOURCE_DIFF.patch",
+      "canonical_filename": "SOURCE_DIFF.patch",
+      "size_bytes": 12310,
+      "sha256": "325ae5526047971e134f36ad80dd969480c2dbd0f2aacb75e5c3613093795453",
+      "origin": {
+        "source_file": "papers/M12/SOURCE_DIFF.patch"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "THEOREM_LABEL_MAP.csv",
+      "canonical_filename": "THEOREM_LABEL_MAP.csv",
+      "size_bytes": 1657,
+      "sha256": "56e3b52a802561685c319f97caddc2b9df2119f58fb06469546d92326f5da765",
+      "origin": {
+        "source_file": "papers/M12/THEOREM_LABEL_MAP.csv"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "build_logs/M12_v2_repaired.log",
+      "canonical_filename": "M12_v2_repaired.log",
+      "size_bytes": 30365,
+      "sha256": "8a0be02df04fc04dbe4606a159cd521e68ef884ce45dc81b559e09eaa4c538e1",
+      "origin": {
+        "source_file": "papers/M12/build_logs/M12_v2_repaired.log"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "build_logs/build_stdout.txt",
+      "canonical_filename": "build_stdout.txt",
+      "size_bytes": 19318,
+      "sha256": "586518c7b63f9ef59fbc70d72e8b51aeb2befb842aaaef544128b4baf59da9e3",
+      "origin": {
+        "source_file": "papers/M12/build_logs/build_stdout.txt"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "checks/BUILD_QA.json",
+      "canonical_filename": "BUILD_QA.json",
+      "size_bytes": 2508,
+      "sha256": "d20d7acc8108417fd4b4de5c3b0e098232191b8369e516e7442ad45f83a62271",
+      "origin": {
+        "source_file": "papers/M12/checks/BUILD_QA.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "checks/EVIDENCE_BINDINGS.json",
+      "canonical_filename": "EVIDENCE_BINDINGS.json",
+      "size_bytes": 1866,
+      "sha256": "374f9fb29eebe8a934e18c2cc3910bca0d9fd2a0719f4aa35505c56e2c8d29ff",
+      "origin": {
+        "source_file": "papers/M12/checks/EVIDENCE_BINDINGS.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/FILE_MANIFEST.json",
+      "canonical_filename": "FILE_MANIFEST.json",
+      "size_bytes": 9989,
+      "sha256": "15b8ce1d2e7268a3403f1fa192a3a183a300dde0c5873f849a1dcf0080ea9a23",
+      "origin": {
+        "source_file": "papers/M12/evidence/FILE_MANIFEST.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/README.md",
+      "canonical_filename": "README.md",
+      "size_bytes": 6664,
+      "sha256": "ab2ba9796ca2251ce1b5e6d516b8b9cb044373811932d7f90984dfcc1498c156",
+      "origin": {
+        "source_file": "papers/M12/evidence/README.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/check-file-bindings.py",
+      "canonical_filename": "check-file-bindings.py",
+      "size_bytes": 3857,
+      "sha256": "aa5916b47b8a6bc5cdfacab7990a8b78ed08cda8b529fcb96e6b1c499cf923a2",
+      "origin": {
+        "source_file": "papers/M12/evidence/check-file-bindings.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/Cycle_6_Spectra_and_Certificates.zip",
+      "canonical_filename": "Cycle_6_Spectra_and_Certificates.zip",
+      "size_bytes": 3744482,
+      "sha256": "b0328da43a060da1fdc1dcefbb0e8f07d07f5bcb9f7d47122c398f2255e711f7",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/Cycle_6_Spectra_and_Certificates.zip"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/prime_and_moments.json",
+      "canonical_filename": "prime_and_moments.json",
+      "size_bytes": 4940,
+      "sha256": "a9fe8c1153c41cde0964ca9957dabf1d4494d25846b28d73c1185e73eb8ed9ce",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/prime_and_moments.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/prime_and_moments.py",
+      "canonical_filename": "prime_and_moments.py",
+      "size_bytes": 2707,
+      "sha256": "7d1c539e35b6534721fff33fc5e2cd9f0eb6e081532bc667231c0f38d7208160",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/prime_and_moments.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/cert_3_211.json",
+      "canonical_filename": "cert_3_211.json",
+      "size_bytes": 533,
+      "sha256": "40598454123d05feb96bbdcf2c952745d8c263cc3960f4ea9c8881c2a765318b",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/cert_3_211.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/cert_3_809.json",
+      "canonical_filename": "cert_3_809.json",
+      "size_bytes": 533,
+      "sha256": "8cbb84c2f802e9fa79720c3d7d6499a5e7bf41bbc4ca011f1f709c7af3e73864",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/cert_3_809.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/cert_4_211.json",
+      "canonical_filename": "cert_4_211.json",
+      "size_bytes": 537,
+      "sha256": "09c0a466d2f2c700dfae0a26686e5513d633ad39c05270ebbfe5050e87dbfe8c",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/cert_4_211.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/cert_4_809.json",
+      "canonical_filename": "cert_4_809.json",
+      "size_bytes": 536,
+      "sha256": "96c831543dcf0fc4166b1ca097a6a3820bc153404c3a5413fa564028b7fbdd85",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/cert_4_809.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/cert_5_211.json",
+      "canonical_filename": "cert_5_211.json",
+      "size_bytes": 542,
+      "sha256": "01f7d57fe626df82f1898f0b5f673590e9308d842e0060076e3fdac59b62a931",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/cert_5_211.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/cert_5_809.json",
+      "canonical_filename": "cert_5_809.json",
+      "size_bytes": 542,
+      "sha256": "ea5888ca110eb8359a9610b87d6ec830faa3a057a18b9d3f0672053846d9f4ff",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/cert_5_809.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/certify_rect.py",
+      "canonical_filename": "certify_rect.py",
+      "size_bytes": 6923,
+      "sha256": "8878fdf118b2487967a6ceb17844ca4d053b877f410c2291b8d1caff8d0b53ff",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/certify_rect.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/grams_3_211.npz",
+      "canonical_filename": "grams_3_211.npz",
+      "size_bytes": 5668,
+      "sha256": "53913a1a2ce3c0f9c7702b3a114fde2e851f7f62c0c37cadcc5cc2c26ade99e0",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/grams_3_211.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/grams_3_809.npz",
+      "canonical_filename": "grams_3_809.npz",
+      "size_bytes": 9915,
+      "sha256": "885309e80b8134b0d8461aa55fdb4c3dfac70cd627fced08e3653015aaf2d9fe",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/grams_3_809.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/grams_4_211.npz",
+      "canonical_filename": "grams_4_211.npz",
+      "size_bytes": 116909,
+      "sha256": "d8c4eecfc67dceb95b4ee86d578ca235b58b2e82d21ee993c35e73ccb76f42b1",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/grams_4_211.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/grams_4_809.npz",
+      "canonical_filename": "grams_4_809.npz",
+      "size_bytes": 113171,
+      "sha256": "9ac6f3a22feccc74cb259ed3f3856e9217deb08831f2ba706727f770ad4284a7",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/grams_4_809.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/grams_5_211.npz",
+      "canonical_filename": "grams_5_211.npz",
+      "size_bytes": 718814,
+      "sha256": "03fda5da627b72533fb89cb40545c2e83c36b97924fd41ef76d822546c9c84ed",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/grams_5_211.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/grams_5_809.npz",
+      "canonical_filename": "grams_5_809.npz",
+      "size_bytes": 719878,
+      "sha256": "6082ece61d1bc9d6c502aedec68c0bee2c25b74dc023e07d423191aa29b20143",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/grams_5_809.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/rect_opt.py",
+      "canonical_filename": "rect_opt.py",
+      "size_bytes": 5998,
+      "sha256": "1c88a85b6e813c64951b9e80ed7a088f55ddc81ad67e387d74e2965b6ae0830a",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/rect_opt.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/spectra_3_211.npz",
+      "canonical_filename": "spectra_3_211.npz",
+      "size_bytes": 5265,
+      "sha256": "a9e79ef99f444f07d3cd1b5c828018daf908c8ae58175058d5632c0da565b13c",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/spectra_3_211.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/spectra_3_809.npz",
+      "canonical_filename": "spectra_3_809.npz",
+      "size_bytes": 5257,
+      "sha256": "29c0ae2828c1a7872d716ef66c0d92e06b8bfb0cda4cd5bd0f14f24dc2481ea5",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/spectra_3_809.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/spectra_4_211.npz",
+      "canonical_filename": "spectra_4_211.npz",
+      "size_bytes": 17942,
+      "sha256": "be19c67938243d0b183d7800472012f23bdfbc7661721333449c4abb40694e04",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/spectra_4_211.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/spectra_4_809.npz",
+      "canonical_filename": "spectra_4_809.npz",
+      "size_bytes": 17699,
+      "sha256": "755535419f272c8990b2c15a01a5079b1e56d7e35a15b4fb4581e60b2c722fd6",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/spectra_4_809.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/spectra_5_211.npz",
+      "canonical_filename": "spectra_5_211.npz",
+      "size_bytes": 49130,
+      "sha256": "b496c7364fccc1cc1f036b230defc9f863944e5f471229afaf790eebce0626e5",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/spectra_5_211.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/original/rectangular/spectra_5_809.npz",
+      "canonical_filename": "spectra_5_809.npz",
+      "size_bytes": 49286,
+      "sha256": "9ebb60574f774cfd2318f7ed5cdd5060402a4304049ee88d555a0223717ab773",
+      "origin": {
+        "source_file": "papers/M12/evidence/original/rectangular/spectra_5_809.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/recovered/M12-V14-directed-enclosures.json",
+      "canonical_filename": "M12-V14-directed-enclosures.json",
+      "size_bytes": 297,
+      "sha256": "a50b60a176ea24d1f867cb831baf00aecbcc1d9087364be85437460afc0be4ff",
+      "origin": {
+        "source_file": "papers/M12/evidence/recovered/M12-V14-directed-enclosures.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/recovered/M12-rounded-eigenvectors-3-211.npz",
+      "canonical_filename": "M12-rounded-eigenvectors-3-211.npz",
+      "size_bytes": 23018,
+      "sha256": "c50080932f664834e9628bdeb9ca6483b68e14c2fbd461182316f6687997222e",
+      "origin": {
+        "source_file": "papers/M12/evidence/recovered/M12-rounded-eigenvectors-3-211.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/recovered/M12-rounded-eigenvectors-3-809.npz",
+      "canonical_filename": "M12-rounded-eigenvectors-3-809.npz",
+      "size_bytes": 40698,
+      "sha256": "ef729b41af8514a30c61d24c01db19b044933fb019460008e0337b0a26955b56",
+      "origin": {
+        "source_file": "papers/M12/evidence/recovered/M12-rounded-eigenvectors-3-809.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/recovered/M12-rounded-eigenvectors-4-211.npz",
+      "canonical_filename": "M12-rounded-eigenvectors-4-211.npz",
+      "size_bytes": 453060,
+      "sha256": "b5b3983f8ce9167008fd86bd91bc94bb2762720a2fdc6521135392415e6699f6",
+      "origin": {
+        "source_file": "papers/M12/evidence/recovered/M12-rounded-eigenvectors-4-211.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/recovered/M12-rounded-eigenvectors-4-809.npz",
+      "canonical_filename": "M12-rounded-eigenvectors-4-809.npz",
+      "size_bytes": 449764,
+      "sha256": "5ffa2b55826b7d0851727bcacbf644ab7bd290ad13175818b6f7127fcc84c51c",
+      "origin": {
+        "source_file": "papers/M12/evidence/recovered/M12-rounded-eigenvectors-4-809.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/recovered/M12-rounded-eigenvectors-5-211.npz",
+      "canonical_filename": "M12-rounded-eigenvectors-5-211.npz",
+      "size_bytes": 2661726,
+      "sha256": "565346d6f766b712f87128d0b55196210aa4de25f47cea852b308fdf14853a61",
+      "origin": {
+        "source_file": "papers/M12/evidence/recovered/M12-rounded-eigenvectors-5-211.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/recovered/M12-rounded-eigenvectors-5-809.npz",
+      "canonical_filename": "M12-rounded-eigenvectors-5-809.npz",
+      "size_bytes": 2661503,
+      "sha256": "434cd92526bbc5a990974cd12b43eed1b6dc80e410509935e27df872604b0385",
+      "origin": {
+        "source_file": "papers/M12/evidence/recovered/M12-rounded-eigenvectors-5-809.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/recovered/M12-six-gram-replay.jsonl",
+      "canonical_filename": "M12-six-gram-replay.jsonl",
+      "size_bytes": 3362,
+      "sha256": "2c6cb7b780bd1315e0ff541a27590c691c1fc27245153993568e156c02f5b438",
+      "origin": {
+        "source_file": "papers/M12/evidence/recovered/M12-six-gram-replay.jsonl"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/recovered/V14_prior_original_symbolic_acceptance.json",
+      "canonical_filename": "V14_prior_original_symbolic_acceptance.json",
+      "size_bytes": 2943,
+      "sha256": "b1b67242d111b729d6dd2d1c0c957c50a2a886b4c11bde5d7c7296c6a9e95e49",
+      "origin": {
+        "source_file": "papers/M12/evidence/recovered/V14_prior_original_symbolic_acceptance.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/recovered/check-V14-directed.py",
+      "canonical_filename": "check-V14-directed.py",
+      "size_bytes": 1925,
+      "sha256": "09a9a4231cf3bba35caa7cd9ee949ce9256c250466ffe8dec9871245e973f7ff",
+      "origin": {
+        "source_file": "papers/M12/evidence/recovered/check-V14-directed.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "evidence/recovered/replay-six-grams.py",
+      "canonical_filename": "replay-six-grams.py",
+      "size_bytes": 3029,
+      "sha256": "fbef53fa8806b91521eac5010c28c77d4a312920f3ebfb0a714ebd7174b6fc5f",
+      "origin": {
+        "source_file": "papers/M12/evidence/recovered/replay-six-grams.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "supporting_proofs/M10_required_primary_proofs.pdf",
+      "canonical_filename": "M10_required_primary_proofs.pdf",
+      "size_bytes": 152938,
+      "sha256": "a65f09eeef0bc345e771440ef1327aeedd3f370c388002ad8831e4697e64abe1",
+      "origin": {
+        "source_file": "papers/M12/supporting_proofs/M10_required_primary_proofs.pdf"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "supporting_proofs/M1_required_proofs.pdf",
+      "canonical_filename": "M1_required_proofs.pdf",
+      "size_bytes": 280713,
+      "sha256": "a828421e277d622c918241350d674174ecc690a7c8583496e74553fc7fe18225",
+      "origin": {
+        "source_file": "papers/M12/supporting_proofs/M1_required_proofs.pdf"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "supporting_proofs/README.md",
+      "canonical_filename": "README.md",
+      "size_bytes": 2910,
+      "sha256": "e9cbd8ec5c2e9b9cbf0050d1af9f3010bba6bed4643b495155fb15a02100a255",
+      "origin": {
+        "source_file": "papers/M12/supporting_proofs/README.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "supporting_proofs/SOURCE_PAGE_MAP.json",
+      "canonical_filename": "SOURCE_PAGE_MAP.json",
+      "size_bytes": 3568,
+      "sha256": "5451747728a29fc140d97ed406e11eb0c377dafd95bd10cac3191423dc291e63",
+      "origin": {
+        "source_file": "papers/M12/supporting_proofs/SOURCE_PAGE_MAP.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/README.md",
+      "canonical_filename": "README.md",
+      "size_bytes": 8780,
+      "sha256": "76fc867825fac4e5c03b2281d560a8b63dc270b356e04b775e6691c78fb8aaf9",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "README.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/certificates.json",
+      "canonical_filename": "certificates.json",
+      "size_bytes": 2225,
+      "sha256": "b6ac99f46b708b63e98e7d0d029f9b005a80747b4b3dc7866c030690d5e5309e",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "certificates.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/certify.py",
+      "canonical_filename": "certify.py",
+      "size_bytes": 1805,
+      "sha256": "76b2c72d8d44f66885c4fbf0e4dd4a8e5169ad742a655a8cd560134d422edf7f",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "certify.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/even_cap.py",
+      "canonical_filename": "even_cap.py",
+      "size_bytes": 3788,
+      "sha256": "9ce855c91ccb418d2d79a7932ff54d4a0bf20b77f0d26e519fb1d03976a31646",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "even_cap.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/even_cap_results.json",
+      "canonical_filename": "even_cap_results.json",
+      "size_bytes": 1554,
+      "sha256": "3ec5334bda4535185215cf8aef195c1b2dd52364559806da9171d9e23be4c16f",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "even_cap_results.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/finite.py",
+      "canonical_filename": "finite.py",
+      "size_bytes": 7604,
+      "sha256": "a1799a5cbc35f22b952c8b682793fde526d6c7fa6507d00034c2662cbea0ab44",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "finite.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_4x16_d2_both.npz",
+      "canonical_filename": "random_4x16_d2_both.npz",
+      "size_bytes": 635,
+      "sha256": "e114e19869718e35d79bf8ca9012b08aa9c13fe5f40ba78650ae4ac17b7a2378",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_4x16_d2_both.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_4x16_d2_columns.csv",
+      "canonical_filename": "random_4x16_d2_columns.csv",
+      "size_bytes": 64,
+      "sha256": "320dc4d1461557a581c14822a5de74a2b8474cde3afe169067f77bb4228f26a3",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_4x16_d2_columns.csv"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_4x16_d2_input.npz",
+      "canonical_filename": "random_4x16_d2_input.npz",
+      "size_bytes": 635,
+      "sha256": "e114e19869718e35d79bf8ca9012b08aa9c13fe5f40ba78650ae4ac17b7a2378",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_4x16_d2_input.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_4x16_d3_both.npz",
+      "canonical_filename": "random_4x16_d3_both.npz",
+      "size_bytes": 11823,
+      "sha256": "4683e9d1e845c6c2577ba661b80425abd0483cf87d42a186e69bf16bfea1483f",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_4x16_d3_both.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_4x16_d3_both_certificate.npz",
+      "canonical_filename": "random_4x16_d3_both_certificate.npz",
+      "size_bytes": 15892,
+      "sha256": "dd06e983bc474164d852620dfbc2da269145f09ba721fd7a63cf901414245a6c",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_4x16_d3_both_certificate.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_4x16_d3_columns.csv",
+      "canonical_filename": "random_4x16_d3_columns.csv",
+      "size_bytes": 96,
+      "sha256": "7cf2df9c2778250936f3e9ea35b81467dea0f28d405b419280b9657e0517ba38",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_4x16_d3_columns.csv"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_4x16_d3_input.npz",
+      "canonical_filename": "random_4x16_d3_input.npz",
+      "size_bytes": 11850,
+      "sha256": "0fa9c8cd47c0913d4dc01fba795d6edec12097980762d4379fa1c2834b44c58f",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_4x16_d3_input.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_4x16_d3_input_certificate.npz",
+      "canonical_filename": "random_4x16_d3_input_certificate.npz",
+      "size_bytes": 15838,
+      "sha256": "5048b5a95bcecda14e7edd5e768eeb5e0443fc019b25b6db599f090b6148a01d",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_4x16_d3_input_certificate.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_5x25_d2_both.npz",
+      "canonical_filename": "random_5x25_d2_both.npz",
+      "size_bytes": 916,
+      "sha256": "a62f33c0000feb855d709cc6168f9d1b54ddfc0432d1be41552b393cfd6e56a6",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_5x25_d2_both.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_5x25_d2_columns.csv",
+      "canonical_filename": "random_5x25_d2_columns.csv",
+      "size_bytes": 100,
+      "sha256": "2a50cf06de54dcb85af145d090a664877b15697fd5317b897ba953dc8d1ed10b",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_5x25_d2_columns.csv"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_5x25_d2_input.npz",
+      "canonical_filename": "random_5x25_d2_input.npz",
+      "size_bytes": 916,
+      "sha256": "a62f33c0000feb855d709cc6168f9d1b54ddfc0432d1be41552b393cfd6e56a6",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_5x25_d2_input.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_5x25_d3_both.npz",
+      "canonical_filename": "random_5x25_d3_both.npz",
+      "size_bytes": 29453,
+      "sha256": "9cc3b257b42e909fb255adcf0d0d1c45dc9f1fefa21e40b42a90567c8b017b29",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_5x25_d3_both.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_5x25_d3_both_certificate.npz",
+      "canonical_filename": "random_5x25_d3_both_certificate.npz",
+      "size_bytes": 39025,
+      "sha256": "b3dd6d736a863b721d2cdce27a6f2c1ef9cdc1f97b15da97513867fe56a1ff87",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_5x25_d3_both_certificate.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_5x25_d3_columns.csv",
+      "canonical_filename": "random_5x25_d3_columns.csv",
+      "size_bytes": 150,
+      "sha256": "9928227eb9577debfac3dba611b3a5349624a5dec8affd73cb18effc031724a3",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_5x25_d3_columns.csv"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_5x25_d3_input.npz",
+      "canonical_filename": "random_5x25_d3_input.npz",
+      "size_bytes": 29480,
+      "sha256": "aea031f1f11f1e2044b200612430824964806f943fa4f090db2a5e997c1debbb",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_5x25_d3_input.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_5x25_d3_input_certificate.npz",
+      "canonical_filename": "random_5x25_d3_input_certificate.npz",
+      "size_bytes": 39012,
+      "sha256": "34449872d06570165e69d2c5cc08cb991e62223a79aed762699ca5529775b0dc",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_5x25_d3_input_certificate.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_6x36_d2_both.npz",
+      "canonical_filename": "random_6x36_d2_both.npz",
+      "size_bytes": 1303,
+      "sha256": "be5dd9315d35521973898ed435c534a79cc9fbd6ac008d576cb807df0f41d370",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_6x36_d2_both.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_6x36_d2_columns.csv",
+      "canonical_filename": "random_6x36_d2_columns.csv",
+      "size_bytes": 144,
+      "sha256": "8ad936f01eb8e810ae9e1ffef1bb3ea85b90afce5db69871f26220900fddd394",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_6x36_d2_columns.csv"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_6x36_d2_input.npz",
+      "canonical_filename": "random_6x36_d2_input.npz",
+      "size_bytes": 1303,
+      "sha256": "be5dd9315d35521973898ed435c534a79cc9fbd6ac008d576cb807df0f41d370",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_6x36_d2_input.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_6x36_d3_both.npz",
+      "canonical_filename": "random_6x36_d3_both.npz",
+      "size_bytes": 69919,
+      "sha256": "5c18a77f8f3ef254506541b9c84dfdd1d6206bce27f4a7c111ca28b61bee7015",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_6x36_d3_both.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_6x36_d3_both_certificate.npz",
+      "canonical_filename": "random_6x36_d3_both_certificate.npz",
+      "size_bytes": 85600,
+      "sha256": "dc142d5e6b90dd17776eb8b2144617c0cf837cbcb0454ff3625b6f62af71e095",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_6x36_d3_both_certificate.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_6x36_d3_columns.csv",
+      "canonical_filename": "random_6x36_d3_columns.csv",
+      "size_bytes": 216,
+      "sha256": "783336cc673e310917fd1141a2df614057b08d992a5f7b9fa73c05813f0ba7a1",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_6x36_d3_columns.csv"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_6x36_d3_input.npz",
+      "canonical_filename": "random_6x36_d3_input.npz",
+      "size_bytes": 69971,
+      "sha256": "2b3a3cde939d2b218f27022adcd4d253ae32263cf7169b1ba57ccbb9b7dafffe",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_6x36_d3_input.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_6x36_d3_input_certificate.npz",
+      "canonical_filename": "random_6x36_d3_input_certificate.npz",
+      "size_bytes": 85450,
+      "sha256": "99ca52efc3220fdea7d7d5272e65a1775974e924766a6b55ce00e74585686115",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_6x36_d3_input_certificate.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_7x49_d2_both.npz",
+      "canonical_filename": "random_7x49_d2_both.npz",
+      "size_bytes": 1880,
+      "sha256": "d1f5f16261d41160e78b4b08e0bab369ce131bb746a547dfd095720e9f2b43fb",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_7x49_d2_both.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_7x49_d2_columns.csv",
+      "canonical_filename": "random_7x49_d2_columns.csv",
+      "size_bytes": 196,
+      "sha256": "984ff01dc29b8cf38fc29a512a5c87817689e54512e07bef2efb95fbd0112d58",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_7x49_d2_columns.csv"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_7x49_d2_input.npz",
+      "canonical_filename": "random_7x49_d2_input.npz",
+      "size_bytes": 1880,
+      "sha256": "d1f5f16261d41160e78b4b08e0bab369ce131bb746a547dfd095720e9f2b43fb",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_7x49_d2_input.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_7x49_d3_both.npz",
+      "canonical_filename": "random_7x49_d3_both.npz",
+      "size_bytes": 140572,
+      "sha256": "155cfab3911e7bbf3ba94ce0721be0ade8a89ee7ec263df338074311acaf7068",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_7x49_d3_both.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_7x49_d3_both_certificate.npz",
+      "canonical_filename": "random_7x49_d3_both_certificate.npz",
+      "size_bytes": 164094,
+      "sha256": "b2e3717d728873859282a2cd7718911f9d55799b16dd007965bc428f4ee2fe17",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_7x49_d3_both_certificate.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_7x49_d3_columns.csv",
+      "canonical_filename": "random_7x49_d3_columns.csv",
+      "size_bytes": 294,
+      "sha256": "ac55d96bb053cdf69f68a1a1caec518c6f06a9ea2f7cfe19eff183a364d79b9f",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_7x49_d3_columns.csv"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_7x49_d3_input.npz",
+      "canonical_filename": "random_7x49_d3_input.npz",
+      "size_bytes": 140701,
+      "sha256": "4f55e63c79500fe43c28df4fa3ada955814c0babc94e114ab1f4f798ad63aa88",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_7x49_d3_input.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/random_7x49_d3_input_certificate.npz",
+      "canonical_filename": "random_7x49_d3_input_certificate.npz",
+      "size_bytes": 164483,
+      "sha256": "111798f569785d1ac9380a56158e0b8966b03401c46d9329c44886e1996f578e",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "random_7x49_d3_input_certificate.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/rank_floor_probes.jsonl",
+      "canonical_filename": "rank_floor_probes.jsonl",
+      "size_bytes": 1121,
+      "sha256": "ab19517f496b6fb810a7c022330952aa9df9697b05e6dcc7fbf33a3deeee7358",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "rank_floor_probes.jsonl"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/results.jsonl",
+      "canonical_filename": "results.jsonl",
+      "size_bytes": 19323,
+      "sha256": "d10f5066ea7f9a268dfc789cf15002948a4b0abfffd0037dc0cbeda74e9d8bd5",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "results.jsonl"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/twist_7x49_d3_both.npz",
+      "canonical_filename": "twist_7x49_d3_both.npz",
+      "size_bytes": 140381,
+      "sha256": "2850cf6369c23c6818b9d15c0e79290923c4b9c67eead48db34f7d32587fe5a3",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "twist_7x49_d3_both.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/twist_7x49_d3_both_certificate.npz",
+      "canonical_filename": "twist_7x49_d3_both_certificate.npz",
+      "size_bytes": 163632,
+      "sha256": "59e1836abbf0a3d22cbe00b24a116cbf8d693120a462755238940e57188b3cd5",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "twist_7x49_d3_both_certificate.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/twist_7x49_d3_columns.csv",
+      "canonical_filename": "twist_7x49_d3_columns.csv",
+      "size_bytes": 294,
+      "sha256": "06055a7eb7f44ec42ccd53d868993ec5248a830c49161de5ed2bb1382081fac6",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "twist_7x49_d3_columns.csv"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/twist_7x49_d3_input.npz",
+      "canonical_filename": "twist_7x49_d3_input.npz",
+      "size_bytes": 140441,
+      "sha256": "8b0f4d357d92ae0e9acb16d4441eb069ebc47b92be1b05697bd150490dc82657",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "twist_7x49_d3_input.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/twist_7x49_d3_input_certificate.npz",
+      "canonical_filename": "twist_7x49_d3_input_certificate.npz",
+      "size_bytes": 164250,
+      "sha256": "d7826e4b9eea2132595c644580dcd91828add934c13da054a95ebb21d170bc20",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "twist_7x49_d3_input_certificate.npz"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/unitary_probe.py",
+      "canonical_filename": "unitary_probe.py",
+      "size_bytes": 1154,
+      "sha256": "298aed5c7d5e5cb135b6b9f1d1b9a9a44e80dc7644d1ce86ea96c70d7bf9a7f5",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "unitary_probe.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/verify.py",
+      "canonical_filename": "verify.py",
+      "size_bytes": 2051,
+      "sha256": "4d1cd2a522e9954a0d6a940f448b3874fc0fe0a9bd1ee00783fa87096e3e9d3c",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "verify.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/fourier_controls.py",
+      "canonical_filename": "fourier_controls.py",
+      "size_bytes": 6129,
+      "sha256": "627dd35002283fa14ffb98f987e890f698121cd62ffc087854d2d5c739ab10c8",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "fourier_controls.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/rectangular_purity_experiments/fourier_controls_results.json",
+      "canonical_filename": "fourier_controls_results.json",
+      "size_bytes": 3937,
+      "sha256": "fa3ce482fdad80e76a7ffa388e11fa771eb5f080cb906116050d1719a902ab28",
+      "origin": {
+        "source_archive": "baseline/evidence/original/rectangular_purity_experiments.zip",
+        "source_archive_sha256": "a8e51c56f56cb6811a93bec8a70a151d7af68f235353eed935468567ece65dac",
+        "member": "fourier_controls_results.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/source_context/SOURCE_INDEX.json",
+      "canonical_filename": "SOURCE_INDEX.json",
+      "size_bytes": 8403,
+      "sha256": "25011746f86d5d5e2e5c0a297ae601880bd241ffa294964c3398d2ea61e5debc",
+      "origin": {
+        "source_file": "baseline/source_archive/SOURCE_INDEX.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/README.md",
+      "canonical_filename": "README.md",
+      "size_bytes": 1827,
+      "sha256": "ee907a00c58e870159b8c7756c5bcbdfe0f72a834927c0bf7d4eecef9d79d283",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Quartic_and_Loss_Certificates.zip",
+        "source_archive_sha256": "b8102c9bc19b2621a8c2a79fe9acb8fe87bf95c2f77514bd31596c58570e5b90",
+        "member": "README.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/direct_quartic.json",
+      "canonical_filename": "direct_quartic.json",
+      "size_bytes": 264,
+      "sha256": "c5d7c046a20bc97ea9c16de48978f0fe12752f3e5923fbb846899dbfba615766",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Quartic_and_Loss_Certificates.zip",
+        "source_archive_sha256": "b8102c9bc19b2621a8c2a79fe9acb8fe87bf95c2f77514bd31596c58570e5b90",
+        "member": "direct_quartic.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/direct_quartic.py",
+      "canonical_filename": "direct_quartic.py",
+      "size_bytes": 3047,
+      "sha256": "27cb8ad21598fd6df2764c018cffcb251b4ecabb3bed6820222c24d2aa43b146",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Quartic_and_Loss_Certificates.zip",
+        "source_archive_sha256": "b8102c9bc19b2621a8c2a79fe9acb8fe87bf95c2f77514bd31596c58570e5b90",
+        "member": "direct_quartic.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/projective_loss.json",
+      "canonical_filename": "projective_loss.json",
+      "size_bytes": 7953,
+      "sha256": "1edcc76dd005ca19ebd0bfeb89b6568be84668b460d8ed5808d465e77e12d04e",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Quartic_and_Loss_Certificates.zip",
+        "source_archive_sha256": "b8102c9bc19b2621a8c2a79fe9acb8fe87bf95c2f77514bd31596c58570e5b90",
+        "member": "projective_loss.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/projective_loss.py",
+      "canonical_filename": "projective_loss.py",
+      "size_bytes": 2418,
+      "sha256": "8da517b758f320df6d7c7691a6e58037ed3698588b45b028ba3f4b0eceb63c45",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Quartic_and_Loss_Certificates.zip",
+        "source_archive_sha256": "b8102c9bc19b2621a8c2a79fe9acb8fe87bf95c2f77514bd31596c58570e5b90",
+        "member": "projective_loss.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/quartic_cones.json",
+      "canonical_filename": "quartic_cones.json",
+      "size_bytes": 2730,
+      "sha256": "377464762292a3f1f23d4bd1f47d163ba48b9ae45b407b9a0e69bd27d16a1515",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Quartic_and_Loss_Certificates.zip",
+        "source_archive_sha256": "b8102c9bc19b2621a8c2a79fe9acb8fe87bf95c2f77514bd31596c58570e5b90",
+        "member": "quartic_cones.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/quartic_cones.py",
+      "canonical_filename": "quartic_cones.py",
+      "size_bytes": 5297,
+      "sha256": "5c5d7591c85ace850aad6c92479c7910ce200e5469ae416492dccf724510b1d9",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Quartic_and_Loss_Certificates.zip",
+        "source_archive_sha256": "b8102c9bc19b2621a8c2a79fe9acb8fe87bf95c2f77514bd31596c58570e5b90",
+        "member": "quartic_cones.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/quartic_fourier_rank.json",
+      "canonical_filename": "quartic_fourier_rank.json",
+      "size_bytes": 1342,
+      "sha256": "d18c82eb44b48d2e34d53c2680012e1eff41c01a38d14c890fbd0f378d71f127",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Quartic_and_Loss_Certificates.zip",
+        "source_archive_sha256": "b8102c9bc19b2621a8c2a79fe9acb8fe87bf95c2f77514bd31596c58570e5b90",
+        "member": "quartic_fourier_rank.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/quartic_fourier_rank.py",
+      "canonical_filename": "quartic_fourier_rank.py",
+      "size_bytes": 2678,
+      "sha256": "92ac877a417a35b54179e46079dcf7f425dafb53fdd6f2c77747492b40328dbc",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Quartic_and_Loss_Certificates.zip",
+        "source_archive_sha256": "b8102c9bc19b2621a8c2a79fe9acb8fe87bf95c2f77514bd31596c58570e5b90",
+        "member": "quartic_fourier_rank.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/random_supports.json",
+      "canonical_filename": "random_supports.json",
+      "size_bytes": 3419,
+      "sha256": "ecf5b410cc5dbc3698b6686b9e7753fdf4cb3eadf98d055fdc6609528ea65ee2",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Quartic_and_Loss_Certificates.zip",
+        "source_archive_sha256": "b8102c9bc19b2621a8c2a79fe9acb8fe87bf95c2f77514bd31596c58570e5b90",
+        "member": "random_supports.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/random_supports.py",
+      "canonical_filename": "random_supports.py",
+      "size_bytes": 4088,
+      "sha256": "5f25dae41ffdcb5a3e213941d6a02511ee3b89eda24611cffb426f85d2e024dc",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Quartic_and_Loss_Certificates.zip",
+        "source_archive_sha256": "b8102c9bc19b2621a8c2a79fe9acb8fe87bf95c2f77514bd31596c58570e5b90",
+        "member": "random_supports.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/singer_modes.json",
+      "canonical_filename": "singer_modes.json",
+      "size_bytes": 12097,
+      "sha256": "2b491eeff7ff630d93fafc1b5a2bd0713634a91dea34f02b2e8d7afd111b1c89",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Quartic_and_Loss_Certificates.zip",
+        "source_archive_sha256": "b8102c9bc19b2621a8c2a79fe9acb8fe87bf95c2f77514bd31596c58570e5b90",
+        "member": "singer_modes.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/singer_modes.py",
+      "canonical_filename": "singer_modes.py",
+      "size_bytes": 2356,
+      "sha256": "de2e27d46386b65e040cfe01d0fb62e6701362d83eb9305dd7b35f5c211c3de3",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Quartic_and_Loss_Certificates.zip",
+        "source_archive_sha256": "b8102c9bc19b2621a8c2a79fe9acb8fe87bf95c2f77514bd31596c58570e5b90",
+        "member": "singer_modes.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/verify_all.py",
+      "canonical_filename": "verify_all.py",
+      "size_bytes": 769,
+      "sha256": "9b865d08c2b3cf2c13c34304af8d40a7cc312c1043de74cdbfd97dc1e5f86656",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Quartic_and_Loss_Certificates.zip",
+        "source_archive_sha256": "b8102c9bc19b2621a8c2a79fe9acb8fe87bf95c2f77514bd31596c58570e5b90",
+        "member": "verify_all.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/README.md",
+      "canonical_filename": "README.md",
+      "size_bytes": 1457,
+      "sha256": "d83b7c6e3db8bbd0890a4ce571f758dae31e7152cd454fcf1d8db3712ba59ec6",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Cycle_5_Finite_Certificates.zip",
+        "source_archive_sha256": "e858ebb8b4534f79d345250c6acc6f22013dd09d1ae2a473ac902e580056e071",
+        "member": "README.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/affine_loss.json",
+      "canonical_filename": "affine_loss.json",
+      "size_bytes": 9008,
+      "sha256": "145f8082f8fb2330dd4f08aa24d0764bc264d0520582cdb265eb018082a4ab52",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Cycle_5_Finite_Certificates.zip",
+        "source_archive_sha256": "e858ebb8b4534f79d345250c6acc6f22013dd09d1ae2a473ac902e580056e071",
+        "member": "affine_loss.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/affine_loss.py",
+      "canonical_filename": "affine_loss.py",
+      "size_bytes": 1902,
+      "sha256": "127d65385661e003e9d3ed9aedc2e6d86d571fbbb44af05ad984b50038fb76ca",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Cycle_5_Finite_Certificates.zip",
+        "source_archive_sha256": "e858ebb8b4534f79d345250c6acc6f22013dd09d1ae2a473ac902e580056e071",
+        "member": "affine_loss.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/c5_crosscheck.json",
+      "canonical_filename": "c5_crosscheck.json",
+      "size_bytes": 1217,
+      "sha256": "b173043d05bae14e1ee19cf1b9031762c8888a1533a12764da690a51449d0303",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Cycle_5_Finite_Certificates.zip",
+        "source_archive_sha256": "e858ebb8b4534f79d345250c6acc6f22013dd09d1ae2a473ac902e580056e071",
+        "member": "c5_crosscheck.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/c5_crosscheck.py",
+      "canonical_filename": "c5_crosscheck.py",
+      "size_bytes": 5012,
+      "sha256": "e36f000e34b38e5ffce035c771739d925a364cc2ee59f439fd7f705add8a8dc8",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Cycle_5_Finite_Certificates.zip",
+        "source_archive_sha256": "e858ebb8b4534f79d345250c6acc6f22013dd09d1ae2a473ac902e580056e071",
+        "member": "c5_crosscheck.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/c5_inc_checks.json",
+      "canonical_filename": "c5_inc_checks.json",
+      "size_bytes": 2565,
+      "sha256": "747da1ee87ba09b6879f44258cd22c3686258c86a3c801dce7606bccbb1df00f",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Cycle_5_Finite_Certificates.zip",
+        "source_archive_sha256": "e858ebb8b4534f79d345250c6acc6f22013dd09d1ae2a473ac902e580056e071",
+        "member": "c5_inc_checks.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/c5_inc_checks.py",
+      "canonical_filename": "c5_inc_checks.py",
+      "size_bytes": 4557,
+      "sha256": "a3e1d4897a841b3e851eabab000a1df63a32f25738497aa643d8c6c305166510",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Cycle_5_Finite_Certificates.zip",
+        "source_archive_sha256": "e858ebb8b4534f79d345250c6acc6f22013dd09d1ae2a473ac902e580056e071",
+        "member": "c5_inc_checks.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/c5_loss_checks.json",
+      "canonical_filename": "c5_loss_checks.json",
+      "size_bytes": 1329,
+      "sha256": "214a428a4106f366a6183abf924aee5727949ba0776590926102740e9ba058e0",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Cycle_5_Finite_Certificates.zip",
+        "source_archive_sha256": "e858ebb8b4534f79d345250c6acc6f22013dd09d1ae2a473ac902e580056e071",
+        "member": "c5_loss_checks.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/c5_loss_checks.py",
+      "canonical_filename": "c5_loss_checks.py",
+      "size_bytes": 2469,
+      "sha256": "c22875d18892d51df0bcda35db7e19f2b2d676c2d24e9609a16fba65747ab914",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Cycle_5_Finite_Certificates.zip",
+        "source_archive_sha256": "e858ebb8b4534f79d345250c6acc6f22013dd09d1ae2a473ac902e580056e071",
+        "member": "c5_loss_checks.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/local_relaxation.json",
+      "canonical_filename": "local_relaxation.json",
+      "size_bytes": 1552,
+      "sha256": "bb8644e359cafcef4fda1e4ec8d43e0ed817916eb7ffbf06159095509285229a",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Cycle_5_Finite_Certificates.zip",
+        "source_archive_sha256": "e858ebb8b4534f79d345250c6acc6f22013dd09d1ae2a473ac902e580056e071",
+        "member": "local_relaxation.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/local_relaxation.py",
+      "canonical_filename": "local_relaxation.py",
+      "size_bytes": 1534,
+      "sha256": "73f5ec99b8b2f007d42e56675963ce5d963805ed48760b4e01067d42d37245ae",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Cycle_5_Finite_Certificates.zip",
+        "source_archive_sha256": "e858ebb8b4534f79d345250c6acc6f22013dd09d1ae2a473ac902e580056e071",
+        "member": "local_relaxation.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/proof_note.md",
+      "canonical_filename": "proof_note.md",
+      "size_bytes": 58312,
+      "sha256": "1e515b636b3b0ae998e0f74a418f519c32bae8f431798484fbf6874a5407dbb7",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Cycle_5_Finite_Certificates.zip",
+        "source_archive_sha256": "e858ebb8b4534f79d345250c6acc6f22013dd09d1ae2a473ac902e580056e071",
+        "member": "proof_note.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/verify_all.py",
+      "canonical_filename": "verify_all.py",
+      "size_bytes": 1352,
+      "sha256": "861d045af55be9cd6d2f359ce7c79990fa441eca983a4226ba81931fd3ce7159",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Cycle_5_Finite_Certificates.zip",
+        "source_archive_sha256": "e858ebb8b4534f79d345250c6acc6f22013dd09d1ae2a473ac902e580056e071",
+        "member": "verify_all.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/README.md",
+      "canonical_filename": "README.md",
+      "size_bytes": 2365,
+      "sha256": "fad96976c625caf9d26371fa59d814c817838dd589b17e92a44ebd0af9bb181c",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "README.md"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/additive_groups.py",
+      "canonical_filename": "additive_groups.py",
+      "size_bytes": 2720,
+      "sha256": "26a4328aec454719ee525c4c399169f9f4d70545dcfdafc4b983842024cc3b0a",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "additive_groups.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/additive_groups_results.json",
+      "canonical_filename": "additive_groups_results.json",
+      "size_bytes": 1325,
+      "sha256": "0a40eefb98504daae90a3b5c391672ce424517c05070a6f55a21cb28c8da10be",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "additive_groups_results.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/clone_and_forest.py",
+      "canonical_filename": "clone_and_forest.py",
+      "size_bytes": 2764,
+      "sha256": "0d09156f6cbc8f1f1c4792150256e03957cd128ac689c6a7e49bf09e05034691",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "clone_and_forest.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/clone_and_forest_results.txt",
+      "canonical_filename": "clone_and_forest_results.txt",
+      "size_bytes": 376,
+      "sha256": "78693eef9b301a18eed6c6fd4aeb2ae3f10ca3c7071d33f44e05251bb347f48d",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "clone_and_forest_results.txt"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/fibre_split.py",
+      "canonical_filename": "fibre_split.py",
+      "size_bytes": 2652,
+      "sha256": "d99ec9d6cf9a1e4d15e64b8116e4097f7478912d76c9202e3931da6d442ff45c",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "fibre_split.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/fibre_split_results.txt",
+      "canonical_filename": "fibre_split_results.txt",
+      "size_bytes": 349,
+      "sha256": "0475eb83c867e9ad8f1d779688dbc8fdb1d80f8f1808c2517a1babc496fba447",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "fibre_split_results.txt"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/line_cover_logs/c3quartic-q4c3.log",
+      "canonical_filename": "c3quartic-q4c3.log",
+      "size_bytes": 219,
+      "sha256": "8b920d0813f3092d93de6fb72e878b595424ba208b96c9854aa1f3381c2c655f",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "line_cover_logs/c3quartic-q4c3.log"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/line_cover_logs/c3quartic-q8-1.log",
+      "canonical_filename": "c3quartic-q8-1.log",
+      "size_bytes": 223,
+      "sha256": "1f629039a537be543a48b2f5689df05e3ec47d5dc8352df7113b776c29b1e45e",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "line_cover_logs/c3quartic-q8-1.log"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/line_cover_logs/c3quartic-q8lp0.log",
+      "canonical_filename": "c3quartic-q8lp0.log",
+      "size_bytes": 216,
+      "sha256": "e2fd28d96dafb2e098f0b2900d47ac4133f13460cc0c50fea6f8986d135e7440",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "line_cover_logs/c3quartic-q8lp0.log"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/line_cover_logs/c3quartic-q8lp1.log",
+      "canonical_filename": "c3quartic-q8lp1.log",
+      "size_bytes": 267,
+      "sha256": "2578e6400807b6f7f03c0924d35cf2ae89da777ba2155ad31347d8de777c6038",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "line_cover_logs/c3quartic-q8lp1.log"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/line_cover_logs/q4c0.json",
+      "canonical_filename": "q4c0.json",
+      "size_bytes": 219,
+      "sha256": "efa19fbe7fd345407a86ceab08b58a531e10533f365730b9415fe43e3d5ac854",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "line_cover_logs/q4c0.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/line_cover_logs/q4c1.json",
+      "canonical_filename": "q4c1.json",
+      "size_bytes": 259,
+      "sha256": "027cc922a3fef590136eb5e01d4f1cf8e49d1b24265c99a4fa47b7466080bb1d",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "line_cover_logs/q4c1.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/line_cover_logs/q4c2.json",
+      "canonical_filename": "q4c2.json",
+      "size_bytes": 219,
+      "sha256": "887169a982fd763c7c688fcff7b2c1dfc8ec398f86a82fa0e7fc0d1203d8828d",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "line_cover_logs/q4c2.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/line_cover_search.py",
+      "canonical_filename": "line_cover_search.py",
+      "size_bytes": 1887,
+      "sha256": "797b8041250066b6a207ed210436df3378bd1d668bc794f308691077469d0a6c",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "line_cover_search.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/product_signs.py",
+      "canonical_filename": "product_signs.py",
+      "size_bytes": 2082,
+      "sha256": "803ad48912d4353cacc3da0441aa03994688ec6698f456f6d3219233fae09d9c",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "product_signs.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/product_signs_results.json",
+      "canonical_filename": "product_signs_results.json",
+      "size_bytes": 1937,
+      "sha256": "3b02ce79bb73c2f99225021cb98ff9ce83327f183e13186814f605351a4a335c",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "product_signs_results.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/quartic_moments.py",
+      "canonical_filename": "quartic_moments.py",
+      "size_bytes": 3953,
+      "sha256": "560d53795e191cbd4765f98012485a539b46c0a806af2133cadb66c06d58745d",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "quartic_moments.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/quartic_moments_results.json",
+      "canonical_filename": "quartic_moments_results.json",
+      "size_bytes": 25294,
+      "sha256": "3488f7d83628d910b93fa73b3019991ffcf602b011a45272c5adb84d06c44c59",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "quartic_moments_results.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/singleton_fibres.py",
+      "canonical_filename": "singleton_fibres.py",
+      "size_bytes": 762,
+      "sha256": "a6dc6ea7b847974ab640cf6a2dcda0e9e5bfb30ffe2d76fd32ae7703f653bbf9",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "singleton_fibres.py"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/singleton_fibres_results.json",
+      "canonical_filename": "singleton_fibres_results.json",
+      "size_bytes": 362,
+      "sha256": "d76b405dd1c9d51f15a774441d54d9670d418780b2b68e4b80a040066234cca6",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "singleton_fibres_results.json"
+      },
+      "status": "unchanged_existing_input"
+    },
+    {
+      "path": "anc/shared_original/Rectangular_Cycle_3_Checks/verify_all.py",
+      "canonical_filename": "verify_all.py",
+      "size_bytes": 1833,
+      "sha256": "3613b8bb7754cbb04490c1b4663359e76bcccbed1cc74f36836dd3f4ecf261cb",
+      "origin": {
+        "source_archive": "baseline/evidence/original/Rectangular_Cycle_3_Checks.zip",
+        "source_archive_sha256": "be8e1c033c970a241dff4a84eb717a9de504efd96f33d944c8a2ecbd68f90ad9",
+        "member": "verify_all.py"
+      },
+      "status": "unchanged_existing_input"
+    }
+  ]
+}

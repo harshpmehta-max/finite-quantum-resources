@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "scope": "package integrity and inventory consistency; not a proof audit",
+  "inventory_ids": 457,
+  "distinct_record_keys": 456,
+  "capability_families": 55,
+  "source_volumes": 13,
+  "supplied_source_files": 1162,
+  "largest_file_bytes": 13183256,
+  "errors": [],
+  "unassigned_identifiers": [
+    "github_url",
+    "zenodo_version_doi",
+    "zenodo_concept_doi"
+  ],
+  "file_inventory": "The final file-by-file release inventory is metadata/release_file_manifest.csv; its own bytes are covered by the ZIP checksum."
+}

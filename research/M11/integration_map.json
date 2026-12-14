@@ -1,0 +1,965 @@
+{
+  "baseline_records": 42,
+  "version": "v2_repaired",
+  "original_tex_sha256": "c66498c515767bd91fc8ae31fca429400e312ce93345c0820289aa93544caca1",
+  "source_archive_sha256": "faa3b08cd17110e18dd9258b2f49774fe871816590e6a26d8c223937baf09e4c",
+  "proof_passages": [
+    {
+      "group": 1,
+      "label": "passage:G01_01_airy_1-373",
+      "source_file": "../../baseline/source_archive/sources/airy_d87e9cee-b664-5f8f-ae5b-3c7d09a1ea57.txt",
+      "source_message": "d87e9cee-b664-5f8f-ae5b-3c7d09a1ea57",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        1,
+        373
+      ],
+      "segment_sha256": "e0fb0237f64ea14406cd33c117e4f8a588ea98c86fbb895cb777a82c04e087c5",
+      "exact_text_reflowed": true,
+      "compiled_page": "29"
+    },
+    {
+      "group": 1,
+      "label": "passage:G01_02_c7_588-670",
+      "source_file": "../../baseline/source_archive/sources/c7_7d876996-a7a4-5153-aa83-c0fff8eddd19.txt",
+      "source_message": "7d876996-a7a4-5153-aa83-c0fff8eddd19",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        588,
+        670
+      ],
+      "segment_sha256": "a7c9b4695fe40e9eac81b1b583f3c4fa7d1ac32a2e7998e632f8d23bd2cb6432",
+      "exact_text_reflowed": true,
+      "compiled_page": "33"
+    },
+    {
+      "group": 2,
+      "label": "passage:G02_01_c4_329-499",
+      "source_file": "../../baseline/source_archive/sources/c4_f41ff876-37a1-5d32-8694-7617c67b3132.txt",
+      "source_message": "f41ff876-37a1-5d32-8694-7617c67b3132",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        329,
+        499
+      ],
+      "segment_sha256": "a9a6bbfc637c00451d92d4f59434c3def29979cafe737e17f8d676953c761132",
+      "exact_text_reflowed": true,
+      "compiled_page": "35"
+    },
+    {
+      "group": 3,
+      "label": "passage:G03_01_lift_156-398",
+      "source_file": "../../baseline/source_archive/sources/lift_d4b1f9a2-c55d-5abd-b4e4-2281a7846ede.txt",
+      "source_message": "d4b1f9a2-c55d-5abd-b4e4-2281a7846ede",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        156,
+        398
+      ],
+      "segment_sha256": "eebf77faf0f4f3e69698a2b5ec23e7fabcc5eff506ed44c6788de41acedbb766",
+      "exact_text_reflowed": true,
+      "compiled_page": "37"
+    },
+    {
+      "group": 4,
+      "label": "passage:G04_01_ABC_524-650",
+      "source_file": "../../baseline/source_archive/sources/ABC_48464bcb-8bcc-45eb-9cd0-13828321c51b.txt",
+      "source_message": "48464bcb-8bcc-45eb-9cd0-13828321c51b",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        524,
+        650
+      ],
+      "segment_sha256": "1754802aefe3e02b530222843f922c03686f9cc7e49d365a67db33ecd65b2fe8",
+      "exact_text_reflowed": true,
+      "compiled_page": "41"
+    },
+    {
+      "group": 5,
+      "label": "passage:G05_01_DEF_622-950",
+      "source_file": "../../baseline/source_archive/sources/DEF_cec00868-e7cb-470d-bc9a-75b9a2012667.txt",
+      "source_message": "cec00868-e7cb-470d-bc9a-75b9a2012667",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        622,
+        950
+      ],
+      "segment_sha256": "b6220d3f1047fc5d344baaeace8047fd7d69be31f734ac0167e0e6034b573bcc",
+      "exact_text_reflowed": true,
+      "compiled_page": "43"
+    },
+    {
+      "group": 6,
+      "label": "passage:G06_01_ABC_257-523",
+      "source_file": "../../baseline/source_archive/sources/ABC_48464bcb-8bcc-45eb-9cd0-13828321c51b.txt",
+      "source_message": "48464bcb-8bcc-45eb-9cd0-13828321c51b",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        257,
+        523
+      ],
+      "segment_sha256": "839318bc0a3318b7304de33ac64675b1f9d51358d0b0bc7d24467ac0e5bb1b0b",
+      "exact_text_reflowed": true,
+      "compiled_page": "48"
+    },
+    {
+      "group": 6,
+      "label": "passage:G06_02_ABC_651-751",
+      "source_file": "../../baseline/source_archive/sources/ABC_48464bcb-8bcc-45eb-9cd0-13828321c51b.txt",
+      "source_message": "48464bcb-8bcc-45eb-9cd0-13828321c51b",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        651,
+        751
+      ],
+      "segment_sha256": "679e50413d55c4b195703e3c8afc3f380eb65fec85c6723961c8521ff209474a",
+      "exact_text_reflowed": true,
+      "compiled_page": "52"
+    },
+    {
+      "group": 7,
+      "label": "passage:G07_01_GHI_1012-1550",
+      "source_file": "../../baseline/source_archive/sources/GHI_61759443-ac40-415c-a003-c4de59f7a504.txt",
+      "source_message": "61759443-ac40-415c-a003-c4de59f7a504",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        1012,
+        1550
+      ],
+      "segment_sha256": "4b58b60ca594148fa2cd69d9f88b283156b21a50b5328983ffd6433e4303b264",
+      "exact_text_reflowed": true,
+      "compiled_page": "53"
+    },
+    {
+      "group": 7,
+      "label": "passage:G07_02_JKL_964-1036",
+      "source_file": "../../baseline/source_archive/sources/JKL_eda03386-640d-46dc-b58b-4d0f9c274e39.txt",
+      "source_message": "eda03386-640d-46dc-b58b-4d0f9c274e39",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        964,
+        1036
+      ],
+      "segment_sha256": "75dcebe69acf9982ecc669fea16949d9ea98c43690770a684c728372aac3fe1e",
+      "exact_text_reflowed": true,
+      "compiled_page": "61"
+    },
+    {
+      "group": 8,
+      "label": "passage:G08_01_JKL_1037-1112",
+      "source_file": "../../baseline/source_archive/sources/JKL_eda03386-640d-46dc-b58b-4d0f9c274e39.txt",
+      "source_message": "eda03386-640d-46dc-b58b-4d0f9c274e39",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        1037,
+        1112
+      ],
+      "segment_sha256": "ea35b8732583f3c45215d251754cc2543ae9f00f3c632a7d380eacea9b771af9",
+      "exact_text_reflowed": true,
+      "compiled_page": "62"
+    },
+    {
+      "group": 8,
+      "label": "passage:G08_02_JKL_1419-1593",
+      "source_file": "../../baseline/source_archive/sources/JKL_eda03386-640d-46dc-b58b-4d0f9c274e39.txt",
+      "source_message": "eda03386-640d-46dc-b58b-4d0f9c274e39",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        1419,
+        1593
+      ],
+      "segment_sha256": "672786dc974c09b9caf85d4a8ae21b53b92930e1de855143adefdd90cc472dec",
+      "exact_text_reflowed": true,
+      "compiled_page": "63"
+    },
+    {
+      "group": 8,
+      "label": "passage:G08_03_MNO_574-836",
+      "source_file": "../../baseline/source_archive/sources/MNO_afd2f13a-4b27-4ba5-bdd8-f817e274c3c9.txt",
+      "source_message": "afd2f13a-4b27-4ba5-bdd8-f817e274c3c9",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        574,
+        836
+      ],
+      "segment_sha256": "3cef93e818ce6111771908783592fa88ecf53e6c74d73cb7d00b9d93734cbda8",
+      "exact_text_reflowed": true,
+      "compiled_page": "65"
+    },
+    {
+      "group": 8,
+      "label": "passage:G08_04_audit_3054-3100",
+      "source_file": "../../baseline/source_archive/sources/audit_847c3420-b6a9-4af8-a130-508e47b11639.txt",
+      "source_message": "847c3420-b6a9-4af8-a130-508e47b11639",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        3054,
+        3100
+      ],
+      "segment_sha256": "06793216be16b83d86a4dbd50bcdc8e0151509f70897d1d868e06c89699eca04",
+      "exact_text_reflowed": true,
+      "compiled_page": "69"
+    },
+    {
+      "group": 9,
+      "label": "passage:G09_01_JKL_1113-1418",
+      "source_file": "../../baseline/source_archive/sources/JKL_eda03386-640d-46dc-b58b-4d0f9c274e39.txt",
+      "source_message": "eda03386-640d-46dc-b58b-4d0f9c274e39",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        1113,
+        1418
+      ],
+      "segment_sha256": "18b71d4ebf480c230161bff8bf85156bdac28ce20fc552862889ce464ffff066",
+      "exact_text_reflowed": true,
+      "compiled_page": "70"
+    },
+    {
+      "group": 9,
+      "label": "passage:G09_02_MNO_837-1131",
+      "source_file": "../../baseline/source_archive/sources/MNO_afd2f13a-4b27-4ba5-bdd8-f817e274c3c9.txt",
+      "source_message": "afd2f13a-4b27-4ba5-bdd8-f817e274c3c9",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        837,
+        1131
+      ],
+      "segment_sha256": "f32ad45f19cc00efe9161aa9b376a4dc94fe302542a885a14e478ba58e350475",
+      "exact_text_reflowed": true,
+      "compiled_page": "74"
+    },
+    {
+      "group": 9,
+      "label": "passage:G09_03_PQ_255-482",
+      "source_file": "../../baseline/source_archive/sources/PQ_f6b799af-92c1-4b1b-a37c-e2bd3dd4b76d.txt",
+      "source_message": "f6b799af-92c1-4b1b-a37c-e2bd3dd4b76d",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        255,
+        482
+      ],
+      "segment_sha256": "c83bc6518f715c704ef1a75e02c397568822be64ab197d143e88749c6bd366f7",
+      "exact_text_reflowed": true,
+      "compiled_page": "78"
+    },
+    {
+      "group": 9,
+      "label": "passage:G09_04_RS_1-553",
+      "source_file": "../../baseline/source_archive/sources/RS_f68dc1f5-6e99-4cd1-9bbc-d36f565580b9.txt",
+      "source_message": "f68dc1f5-6e99-4cd1-9bbc-d36f565580b9",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        1,
+        553
+      ],
+      "segment_sha256": "1895df4a570d4b9519ed893d232fbc7450726625f79acbfc477d907716869bfe",
+      "exact_text_reflowed": false,
+      "compiled_page": "81",
+      "finite_repair_annotation": "H_F qualification or hereditary additive-constant correction; original source segment hash is retained as provenance"
+    },
+    {
+      "group": 9,
+      "label": "passage:G09_05_audit_1102-1884",
+      "source_file": "../../baseline/source_archive/sources/audit_847c3420-b6a9-4af8-a130-508e47b11639.txt",
+      "source_message": "847c3420-b6a9-4af8-a130-508e47b11639",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        1102,
+        1884
+      ],
+      "segment_sha256": "3153948cdc2451bb9c16d2e174c035e9060f31e9bb45dba749ff08eae9ecb818",
+      "exact_text_reflowed": false,
+      "compiled_page": "89",
+      "finite_repair_annotation": "H_F qualification or hereditary additive-constant correction; original source segment hash is retained as provenance"
+    },
+    {
+      "group": 10,
+      "label": "passage:G10_01_PQ_107-254",
+      "source_file": "../../baseline/source_archive/sources/PQ_f6b799af-92c1-4b1b-a37c-e2bd3dd4b76d.txt",
+      "source_message": "f6b799af-92c1-4b1b-a37c-e2bd3dd4b76d",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        107,
+        254
+      ],
+      "segment_sha256": "2e5f631ee617ae861a5cd32ef393cb0f2f75111c498d7ef7bd21295cd69f434d",
+      "exact_text_reflowed": true,
+      "compiled_page": "99"
+    },
+    {
+      "group": 10,
+      "label": "passage:G10_02_audit_842-1101",
+      "source_file": "../../baseline/source_archive/sources/audit_847c3420-b6a9-4af8-a130-508e47b11639.txt",
+      "source_message": "847c3420-b6a9-4af8-a130-508e47b11639",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        842,
+        1101
+      ],
+      "segment_sha256": "e24896f4f3e9fe70a0a44a740c11b8918d1a593724b5a5911f44410993270652",
+      "exact_text_reflowed": true,
+      "compiled_page": "101"
+    },
+    {
+      "group": 10,
+      "label": "passage:G10_03_c4_500-588",
+      "source_file": "../../baseline/source_archive/sources/c4_f41ff876-37a1-5d32-8694-7617c67b3132.txt",
+      "source_message": "f41ff876-37a1-5d32-8694-7617c67b3132",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        500,
+        588
+      ],
+      "segment_sha256": "de40bf2f00ca1af825e15e2541aee9e782eea327a81721d861b6b919b57eaba6",
+      "exact_text_reflowed": true,
+      "compiled_page": "105"
+    },
+    {
+      "group": 10,
+      "label": "passage:G10_04_dual_345-538",
+      "source_file": "../../baseline/source_archive/sources/dual_c03d4129-8364-5fcb-b23f-754b81061c0c.txt",
+      "source_message": "c03d4129-8364-5fcb-b23f-754b81061c0c",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        345,
+        538
+      ],
+      "segment_sha256": "548e6ee9706e324da0a38c0a427254dbf9fbd0958b1ca284aa8002a1b8017f79",
+      "exact_text_reflowed": true,
+      "compiled_page": "106"
+    },
+    {
+      "group": 11,
+      "label": "passage:G11_01_matrix_418-621",
+      "source_file": "../../baseline/source_archive/sources/matrix_448388ef-b7c6-591d-b90e-d6ba1e1c9924.txt",
+      "source_message": "448388ef-b7c6-591d-b90e-d6ba1e1c9924",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        418,
+        621
+      ],
+      "segment_sha256": "245b98e2a70fcf036af90125f750f25805b358ab41b490f5dca07e339b137cd8",
+      "exact_text_reflowed": false,
+      "compiled_page": "109",
+      "finite_repair_annotation": "H_F qualification or hereditary additive-constant correction; original source segment hash is retained as provenance"
+    },
+    {
+      "group": 11,
+      "label": "passage:G11_02_c7_717-834",
+      "source_file": "../../baseline/source_archive/sources/c7_7d876996-a7a4-5153-aa83-c0fff8eddd19.txt",
+      "source_message": "7d876996-a7a4-5153-aa83-c0fff8eddd19",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        717,
+        834
+      ],
+      "segment_sha256": "9cde6c6db048d27f452f4aea296cf154f6a9a2bbdd7f39791846f77a1c60a6c9",
+      "exact_text_reflowed": false,
+      "compiled_page": "112",
+      "finite_repair_annotation": "H_F qualification or hereditary additive-constant correction; original source segment hash is retained as provenance"
+    },
+    {
+      "group": 12,
+      "label": "passage:G12_01_PQ_483-719",
+      "source_file": "../../baseline/source_archive/sources/PQ_f6b799af-92c1-4b1b-a37c-e2bd3dd4b76d.txt",
+      "source_message": "f6b799af-92c1-4b1b-a37c-e2bd3dd4b76d",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        483,
+        719
+      ],
+      "segment_sha256": "2c87bcee33615ab460e1efaded1bfd3ac4ddee11d7460b21614664c55ab89f60",
+      "exact_text_reflowed": true,
+      "compiled_page": "114"
+    },
+    {
+      "group": 12,
+      "label": "passage:G12_02_RS_554-690",
+      "source_file": "../../baseline/source_archive/sources/RS_f68dc1f5-6e99-4cd1-9bbc-d36f565580b9.txt",
+      "source_message": "f68dc1f5-6e99-4cd1-9bbc-d36f565580b9",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        554,
+        690
+      ],
+      "segment_sha256": "4e613ccdfa7f76cb3610def42ad02b9af7b9d1101b5fb634d6acf06e66a1678b",
+      "exact_text_reflowed": true,
+      "compiled_page": "117"
+    },
+    {
+      "group": 12,
+      "label": "passage:G12_03_matrix_296-417",
+      "source_file": "../../baseline/source_archive/sources/matrix_448388ef-b7c6-591d-b90e-d6ba1e1c9924.txt",
+      "source_message": "448388ef-b7c6-591d-b90e-d6ba1e1c9924",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        296,
+        417
+      ],
+      "segment_sha256": "be66b1774199bb93d0260c1ad11bddef56d309a8c8c4142cdc8b1f322de5ff2c",
+      "exact_text_reflowed": true,
+      "compiled_page": "119"
+    },
+    {
+      "group": 12,
+      "label": "passage:G12_04_dual_309-344",
+      "source_file": "../../baseline/source_archive/sources/dual_c03d4129-8364-5fcb-b23f-754b81061c0c.txt",
+      "source_message": "c03d4129-8364-5fcb-b23f-754b81061c0c",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        309,
+        344
+      ],
+      "segment_sha256": "abfa179aa51935a610a9b81fc4207e4712cb7ce8167141ce70f213b35bbecdf3",
+      "exact_text_reflowed": true,
+      "compiled_page": "121"
+    },
+    {
+      "group": 12,
+      "label": "passage:G12_05_dual_426-457",
+      "source_file": "../../baseline/source_archive/sources/dual_c03d4129-8364-5fcb-b23f-754b81061c0c.txt",
+      "source_message": "c03d4129-8364-5fcb-b23f-754b81061c0c",
+      "source_url": "[private-conversation-link-removed]",
+      "original_lines": [
+        426,
+        457
+      ],
+      "segment_sha256": "f9e5ec6bc433fbd88e26cfd4bbc09aef8bac0ff8c220ecd4d90cdae2ba4c4bc4",
+      "exact_text_reflowed": true,
+      "compiled_page": "121"
+    }
+  ],
+  "conditional": [
+    "G07",
+    "G08",
+    "G11",
+    "G12",
+    "G14"
+  ],
+  "unresolved": [
+    "H_F: missing local Fourier rank/lissity/tame-zero/infinity-slope/normalized pure trace derivation",
+    "distinct original subset-BSG saturation-loss witness",
+    "distinct original single-point detector-saturation witness",
+    "distinct original Fourier-Linfinity-mixing witness"
+  ],
+  "baseline_theorem_map": [
+    {
+      "thread_id": "T3-L19",
+      "manuscript": "M11",
+      "label": "res:L19",
+      "compiled_number": "2.1",
+      "compiled_page": "6",
+      "title": "Odd-order Weyl loss-effect reduction",
+      "kind": "proposition",
+      "old_number": "2.1",
+      "old_page": "6",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-L20",
+      "manuscript": "M11",
+      "label": "res:L20",
+      "compiled_number": "2.2",
+      "compiled_page": "7",
+      "title": "Projection cap saturation and divisibility",
+      "kind": "proposition",
+      "old_number": "2.2",
+      "old_page": "7",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W01",
+      "manuscript": "M11",
+      "label": "res:W01",
+      "compiled_number": "3.1",
+      "compiled_page": "8",
+      "title": "Linear dual certificates and the quadratic-objective distinction",
+      "kind": "proposition",
+      "old_number": "3.1",
+      "old_page": "7",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W02",
+      "manuscript": "M11",
+      "label": "res:W02",
+      "compiled_number": "3.2",
+      "compiled_page": "8",
+      "title": "MUB reconstruction and exact deficit identities",
+      "kind": "lemma",
+      "old_number": "3.2",
+      "old_page": "8",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W03",
+      "manuscript": "M11",
+      "label": "res:W03",
+      "compiled_number": "3.3",
+      "compiled_page": "9",
+      "title": "Universal cap-fill purity certificate",
+      "kind": "proposition",
+      "old_number": "3.3",
+      "old_page": "8",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W04",
+      "manuscript": "M11",
+      "label": "res:W04",
+      "compiled_number": "3.4",
+      "compiled_page": "9",
+      "title": "Exact odd-parity upper-trace branch",
+      "kind": "theorem",
+      "old_number": "3.4",
+      "old_page": "9",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W05",
+      "manuscript": "M11",
+      "label": "res:W05",
+      "compiled_number": "4.1",
+      "compiled_page": "9",
+      "title": "Complete exact-projection classification at odd primes",
+      "kind": "theorem",
+      "old_number": "4.1",
+      "old_page": "9",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W06",
+      "manuscript": "M11",
+      "label": "res:W06",
+      "compiled_number": "4.2",
+      "compiled_page": "10",
+      "title": "Rational-overlap boundary structure",
+      "kind": "proposition",
+      "old_number": "4.2",
+      "old_page": "10",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W07",
+      "manuscript": "M11",
+      "label": "res:W07",
+      "compiled_number": "4.3",
+      "compiled_page": "10",
+      "title": "Effective finite defect below the parity rank",
+      "kind": "proposition",
+      "old_number": "4.3",
+      "old_page": "10",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W08",
+      "manuscript": "M11",
+      "label": "res:W08",
+      "compiled_number": "4.4",
+      "compiled_page": "11",
+      "title": "Cyclotomic irreducibility forces strict cap filling",
+      "kind": "proposition",
+      "old_number": "4.4",
+      "old_page": "11",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W09",
+      "manuscript": "M11",
+      "label": "res:W09",
+      "compiled_number": "4.5",
+      "compiled_page": "11",
+      "title": "Radon variance and missing-line strictness",
+      "kind": "lemma",
+      "old_number": "4.5",
+      "old_page": "11",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W10",
+      "manuscript": "M11",
+      "label": "res:W10",
+      "compiled_number": "5.1",
+      "compiled_page": "12",
+      "title": "Centered-hole-frame rounding",
+      "kind": "lemma",
+      "old_number": "5.1",
+      "old_page": "12",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W11",
+      "manuscript": "M11",
+      "label": "res:W11",
+      "compiled_number": "5.2",
+      "compiled_page": "13",
+      "title": "Discrete mask/projection certificate",
+      "kind": "proposition",
+      "old_number": "5.2",
+      "old_page": "13",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W12",
+      "manuscript": "M11",
+      "label": "res:W12",
+      "compiled_number": "5.3",
+      "compiled_page": "13",
+      "title": "Rank-one total-support equality",
+      "kind": "proposition",
+      "old_number": "5.3",
+      "old_page": "13",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W13",
+      "manuscript": "M11",
+      "label": "res:W13",
+      "compiled_number": "5.4",
+      "compiled_page": "14",
+      "title": "Independent uniform masks cannot yield interior near-projections",
+      "kind": "proposition",
+      "old_number": "5.4",
+      "old_page": "13",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W14",
+      "manuscript": "M11",
+      "label": "res:W14",
+      "compiled_number": "6.1",
+      "compiled_page": "14",
+      "title": "Exact loss-defect transfer and interior cusp implication",
+      "kind": "proposition",
+      "old_number": "6.1",
+      "old_page": "14",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W15",
+      "manuscript": "M11",
+      "label": "res:W15",
+      "compiled_number": "6.2",
+      "compiled_page": "15",
+      "title": "Signed phase-space parity expansion",
+      "kind": "lemma",
+      "old_number": "6.2",
+      "old_page": "15",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W16",
+      "manuscript": "M11",
+      "label": "res:W16",
+      "compiled_number": "6.3",
+      "compiled_page": "15",
+      "title": "Signed-weight necessity for small defect",
+      "kind": "proposition",
+      "old_number": "6.3",
+      "old_page": "15",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W17",
+      "manuscript": "M11",
+      "label": "res:W17",
+      "compiled_number": "6.4",
+      "compiled_page": "16",
+      "title": "Directional and displacement-commuting exclusions",
+      "kind": "proposition",
+      "old_number": "6.4",
+      "old_page": "16",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W18",
+      "manuscript": "M11",
+      "label": "res:W18",
+      "compiled_number": "7.1",
+      "compiled_page": "16",
+      "title": "Cubic-chirp reduction and exact linear-oracle averaging",
+      "kind": "proposition",
+      "old_number": "7.1",
+      "old_page": "16",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W19",
+      "manuscript": "M11",
+      "label": "res:W19",
+      "compiled_number": "7.2",
+      "compiled_page": "17",
+      "title": "Characteristic-three lifted cubic phase",
+      "kind": "proposition",
+      "old_number": "7.2",
+      "old_page": "17",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W20",
+      "manuscript": "M11",
+      "label": "res:W20",
+      "compiled_number": "7.3",
+      "compiled_page": "17",
+      "title": "Uniform shifted third moment of squared Birch sums",
+      "kind": "lemma",
+      "old_number": "7.3",
+      "old_page": "17",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W21",
+      "manuscript": "M11",
+      "label": "res:W21",
+      "compiled_number": "7.4",
+      "compiled_page": "18",
+      "title": "One-sided third-moment variance inequality",
+      "kind": "lemma",
+      "old_number": "7.4",
+      "old_page": "18",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W22",
+      "manuscript": "M11",
+      "label": "res:W22",
+      "compiled_number": "7.5",
+      "compiled_page": "18",
+      "title": "Cubic-diagonal exclusion away from the square-root trace",
+      "kind": "theorem",
+      "old_number": "7.5",
+      "old_page": "18",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W23",
+      "manuscript": "M11",
+      "label": "res:W23",
+      "compiled_number": "7.6",
+      "compiled_page": "18",
+      "title": "Degree-two MUB relaxation with a spurious projection optimum",
+      "kind": "counterexample",
+      "old_number": "7.6",
+      "old_page": "18",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W24",
+      "manuscript": "M11",
+      "label": "res:W24",
+      "compiled_number": "7.7",
+      "compiled_page": "19",
+      "title": "Physical entropy bounds for the tested symmetry classes",
+      "kind": "proposition",
+      "old_number": "7.7",
+      "old_page": "19",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W25",
+      "manuscript": "M11",
+      "label": "res:W25",
+      "compiled_number": "8.1",
+      "compiled_page": "20",
+      "title": "Nonsplit-torus linear-oracle reduction",
+      "kind": "proposition",
+      "old_number": "8.1",
+      "old_page": "20",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-W26",
+      "manuscript": "M11",
+      "label": "res:W26",
+      "compiled_number": "8.2",
+      "compiled_page": "20",
+      "title": "Reported 55-label primal, tangent-dual, and rank certificate family",
+      "kind": "proposition",
+      "old_number": "8.2",
+      "old_page": "20",
+      "primary_source_status": "Inherited original payload/prior replay and saved v2 intervals/13-place CSV unchanged; five 14-place failures retained; no new mathematical replay"
+    },
+    {
+      "thread_id": "T3-G01",
+      "manuscript": "M11",
+      "label": "res:G01",
+      "compiled_number": "9.1",
+      "compiled_page": "22",
+      "title": "Exact nonnegative pair-count bound",
+      "kind": "lemma",
+      "old_number": "9.1",
+      "old_page": "22",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-G02",
+      "manuscript": "M11",
+      "label": "res:G02",
+      "compiled_number": "9.2",
+      "compiled_page": "22",
+      "title": "Exact Fourier alignment rounding correction",
+      "kind": "lemma",
+      "old_number": "9.2",
+      "old_page": "22",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-G03",
+      "manuscript": "M11",
+      "label": "res:G03",
+      "compiled_number": "9.3",
+      "compiled_page": "23",
+      "title": "Sato--Tate small-value distribution",
+      "kind": "proposition",
+      "old_number": "9.3",
+      "old_page": "23",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-G04",
+      "manuscript": "M11",
+      "label": "res:G04",
+      "compiled_number": "9.4",
+      "compiled_page": "23",
+      "title": "Shrinking zero-set upper bound from the detector",
+      "kind": "proposition",
+      "old_number": "9.4",
+      "old_page": "23",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-G05",
+      "manuscript": "M11",
+      "label": "res:G05",
+      "compiled_number": "9.5",
+      "compiled_page": "23",
+      "title": "Distinct-leaf stars forced by a dense difference graph",
+      "kind": "lemma",
+      "old_number": "9.5",
+      "old_page": "23",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-G06",
+      "manuscript": "M11",
+      "label": "res:G06",
+      "compiled_number": "9.6",
+      "compiled_page": "24",
+      "title": "Accumulation barrier for separate square-root errors",
+      "kind": "counterexample",
+      "old_number": "9.6",
+      "old_page": "23",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-G07",
+      "manuscript": "M11",
+      "label": "res:G07",
+      "compiled_number": "11.1",
+      "compiled_page": "27",
+      "title": "Conditional full-set triple-intersection exclusion",
+      "kind": "proposition",
+      "old_number": "11.1",
+      "old_page": "26",
+      "primary_source_status": "CONDITIONAL / OPEN on the full-set triple-intersection bound; no promotion"
+    },
+    {
+      "thread_id": "T3-G08",
+      "manuscript": "M11",
+      "label": "res:G08",
+      "compiled_number": "10.1",
+      "compiled_page": "25",
+      "title": "Geometric inequivalence of the even symmetric-power transforms",
+      "kind": "theorem",
+      "old_number": "10.1",
+      "old_page": "24",
+      "primary_source_status": "CONDITIONAL ON H_F: positive generic rank assumed; no local Fourier derivation supplied"
+    },
+    {
+      "thread_id": "T3-G09",
+      "manuscript": "M11",
+      "label": "res:G09",
+      "compiled_number": "10.2",
+      "compiled_page": "25",
+      "title": "Geometric inequivalence is not tensor independence",
+      "kind": "counterexample",
+      "old_number": "10.2",
+      "old_page": "24",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-G10",
+      "manuscript": "M11",
+      "label": "res:G10",
+      "compiled_number": "10.3",
+      "compiled_page": "25",
+      "title": "Exact binomial coefficient square-sum identity",
+      "kind": "lemma",
+      "old_number": "10.3",
+      "old_page": "25",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-G11",
+      "manuscript": "M11",
+      "label": "res:G11",
+      "compiled_number": "11.2",
+      "compiled_page": "27",
+      "title": "Conditional invariant pairing formula",
+      "kind": "proposition",
+      "old_number": "11.2",
+      "old_page": "26",
+      "primary_source_status": "CONDITIONAL on the invariant pairing rule; harmonic interpretation also requires H_F"
+    },
+    {
+      "thread_id": "T3-G12",
+      "manuscript": "M11",
+      "label": "res:G12",
+      "compiled_number": "11.4",
+      "compiled_page": "27",
+      "title": "Conditional moderate-defect energy consequence",
+      "kind": "proposition",
+      "old_number": "11.4",
+      "old_page": "27",
+      "primary_source_status": "CONDITIONAL on H_F and a uniform invariant bound; no promotion"
+    },
+    {
+      "thread_id": "T3-G13",
+      "manuscript": "M11",
+      "label": "res:G13",
+      "compiled_number": "10.4",
+      "compiled_page": "26",
+      "title": "Exact first-detector fourth Fourier moment",
+      "kind": "lemma",
+      "old_number": "10.4",
+      "old_page": "25",
+      "primary_source_status": "Retained original baseline; see recovered source groups for additional dependencies"
+    },
+    {
+      "thread_id": "T3-G14",
+      "manuscript": "M11",
+      "label": "res:G14",
+      "compiled_number": "10.5",
+      "compiled_page": "26",
+      "title": "Inherited fourfold-invariant reduction",
+      "kind": "proposition",
+      "old_number": "10.5",
+      "old_page": "25",
+      "primary_source_status": "CONDITIONAL ON H_F: rank, lissity, tame-zero, infinity-slope and pure trace inputs explicitly assumed"
+    }
+  ],
+  "compiled_pages": 135,
+  "basis_saved_v2_tex_sha256": "23ec0efe4244d30429d86638be6bf67e27e2428851c8e91670b2f642793a9964",
+  "successor_tex_sha256": "82568096347dc02066391156a530df4e0aeb2de95a50e898a50c9baaaba34c39",
+  "finite_repair_only": true,
+  "no_new_independent_review_or_readiness_claim": true,
+  "assumption_anchor": "hyp:H_F",
+  "status_qualifications": {
+    "res:G08": "CONDITIONAL ON H_F: positive generic rank assumed; no local Fourier derivation supplied",
+    "res:G14": "CONDITIONAL ON H_F: rank, lissity, tame-zero, infinity-slope and pure trace inputs explicitly assumed",
+    "res:G07": "CONDITIONAL / OPEN on the full-set triple-intersection bound; no promotion",
+    "res:G11": "CONDITIONAL on the invariant pairing rule; harmonic interpretation also requires H_F",
+    "res:G12": "CONDITIONAL on H_F and a uniform invariant bound; no promotion",
+    "res:W26": "Inherited original payload/prior replay and saved v2 intervals/13-place CSV unchanged; five 14-place failures retained; no new mathematical replay"
+  }
+}

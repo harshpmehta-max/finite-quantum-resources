@@ -1,0 +1,13 @@
+{
+  "t": 3,
+  "N": 8,
+  "a": "4/5",
+  "exact": {
+    "estimate": 0.030608695652174354,
+    "dual": "88/2875",
+    "primal": "88/2875",
+    "matched": true,
+    "variables": 602
+  },
+  "tag": "transducer_n8_a4-5"
+}

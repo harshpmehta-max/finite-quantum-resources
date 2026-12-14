@@ -1,0 +1,11 @@
+Title: Designing Quantum Processes with Finite Sources
+Author: Harsh Paresh Mehta
+ORCID: https://orcid.org/0009-0002-6027-9982
+
+Abstract:
+A finite quantum implementation can be optimized only after specifying what it must preserve. We study constructions for transition tables, complete channels, stationary flows and lossy operations, and show how these requirements change the auxiliary dimension, channel entropy and admissible error. For square bistochastic tables the worst minimum channel entropy is one half of the logarithm of system dimension, up to a bounded term, including when the channel must preserve the identity. Collective realizations compress table behaviour while a prescribed coherent operation can require exponentially growing memory. Two finite incidence families have identical pairwise support statistics but different exact minimum ranks; an explicit approximation reaches the absolute dimension floor. A transport formula covers every full-support stationary prior with a sharp double-logarithmic remainder, and simultaneous orthogonalization controls the cost of a second marginal. Coherent completion, measured flags and independent erasure produce sharply different resource demands. These results provide constructive design rules and exact benchmarks for synthesis, stationary processing and loss specifications. Complete arguments are given in the mathematical appendices.
+
+Suggested comments:
+Includes mathematical appendices; source mathematics and finite verification accompany the research package.
+
+License: CC BY 4.0

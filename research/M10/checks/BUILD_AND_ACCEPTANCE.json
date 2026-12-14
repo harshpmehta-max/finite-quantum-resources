@@ -1,0 +1,18 @@
+{
+  "baseline_tex_sha256": "41f5577a2659815d30ad80220debfdd2b46a0c94e25341791ab2757d1e10155f",
+  "source_sha256": "9af15d31695cf8bdd431b00b6dae352da99e28f54d053dc921c6b6d330146829",
+  "pdf_sha256": "b0ac373f1416c1713dab9e3fbcb6a91081e0ab8903579ad0463434cb9b70d4d8",
+  "pages": 116,
+  "baseline_res_labels": 35,
+  "res_labels": 35,
+  "duplicate_res_labels": [],
+  "undefined_reference_or_citation": false,
+  "overfull_count": 0,
+  "checks": {
+    "cycle8_algebra": "PASS",
+    "mini1_rank6": "PASS",
+    "mini2_exact": "PASS"
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5"
+}

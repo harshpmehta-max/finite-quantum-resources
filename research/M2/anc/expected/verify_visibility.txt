@@ -1,0 +1,5 @@
+Cubic enclosure: 0.89386611827164121956511457928310 0.89386611827164121956511457928311
+Integer Gram factor: 37 words, 33 columns
+Independent 37-word tracial upper bound: 0.8938661182716502
+Weight enclosure: 0.681986288920283183826705004441 0.681986288920283183826705004442
+Primitive weight polynomial: degree six, irreducible modulo five

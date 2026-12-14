@@ -1,0 +1,18 @@
+# Reproducible local build products and environments
+build/
+dist/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# TeX by-products; scientific historical logs remain tracked
+papers/*.aux
+papers/*.log
+papers/*.out
+papers/*_build.txt
+**/source_volume_build.*
+**/missfont.log
+# Restored native data are reproducible from the tracked gzip payload
+research/M5/anc/cycle7/cycle4_base/gram.bin

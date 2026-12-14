@@ -1,0 +1,116 @@
+{
+  "title": "Finite-Bath Quantum Catalysis, Reset Bounds, and Ordered Moment Walls",
+  "creators": [
+    {
+      "name": "Harsh Paresh Mehta",
+      "given_name": "Harsh Paresh",
+      "family_name": "Mehta"
+    }
+  ],
+  "publication_date": "2026-12",
+  "resource_type": "preprint",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": null,
+  "abstract": "\r\nWe study a retained quantum bath subject to a marginal return test and a full product-channel accuracy test. On the qutrit Werner--Holevo depolarizing ray, zero irreversibility begins at noise \\(1/9\\), whereas universal catalytic return begins at \\(1/2\\) and achieves half the maximum complementary entropy per use. Testing the terminal bath only on identical inputs gives a different ordered moment problem. At two uses a rational dual excludes every finite bath below a root in \\((0.3750509407,0.3750509408)\\). The strengthened contraction-column relaxation admits an exact rational point at \\(1889/5000\\). Positive-error exclusion boxes hold on aligned sectors. The all-bath three-round necessary floor is \\(0.22119398705374139\\ldots\\). At every finite horizon a stationary interaction with a faithful bath restores the universal threshold, and quantitative estimates bound the gate separation required of nonstationary realizations. We also give finite-horizon fresh-supply and reset-charge inequalities, and state the finite-mode energy hypothesis under which physical exclusions persist.\r\n",
+  "description": "\r\nWe study a retained quantum bath subject to a marginal return test and a full product-channel accuracy test. On the qutrit Werner--Holevo depolarizing ray, zero irreversibility begins at noise \\(1/9\\), whereas universal catalytic return begins at \\(1/2\\) and achieves half the maximum complementary entropy per use. Testing the terminal bath only on identical inputs gives a different ordered moment problem. At two uses a rational dual excludes every finite bath below a root in \\((0.3750509407,0.3750509408)\\). The strengthened contraction-column relaxation admits an exact rational point at \\(1889/5000\\). Positive-error exclusion boxes hold on aligned sectors. The all-bath three-round necessary floor is \\(0.22119398705374139\\ldots\\). At every finite horizon a stationary interaction with a faithful bath restores the universal threshold, and quantitative estimates bound the gate separation required of nonstationary realizations. We also give finite-horizon fresh-supply and reset-charge inequalities, and state the finite-mode energy hypothesis under which physical exclusions persist.\r\n",
+  "keywords": [
+    "quantum catalysis",
+    "Werner–Holevo channels",
+    "tracial moments",
+    "semidefinite relaxations",
+    "reset bounds"
+  ],
+  "subjects": [
+    {
+      "scheme": "arXiv",
+      "identifier": "quant-ph"
+    },
+    {
+      "scheme": "MSC2020",
+      "identifier": "81P45"
+    },
+    {
+      "scheme": "MSC2020",
+      "identifier": "46L53"
+    },
+    {
+      "scheme": "MSC2020",
+      "identifier": "90C22"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M1",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M2",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M3",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M4",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M6",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M7",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M8",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M9",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M10",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M11",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M12",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M13",
+      "scheme": "doi",
+      "relation": "references"
+    }
+  ],
+  "source": {
+    "edition": "Thread1_Final_Release_Review_v3",
+    "manuscript": "M5",
+    "tex_sha256": "e2ad8c11b37115cfa7353b24972bcf89bb56a99f501d9e88da8d3a4f337e4aa7",
+    "pdf_sha256": "8afa8bfaf8eb79b9489604ceaf0b36322c10d0c90ebf26ff0a1aa8ee64cf98d3"
+  },
+  "deposit_status": {
+    "license": "Pending author selection and redistribution confirmation.",
+    "related_identifiers": "The twelve tokens are placeholders for companion Concept DOIs.",
+    "publication_date": "Month supplied by the author. Supply the confirmed day if the deposit form requires one.",
+    "subjects": "Suggested deposit tags."
+  }
+}

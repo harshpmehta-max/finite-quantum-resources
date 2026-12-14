@@ -1,0 +1,2614 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\polar}{polar}
+
+\newcommand{\Fs}{\mathcal{F}_s}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\langle #2|}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+
+\title{\textbf{Quantitative Finite-Ancilla Factorizability of Quantum Channels:\\
+Spectral Floors, Graph-Dimension Exponents, and Nonuniform Environments}}
+
+\hypersetup{pdfauthor={Harsh Paresh Mehta},pdftitle={Quantitative Finite-Ancilla Factorizability of Quantum Channels: Spectral Floors, Graph-Dimension Exponents, and Nonuniform Environments}}
+\author{Harsh Paresh Mehta}
+\date{7 December 2026}
+
+\providecommand{\F}{\mathcal F}
+\providecommand{\D}{\mathcal D}
+\providecommand{\Z}{\mathbb Z}
+\providecommand{\Ad}{\operatorname{Ad}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+
+\maketitle
+
+
+\begin{abstract}
+We quantify the error of implementing a fixed quantum channel with a finite discarded
+bath. For complete dephasing and depolarization the exact flat-bath half-diamond
+error is $(1-s^2/R)_+$ at bath dimension $s$ and Choi rank $R$. For thermal
+dephasing we give a sharp energy-shell bound in a rank regime, a qutrit partition
+obstruction, and the exact qutrit error at each operator-norm commutator tolerance
+for a two-level bath. A localized support obstruction yields the sharp $d/(d+1)$
+bath exponent on matching-covered rectangle-free Birkhoff faces of dimension $d$. Twisted Weyl relations give matched bath growth
+$\Theta_k(\varepsilon^{-k/4})$, with exponent $5/4$ realized on $M_{36}$ at Choi
+rank $16$. A Schur channel of rank $393$ carries a nearly exponential profile.
+
+Every tracial four-unitary Gram has a scalar phase representation preserving two
+relative spectral laws. On the Dykema--Juschenko ray we determine the exact algebraic
+boundary and prove bath exponent $1/2$ for approximation at the boundary and exact
+equal-weight synthesis approaching it from inside. A six-coordinate Schur
+channel outside the mixed-unitary class admits strict qubit-bath return.
+At positive tolerance a one-slot real device can match a transition table
+whose coherent width grows as $\sqrt m$ on stars or at least $n^{1/4}$ on
+strictly positive plane tables. For fixed $n\ge3$ both worst-case widths
+grow as $\Theta_n(\varepsilon^{-1})$. For partial data we give a pinned-face
+criterion and finite-shot tests, including the exact three-cycle threshold
+of $364\,448$ shots at cap thirteen.
+In the unital, trace-preserving Hermiticity-preserving affine space, an explicit equal-weight depolarizing ball has radius $1/(1056n^2)$,
+with optimal inverse-radius exponent two, and uses $32n^2(n^2-1)$
+slots. Its $O(n^3)$ flat-bath realization gives a quantitative bound
+for exact synthesis on noisy rays.
+\end{abstract}
+
+\section{Introduction}
+
+A fixed quantum channel can admit a small description while requiring a large environment for accurate implementation. We quantify that requirement for unitary couplings to discarded baths and ask which dimensions can be excluded from partial observations.
+
+A unital quantum channel on $M_n$ is factorizable if it has a representation
+\[
+ \Phi(X)=(\id_n\otimes\tau)\bigl[U(X\otimes1)U^*\bigr]
+\]
+through a finite von Neumann algebra with a faithful normal tracial state $\tau$ and a unitary $U$ in the tensor product \cite{Anantharaman2006,HaagerupMusat2011}. We use $\mathcal F_s$ for the case of $M_s$ with normalized trace $\tau_s=\tr/s$. Equivalently, the bath is initialized at $I_s/s$ and discarded after the unitary. The resulting channel is unital. For a specified density matrix $\sigma$ on $M_s$, let $\mathcal F_\sigma$ consist of channels of the form $\tr_E[U(X\otimes\sigma)U^*]$. These channels can be nonunital. We set
+\[
+ d_s(\Phi)=\min_{\Psi\in\mathcal F_s}\tfrac12\|\Phi-\Psi\|_\diamond,\qquad
+ d_\sigma(\Phi)=\min_{\Psi\in\mathcal F_\sigma}\tfrac12\|\Phi-\Psi\|_\diamond,\qquad
+ s_\Phi(\varepsilon)=\min\{s\ge1:d_s(\Phi)\le\varepsilon\}.
+\]
+The convention for an empty minimum in $s_\Phi$ is $+\infty$. The two channel minima exist by compactness. We write $d_\diamond(\Phi,\Psi)=\tfrac12\|\Phi-\Psi\|_\diamond$. We use normalized Choi states $J_\Phi=(\Phi\otimes\id_n)(|\Omega\rangle\langle\Omega|)$, where $|\Omega\rangle=n^{-1/2}\sum_i|i,i\rangle$, and write $C_\Phi=nJ_\Phi$. All logarithms are to base two. For a tracial algebra we use $\|A\|_2=\tau(A^*A)^{1/2}$.
+
+\subsection{Summary of main results}\label{sec:p2-main}
+
+\begin{enumerate}
+\item \textbf{Exact spectral floors.}
+For complete dephasing and depolarization at Choi rank $R$,
+Theorem~\ref{thm:exact-floors} gives the exact flat-bath error
+$(1-s^2/R)_+$. Theorem~\ref{thm:nonuniform-bath} gives the fixed-spectrum
+extension in its sharp range. Theorem~\ref{thm:qutrit-curve} gives the
+global error $(2p-1)/3$ for qutrit dephasing with spectrum $(p,1-p)$.
+Theorem~\ref{thm:thermal} gives the shell floor and the exact two-level
+mismatch curve. Proposition~\ref{prop:thermal-partition} detects
+positive error even when the shell floor vanishes.
+\item \textbf{Face dimension and bath cost.}
+Theorems~\ref{thm:local-c4} and~\ref{thm:spectral-bands} give local grid
+and spectral-band obstructions. Theorem~\ref{thm:graph-exponent} gives
+the sharp face-dimension exponent $d/(d+1)$ on matching-covered
+rectangle-free Birkhoff faces.
+\item \textbf{Growth beyond mixed-unitary rounding.}
+Theorem~\ref{thm:weyl-superlinear} gives matched rates
+$\Theta_k(\varepsilon^{-k/4})$. Theorem~\ref{t:36} gives the exponent
+$5/4$ on $M_{36}$ at Choi rank $16$. Theorem~\ref{thm:rank2-tracial-gap}
+gives a rank-$393$ Schur transfer of a nearly exponential rate and a
+separate uniform gap family at Choi rank two.
+\item \textbf{Four moments and exact visibility.}
+Theorem~\ref{thm:four-coupling} represents every tracial four-unitary
+Gram by scalar phases while preserving two relative spectral laws.
+Theorem~\ref{prop:visibility} determines the algebraic boundary $a_*$.
+Theorems~\ref{thm:four-cost} and~\ref{t:exact} give exponent $1/2$ for
+boundary approximation and for exact equal-weight synthesis approaching
+the boundary from within the ray. Remark~\ref{rem:strict-cat} places the
+six-coordinate Schur witness outside mixed unitaries even with strict
+qubit-bath return.
+\item \textbf{Table width and certification.}
+Propositions~\ref{prop:width-star}--\ref{prop:width-minimax} give star and
+strictly positive separations and fixed-dimension minimax rates.
+Theorem~\ref{thm:four-port-bath} gives an exact dimension criterion
+for a pinned four-port face. Theorem~\ref{thm:396-shots} gives a
+five-port exclusion test from basis counts. For the specified
+fresh-bath three-cycle experiment, Theorem~\ref{thm:exact-cap13}
+proves that $364\,448$ uses are necessary and sufficient for
+both errors at most $5\%$.
+\item \textbf{Explicit synthesis near depolarization.}
+Theorem~\ref{t:depolarizing-ball} gives, in the unital trace-preserving affine slice, a half-diamond ball of radius
+$1/(1056n^2)$ with optimal inverse-radius exponent two,
+$32n^2(n^2-1)$ equal-weight slots and a common bath of size $128n(n^2-1)$.
+Theorem~\ref{t:noise} uses it for exact noisy-ray synthesis with explicit
+dimension-dependent constants of order at most $n^3$.
+\end{enumerate}
+
+\paragraph{Connections.}
+In operator algebras, the three four-moment theorems convert questions
+about tracial unitary tuples into scalar moment and spectral-law problems.
+In quantum information, bath dimension under a fixed state measures a
+different resource from Choi rank and from the length of a mixed-unitary
+decomposition~\cite{Girard2022}. The spectral floors and matched growth
+laws quantify the distinction. For quantum characterization, verification
+and validation, the local grid and band bounds use transition probabilities
+on selected support patterns. The finite-shot theorems specify preparations,
+readout and independent or stationary uses where required. Their numerical
+guarantees are for those observation models.
+
+The factorization framework of Haagerup and Musat and the non-closure
+results of Musat and R{\o}rdam explain why exact bath realization,
+closure membership, and a uniform distance floor have to be distinguished
+\cite{HaagerupMusat2011,MusatRordam2020}.
+For mixed-unitary channels finite decompositions give an
+$O(\varepsilon^{-1})$ rounding ceiling. Inside the flat-bath closure
+the examples here exhibit larger polynomial rates and a nearly exponential
+rate. Outside the closure a positive uniform distance may already occur at
+Choi rank two. The Schur construction uses the group estimates of
+Douglas and Mghirbi and preserves every basis state
+\cite{DouglasMghirbi2026}. Tracial Schur methods are developed
+in~\cite{HaagerupMusat2015,Harris2018}; qualitative moment obstructions
+appear in~\cite{DykemaJuschenko2011,Musat2025}. The fixed-spectrum
+results below use a discarded bath. This differs from catalytic
+dephasing~\cite{Boes2018}, while the qutrit proof has a connection with
+the weight restrictions in deterministic dense coding~\cite{Mozes2005,Beran2008}.
+
+\section{Exact Spectral Floors, Bath Bias, and the Qutrit Curve}
+
+\begin{theorem}[Exact matrix-bath floors]\label{thm:exact-floors}\label{m2:E04}
+Let $\Delta_n(X)=\diag(X)$ and $\mathcal D_n(X)=\tr(X)I_n/n$. For $\Phi=\Delta_n,\mathcal D_n$ let $R=n,n^2$, respectively. For all $n,s\ge1$ and $0\le\varepsilon<1$,
+\[
+ d_s(\Phi)=(1-s^2/R)_+,\qquad
+ s_\Phi(\varepsilon)=\left\lceil\sqrt{R(1-\varepsilon)}\right\rceil.
+\]
+For $k$ parallel copies the bath log-dimension per use is
+\[
+ k^{-1}\log_2\left\lceil\sqrt{R^k(1-\varepsilon)}\right\rceil .
+\]
+At fixed $\varepsilon<1$ this converges to $(\log_2 R)/2$. At zero error depolarization has exact additivity in log-dimension.
+\end{theorem}
+
+\noindent\textbf{Proof roadmap.} The maximally entangled input gives a rank obstruction. To attain it, design bath couplings that realize the full allowed number of orthogonal Choi directions, then compute the remaining distance by symmetry.
+
+\begin{proof}
+A channel in $\mathcal F_s$ has at most $s^2$ Kraus operators. Let $J_\Phi=P/R$, with $\rank P=R$. Testing the complement of the approximant's Choi support gives the lower bound because a projection of rank at most $s^2$ has target mass at most $s^2/R$.
+
+For $s^2\le R$, write the bath-coordinate blocks as $U_{ab}=(F_s)_{ab}V_aT_b$, with $0\le a,b<s$, where $F_s$ is the unitary discrete Fourier matrix. The factorization
+\[
+ U=\diag(V_a)(F_s\otimes I_n)\diag(T_b)
+\]
+establishes unitarity without any restriction on $n$ or $s$. With $X_n,Z_n$ denoting the shift and clock, choose $(V_a,T_b)=(X_n^a,Z_n^b)$ for depolarization and $(Z_n^a,Z_n^{sb})$ for dephasing. In the first case the Weyl labels are distinct because $s\le n$. In the second case the powers $a+sb$ are distinct modulo $n$ because $s^2\le n$. Thus the channel is the uniform mixture on $s^2$ elements of the target's uniform orthogonal unitary family. The half-diamond distance of two mixtures on such a family is their total variation. The triangle inequality gives the upper bound and testing on $|\Omega\rangle$ gives equality.
+
+For $s^2\ge n$, take $n$ Hilbert--Schmidt orthogonal Weyl unitaries $W_i$ on the bath and use $\sum_i|i\rangle\langle i|\otimes W_i$ to implement dephasing exactly. For $s\ge n$, take the system-coordinate blocks $U_{ij}=(F_n)_{ij}X_s^iZ_s^j$. They form a unitary by the same factorization. Orthogonality of their bath Weyl labels gives $\tr(X)I_n/n$. Inverting the distance gives the formula for $s_\Phi$. The two tensor powers are $\Delta_{n^k}$ and $\mathcal D_{n^k}$, so the parallel statements follow directly.
+\end{proof}
+
+For example, the exact costs for one and two copies of $\Delta_2$ are both $s=2$. Integer rounding can therefore yield a finite-copy saving. The limits above use the tensor identities for the two specified channel families.
+
+\begin{theorem}[Spectral obstruction and exact fixed-spectrum floors]\label{thm:nonuniform-bath}
+Let $\sigma$ have eigenvalues $\lambda_b$, and let $q$ have $s$ copies of each $\lambda_b/s$. With eigenvalue lists sorted in decreasing order and padded by zeros as needed, every target $\Phi$ satisfies
+\[
+ d_\sigma(\Phi)\ge
+ \max_{1\le j\le\min(n^2,s^2)}
+ \left(\sum_{\ell=1}^j q_\ell^\downarrow-\sum_{\ell=1}^j\lambda_\ell^\downarrow(J_\Phi)\right)_+.
+\]
+For $\Phi\in\{\Delta_n,\mathcal D_n\}$ and $R\ge s^2$, equality holds and
+\[
+ d_\sigma(\Phi)=1-\sum_{b=1}^s\min(\lambda_b,s/R).
+\]
+At $R=s^2$ this is $\tfrac12\|\sigma-I_s/s\|_1$.
+\end{theorem}
+
+\begin{proof}
+Purify $\sigma$ on $EE'$ in its eigenbasis. The output on the system and its Choi reference has the same nonzero spectrum as the output bath and its reference. Twirl the output bath to obtain $(I_s/s)\otimes\sigma^\top$. Ky Fan top-$j$ sums are convex, since they are maxima over rank-$j$ projections. The twirled spectral sums are therefore bounded by those of $J_\Psi$. The top-$j$ projection of $J_\Psi$ has target mass at most the top-$j$ sum of $J_\Phi$, so testing it gives the claimed bound. Terms beyond $\min(n^2,s^2)$ cannot give a larger positive deficit.
+
+Diagonalize $\sigma$ in the input bath basis. The Weyl--Fourier construction in Theorem~\ref{thm:exact-floors} gives weights $\lambda_b/s$ on the selected Weyl labels, with $s$ labels for each $b$. Their total variation from the uniform $R$-point target is $\sum_\ell(q_\ell-1/R)_+$ and is attained in half-diamond distance. Because the target has $R\ge s^2$ equal positive eigenvalues, this is exactly its largest Ky Fan deficit. The proof includes zero and repeated bath eigenvalues. At $R=s^2$ the expression is the trace distance to the uniform bath spectrum.
+\end{proof}
+
+The same block unitary gives a pairwise isometric embedding of bath states when $R\ge s^2$. Indeed, denote the orthonormal Choi vectors associated with the selected Weyl labels by $\chi_{ab}$. For a general state $\sigma$ in the fixed bath basis the resulting Choi matrix is the orthogonal sum, over $a$, of matrices with entries
+\[
+ (F_s)_{ab}\,\sigma_{bb'}\,\overline{(F_s)_{ab'}}
+\]
+on the basis $(\chi_{ab})_b$. Each matrix is $1/s$ times a diagonal-unitary conjugate of $\sigma$. The trace norm of the Choi difference for any two bath states is therefore exactly $\|\sigma-\sigma'\|_1$, which is also the general diamond upper bound from varying only the bath input. Thus the particular embedding is an isometry even for noncommuting states. At the critical size its uniform-bath image is the target channel.
+
+\begin{theorem}[Global qutrit dephasing curve]\label{thm:qutrit-curve}
+Let $\sigma=\diag(p,1-p)$ with $1/2\le p\le1$. Over all $U\in U(6)$,
+\[
+ d_\sigma(\Delta_3)=(2p-1)/3 .
+\]
+\end{theorem}
+
+\noindent\textbf{Proof roadmap.} Use an entangled input to extract two normalized bath columns. A three-column Gram inequality forces the lower bound, and an explicit controlled coupling reaches it.
+
+\begin{proof}
+Fix any joint unitary and write $q=1-p$, $r=2p-1$. At $p=1/2$, let $R$ be the reduced state of the bath output and the bath reference, with the system fed its maximally entangled Choi input. Both bath marginals are $I_2/2$. The input bath reference is uniform by construction, and the output bath is uniform because the reduced system-bath input is $I_3/3\otimes I_2/2$. In the Pauli expansion the one-body terms vanish. The antiunitary spin flip $(Y\otimes Y)$ followed by standard-basis conjugation fixes each two-body Pauli product, hence fixes $R$. In the orthonormal basis $\mathrm{vec}(I,iX,iY,iZ)/\sqrt2$ it acts on vectors as minus conjugation. Henceforth the bar is conjugation in this basis. Thus $\overline R=R$ and $\overline K=-K$ for $K=I_2\otimes Z$.
+
+Reweighting the bath reference sends $R$ to $DRD$, where $D=I_2\otimes\sqrt{I_2+rZ}$. This has the same spectrum, including zeros, as $H=\sqrt R(I_4+rK)\sqrt R$, by the singular-value identity for $D\sqrt R$. For $p<1$,
+\[
+ H-\frac pq\overline H=-\frac rq\sqrt R(I_4-K)\sqrt R .
+\]
+The right side has rank at most two. Its kernel meets the span of the first three eigenvectors of $\overline H$ in a nonzero vector. Taking a Rayleigh quotient there gives $\lambda_1(H)\ge(p/q)\lambda_3(H)$. This argument permits zero eigenvalues and a degeneracy at $\lambda_3$.
+
+Let $d=\tfrac12\|\Psi-\Delta_3\|_\diamond$ for the chosen unitary. A traceless Hermitian matrix has operator norm at most half its trace norm. Apply this to the Choi-state difference and use Weyl's inequalities. The target Choi spectrum begins with three copies of $1/3$, and the candidate Choi spectrum agrees with that of $H$ up to zeros. Consequently $\lambda_1(H)\le1/3+d$ and $\lambda_3(H)\ge1/3-d$. It follows that $q(1/3+d)\ge p(1/3-d)$ and hence $d\ge r/3$. At $p=1$ the two-dimensional pure bath gives Choi rank at most two, so the support test gives $d\ge1/3$.
+
+For attainment let $U=\diag(V_0,V_1,V_2)$ with
+\[
+ V_j=3^{-1/2}I+i\sqrt{2/3}
+    \bigl(\cos(2\pi j/3)X+\sin(2\pi j/3)Y\bigr).
+\]
+The Schur symbol is circulant, with diagonal $1$, off-diagonal entries $\pm ir/\sqrt3$ in cyclic order, and eigenvalues $1-r,1,1+r$. The normalized eigenvalues are the weights on the three diagonal Fourier conjugations. Their total variation from the uniform weights is $r/3$, so Theorem~\ref{thm:exact-floors}'s orthogonal-mixture argument gives equality, including $p=1/2$ and $p=1$.
+\end{proof}
+
+For a two-dimensional bath this also completes the dephasing problem at every system dimension. In dimensions $n=1,2$ exact dephasing is available for every spectrum by using distinct bath shifts as the controlled operations. In dimension $3$ use Theorem~\ref{thm:qutrit-curve}. In dimensions $n\ge4$ use Theorem~\ref{thm:nonuniform-bath}.
+
+\subsection{Energy-conserving baths and an exact mismatch curve}
+\label{sec:thermal}
+
+Take a system energy eigenbasis and let $H=H_S\otimes I+I\otimes H_B$.
+For a bath state $\gamma$ diagonal in a bath energy basis, denote the
+minimum half-diamond error with $\|[H,U]\|_{\rm op}\le\kappa$ by
+$d_{\gamma,\kappa}^{\rm th}$. At $\kappa=0$ abbreviate it to
+$d_\gamma^{\rm th}$. A Gibbs bath is uniform within each energy shell.
+Write $g_e$ and $w_e$ for the multiplicity and probability of shell $e$.
+
+\begin{theorem}[Shell floor and exact qutrit mismatch curve]\label{thm:thermal}
+For strict energy conservation,
+\[
+ d_\gamma^{\rm th}(\Delta_n)\ \ge\ \sum_e(w_e-g_e^2/n)_+ .
+\]
+For a Gibbs bath, equality holds when $n\ge\sum_e g_e^2$.
+For a qutrit and two bath levels with gap $\Delta>0$ and populations
+$(p,1-p)$, $1/2\le p\le1$, the exact error with commutator tolerance
+$\kappa$ is
+\[
+ d_{\gamma,\kappa}^{\rm th}(\Delta_3)
+   =\max\left\{\frac{2p-1}{3},\ \frac13-r,\ p(1-r)-\frac13\right\},
+       \qquad r=(\kappa/\Delta)^2.
+\]
+The unrestricted optimum is first reached at
+$\kappa=\Delta/\sqrt3$ for every such $p$.
+\end{theorem}
+
+\begin{proof}
+In the normalized Choi state project each bath path $a\to b$ onto
+$M=\operatorname{span}\{\ket{ii}\}$. Its vector in $M$ is
+$\sqrt{p_a/n}\sum_i\langle i,b|U|i,a\rangle\ket{ii}$, with $p_a$
+the initial bath probability. In strict conservation a vector with
+unequal bath energies vanishes because the system index is unchanged.
+For a set of shells $E$ project in $M$ perpendicular to all their
+same-shell vectors. The target accepts with probability at least
+$1-\sum_{e\in E}g_e^2/n$, while the candidate accepts with probability at
+most $1-\sum_{e\in E}w_e$. Select the shells with positive deficit.
+This argument permits system--bath resonances.
+
+For attainment choose disjoint intervals of $g_e^2$ clock residues with
+starting residues $k_e$, and condition on system coordinate $j$.
+In shell $e$ use
+\[
+ (V_{j,e})_{ab}=g_e^{-1/2}e^{2\pi iab/g_e}
+                 e^{2\pi i j(k_e+g_e a+b)/n},\qquad 0\le a,b<g_e .
+\]
+Each block is a Fourier matrix with two diagonal phase factors, hence
+unitary. It preserves the shell and the controlled coupling is
+energy conserving. The resulting channel mixes clock powers with
+probability $w_e/g_e^2$ on the chosen residues of shell $e$.
+The uniform clock mixture gives $\Delta_n$. Half-diamond distance
+equals total variation here by the orthogonal Choi test and
+convexity, giving the claimed error.
+
+For two bath levels and general $\kappa$, the off-shell projected
+path from initial bath level $a$ has squared norm at most $p_a r$:
+multiply its coefficients by the gap $\Delta$ and apply the commutator
+bound to each $\ket{i,a}$. Testing the same-shell complement as above
+with either the heavier shell or both shells yields
+$d_{\gamma,\kappa}^{\rm th}\ge p(1-r)-1/3$ and
+$d_{\gamma,\kappa}^{\rm th}\ge1/3-r$. Theorem~\ref{thm:qutrit-curve}
+supplies the third lower bound.
+
+Let $t=\min(r,1/3)$, $\omega=e^{2\pi i/3}$, and let $X$ swap the two
+bath basis vectors. Condition on system index $j=0,1,2$ and use
+$V_j=\sqrt{1-t}\,\diag(\omega^j,\omega^{-j})+i\sqrt t\,X$.
+The phase diagonal $D_j$ satisfies $D_j^*X=XD_j$, so the cross terms
+cancel in $V_j^*V_j$. The total commutator has norm $\Delta\sqrt t$.
+The three clock weights are $(t,p(1-t),(1-p)(1-t))$, as obtained by
+tracing $V_i\gamma V_j^*$. For $t\le1/3$ their total variation
+from uniform is $\max\{1/3-t,p(1-t)-1/3\}$. At $t=1/3$ it equals
+$(2p-1)/3$. This attains all the bounds, and the heavier-shell bound
+exceeds the unrestricted value whenever $r<1/3$.
+\end{proof}
+
+\begin{proposition}[A qutrit partition obstruction]\label{prop:thermal-partition}
+For a nondegenerate bath and $p_{\max}=1/3$, define $\eta$ as the distance
+of $1/3$ from the subset sums of weights after removing one weight
+$1/3$. Then $\eta/24\le d_\gamma^{\rm th}(\Delta_3)\le\eta$.
+There are baths with all probabilities strictly below $1/3$ and
+positive error. For example, $(479,432,288,240,1)/1440$ has error
+at least $1/1440$.
+\end{proposition}
+
+\begin{proof}
+The upper bound uses the distinguished level and a best residual
+partition to assign three clock branches. Under exact conservation the
+system-diagonal blocks of any candidate are diagonal on the bath.
+Write their entries as $a_{ib}$ and the bath probabilities as $p_b$.
+At error $\delta$, measurements on basis states give
+$\sum_b p_b(1-|a_{ib}|^2)\le\delta$. Testing matrix units controls
+the corresponding Schur coefficients to within $2\delta$. Rounding
+entries to unit phases costs at most $2\delta$ per coefficient since
+$1-|a_{ib}|\le 1-|a_{ib}|^2$. The normalized rounded Gram state
+$\rho$ is therefore within $4\delta$ in operator norm of $I_3/3$.
+
+Gauge the distinguished phase vector to the constant Fourier vector.
+For a remaining normalized phase vector write its Fourier coordinates
+as $(a,b,c)$. Constant moduli give $a\bar b+b\bar c+c\bar a=0$.
+Then $\min(|b|,|c|)\le2|a|$, and assigning the level to $A$ when
+$|b|\ge|c|$ gives $|\mathbf1_A-|b|^2|\le5|a|^2$. The residual
+weight in the distinguished direction is at most $4\delta$, and the
+weight in the second Fourier direction differs from $1/3$ by at most
+$4\delta$. Hence $|p(A)-1/3|\le24\delta$. This proof allows zero
+probabilities. With the bath Hamiltonian held fixed the optimized
+error changes by at most the total variation of the bath weights,
+by the contractivity of a fixed coupling on its input state.
+For the reference $(480,432,288,240,0)/1440$ the discrepancy is
+$48/1440$ and the total variation to the strictly interior example is
+$1/1440$. The difference gives the claimed positive bound.
+\end{proof}
+
+\begin{remark}[Depolarization at the critical bath size]
+For $s=n$, SWAP implements $X\mapsto\tr(X)\sigma_\beta$ and attains
+$d_{\sigma_\beta}(\mathcal D_n)=\mathrm{TV}(\sigma_\beta,u_n)$ by
+Theorem~\ref{thm:nonuniform-bath}. If
+$\operatorname{spec}(H_S)=\operatorname{spec}(H_B)+c$, exchange the
+aligned energy eigenbases to obtain an energy-conserving SWAP.
+For $H_S=0$ and nondegenerate $H_B$, energy conservation instead
+makes $U$ block diagonal in the bath energies. The channel then
+has at most $n$ Kraus operators, so the Choi support test gives
+$d_{\sigma_\beta}^{\rm th}(\mathcal D_n)\ge1-1/n$.
+\end{remark}
+
+\section{Localized \texorpdfstring{$C_4$}{C4}-Free Obstructions and Spectral Bands}
+
+A channel has transition table $W_{ij}=\langle i|\Phi(|j\rangle\langle j|)|i\rangle$. Its columns sum to one, and its rows do as well if $\Phi$ is unital. For a support graph $G$, write $E_0(G)$ for the edges on no $4$-cycle and $r_i$ for the degree of output row $i$.
+
+\begin{theorem}[Localized rational-grid obstruction]\label{thm:local-c4}
+Let $\Phi$ have transition support contained in $G$. For $(i,j)\in E_0(G)$, set
+\[
+ m_i=\begin{cases}\min(r_i,n-r_i),&W\text{ is bistochastic},\\
+ n-r_i,&\text{otherwise}.\end{cases}
+\]
+Then for every $s\ge1$,
+\[
+ d_s(\Phi)\ge
+ \frac{\operatorname{dist}(sW_{ij},\mathbb Z)}
+ {s\min\{4n+1,\,3+2(\sqrt{m_i}+\sqrt{r_i-1})^2\}} .
+\]
+In particular the bound with denominator $s(4n+1)$ applies to arbitrary CPTP targets.
+\end{theorem}
+
+\noindent\textbf{Proof roadmap.} A single common allowed column makes the orthogonality equation useful locally. Bound the projection defect by the off-support mass, round the block spectrum, and add the observed error of the marked entry.
+
+\begin{proof}
+Fix a comparison $\Psi\in\mathcal F_s$ with system-coordinate unitary blocks $U_{ab}$. Write $B_{ab}=\|U_{ab}\|_2^2$, $A=U_{ij}$, $R=AA^*$, and $\delta=\tfrac12\|\Phi-\Psi\|_\diamond$. Here block norms use $\tau_s$. The table $B$ is bistochastic. Let $H_{\mathrm{in}}$ and $H_{\mathrm{out}}$ be rows $h\ne i$ with $(h,j)$ in and outside $G$, and $K_{\mathrm{in}}$ and $K_{\mathrm{out}}$ columns $k\ne j$ with $(i,k)$ in and outside $G$. Put
+\[
+ x=\sum_{k\in K_{\mathrm{out}}} B_{ik},\quad
+ y=\sum_{h\in H_{\mathrm{out}}} B_{hj},\quad
+ z=\sum_{\substack{h\in H_{\mathrm{in}}\\k\in K_{\mathrm{in}}}}B_{hk},\quad
+ L_G(B)=\sum_{(a,b)\notin G}B_{ab}.
+\]
+The absence of a $4$-cycle through $(i,j)$ makes the three sets disjoint subsets of $G^c$. Column unitarity gives
+\[
+ \tau_s(R-R^2)=\sum_{h\ne i}\|AU_{hj}^*\|_2^2 .
+\]
+The $H_{\mathrm{out}}$ terms contribute at most $y$. Row orthogonality on $H_{\mathrm{in}}$ yields
+\[
+ AU_{H_{\mathrm{in}},j}^*=-U_{i,K_{\mathrm{out}}}U_{H_{\mathrm{in}},K_{\mathrm{out}}}^*
+                       -U_{i,K_{\mathrm{in}}}U_{H_{\mathrm{in}},K_{\mathrm{in}}}^* .
+\]
+Every rectangular block submatrix of a unitary is a contraction. Apply the Frobenius product inequality, normalized by $\sqrt s$, with the Frobenius norm on the left factor of the first term and the right factor of the second term. This gives
+\[
+ \tau_s(R-R^2)\le y+(\sqrt x+\sqrt z)^2\le 2L_G(B).
+\]
+These statements include empty index sets.
+
+On input $|b\rangle$ a basis measurement gives at most $\delta$ total variation between columns $b$ of $W$ and $B$. Thus $|W_{ij}-B_{ij}|\le\delta$, $L_G(B)\le n\delta$, $y\le\delta$, and $z\le(r_i-1)\delta$. Summing the off-support budgets over the columns $K_{\mathrm{out}}$ gives $x\le(n-r_i)\delta$. If $W$ is bistochastic, both row sums are one, so $x=\sum_{k:(i,k)\in G}(W_{ik}-B_{ik})\le r_i\delta$. Finally, rounding each eigenvalue of $R$ to the nearer of $0,1$ changes the normalized trace by at most $2\tau_s(R-R^2)$. The rounded trace is $k/s$. Combining either leakage estimate with the entry error and minimizing over $\Psi$ proves the theorem.
+\end{proof}
+
+\begin{theorem}[Noisy-bath spectral bands]\label{thm:spectral-bands}
+Let $\sigma\succ0$ on $M_s$, with eigenvalues $\lambda_1\ge\cdots\ge\lambda_s>0$. Set $\kappa=\lambda_1/\lambda_s$ and
+\[
+ \mathcal I(\sigma)=\bigcup_{k=0}^s
+ \left[\sum_{b=s-k+1}^s\lambda_b,\ \sum_{b=1}^k\lambda_b\right].
+\]
+For every target with transition support in $G$ and every $(i,j)\in E_0(G)$,
+define $B_i=1+(\sqrt{n-r_i}+\sqrt{r_i-1})^2$. Then
+\[
+ d_\sigma(\Phi)\ge
+ \frac{\operatorname{dist}(W_{ij},\mathcal I(\sigma))}{1+2\kappa B_i}.
+\]
+In particular the bound with denominator $1+4n\kappa$ holds uniformly.
+\end{theorem}
+
+\begin{proof}
+For the noisy-bath comparison the table is $B_{ab}=\tr(\sigma U_{ab}^*U_{ab})$.
+The same column tests give $|W_{ij}-B_{ij}|\le\delta$ and, for the three
+off-support parts in the preceding proof, $x\le(n-r_i)\delta$,
+$y\le\delta$, and $z\le(r_i-1)\delta$. These estimates use only column
+budgets since the comparison can be nonunital. Apply the unweighted
+Frobenius inequality with unnormalized trace and use
+$\lambda_s\|U_{ab}\|_F^2\le B_{ab}$ for each block. It gives
+$\tr(R-R^2)\le B_i\delta/\lambda_s$. Round $A^*A$ to a rank-$k$
+projection $Q$ at $1/2$. Since its eigenvalues are those of $R$, the
+rounding inequality yields
+\[
+ \|A^*A-Q\|_1\le2 B_i\delta/\lambda_s,\qquad
+ |\tr(\sigma(A^*A-Q))|\le2\kappa B_i\delta.
+\]
+Ky Fan's variational principle places $\tr(\sigma Q)$ in the $k$th
+interval. Adding the entry error and minimizing gives the result.
+Finally $B_i\le2n-1$.
+\end{proof}
+
+For any $\sigma$, including a singular state, put $\sigma_\gamma=(1-\gamma)\sigma+\gamma I_s/s$ for $0<\gamma\le1$. For a fixed unitary the channel change is at most $\tfrac12\|\sigma_\gamma-\sigma\|_1$ in half-diamond distance, by applying the partial trace to the input tensored with the bath-state difference, also in the presence of a reference. Minimizing over unitaries therefore yields the bound
+\[
+ d_\sigma(\Phi)\ \ge\
+ \sup_{0<\gamma\le1}
+ \left(\frac{\operatorname{dist}(W_{ij},\mathcal I(\sigma_\gamma))}
+ {1+2 B_i\kappa(\sigma_\gamma)}
+ -\frac{\gamma}{2}\|\sigma-I_s/s\|_1\right)_+ .
+\]
+
+\section{Mixed-Unitary Rates, Graph Exponents, and Precision Cliffs}
+
+\begin{theorem}[Universal mixed-unitary bounds]\label{thm:mu-phase}
+For a mixed-unitary channel with a decomposition into $d+1$ terms,
+\[
+ \liminf_{\varepsilon\downarrow0}
+ \frac{\log s_\Phi(\varepsilon)}{\log(1/\varepsilon)}
+ \le \frac{d}{d+1},\qquad
+ \limsup_{\varepsilon\downarrow0}
+ \frac{\log s_\Phi(\varepsilon)}{\log(1/\varepsilon)}
+ \le 1.
+\]
+\end{theorem}
+
+\begin{proof}
+An integer count vector $k$ with nonnegative entries and sum $s$ gives an approximant in $\mathcal F_s$ by controlling the system unitaries on bath basis states. Its half-diamond error is at most $\tfrac12\|p-k/s\|_1$. Largest-remainder rounding gives $O_d(1/s)$. Remove zero weights first. If the remaining weights are rational, there is a bounded exact implementation, including the case of one term. Otherwise apply simultaneous Dirichlet approximation to all but the last positive weight. If there are $d'+1$ positive weights, this gives arbitrarily large $s$ with $\max_{1\le i\le d'}|sp_i-k_i|\le s^{-1/d'}$. Choose the last integer count to make the sum $s$. Its error is at most $d's^{-1/d'}$ and all counts are nonnegative for large $s$. The resulting errors are $O_{d'}(s^{-(d'+1)/d'})$, giving the liminf bound since $d'\le d$.
+\end{proof}
+
+\begin{theorem}[Sharp Birkhoff face-dimension exponent]\label{thm:graph-exponent}
+Let $G$ admit a perfect matching, with every edge in at least one perfect matching, and assume it is $C_4$-free. Write $M=|G|$, $c$ for its number of connected components, and $d=M-2n+c\ge1$. Let $P_0,\ldots,P_d$ be affinely independent permutation matrices supported on $G$. Set $\theta=2^{1/(d+1)}$ and $p_j=\theta^j/\sum_{\ell=0}^d\theta^\ell$. Then $\Phi_G=\sum_{j=0}^d p_j\operatorname{Ad}_{P_j}$ satisfies
+\[
+ s_{\Phi_G}(\varepsilon)=\Theta_G(\varepsilon^{-d/(d+1)}).
+\]
+\end{theorem}
+
+\noindent\textbf{Proof roadmap.} Reduce the allowed tables to a simplex of supported permutations. Uniform bath slots give its integer grid, and local rigidity gives a converse. Simultaneous rational approximation determines the exponent.
+
+\begin{proof}
+The edge incidence constraints have rank $2n-c$. The average of the supported permutation matrices is positive on every edge, so the dimension is $M-2n+c$. Since each permutation has entry sum $n$, affine independence implies linear independence of the columns of the integral matrix $M_P=[\mathrm{vec}P_0,\ldots,\mathrm{vec}P_d]$. There are an integer matrix $C$ and $D\ge1$ with $CM_P=DI$. If $W=\sum_jp_jP_j$ and each edge of $sW$ is rounded to its nearest integer to form $K$, then $k=C\mathrm{vec}K$ differs from $Dsp$ by $O_G(\rho)$, where $\rho=\max_{(i,j)\in G}\operatorname{dist}(sW_{ij},\mathbb Z)$.
+
+Let $T$ be the integral companion map acting by $(v_0,\ldots,v_d)\mapsto(v_1,\ldots,v_d,2v_0)$. Then $Tp=\theta p$. For any nonzero integral $k$, the determinant of $k,Tk,\ldots,T^d k$ is a nonzero integer: a rational polynomial of degree at most $d$ annihilating $k$ would be relatively prime to the irreducible polynomial $x^{d+1}-2$. For large $s$, $k$ is nonzero and $O_G(s)$. Subtract $\theta^j k$ from each subsequent column $T^jk$ to bound the determinant by $O_G(s\rho^d)$. Thus $\rho\gtrsim_G s^{-1/d}$. Exact membership in the integer edge grid would force $Dsp$ integral, which is impossible. This extends the bound to all $s$ by adjusting its constant. Theorem~\ref{thm:local-c4} now gives $d_s(\Phi_G)\gtrsim_G s^{-(d+1)/d}$.
+
+For the upper bound, split the unit cube in the $d$ free weight coordinates into $N^d$ boxes of side $1/N$. The $N^d+1$ points from the first $N^d+1$ integer multiples of the vector modulo one give a denominator $1\le s\le N^d$ with free-coordinate residue at most $1/N$. Completing the integer counts to total $s$ gives a full error at most $d/N$ in the maximum norm. The same companion determinant, now applied directly to the weights and integer counts, implies a lower bound of order $s^{-1/d}$ on this full error, so $s\gtrsim_G N^d$. For large $N$, the counts are nonnegative. The resulting channel error is $O_G(1/(sN))=O_G(N^{-(d+1)})$. For each sufficiently small tolerance choose an integer $N$ of order $\varepsilon^{-1/(d+1)}$. This proves the upper bound at all such tolerances.
+\end{proof}
+
+The incidence graphs of $\mathrm{PG}(2,2)$ and $\mathrm{PG}(2,3)$ have no $4$-cycles because distinct points have a unique common line. They are connected and regular and decompose into perfect matchings. Their face dimensions are respectively $21-14+1=8$ and $52-26+1=27$, giving rates $\varepsilon^{-8/9}$ and $\varepsilon^{-27/28}$.
+
+\begin{theorem}[Continued-fraction duality and precision cliffs]\label{thm:precision-cliffs}
+Let $P$ be the cyclic shift on $\mathbb C^4$ and $\Phi_t=t\,\id+(1-t)\operatorname{Ad}_{P}$ for irrational $0<t<1$. Let $a_k/b_k$ be the convergents, let $C_*=9+4\sqrt2$, and let $k\ge1$ in the cliff estimates. Then
+\[
+ \frac{\operatorname{dist}(st,\mathbb Z)}{C_*s}
+ \le d_s(\Phi_t)\le \frac{\operatorname{dist}(st,\mathbb Z)}s ,
+\]
+\[
+ s_{\Phi_t}\bigl((b_k b_{k+1})^{-1}\bigr)\le b_k,\qquad
+ s_{\Phi_t}\bigl((2C_*b_k b_{k+1})^{-1}\bigr)> b_{k+1}/2 .
+\]
+Writing $\mu=1+\limsup_k\log b_{k+1}/\log b_k$ for the irrationality exponent, the liminf and limsup exponents in Theorem~\ref{thm:mu-phase} are $1/\mu$ and $1-1/\mu$, respectively, with $1/\infty=0$.
+\end{theorem}
+
+\begin{proof}
+The support of $I$ and the cyclic shift is a single $8$-cycle in the bipartite graph. Apply Theorem~\ref{thm:local-c4} with $r_i=m_i=2$. For the upper bound use the nearest integer numerator at denominator $s$. For the cliff write $e_k=|t-a_k/b_k|$. The convergent estimates give
+\[
+ (b_k(b_{k+1}+b_k))^{-1}<e_k<(b_kb_{k+1})^{-1}.
+\]
+If $s\le b_{k+1}/2$ and $a/s\ne a_k/b_k$, rational separation gives
+$|t-a/s|\ge1/(sb_k)-e_k>1/(b_kb_{k+1})$. If $a/s=a_k/b_k$, including unreduced representations, the error is $e_k>1/(2b_kb_{k+1})$. This proves the stated cliff.
+
+For finite $\mu$, every $\nu>\mu$ gives an eventual bound $|t-a/s|\ge s^{-\nu}$ for every integer $a$. No fixed finite set of denominators attains arbitrarily small error. Thus the liminf is at least $1/\nu$, and then $1/\mu$. The convergent upper bound gives the reverse inequality along a subsequence maximizing $\log b_{k+1}/\log b_k$. When $\mu=\infty$, the same subsequence gives liminf zero. For the limsup upper bound bracket $\varepsilon$ by $e_k\le\varepsilon<e_{k-1}$ and use $s_{\Phi_t}(\varepsilon)\le b_k$. As
+$\log(1/e_{k-1})=\log b_{k-1}+\log b_k+O(1)$, this gives limsup at most $1-1/\mu$. The cliff lower bound along the maximizing subsequence gives the reverse inequality.
+\end{proof}
+
+For any finite $\mu\ge2$, choose successive partial quotients $A_{k+1}=\lceil b_k^{\mu-2}\rceil$ after fixed positive initial terms. The recurrence $b_{k+1}=A_{k+1}b_k+b_{k-1}$ realizes the required limiting ratio. The choice $A_{k+1}=2^{(k+2)^2\operatorname{bitlength}(b_k)}$ realizes $\mu=\infty$. The two tolerances in the cliff have a fixed ratio, while the required bath dimensions can have an unbounded ratio.
+
+\begin{theorem}[Metric behavior in a face simplex]\label{thm:metric}
+For the simplex of supported permutations in Theorem~\ref{thm:graph-exponent}, let $\Phi_p=\sum_j p_j\operatorname{Ad}_{P_j}$. For Lebesgue-almost every interior weight $p$, both logarithmic exponents equal $d/(d+1)$ and
+\[
+ \liminf_{\varepsilon\downarrow0}\varepsilon^{d/(d+1)}s_{\Phi_p}(\varepsilon)=0 .
+\]
+In dimension one, an irrational algebraic weight has both exponents $1/2$.
+\end{theorem}
+
+\begin{proof}
+Work in the $d$ free coordinates. For every $\eta>0$, the event that the denominator-$s$ residue is smaller than $s^{-1/d-\eta}$ has summable measure. Borel--Cantelli gives an eventual lower bound of this order almost everywhere, also on the subsequence of denominators $Ds$ from the integral left inverse. The left inverse and Theorem~\ref{thm:local-c4} give $d_s(\Phi_p)\gtrsim s^{-1-1/d-\eta}$. No exact finite size is possible for such $p$. This yields a lower bound $1/(1+1/d+\eta)$ on the liminf. The box construction with denominator $s\le N^d$ combined with the lower bound on the free-coordinate residue gives $s\gtrsim N^{d/(1+d\eta)}$ and therefore error $O(N^{-1-d/(1+d\eta)})$. It bounds the limsup by $d/(1+d/(1+d\eta))$. Intersect the full-measure sets along a countable sequence $\eta\downarrow0$.
+
+Khintchine's divergence theorem applied to the decreasing function $(s\log s)^{-1/d}$ gives infinitely many denominators with residue $o(s^{-1/d})$ almost everywhere \cite{Khintchine}. Rounding at those denominators gives the stated zero liminf for the rescaled cost. In dimension one Roth gives the eventual lower bounds for each $\eta>0$ at an irrational algebraic weight, including on the denominators $Ds$, and the same argument gives exponents $1/2$ \cite{Roth}.
+\end{proof}
+
+\section{Superlinear Bath Costs and Uniform Tracial Gaps}
+
+We use two elementary extraction facts. For a tracial bath write a joint unitary in system-coordinate blocks $U_{ij}$. Then $C_\Psi$ is their Gram matrix, with entries $\tau(U_{ij}U_{kl}^*)$. If $d_\diamond(\Psi,\Phi)\le\varepsilon$ in half-diamond distance, $\|C_\Psi-C_\Phi\|_1\le2n\varepsilon$. In particular, each linear relation among the target bath blocks with coefficient vector $c$ has residual at most $\sqrt{2n\varepsilon}\,\|c\|_2$ in the approximant's normalized Hilbert--Schmidt norm. This follows by evaluating its squared norm against the Gram difference. Also, at a singleton output whose input basis state is fixed by the target, the diagonal block $A$ is a contraction with $\tau(I-A^*A)\le\varepsilon$. Its polar rounding to a unitary costs at most $\sqrt\varepsilon$ in $\|\cdot\|_2$, by $(1-t)^2\le1-t^2$ for a singular value $t$. Right multiplication of all blocks by the same bath unitary leaves all moments invariant.
+
+\begin{theorem}[Matched power laws from twisted Weyl pairs]\label{thm:weyl-superlinear}
+Fix $k\ge2$, $\alpha=(\sqrt5-1)/2$ and $\omega=e^{2\pi i\alpha}$. Use $k$ pairs of Weyl unitaries $g_1,\ldots,g_{2k}=Z_1,X_1,\ldots,Z_k,X_k$, with $Z_iX_i=\omega X_iZ_i$ and distinct pairs commuting. Use their canonical tracial representation, for example the twisted regular representation. Define $\Phi_{\omega,k}$ using singleton blocks $I,g_1,\ldots,g_{2k}$ and the blocks
+\[
+ H(a,b)=2^{-1/2}\begin{pmatrix}a&ab\\I&-b\end{pmatrix}
+\]
+for both orders of each unordered pair of generators. Then on $M_{1+2k+4\binom{2k}{2}}$,
+\[
+ s_{\Phi_{\omega,k}}(\varepsilon)=\Theta_k(\varepsilon^{-k/4}).
+\]
+In particular the bath cost on $M_{191}$ has exponent $5/4$ at $k=5$.
+\end{theorem}
+
+\paragraph{Proof roadmap.}
+The two rows of each Hadamard block test a product of bath unitaries. An accurate channel therefore gives approximate Weyl relations even when the comparison device mixes system blocks. Conjugating a short word reads one exponent from its phase. Sequential spectral measurements distinguish many words inside the $s^2$-dimensional matrix space. For the converse bound, finite clock--shift models at neighboring Fibonacci angles cancel the first-order error with the weights required by normalized trace.
+
+\begin{proof}
+Each $H(a,b)$ is the product of $\diag(a,I)$, a scalar Hadamard matrix, and $\diag(I,b)$. For the lower bound suppose an $s$-bath comparison has error at most $\varepsilon$. Let $N$ be the system dimension and $\eta=\sqrt{2N\varepsilon}$. Round the singleton blocks and gauge the identity anchor to $I$. In a block of the comparison write the scaled block entries in the order $(A,D)$ on the first row and $(C,-B)$ on the second row. By the Gram estimate, $A,C,B$ are within $\sqrt3\eta+\sqrt\varepsilon$ of the associated unitaries $a,I,b$, respectively. For the two rows of this gadget, all outside columns correspond to target inputs supported on other blocks. In each outside column the probability of either row is at most $\varepsilon$. Row orthogonality and contraction of the outside-row submatrices give $\|AC^*-DB^*\|_2\le 2\sqrt{N\varepsilon}$. Since each scaled block has operator norm at most $\sqrt2$,
+\[
+ \|D-ab\|_2
+ \le \sqrt2(\|B-b\|_2+\|C-I\|_2)+\|A-a\|_2+2\sqrt{N\varepsilon}.
+\]
+Compare this to the reversed block using the target linear relation between $D$ and the reversed product, with coefficient norm $2$ in the unscaled blocks. All the rounded anchors therefore satisfy their specified commutations with defect at most $\delta=64\eta$.
+
+Let $L=\lfloor(32k^2\delta)^{-1/2}\rfloor$ for small enough $\varepsilon$ that $L\ge1$. View the ordered words $w_a=\tilde g_1^{a_1}\cdots\tilde g_{2k}^{a_{2k}}$, $0\le a_i<L$, as unit vectors of $M_s$ with its normalized Hilbert--Schmidt inner product. Conjugation by a rounded generator is unitary on this Hilbert space. By moving that generator past the factors of $w_a$, the residual for the ideal eigenvalue is at most $2kL\delta$. The ideal eigenvalue is $\omega^{\pm a_j}$ for the corresponding partner $j$. For positive $h$ one has $\|h\alpha\|_{\mathbb R/\mathbb Z}\ge1/(3h)$. Indeed, with $m$ the nearest integer, the algebraic norm of $m-h\alpha$ is a nonzero integer and $|m-h\alpha'|\le\sqrt5h+1/2\le3h$, where $\alpha'$ is the other root of $x^2+x-1$. The chordal separation of distinct ideal eigenvalues is at least $4/(3L)$. For each conjugation use spectral projections onto disjoint chordal windows of radius $2/(3L)$ about the ideal eigenvalues, together with a residual outcome. The projection $P$ for the correct outcome satisfies $\|(I-P)w_a\|_2\le3kL^2\delta$.
+
+Measure these $2k$ projection families in a fixed order. The ordered product $M_a$ of projections for the correct outcomes has $\|M_aw_a\|_2\ge1-6k^2L^2\delta\ge3/4$, by telescoping and contraction. The sequences assigned to distinct words are distinct because every coordinate is read by the partner generator. The measurement completeness relation gives $\sum_a M_a^*M_a\le I$ on $M_s$. Taking the ordinary Hilbert-space trace gives $s^2\ge(9/16)L^{2k}$. Since $\delta=O_k(\sqrt\varepsilon)$, this proves the lower bound.
+
+For the upper bound use consecutive Fibonacci denominators $q=F_j$, $Q=F_{j+1}$, with $F_0=0,F_1=1$. The signed errors $e_q,e_Q$ of the two rational angles satisfy $e_q=(-1)^j \alpha^j/q$, $e_Q=-\alpha(q/Q)e_q$, and $Q/q=\alpha^{-1}+O(q^{-2})$. A rational Weyl pair at reduced denominator $q$ is realized by a clock and shift on $M_q$. Products of these representations give tensor baths, and direct sums average their moments with weights proportional to their dimensions.
+
+For two pairs, take the direct sum of denominator lists $(q,q)$ and $(Q,Q)$. For either coordinate the numerator of the averaged linear error is
+\[
+ q^2e_q+Q^2e_Q=qe_q(q-\alpha Q).
+\]
+Dividing by the bath dimension gives $O(q^{-4})$. For three pairs take all three permutations of $(q,q,Q)$, all three of $(q,Q,Q)$, and two copies of $(Q,Q,Q)$. Let $x=Q/q$. By permutation symmetry the numerator for each coordinate equals
+\[
+ q^3 e_q\bigl[2x+x^2-\alpha(1+2x+2x^2)\bigr].
+\]
+The bracket vanishes at $\alpha^{-1}$, so division by the total dimension again gives $O(q^{-4})$. Tensor these bundles to cover every $k\ge2$, using one triple if $k$ is odd. The bath dimension is $O_k(q^k)$.
+
+Among the target blocks, distinct short Weyl monomials are orthogonal. The same is true in the rational models for $q,Q>2$, since their exponent vectors remain distinct modulo each denominator. A varying Gram entry is a constant times a single twist phase or its conjugate. Averaging the linear term of its Taylor expansion costs $O(q^{-4})$, and the quadratic remainder costs the same since the individual angle errors are $O(q^{-2})$. Thus the Choi matrices, and hence the channels in diamond norm at fixed $N$, differ by $O_k(q^{-4})$. The bounded ratio of consecutive Fibonacci denominators gives the upper bound at every small tolerance.
+\end{proof}
+
+\begin{theorem}[Identity-table Schur costs and rank-two tracial gaps]\label{thm:rank2-tracial-gap}
+\leavevmode
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item There is a rank-$393$ correlation matrix $C$ of size at most $2656$ whose Schur multiplier $\Phi_C(X)=C\circ X$ satisfies $\Phi_C(|j\rangle\langle j|)=|j\rangle\langle j|$ and, for small enough $\varepsilon$,
+\[
+ \frac{c}{\varepsilon[\log(1/\varepsilon)]^{2\kappa}}
+ \le \log s_{\Phi_C}(\varepsilon)
+ \le \frac{C'\log(1/\varepsilon)}{\varepsilon},
+ \qquad \kappa=6+\log_2 107 .
+\]
+Repeating axes gives a symbol of size $3205$ with the same rank and bounds.
+\item Let $C_m$ be the Gram matrix of $e_0,e_1$ and $(e_0+e^{2\pi ij/m}e_1)/\sqrt2$ for $0\le j<m$, where $m\ge3$. Then
+\[
+ \inf_{\Psi}\tfrac12\|\Phi_{C_m}-\Psi\|_\diamond
+ \ge \frac12\left(1-\frac{\sqrt2}{m\sin(\pi/(2m))}\right)>0 ,
+\]
+where the infimum is over tracial factorizations through finite von Neumann algebras. The same bound applies if that comparison class is restricted to finite-dimensional baths.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Proof roadmap.}
+For part (i), encode each group multiplication in the off-diagonal entries of a reflection on three matrix corners. An accurate Schur channel yields approximate reflections; rounding their corners recovers a single matrix model of the group relations. The group dimension bound then applies. Finite permutation models give the reverse estimate. Part (ii) uses a different test: one entangled input and an explicit Hermitian observable reduce the obstruction to a scalar trigonometric maximum.
+
+\begin{proof}[Proof of part (i)]
+Use the group $\Gamma$, 130 distinct labels $\mathcal L$ including $1$, and 298 gadget triangles from Sections 9 and 11 of Douglas--Mghirbi \cite{DouglasMghirbi2026}. Thus a triangle $(g,h,z)$ asserts $gh=z$. The middle labels are letters of the seven-generator alphabet or their inverses. Let $\mathcal H$ consist of these letter labels and the identity, so $h=|\mathcal H|\le15$. The triangles encode the original 25 relators and the four additional relators, including the identities $b=ac^4$ and $j=ab$ with $j\ne1$.
+
+In $M_3(L\Gamma)$ use the corner projections $P_i=E_{ii}\otimes1$ and let
+\[
+ X_{ij}(g)=E_{ij}\otimes\lambda(g)+E_{ji}\otimes\lambda(g)^*,\qquad i<j .
+\]
+Include the identity as an axis. Include the three symmetries $I-2P_i$. For each active corner and label include the three symmetries
+\[
+ X_{ij}(g)+P_\ell,\quad X_{ij}(g)-P_\ell,\quad
+ (X_{ij}(g)+P_i-P_j)/\sqrt2+P_\ell ,
+\]
+where $\ell$ is the complementary corner. Activate all labels of $\mathcal L$ in $12,13$ and those of $\mathcal H$ in $23$. For each of the 298 source triangles and the links
+\[
+ (g,1,g)\quad(g\in\mathcal L),\qquad
+ (1,h',h')\quad(h'\in\mathcal H\setminus\{1\})
+\]
+include the symmetry
+\[
+ S_{g,h',z}=I-\frac23\bigl(I+X_{12}(g)+X_{23}(h')+X_{13}(z)\bigr).
+\]
+This is the reflection about the range of the isometry $(\lambda(z),\lambda(h'),I)^\top/\sqrt3$. For each of the tested symmetries $S$ also include $(I+iS)/\sqrt2$. For $g\in\mathcal L\setminus\mathcal H$ include the single axis $X_{23}(g)+P_1$. Use the matrix of moments of these unitaries in the order $C_{ij}=\tau(v_j^*v_i)$. It is the symbol of the Schur channel implemented by the controlled unitary with these bath axes.
+
+There are at most $1+2[3+3(260+h)+298+130+(h-1)]+130-h=2551+7h\le2656$ axes. Their linear span is the direct sum of the three scalar corner diagonals and the three spans of the 130 directions $X_{ij}(g)$. Independence within each corner follows by reading its upper entry and using orthogonality of the left regular group basis. Thus the Gram matrix has rank $393$. Repeating axes preserves this rank. All diagonal entries of the symbol are one.
+
+For the lower bound, compare to an arbitrary $\Psi\in\mathcal F_s$ at half-diamond error $\varepsilon$ and put $\eta=\sqrt\varepsilon$. Constants below depend only on the fixed finitely many axes. Polar-round the diagonal bath blocks of $\Psi$ and gauge its identity anchor to identity. The extraction facts above show that all fixed linear relations among the axes are preserved to $O(\eta)$ in normalized Hilbert--Schmidt norm. In particular each companion satisfies $V=(I+iS)/\sqrt2+O(\eta)$ with $V,S$ unitaries. For $B=(I+iS)/\sqrt2$ one has $B^*B-I=i(S-S^*)/2$, so $S$ is self-adjoint to $O(\eta)$. Rounding its unit-circle eigenvalues to the nearer of $1,-1$ gives a genuine symmetry at the same error scale. All those roundings preserve the fixed linear relations to $O(\eta)$.
+
+Define $P_i$ in the comparison algebra as $(I-S_i)/2$ using the rounded corner symmetries. They are genuine projections and $\sum_iP_i=I+O(\eta)$. For $i,j,\ell$ distinct, $P_i+P_j=I-P_\ell+O(\eta)$. Squaring and subtracting gives $P_iP_j+P_jP_i=O(\eta)$, as each factor is bounded in operator norm. For projections the squared Hilbert--Schmidt norm of this anticommutator is
+\[
+ 2\tau_s(P_iP_j)+2\tau_s((P_iP_jP_i)^2)\ \ge\ 2\|P_iP_j\|_2^2.
+\]
+Thus all pairwise overlap norms are $O(\eta)$. Fix $P_1$, compress $P_2$ to $I-P_1$ and round the compression at $1/2$. Compression changes $P_2$ by $O(\eta)$, and rounding changes the compression by at most twice its idempotency defect in $\|\cdot\|_2$. Set the third projection to the complementary projection. This gives a partition with each corner changed by $O(\eta)$.
+
+Define $X$ as the half-sum of the two rounded symmetries for a given active corner and label. It is a self-adjoint contraction. Their difference and the Gram relations give $X\pm P_\ell$ within $O(\eta)$ of the respective symmetries. Testing their squares yields $\{X,P_\ell\}=O(\eta)$ and $X^2=P_i+P_j+O(\eta)$. The first relation bounds $\|P_\ell X\|_2$ by $O(\eta)$ by inspecting its blocks relative to $P_\ell$. After discarding these blocks, squaring the third test symmetry gives $\{X,P_i-P_j\}=O(\eta)$, so the two remaining diagonal blocks of $X$ are $O(\eta)$. Thus $X$ is within $O(\eta)$ of $Y_{ij}+Y_{ij}^*$ with $Y_{ij}=P_iXP_j$. In particular
+\[
+ Y_{ij}Y_{ij}^*=P_i+O(\eta),\qquad
+ Y_{ij}^*Y_{ij}=P_j+O(\eta).
+\]
+The normalized difference of the corner ranks is $O(\eta^2)$, since any missing rank contributes one to the squared trace defect in one of these tests. Trim to the smallest corner rank $m=s/3+O(\eta^2s)$. Each trim has projection norm $O(\eta)$ in normalized Hilbert--Schmidt norm. The corner maps are contractions and can be polar-rounded to unitaries between the trimmed corners with error $O(\eta)$, using $1-u\le1-u^2$ for a singular value $0\le u\le1$. Changing from the normalization on $M_s$ to that on $M_m$ costs a bounded factor.
+
+For a triangle put $K=I+X_{12}(g)+X_{23}(h')+X_{13}(z)$. Its rounded reflection and the linear test give $K^2=3K+O(\eta)$. The $13$ entry says $Y_{12}(g)Y_{23}(h')=Y_{13}(z)+O(\eta)$, which persists after trimming and rounding. Choose corner identifications so that the $12$ and $23$ identity maps are both identity. The $(1,1,1)$ link makes the $13$ identity map $O(\eta)$ from identity. The other links identify the maps carrying the same label in different corners to $O(\eta)$. Thus the 298 original triangles give unitaries in $M_m$ with each of the required relator defects $O(\eta)$, by telescoping over the fixed words. The Gram entry between $X_{13}(1)$ and $X_{13}(j)$ is zero for $j\ne1$. This follows directly from the group trace, and the moment comparison and roundings preserve it to $O(\eta)$. After the corner identification it implies $\Re\tau_m(u_j)=O(\eta)$, where $u_j$ carries the label $j=ab$. The two naming relators imply that the product $u_a^2u_c^4$ is $O(\eta)$ from $u_j$. It follows that $\|u_a^2u_c^4-I\|_2\ge1$ for small enough $\eta$. Douglas--Mghirbi's Theorem 3.3(c) now applies with defect $O(\sqrt\varepsilon)$ and fixed separation. This gives the lower bound on $\log m$ and therefore on $\log s$.
+
+For the upper bound use a permutation model $f$ of a finite chunk containing the labels and products used in the construction. If its accuracy is $1/r$, equalities of products hold except on $O(1/r)$ of its points, and distinct labels agree on at most $O(1/r)$ of its points. Use permutation matrices in every corner symmetry. For a triangle use the exact reflection built from the isometry $(f(g)f(h'), f(h'), I)^\top/\sqrt3$, which uses the corresponding permutation matrices. Off a set of fraction $O(1/r)$, its $13$ entry agrees with the independently labeled matrix $f(z)$. Every symbol entry is a fixed linear combination of normalized traces of products of two labeled permutation matrices or their adjoints. A term is a fraction of agreement on points; replacing an approximate product by its label changes it by $O(1/r)$. Thus every symbol entry and the whole channel in diamond norm differ by $O(1/r)$ at fixed system dimension. Theorem 3.3(b) of \cite{DouglasMghirbi2026} gives a finite model of log dimension $O(r\log r)$ for such a chunk. The bath consists of the three corners of that model. Set $r$ of order $\varepsilon^{-1}$. The same proof works when axes are repeated.
+\end{proof}
+
+\begin{proof}[Proof of part (ii)]
+Write $z_j=e^{2\pi ij/m}$ and let $Z$ be the matrix with rows $(1)_j$ and $(z_j)_j$. Use the input $|\Omega_w\rangle=\sum_i\sqrt{w_i}|i,i\rangle$, with anchor weights $1/4$ and equatorial weights $1/(2m)$. On the maximally correlated subspace take the Hermitian witness
+\[
+ O=\begin{pmatrix}0&Z/\sqrt m\\ Z^*/\sqrt m&0\end{pmatrix},
+\]
+and set it to zero on the orthogonal complement. Because $ZZ^*=mI_2$, its operator norm is one. The target output has entries $\sqrt{w_iw_j}(C_m)_{ij}$ on this subspace and gives witness expectation one.
+
+For an arbitrary tracial-bath implementation the corresponding entries are $\sqrt{w_iw_j}\tau(A_i^*A_j)$, where $A_i=U_{ii}^*$ are bath contractions. The witness expectation equals
+\[
+ \frac1{m\sqrt2}\sum_j
+  \Re\tau\bigl[(A_0+z_jA_1)^*A_{j+2}\bigr].
+\]
+This expression is separately real-linear in its contraction arguments. The unit ball of a unital $C^*$-algebra is the norm-closed convex hull of its unitaries \cite{RussoDye}, so it suffices to upper-bound the expression on unitary tuples. Maximizing over the equatorial unitaries bounds it by $(m\sqrt2)^{-1}\sum_j\tau|u_0+z_ju_1|$. With $u_0^*u_1$ replaced by its scalar spectral variable, the bound becomes the scalar maximum of
+\[
+ \frac{\sqrt2}{m}\sum_{j=0}^{m-1}|\cos(t+\pi j/m)|.
+\]
+Choose the representative of each of these equally spaced directions in the semicircle centered on the real axis. They are $m$ consecutive roots from an equally spaced $2m$-point circle, and the modulus of their sum is $\csc(\pi/(2m))$ by the geometric series. The bound is attained when that consecutive arc is centered on the real axis. This proves the claimed upper bound on the comparison expectation. The trace-norm test on $|\Omega_w\rangle$ and the witness $O$ gives the stated half-diamond gap.
+\end{proof}
+
+\begin{corollary}[A smaller system for superlinear bath cost]\label{cor:smaller-weyl}
+For every $k\ge2$, the rate $\Theta_k(\varepsilon^{-k/4})$ is realized on
+$M_{1+6k+2\binom{2k}{2}}$. At $k=5$ this is $M_{121}$.
+\end{corollary}
+
+\begin{proof}
+Keep the singleton anchors. For each generator add the block
+\[
+ 2^{-1/2}\begin{pmatrix}g_i&I\\ I&-g_i^*\end{pmatrix}.
+\]
+For each unordered pair add the block
+\[
+ 2^{-1/2}\begin{pmatrix}g_i&\zeta_{ij}g_j\\g_j^*&-g_i^*\end{pmatrix},
+ \qquad g_i g_j=\zeta_{ij}g_jg_i .
+\]
+Both types are unitary. Each row norm equals identity under multiplication by its adjoint, and the inner product of the pair's two rows is $(g_i g_j-\zeta_{ij}g_jg_i)/2$ in the second block. In an approximant, the Gram relations and row-orthogonality test from Theorem~\ref{thm:weyl-superlinear} recover the adjoint in the first block to $O_k(\sqrt\varepsilon)$ from the rounded generator and identity anchors. The same estimates on the pair block give the commutation residual $O_k(\sqrt\varepsilon)$. The decoder then gives the same lower exponent. In the rational Weyl models, all blocks carry only the identity, a generator or its adjoint, with scalar coefficients. A nonconstant moment is a fixed multiple of one twist phase or its conjugate, since for each generator only its designated partner yields a nonconstant phase. The two- and three-pair Fibonacci bundles thus give the same upper exponent. Counting system coordinates gives the stated size.
+\end{proof}
+
+\begin{theorem}[Addition-chain Weyl compiler]\label{thm:chain-compiler}
+Let $k\ge2$ and let $1=d_0<d_1<\cdots<d_\ell=k$ be an addition chain:
+$d_j=d_{a(j)}+d_{b(j)}$ with $a(j),b(j)<j$. There is a unital channel
+on $M_N$ with
+\[
+ N=6k+2\ell+9,\qquad \rank J_\Phi=2k+\ell+6,\qquad
+ s_\Phi(\varepsilon)=\Theta_k(\varepsilon^{-k/4}).
+\]
+The chain $1,2,4,5$ gives $N=45$ and Choi rank $19$. Thus the exponent
+$5/4$ of Corollary~\ref{cor:smaller-weyl} already occurs on $M_{45}$.
+\end{theorem}
+
+\noindent\textbf{Proof roadmap.} Encode powers of a single shift using the addition-chain identities. Choi support forces the identities approximately, and the resulting Weyl commutators give the lower bound. Rational-angle models give the upper bound.
+
+\begin{proof}
+Set $\omega=e^{2\pi i(\sqrt5-1)/2}$ and $\chi_d=1$ for $d<k$,
+$\chi_k=\omega$. Use formal labels $1,t,t^*,Q,Q^*,g_i,g_i^*$ for
+$0\le i\le k$, and power labels $t_0=t,t_1,\ldots,t_\ell=Q$.
+Put a singleton $1$ on the system diagonal, followed by the blocks below.
+Each displayed matrix is divided by $\sqrt2$.
+\begin{align*}
+ &\begin{pmatrix}a&1\\-1&a^*\end{pmatrix}
+ &&(a=t,Q,g_0,\ldots,g_k),\\
+ &\begin{pmatrix}t&g_{i+1}\\-g_i^*&t^*\end{pmatrix}
+ &&(0\le i<k),\qquad
+ \begin{pmatrix}Q&g_0^*\\-g_k^*&Q^*\end{pmatrix},\\
+ &\begin{pmatrix}g_0&g_d\\-g_d^*&\bar\chi_d g_0^*\end{pmatrix}
+ &&(1\le d\le k),\\
+ &\begin{pmatrix}1&t_{b(j)}\\ t_{a(j)}&-t_j\end{pmatrix}
+ &&(1\le j\le\ell).
+\end{align*}
+For each distinct label $b$, let $A_b$ be the scalar matrix consisting
+of its signed or phased coefficients in these slots, zero elsewhere, and set
+$\Phi(X)=\sum_b A_b X A_b^*$. A mask has at most one entry per row and
+column even at a doubling step, since equal operands occupy opposite
+corners. Squared coefficients sum to one in each row and column, so
+$\Phi$ is unital and trace preserving. The masks have disjoint nonempty
+supports and are linearly independent. There are $(k+3)+k+1+k+\ell$
+blocks and $1+2+\ell+1+2(k+1)$ labels, giving the stated counts.
+
+\emph{Extraction.} Write an arbitrary comparison unitary as a system
+array of bath blocks. Orthogonally project the array onto the span of
+the masks in its system indices, keeping the bath entries. If $P$ is
+the support projection of the target normalized Choi state, the squared
+residual in the sum of normalized bath $2$-norms is
+$N\tr[(I-P)J_\Psi]\le N\varepsilon$. Projected slots are of the form
+$cY_b$, where $Y_b$ is the sum of $\bar cU_{ij}$ over its mask divided
+by the sum of $|c|^2$. Each $\|Y_b\|_{\rm op}\le\sqrt2$, since
+$|c|=1$ or $1/\sqrt2$. The projected array is block diagonal with
+uniformly bounded operator norm. Its row products differ from the
+unitary row products by $O_k(\sqrt\varepsilon)$ in bath $2$-norm,
+by expanding the product difference. Write $\eta=\sqrt\varepsilon$.
+
+Polar-round the identity slot and right-gauge by its polar adjoint.
+The row norms of the inverse tests then give $Y_aY_a^*=I+O_2(\eta)$,
+and their cross-products identify $Y_{a^*}$ with $Y_a^*$ to $O_2(\eta)$.
+Here constants may depend on $k$. Since $|x-1|\le|x^2-1|$ for $x\ge0$,
+each tested $Y_a$ is within $O_2(\eta)$ of a unitary. Let $T$ be the
+rounding of $Y_t$ and $U_0$ that of $Y_{g_0}$.
+The product tests give
+$Y_{t_{a(j)}}^*=Y_{t_{b(j)}}Y_{t_j}^*+O_2(\eta)$.
+Induction, boundedness, and left multiplication by $T^{-d_{b(j)}}$
+now give $Y_{t_j}=T^{d_j}+O_2(\eta)$. This proves the power relation
+for $Q$ without introducing a bath dimension factor.
+
+The short shifts identify the rounded $g_i$ with
+$U_i=T^iU_0T^{-i}$ up to $O_2(\eta)$ for $0\le i\le k$.
+The long shift gives $U_{2k}=U_0^*+O_2(\eta)$; conjugation gives the
+same relation on each translated pair. The seed tests yield
+$U_0U_d=\chi_d U_dU_0+O_2(\eta)$, $1\le d\le k$.
+Translate along the exact orbit. For $0\le i<j<2k$ with $j-i>k$,
+the distance from $j$ to $i+2k$ is less than $k$, so commutation with
+$U_{i+2k}$ gives commutation with $U_i^*$ and then with $U_i$.
+Thus the $k$ pairs $(U_i,U_{i+k})$ satisfy the independent Weyl
+relations with $O_k(\eta)$ defect. The word decoder in
+Theorem~\ref{thm:weyl-superlinear} gives the lower bound.
+
+\emph{Finite models.} For rational angles $\beta_j=p_j/q_j$, $q_j>2$
+in lowest terms, put a clock and shift on each factor of
+$\bigotimes_{j=0}^{k-1}\mathbb C^{q_j}$. Call them $B_j,B_{j+k}$ in
+the order satisfying $B_j B_{j+k}=e^{2\pi i\beta_j}B_{j+k}B_j$.
+Extend by $B_{j+2k}=B_j^*$ and periodicity $4k$. On $4k$ cyclic
+sectors set $G_i|_r=B_{i-r}$ and let $T$ shift sectors forward.
+Use $g_i=G_i$, $t_j=T^{d_j}$, $Q=T^k$ and the actual adjoints.
+The shifts, inverse and power tests are now exact unitaries. In the last
+pair test replace $\bar\omega$ on sector $r$ by
+$e^{-2\pi i\beta_{-r\bmod k}}$; this gives exact row orthogonality there.
+Thus the modified array is an implementing unitary.
+
+The nonidentity power labels have distinct nonzero shift offsets
+$1,-1,d_1,\ldots,d_\ell,-k$ modulo $4k$. The diagonal signed Weyl
+labels are trace-orthogonal sector by sector since $q_j>2$.
+Consequently the varying Gram entries are precisely the cross terms of
+the modified slot with the remaining occurrences of $g_0^*$, with scalar
+factor $z=k^{-1}\sum_j e^{-2\pi i\beta_j}$ or its conjugate.
+All other entries agree with the target. Use the dimension-weighted pair
+and triple Fibonacci direct sums of Theorem~\ref{thm:weyl-superlinear},
+adding the same $4k$ sectors to each summand. At common denominator
+scale $q$ the dimension is $O_k(q^k)$, every individual angle error
+is $O(q^{-2})$, and its dimension-weighted first moment is $O_k(q^{-4})$
+in every coordinate. Taylor expansion gives
+$|\mathbb E z-\bar\omega|=O_k(q^{-4})$. Norm equivalence in the fixed
+system dimension gives the same order in diamond norm. Bounded ratios
+between consecutive scales cover every sufficiently small tolerance.
+\end{proof}
+
+
+\begin{proposition}[An explicit PPT unital example]\label{prop:ppt}
+On $\mathbb C^6\otimes\mathbb C^6$, let $P_{\mathrm{sym}}$ project onto the symmetric subspace and let $Q$ project onto the three vectors
+\[
+ |\Omega_j\rangle=6^{-1/2}\sum_{a=0}^5 e^{2\pi ija/6}|a,a\rangle,\qquad j=0,1,2.
+\]
+With $K=P_{\mathrm{sym}}-Q$, the matrix $M=(2P_{\mathrm{sym}}-K)/24$ is a PPT normalized Choi matrix of a unital channel $\Phi_M$ and satisfies $d_4(\Phi_M)\ge5/24$.
+\end{proposition}
+
+\begin{proof}
+The three vectors are orthonormal, symmetric and maximally entangled. Thus $M=(P_{\mathrm{sym}}+Q)/24$ is positive with trace one. The two marginals of $P_{\mathrm{sym}}$ are $7I_6/2$ and those of $Q$ are $I_6/2$, giving the required marginals $I_6/6$. Partial transposition sends $P_{\mathrm{sym}}$ to $(I+6|\Omega_0\rangle\langle\Omega_0|)/2$. Partial transpose of each maximally entangled rank-one projection has smallest eigenvalue $-1/6$, by local unitary equivalence to the swap divided by six. Hence $Q^\Gamma\ge-I/2$ and $M^\Gamma\ge0$. The positive eigenvalues of $M$ are three copies of $2/24$ and eighteen copies of $1/24$. Every $4$-bath approximant has Choi rank at most 16. The largest mass of $M$ on a subspace of rank 16 is $(6+13)/24$. Testing the complement of the approximant's Choi support gives $d_4(\Phi_M)\ge5/24$.
+\end{proof}
+
+\section{Four unitary moments and the exact visibility}\label{sec:moments}
+
+We use the moment convention $G_{ij}=\tau(u_i^*u_j)$. Write
+$\mathcal C_m$ for the convex hull of $(\bar z_i z_j)_{ij}$ with $z\in\mathbb T^m$,
+$\mathcal F_m^{\mathrm{mom}}$ for the closure of moments in normalized full matrix
+algebras, and $\mathcal G_m$ for moments in arbitrary tracial algebras.
+The superscript distinguishes the moment set denoted $\mathcal F_m$ in
+\cite{DykemaJuschenko2011} from the bath channel class $\mathcal F_s$ in this paper.
+
+\begin{theorem}[Four-unitary moment representation]\label{thm:four-coupling}
+Every tracial quadruple $(u_1,u_2,u_3,u_4)$ has a scalar random-phase
+representation of its Gram matrix that simultaneously preserves the spectral
+laws of $u_1^*u_2$ and $u_3^*u_4$. Consequently
+\[
+              \mathcal C_4=\mathcal F_4^{\mathrm{mom}}=\mathcal G_4 .
+\]
+For the Gram matrix alone a finite weighted abelian realization suffices.
+This answers the four-coordinate question of \cite[Remark 2.12]{DykemaJuschenko2011}.
+\end{theorem}
+
+\paragraph{Proof roadmap.}
+Group the four coordinates into two pairs. Each pair contributes one relative
+phase with a known spectral law. We couple these two laws so that the remaining
+four moments can all be supplied by the conditional mean of one common phase.
+
+\begin{proof}
+Left multiplication by $u_1^*$ gives the list $(1,V,W,WY)$. First let
+$V=\sum_j v_j P_j$ and $Y=\sum_k y_k Q_k$ have finite spectra. Set
+\[
+ z_{jk}=\tau(P_jWQ_k),\qquad
+ a_{jk}=\tau(P_jQ_k),\qquad b_{jk}=\tau(P_jWQ_kW^*).
+\]
+The last two arrays are nonnegative and both have row sums $\tau(P_j)$ and
+column sums $\tau(Q_k)$. Traciality gives
+$z_{jk}=\langle P_jQ_k,P_jWQ_k\rangle_2$. Hence
+$|z_{jk}|\le\sqrt{a_{jk}b_{jk}}\le\mu_{jk}:=(a_{jk}+b_{jk})/2$.
+Choose $(j,k)$ with probability $\mu_{jk}$. On each positive-mass cell
+with $z_{jk}\ne0$, take
+\[
+ \eta=\pm z_{jk}/|z_{jk}|
+ \quad\text{with respective probabilities}\quad
+ \frac{1\pm |z_{jk}|/\mu_{jk}}{2}.
+\]
+At $z_{jk}=0$ use uniform signs $\pm1$. In both cases
+$\mathbb E[\eta\mid j,k]=z_{jk}/\mu_{jk}$.
+Then $(1,v_j,\eta,\eta y_k)$ has the two prescribed relative laws. Its cross
+moments are the sums of $z_{jk}$ times $1,y_k,\bar v_j,\bar v_jy_k$,
+respectively, exactly as in the operator quadruple.
+
+For general spectra take norm-convergent unitary spectral step approximations
+in the tracial GNS von Neumann algebra. A weakly convergent subsequence of the
+resulting laws on $\mathbb T^3$ preserves the six moments and both spectral
+marginals in the limit. For the six complex moments, compactness of the
+phase set and Carath\'eodory give at most thirteen atoms. Rationally
+approximating their weights yields normalized matrix moments. The reverse
+inclusions follow from the tracial realizations and compactness of the tracial
+moment set (or a tracial ultraproduct).
+\end{proof}
+
+The weights here are arbitrary real probabilities. The distinction from
+normalized full matrix trace matters already on the four-coordinate ray
+below. For the separate closedness problem with general finite-dimensional
+tracial algebras, see Mori \cite{Mori2024}.
+
+\begin{theorem}[Exact Dykema--Juschenko visibility]\label{prop:visibility}
+Let $X$ be the Gram matrix, with inner product conjugate-linear in the first
+argument, of $e_1,e_2,(e_1+e_2)/\sqrt2,(ie_1+e_2)/\sqrt2$.
+For $X_t=(1-t)I_4+tX$, $0\le t\le1$, the three moment sets contain $X_t$
+precisely for $t\le a_*$. Here $a_*=0.893866118271641\ldots$ is the unique
+root in $[0,1]$ of
+\[
+       (1+\sqrt2)t^3-4t^2-2\sqrt2\,t+4=0 .
+\]
+The endpoint has a four-atom abelian realization and no exact normalized
+full-matrix realization. This determines the parameter of
+\cite[Example 4.3]{DykemaJuschenko2011}.
+\end{theorem}
+
+\noindent\textbf{Proof roadmap.} Pair the scalar phases and expand the resulting two real constraints as a sum of squares. The first zero gives the cubic endpoint. The equality case supplies the four atoms and forces an irrational projection weight.
+
+\begin{proof}
+For a scalar quadruple $(1,e^{i\theta},e^{i\gamma},e^{i(\gamma+\phi)})$
+write $V=e^{i\theta},W=e^{i\gamma},Y=e^{i\phi}$. Put
+$C=(1+V)/2$, $D=(1-V)/2$, $R=W(1+Y)/2$, $S=W(1-Y)/(2i)$.
+Write $\alpha_0=\mathbb E|C|^2$, $\beta_0=\mathbb E|S|^2$,
+$a=\Re\mathbb E(\bar C R)$, $b=\Re\mathbb E(\bar D S)$.
+These are linear functions of the measured Gram entries.
+Use principal angles and set $f=\cos(\theta/2)$, $g=\sin(\phi/2)$,
+$H=\cos(\phi/2)$, $K=\sin(\theta/2)$ and $\delta=\gamma+(\phi-\theta)/2$.
+Then $a=\mathbb E(fH\cos\delta)$ and $b=\mathbb E(gK\sin\delta)$.
+Expanding the squares gives the identity
+\begin{align}
+ 1-\frac{a^2}{\alpha_0}-\frac{b^2}{\beta_0}
+ &=\mathbb E\bigl[(H\cos\delta-af/\alpha_0)^2
+                 +(K\sin\delta-bg/\beta_0)^2\bigr]\notag\\
+ &\quad+\mathbb E[g^2\cos^2\delta+f^2\sin^2\delta].
+ \label{eq:four-slack}
+\end{align}
+It holds for positive denominators. If either vanishes its numerator vanishes
+and the surviving ratio is at most one by Cauchy--Schwarz.
+
+Let $p=\pi/8$, $c=\cos p$, $h=\sin p$. Gauge the four coordinates by
+$1,e^{-2ip},e^{-ip},e^{-3ip}$. The upper entries, ordered as
+$12,13,14,23,24,34$, are $(t/\sqrt2)(0,e^{-ip},e^{ip},e^{ip},e^{-ip},1)$.
+Thus $\alpha_0=1/2$, $\beta_0=(1-t/\sqrt2)/2$,
+$a=tc/\sqrt2$, $b=-th/\sqrt2$. The necessary inequality is
+\[
+             t^2c^2+\frac{t^2h^2}{1-t/\sqrt2}\le1 .
+\]
+Its left side increases strictly from zero to a value greater than one.
+Clearing the positive denominator gives the cubic and $0.89<a_*<0.90$.
+
+For attainment set $w=a_*^2c^2$. Choose $u,v\in[0,\pi]$ with
+$\cos(u/2)=1/\sqrt{2w}$ and $\cos v=a_* h/[\sqrt2(1-w)]$.
+Both are in $[0,1]$ by the above interval, $0.85<c^2<0.86$ and $h<0.4$.
+Put mass $w/2$ on each $A_\pm$ and $(1-w)/2$ on each $B_\pm$, where
+\[
+ A_\pm=(1,e^{\pm iu},e^{\pm iu/2},e^{\pm iu/2}),\qquad
+ B_\pm=(1,-1,-ie^{\pm iv},ie^{\mp iv}).
+\]
+Entry $12$ is $w\cos u-(1-w)=0$. Entries $13,24$ are
+$w\cos(u/2)-i(1-w)\cos v=a_*e^{-ip}/\sqrt2$ and $14,23$ are their
+conjugates. Entry $34$ is $1-a_*^2h^2/(1-w)=a_*/\sqrt2$ by the crossing
+equation. Undoing the gauge realizes the endpoint. Mixing with the
+independent-sign realization of $I_4$ gives the entire interval.
+
+At equality every term in \eqref{eq:four-slack} vanishes. If both
+$\sin\delta$ and $\cos\delta$ are nonzero then $f=g=0$, contradicting the
+first square. On $\sin\delta=0$ we have $g=0$ and $f^2=(\alpha_0/a)^2$.
+On $\cos\delta=0$ we have $f=0$. Hence
+$\Pr(V\ne-1)=\alpha_0/(\alpha_0/a)^2=w$. By
+Theorem~\ref{thm:four-coupling} this mass is the trace of a spectral
+projection in every realization, in the displayed gauge.
+For $\kappa=2-\sqrt2$, the crossing equation gives
+$a_*/\sqrt2=(1-2\kappa w)/(1-w)$ and $a_*^2/2=\kappa w$. Elimination
+using $\kappa^2=4\kappa-2$ gives
+\[
+  (1-8w^2)+\kappa(-5w+18w^2-w^3)=0 .
+\]
+Rational $w$ would force $8w^2=1$, which has no rational solution.
+In fact multiplication by the conjugate quadratic-field equation yields
+the primitive annihilator
+\[
+      2w^6-40w^5+156w^4-204w^3+106w^2-20w+1=0.
+\]
+To check its degree, let $F$ be its monic reduction modulo five.
+Repeated squaring gives $x^{5^6}\equiv x\bmod F$ and
+$\gcd(F,x^{5^j}-x)=1$ for $j=2,3$. The finite-field irreducibility
+criterion gives degree six. Normalized matrix projections have rational
+trace, proving nonattainment.
+\end{proof}
+
+\begin{theorem}[Bath cost at the four-mode boundary]\label{thm:four-cost}
+For $\Phi_*(A)=X_{a_*}\circ A$ and $w=a_*^2\cos^2(\pi/8)$,
+\[
+ d_s(\Phi_*)\ge\frac{\dist(sw,\mathbb Z)}{86688s},\qquad
+ d_{2q}(\Phi_*)\le\frac{\dist(qw,\mathbb Z)}q,\qquad
+ \lim_{\varepsilon\downarrow0}
+ \frac{\log s_{\Phi_*}(\varepsilon)}{\log(1/\varepsilon)}=\frac12 .
+\]
+The lower bound holds for every joint system--bath unitary.
+\end{theorem}
+
+\noindent\textbf{Proof roadmap.} Polar-round the diagonal bath blocks. A stable version of the visibility identity forces a bath projection with trace close to the irrational weight. Rounding the four atoms and using continued fractions gives the reverse estimate.
+
+\begin{proof}
+At half-diamond error $\varepsilon$ let $D_i$ be the four diagonal blocks
+of an arbitrary implementing unitary. The correct basis output has probability
+$\tau(D_i^*D_i)\ge1-\varepsilon$. Completing each polar factor costs at
+most $\varepsilon$ in normalized trace norm since $1-t\le1-t^2$ on $[0,1]$.
+Use the adjoints of the polar unitaries as moment coordinates. The $(i,j)$
+coefficient of the channel applied to the $(i,j)$ matrix unit differs from
+the target by at most $2\varepsilon$. Trace duality costs at most a further
+$2\varepsilon$ after the two polar replacements. Gauge these moments as in
+the preceding proof. All entry errors are bounded by $x=4\varepsilon$.
+
+Use the scalar coupling preserving the relative spectral law of $V$.
+In the notation of \eqref{eq:four-slack}, put
+$A=a/\alpha_0$, $w'=a^2/\alpha_0$, $\mathcal E=1-w'-b^2/\beta_0$,
+$z=|\cos\delta|$. For $\varepsilon\le1/128$ we have
+$\alpha_0\ge1/4$, $\beta_0\ge1/8$ and $a>0$. Indeed the respective
+denominator errors are at most $x/2$, and the errors of $a,b$ at most $x$.
+Subtracting the two ratios from their target values, using $|a|,|b|\le1$,
+gives $|w'-w|\le12x$ and $0\le\mathcal E\le60x$.
+Cauchy--Schwarz gives $0<A\le2$. The first square and the term
+$g^2\cos^2\delta$ in \eqref{eq:four-slack}, with $1-H\le|g|$, give
+$\|Af-z\|_{L^2}\le2\sqrt{\mathcal E}$. The last term then gives
+$\|z\sqrt{1-z^2}\|_{L^2}\le(A+2)\sqrt{\mathcal E}$.
+Expanding the first square also yields $0\le\mathbb E z^2-w'\le\mathcal E$.
+
+Let $B=\mathbf1_{\{Af\ge1/2\}}$. Pointwise,
+\[
+ |B-z^2|\le18\big[(Af-z)^2+z^2(1-z^2)\big].
+\]
+For $1/4\le z\le3/4$ the second term is at least $15/256$.
+Outside this interval a wrong threshold costs at least $1/16$ in the first
+square. For the correct threshold $|B-z^2|\le2z^2(1-z^2)$.
+Thus $|\mathbb EB-w'|\le361\mathcal E$. Since $f=\sqrt{(1+\Re V)/2}$
+in scalar spectral coordinates, $\mathbb EB$ is an integer multiple of
+$1/s$. We obtain $\dist(sw,\mathbb Z)/s\le(12+361\cdot60)x=86688\varepsilon$.
+Above $1/128$ use $\dist(sw,\mathbb Z)\le1/2$.
+
+For the upper bound give each $A$ atom $\mathrm{round}(qw)$ slots and
+each $B$ atom $q-\mathrm{round}(qw)$ slots, for $2q$ slots in total.
+The resulting classical weights have total variation distance
+$|w-\mathrm{round}(qw)/q|$ from the endpoint weights. This bounds the
+half-diamond distance of the two random diagonal-unitary channels.
+Algebraic irrationality of $w$ and
+Roth's theorem \cite{Roth} give $\dist(qw,\mathbb Z)\ge q^{-1-\eta}$
+eventually for each $\eta>0$. This gives a lower exponent at least
+$1/(2+\eta)$. Dirichlet gives some $q\le Q$ with $\dist(qw,\mathbb Z)\le1/Q$.
+For all large $Q$ the selected denominators tend to infinity, and Roth forces
+$q\ge Q^{1/(1+\eta)}$. The even-size construction at cost at most $2Q$
+therefore gives error at most $Q^{-1-1/(1+\eta)}$. Letting $\eta$ tend to
+zero gives the asserted limit. The limiting equality does not give uniform
+constant-factor bounds at the square-root power.
+\end{proof}
+
+
+\subsection{Qubit baths and the six-coordinate Schur witness}
+\label{sec:qubit-schur}
+
+Let $\mathcal Q_m$ be the moment set of $m$ unitaries in a single normalized
+$M_2$. Write $\mathrm{MU}_m$ for the mixed-unitary channels on $M_m$ and
+$T_G$ for the Schur multiplier with symbol $G$. Every Schur channel in
+$\mathcal F_2$ has symbol in $\mathcal Q_m$. Indeed, fixing each basis
+projection forces all off-diagonal system blocks in the implementing
+unitary to vanish. The remaining diagonal blocks are unitaries, whose
+adjoints supply the moment convention of Section~\ref{sec:moments}.
+Conversely these moment symbols have controlled qubit-bath implementations.
+
+\begin{proposition}[Six is the first system size for qubit-bath Schur separation]
+\label{prop:qubit-schur}\label{m2:E06}
+For $m\le5$, $\mathcal Q_m\subseteq\mathcal C_m$ and
+$\operatorname{conv}(\mathcal Q_m)=\mathcal C_m$.
+At $m=4$ the first inclusion is strict. At $m=6$ there is
+$G\in\mathcal Q_6$ with
+\[
+  0.05195<d_\diamond(T_G,\mathrm{MU}_6)
+     \le \frac{1-2/\sqrt5}{2}=0.05278640450\ldots .
+\]
+Here the distance to a set is the infimum of half-diamond distances.
+\end{proposition}
+
+\noindent\textbf{Proof roadmap.} Normalize the qubit unitaries to a real Gram and apply the extreme-rank bound through five coordinates. In size six an explicit Seidel matrix separates the Schur channel from mixed unitaries, with a phase witness and an explicit comparator.
+
+\begin{proof}
+Every $U(2)$ unitary is a scalar phase times an $SU(2)$ matrix. The normalized
+trace Gram of $SU(2)$ matrices is real, by their representation as
+unit quaternions. For $m\le5$ each extreme real correlation matrix has
+rank $r$ with $r(r+1)/2\le m$, by the real symmetric perturbation test
+\cite[Proposition~3.2 and Corollary~3.3]{DykemaJuschenko2011}. A rank-two
+real correlation matrix is the average of a scalar phase Gram and its
+conjugate. This proves the inclusion, since diagonal rephasing preserves
+$\mathcal C_m$. Every scalar phase Gram is itself in $\mathcal Q_m$.
+The boundary point in Theorem~\ref{prop:visibility} proves strict
+inclusion at $m=4$.
+
+Index an explicit real Seidel matrix $S$ by $0,\ldots,5$. Its diagonal is
+zero and $S_{i5}=S_{5i}=1$ for $i<5$. Within the first five indices it is
+$+1$ on the edges of the five-cycle and $-1$ on its other off-diagonal
+entries. Direct multiplication gives $S^2=5I$ and $\tr S=0$. Thus
+$C_\pm=I\pm S/\sqrt5$ are rank-three real correlation matrices. A real
+unit vector $f\in\mathbb R^3$ gives the Hermitian unitary
+$\sum_{j=1}^3 f_j\sigma_j$ in the Pauli matrices. Their normalized trace
+inner products realize the Gram of the $f$'s, giving $G=C_+\in\mathcal Q_6$.
+The real rank-three mechanism at six coordinates is classical
+\cite[Proposition~3.6]{DykemaJuschenko2011}.
+
+Let $\mu=\max_{|z_j|=1}z^*Sz$. Use the positive spectral projection of
+$S$ as a Choi measurement effect on $\operatorname{span}\{\ket{jj}\}$,
+extended by zero outside that space. Its target acceptance is one. For
+a unitary comparator $V$, the acceptance equals
+$v^*(I+S/\sqrt5)v/12$, where $v_j=V_{jj}$. This positive semidefinite
+quadratic form is convex in each disk $|v_j|\le1$, so its maximum is
+attained on unit phases. Linearity extends the bound to mixed-unitary
+comparators. The resulting half-diamond lower bound is
+$(1-\mu/(6\sqrt5))/2$.
+
+The integer verifier \texttt{verify\_marked\_bath.py} encloses the maximum
+of $z^*Sz$ on the $64$-phase grid by $11.993454833$ from above. It fixes
+one global phase, enumerates all $64^5$ grid points, and uses outward
+integer intervals for $2\cos(2\pi j/64)$. Multiplying a unit phase by
+$\cos(\pi/64)$ puts it inside the regular $64$-gon. Represent each scaled
+phase as an expectation of polygon vertices and sample independently
+across coordinates. Since $S$ has zero diagonal, the expected score is
+$\cos^2(\pi/64)$ times the original score. Thus $\mu<12.022400406$,
+which gives the claimed lower bound. For comparison, exhaustive
+arithmetic in $\mathbb Z[\sqrt2]$ gives the exact eight-phase maximum
+$6+4\sqrt2$.
+
+For the upper bound take sixth-root exponents $(1,5,5,0,1,0)$, whose
+score is $12$. Average the phase Gram over the signed permutations
+preserving $S$. Their action on ordered pairs of distinct indices is
+transitive, as checked by enumerating the $720$ permutations and solving
+for the signs with the first sign fixed. The resulting matrix has unit
+diagonal and off-diagonal entries proportional to $S$. Preservation of
+the score yields $I+(2/5)S$, a mixed-unitary Schur symbol. This symbol is
+on the segment from $C_+$ to $C_-$ at interpolation fraction
+$(1-2/\sqrt5)/2$. The two endpoint Choi states are orthogonal and their
+half-diamond distance is one. This proves the upper bound.
+\end{proof}
+
+
+
+\begin{remark}[Strict local return of the bath]\label{rem:strict-cat}
+Write $\mathcal F_n^{(s)}$ for $\mathcal F_s$ on $M_n$, and
+$\mathcal F_n^{\mathrm{cat},(s)}$ for the subclass admitting a
+coupling that returns $I_s/s$ on the bath marginal for every
+system input. System--bath correlations are permitted.
+
+At $s=n$, $\mathcal D_n\in\mathcal F_n^{\mathrm{cat},(n)}$ if and
+only if an $\mathrm{AME}(4,n)$ state exists. Indeed, the normalized
+vectorization of the joint unitary has a maximally mixed two-party
+marginal on the output pair by unitarity. The other two splits
+give the joint Choi marginals on the system input reference and
+each output, respectively. Depolarization and bath return say
+exactly that these marginals are maximally mixed. The converse
+reshapes the state into a unitary. For $n\ge2$ this excludes $n=2$
+\cite{HiguchiSudbery2000} and holds for all $n\ge3$,
+by orthogonal Latin squares away from $6$ and a quantum
+construction at $6$ \cite{BoseShrikhandeParker1960,Rather2022}.
+In particular $\mathcal D_2\in\mathcal F_2^{(2)}$ by SWAP, while
+strict return at that size is impossible.
+
+For a non-flat qubit catalyst $\gamma=\diag(p,1-p)$, write
+$U=(U_{ij})_{i,j=0,1}$ in bath blocks. Bath return in its first
+diagonal output entry gives
+$(1-p)U_{01}^*U_{01}=pU_{10}^*U_{10}$ by column unitarity.
+Row and column unitarity give equal Frobenius norms of the two
+off-diagonal blocks. Taking traces forces both to vanish.
+Conversely bath-diagonal control returns $\gamma$. Thus the
+strict catalytic channels with this specified state are exactly
+the two-unitary mixtures with weights $p,1-p$.
+
+Every real correlation matrix $G$ of rank at most four has a
+strict flat-qubit realization. Pad its real unit Gram vectors to
+$v_j\in S^3$ and use Hopf coordinates
+$(a_j,b_j)=(\cos t_j e^{i\phi_j},\sin t_j e^{i\psi_j})$ for their
+two complex coordinates. The system-controlled bath unitaries
+\[
+       V_j=\begin{pmatrix}a_j&b_j\\-\bar b_j&\bar a_j\end{pmatrix}
+\]
+have $\tfrac12\tr(V_iV_j^*)=\operatorname{Re}(a_i\bar a_j+b_i\bar b_j)
+=G_{ij}$. The bath marginal is $\sum_j\rho_{jj}V_j(I_2/2)V_j^*=I_2/2$.
+In particular, for the real icosahedral symbol $G_{\rm ico}$ in
+Proposition~\ref{prop:qubit-schur}, the same channel
+$T_{G_{\rm ico}}\in\mathcal F_6^{\mathrm{cat},(2)}\setminus
+\mathrm{MU}_6$ retains the quantitative gap of that proposition.
+\end{remark}
+
+\section{Marked Transition Tables and Exact Bath Thresholds}
+\label{sec:marked-tables}
+
+For a joint unitary $U$ with $s$ bath coordinates per system level, the
+observable transition probabilities are
+$W_{ij}=s^{-1}\|U_{ij}\|_F^2$, with $i$ the output and $j$ the input.
+Such tables are bistochastic. They are the generalized unistochastic tables
+of \cite{NechitaOuyangSzczepanek}. The constraints below are on specified
+entries of $W$. Section~\ref{sec:experimental-certification} treats
+sampling from such tables.
+
+\subsection{A four-port exposed face}
+
+Fix $p_i>0$ with $\sum_{i=1}^4 p_i=1$ and $0<t<p_3$.
+Impose $W_{1i}=p_i$ and $W_{21}=t$.
+Given $c>d>0$ and $u,v>0$, minimize the score
+\[
+                 F(W)=cW_{22}+dW_{24}+uW_{31}+vW_{33}.
+\]
+The minimum over bistochastic tables is $d(p_3-t)$.
+
+\begin{theorem}[Exact bath criterion on the exposed face]
+\label{thm:four-port-bath}
+For a bath dimension $s$ set
+\[
+ m=\lfloor sp_3\rfloor,\qquad \gamma=sp_3-m,\qquad
+ z=s-m-\mathbf 1_{\gamma>0},\qquad X=s(p_1+t),\quad Y=sp_2.
+\]
+The bistochastic minimum is attained with a flat bath of dimension $s$
+if and only if $z\ge Y$ and $st$ lies between the smallest and largest
+weighted sums obtained by allocating mass $X$ to the following groups:
+\[
+\begin{array}{c|ccc}
+ \text{weight}&1&\gamma&0\\
+ \text{capacity}&m&\mathbf 1_{\gamma>0}&z-Y .
+\end{array}
+\]
+Fractional allocations are allowed. Filling lowest or highest weights
+first gives the two ends. Whenever the criterion holds, a uniformly
+controlled ensemble of $s$ real orthogonal devices realizes the minimum.
+\end{theorem}
+
+\noindent\textbf{Proof roadmap.} The exposing functional identifies the zero cells of all optimal tables. The slot constraints admit an equivalent realization with at most one fractional squared singular value. The remaining constraints become a weighted fill problem.
+
+\begin{proof}
+Since $W_{23}\le1-p_3$, the score is at least $d(W_{22}+W_{24})\ge
+d(p_3-t)$. Equality requires $W_{22}=W_{31}=W_{33}=W_{43}=0$ and
+$W_{23}=1-p_3$. A bistochastic equality table exists. Fix row two as
+$(t,0,1-p_3,p_3-t)$ and place row three in columns $2,4$. The available
+mass in those columns is $1+p_1+t>1$, so row three can be filled and
+row four takes the residual capacities.
+
+For necessity, the third system column of $U$ maps isometrically into
+outputs $1,2$. By separate unitary changes of bases within these two
+output bath spaces and the third input bath space, its nonzero block
+column has the form $(\sqrt\Lambda,\sqrt{I-\Lambda})^{\mathsf T}$ for
+diagonal $\Lambda=\operatorname{diag}(\lambda_i)$ with $0\le\lambda_i\le1$.
+The orthogonal complement inside these outputs has isometry
+$J=(\sqrt{I-\Lambda},-\sqrt\Lambda)^{\mathsf T}$. The projections of the
+remaining columns have the form $JE_j$, $j=1,2,4$.
+The row identities give $\sum_{j=1,2,4}E_jE_j^*=I$. In each bath slot
+let $x_i,y_i,w_i$ be the respective diagonal entries. They are
+nonnegative and sum to one. The pins and $W_{22}=0$ give
+\[
+ \sum_i\lambda_i=sp_3,\qquad \sum_i x_i=X,\qquad
+ \sum_i y_i=Y,\qquad \lambda\cdot x=st,\qquad \lambda\cdot y=0 .
+\]
+
+These slot constraints also suffice. If $\lambda_i>0$ then $y_i=0$.
+Use $g=\sqrt{x_i}e_1+\sqrt{w_i}e_4$ and take the first two scalar rows
+as $\sqrt{\lambda_i}e_3+\sqrt{1-\lambda_i}g$ and
+$\sqrt{1-\lambda_i}e_3-\sqrt{\lambda_i}g$, with third row $e_2$.
+At $\lambda_i=0$ take first row
+$\sqrt{x_i}e_1+\sqrt{y_i}e_2+\sqrt{w_i}e_4$, second row $e_3$, and a
+unit third row in $\operatorname{span}(e_2,e_4)$ perpendicular to the
+first. Complete each triple to a real orthogonal matrix. Their controlled
+direct sum realizes the pins and the equality support.
+
+The vertices of the capped simplex for $\lambda$ are the permutations of
+$\lambda_*=(1,\ldots,1,\gamma,0,\ldots,0)$, omitting the fractional
+coordinate when $\gamma=0$. Hence $\lambda=D\lambda_*$ for a
+bistochastic $D$. Replacing $(x,y,w)$ by $(D^{\mathsf T}x,
+D^{\mathsf T}y,D^{\mathsf T}w)$ preserves the slot constraints with
+$\lambda_*$ in place of $\lambda$. The $y$-mass occupies only zero
+slots. Reserve capacity $Y$ there and allocate the $x$-mass in the
+remaining slots. The total available capacity is $s-Y\ge X$.
+Transferring mass between slots proves the extremal fill rule, and
+convexity gives every intermediate weighted sum.
+\end{proof}
+
+For $p_i=1/4$, $t=1/100$, and $(c,d,u,v)=(100,1,1,100)$, the
+criterion fails at $s=1$ and passes at $s=2$, giving score $6/25$.
+Already this benchmark distinguishes a single scalar device from two
+uniformly mixed layers. The weighted condition can matter independently
+of the zero capacity. For example, at $s=2$,
+$p=(1/16,1/16,1/8,3/4)$ and $t=1/16$, the zero capacity is sufficient but
+the highest weighted sum is $1/16<st$.
+
+\begin{corollary}[Arbitrary exact thresholds and a quadratic score penalty]
+\label{cor:four-port-threshold}
+For each integer $N\ge2$, there is an open set of pins on which $N$ is
+the least bath dimension attaining the bistochastic floor. There is also
+an explicit family of pins with that threshold for which the minimum
+excess score over all bath sizes $1\le s<N$ is $\Theta(N^{-2})$,
+for any fixed $c>d>0$ and $u,v>0$.
+\end{corollary}
+
+\noindent\textbf{Proof roadmap.} Choose pins that make the weighted fill constraints change feasibility at the prescribed size. Perturbing the active constraint quantifies the score loss for every smaller bath.
+
+\begin{proof}
+Start at $\alpha=p_3=1/N$, choose
+$1-1/(N-1)<p_2<1-1/N$, put $p_1=p_4=(1-p_2-p_3)/2$ and $t=p_3/2$.
+For $s<N$, $sp_2>s-1$ and at least one slot has positive $\lambda_*$
+weight, so the zero capacity fails. At $s=N$ use one slot with weight
+$\lambda=Np_3$ and $x=t/p_3$, and distribute the remaining first-row
+masses uniformly among the zero-weight slots. At $p_3=\alpha$ these
+residual masses in columns $1,2,4$ are $p_1,p_2,p_4$ and are strictly
+positive. For $p_3<\alpha$ near $\alpha$ they are
+$p_1-(\alpha-p_3)t/p_3$, $p_2$ and
+$p_4-(\alpha-p_3)(p_3-t)/p_3$. With $p_4$ adjusted to maintain the row
+sum, all these inequalities and the smaller-bath obstruction persist on
+an open neighborhood.
+
+For the quantitative result, let $\ell_s(x)$ be the $s$-entry decreasing
+vector with sum $x$ obtained by filling entries up to one in order.
+Let $\mu$ be the inner product of $\ell_s(sp_3)$ and the reversal of
+$\ell_s(sp_2)$. The positive contractions $U_{13}U_{13}^*$ and
+$U_{12}U_{12}^*$ have traces $sp_3,sp_2$. Their trace product is at least
+$\mu$, by minimizing the eigenvalue inner product over doubly stochastic
+basis overlaps and then over the two capped simplexes. Column
+orthogonality, with $L=W_{33}+W_{43}$, gives
+\[
+ \sqrt{\mu}\le \|U_{13}^*U_{12}\|_F
+      \le \sqrt{sW_{22}}+\sqrt{sL}.
+\]
+The score excess is
+$dL+(c-d)W_{22}+uW_{31}+vW_{33}$. Weighted Cauchy--Schwarz bounds it
+below by $d(c-d)\mu/(sc)$.
+
+Choose the family
+\[
+ p_3=\frac1N,\quad p_2=1-\frac12\left(\frac1N+\frac1{N-1}\right),
+ \quad p_1=p_4=\frac1{4N(N-1)},\qquad
+ t=\frac{2N-1}{4N(N-1)} .
+\]
+The fill criterion passes at $s=N$. For $s<N$,
+$\mu/s=N^{-1}[1-s(1-p_2)]\ge(2N^2)^{-1}$.
+At $s=N-1$, take $s-1$ scalar sectors with first three rows
+$(e_2,e_3,e_4)$. In the final sector set
+$g=(e_1+e_4)/\sqrt2$ and $\lambda=1-1/(2N)$ and use
+\[
+   \left(\sqrt\lambda e_3+\sqrt{1-\lambda}g,\quad
+    \sqrt{1-\lambda}e_3-\sqrt\lambda g,\quad e_2\right).
+\]
+Rotate columns $2,3$ by $\theta$ with $\sin^2\theta=1/(2N-1)$ and
+complete the frame. This realizes the pins, with
+$L=W_{33}=1/[s(2N-1)]$, $W_{22}=L/(2N)$ and $W_{31}=0$. In particular
+the best excess for $s<N$ is at most
+$[d+v+(c-d)/(2N)]/[(N-1)(2N-1)]$, which proves the rate.
+\end{proof}
+
+These results concern a weighted exposed face with several pins. The
+discrete levels along permutation edges and the complementary-zero
+ceiling criteria give related special cases in the generalized
+unistochastic literature \cite{NechitaOuyangSzczepanek}.
+
+The flat-bath consequence can be seen on the following order-$22$ table. In
+integer units of $1/20$, list the nonzero cells of rows $0$ through $5$
+as pairs (column, weight):
+\[
+\begin{array}{c|l}
+0&(0,9),(1,9),(3,2)\\
+1&(1,9),(2,2),(4,2),(5,2),(6,2),(7,2),(8,1)\\
+2&(0,9),(2,2),(9,2),(10,2),(11,2),(12,2),(13,1)\\
+3&(0,2),(4,18)\\4&(1,2),(9,18)\\5&(2,2),(3,18).
+\end{array}
+\]
+For $0\le j<8$, take the pairs $(t_j,b_j)$ in the order
+\[
+(5,2),(6,2),(7,2),(8,1),(10,2),(11,2),(12,2),(13,1).
+\]
+Row $6+j$ has cells $(2,b_j),(14+j,20-b_j)$ and row $14+j$ has
+$(14+j,b_j),(t_j,20-b_j)$. The margins are 20 and the support is rectangle-free:
+the first six rows intersect pairwise in at most one cell column, the
+middle eight rows share only column 2 with each other or with the first
+six rows, and the final eight rows are pairwise disjoint. Each final row
+can meet an earlier row in at most one of its two columns. Every entry
+of column 2 is at most $1/10$ after normalization.
+
+In a unital compatible channel the bath vectors in column 2 are pairwise
+orthogonal: for distinct output rows their off-diagonal unitality equation
+has only that common-column term. A basis probe on input 2 therefore
+produces a diagonal state of largest eigenvalue at most $1/10$. Any unitary
+comparator gives a pure state on that probe, so its half-diamond error is
+at least $9/10$. There is a permutation of bottleneck weight $1/10$,
+given by $0,1,2$ fixed, $3\mapsto4$, $4\mapsto9$, $5\mapsto3$, and
+$6+j\mapsto14+j$, $14+j\mapsto t_j$. In integer units subtract two copies
+of that permutation. Successive perfect matchings decompose the
+nonnegative integral residual of constant margin 18. The controlled
+mixture of the 20 permutations is at distance at most $9/10$ from the
+chosen permutation and attains the unital optimum. Finally, exact
+compatibility with a flat bath forces $sW_{ij}$ integral by
+Theorem~\ref{thm:local-c4} at zero error. The table has reduced
+denominator 20. Replication gives the same optimum at every positive
+multiple of 20, and these are the only admissible sizes.
+
+\subsection{Table width and coherent width}\label{sec:widths}
+
+Write $d_T(W,Q)=\max_j\frac12\sum_i|W_{ij}-Q_{ij}|$ for column total
+variation. The table width $s_{\rm tab}^{\mathbb K}(W,\varepsilon)$
+is the least dimension of a flat bath over $\mathbb K=\mathbb R,\mathbb C$
+whose induced table is within $\varepsilon$ in $d_T$.
+The coherent width $s_{\rm coh}(W,\varepsilon)$ minimizes the flat
+complex bath dimension subject to half-diamond error at most
+$\varepsilon$ from some CPTP channel with table exactly $W$.
+Write $s_{{\rm coh},u}$ if that target must be unital. A basis measurement
+gives $s_{\rm tab}^{\mathbb C}\le s_{\rm coh}\le s_{{\rm coh},u}$.
+At zero error a flat-bath realization supplies its own unital target.
+
+\begin{proposition}[A sharp star separation]\label{prop:width-star}
+For $m\ge2$, let $W$ have hub $0$, weights $1/m$ in both directions
+on each of the $m$ arms, and leaf diagonal weights $1-1/m$. At
+$\varepsilon_m=(m-1)/m^2$,
+\[
+   s_{\rm tab}^{\mathbb R}(W,\varepsilon_m)=1,\qquad
+   s_{\rm coh}(W,\varepsilon_m)
+        =\Theta(\sqrt m),\qquad s_{{\rm coh},u}(W,\varepsilon_m)
+        =\Theta(\sqrt m).
+\]
+For $0\le\varepsilon<1$ the unital width is at least
+$\lceil\sqrt{m(1-\varepsilon)}\rceil$. At $\varepsilon=0$ all these
+widths are $m$.
+\end{proposition}
+
+\begin{proof}
+Put $v=\mathbf1/\sqrt m$. The real block matrix
+$\left(\begin{smallmatrix}0&v^\top\\ v&I-vv^\top\end{smallmatrix}\right)$
+is orthogonal. Its hub column is exact, and each leaf column transfers
+exactly $\varepsilon_m$ of its diagonal probability to forbidden cells.
+
+Write $P$ for the leaf projection. In any compatible CPTP target
+$\Phi$, distinct leaf input columns overlap only in the hub row.
+Trace preservation forces their hub environment vectors to be
+orthogonal, giving $\Phi^*(\ketbra00)=P/m$. The comparison effect
+$\Psi^*(\ketbra00)$ has trace one and rank at most $s^2$. Its top
+eigenvector tests an error of at least $(1/s^2-1/m)_+$, giving
+$s\ge\sqrt{m/(1+m\varepsilon)}$. If the target is unital, distinct
+leaf output rows overlap only in the hub column, so
+$\Phi(\ketbra00)=P/m$. The support of $\Psi(\ketbra00)$ then tests
+an error at least $1-s^2/m$, giving the stronger bound.
+
+For the upper bound choose the least power of two $s$ with $s^2\ge2m$.
+The real Pauli basis acts on the binary basis by
+$\ket a\mapsto(-1)^{z\cdot a}\ket{a+x}$ with labels $(x,z)$.
+Choose $m$ different matrices $P_j$ from one nontrivial coset of
+an index-two subgroup of labels. Stack $P_j/\sqrt m$ into an
+isometry $V$ and use the real orthogonal coupling
+$\left(\begin{smallmatrix}0&V^\top\\V&I-VV^\top\end{smallmatrix}\right)$.
+The hub-arm labels, the identity on the leaf diagonal, and the
+off-diagonal leaf labels are disjoint in this orthonormal Pauli
+basis: products of two different coset labels lie in the subgroup
+and have nonzero label. The induced channel therefore decomposes
+as $\Psi=\mathcal A+(1-1/m)^2\mathcal P+\mathcal T$, where
+$\mathcal P(X)=PXP$, $\mathcal A$ is the arm part and $\mathcal T$ the
+wrong-leaf part, both completely positive. Each arm label exchanges
+the hub and its own leaf up to signs, so
+$\mathcal A^*(I)=\mathcal A(I)=\ketbra00+P/m$. Thus
+$\Phi=\mathcal A+(1-1/m)\mathcal P$ is unital and trace preserving
+with the required table. The two positive maps in
+$\Phi-\Psi=\varepsilon_m\mathcal P-\mathcal T$ have equal traces
+on every positive reference-assisted input, at most $\varepsilon_m$
+on unit trace inputs. This follows from trace preservation of
+$\Phi$ and $\Psi$ and bounds the half-diamond error by $\varepsilon_m$.
+Finally the star is rectangle free, so zero error in
+Theorem~\ref{thm:local-c4}'s table argument forces $s/m$ integral.
+The $m$ controlled hub--leaf transpositions attain that width.
+\end{proof}
+
+\begin{proposition}[Strictly positive table separation]\label{prop:width-plane}
+Let $q\ge2$ be a prime power, $n=q^2+q+1$, and $A_q$ a point--line
+incidence matrix of $\mathrm{PG}(2,q)$. Put $\eta=(25q^2)^{-1}$,
+$W_{q,\eta}=(1-\eta)A_q/(q+1)+\eta J/n$, with $J$ the all-ones matrix,
+and $\varepsilon_q=q/(q+\sqrt q+1)^2+\eta<1/q$. Then
+\[
+ s_{\rm tab}^{\mathbb R}(W_{q,\eta},\varepsilon_q)=1,\qquad
+ s_{\rm coh}(W_{q,\eta},\varepsilon_q)=\Omega(n^{1/4}).
+\]
+\end{proposition}
+
+\begin{proof}
+Take $O_q=q^{-1/2}A_q-cJ$ with
+$c=q^{-1/2}/(q+\sqrt q+1)$. The identities
+$A_q^\top A_q=qI+J$ and $A_q^\top J=(q+1)J$ give
+$O_q^\top O_q=I$ since $nc^2-2(q+1)c/\sqrt q+1/q=0$.
+The squared off-support entries sum to $q^2 c^2$ in every column.
+All on-support entries are equal in that column, so this is the
+column-TV distance to the unsmoothed incidence table.
+Smoothing costs at most $\eta$, giving the table bound.
+
+For any compatible target let $v_{ij}$ be its Kraus cell vectors.
+Their row Grams $G_i$ satisfy $\sum_i G_i=I$. Strong cells have
+squared norm $h=(1-\eta)/(q+1)+\ell$ and the weak cells have
+$\ell=\eta/n$. Let $M_i$ be the largest eigenvalue of the strong
+principal block of $G_i$, $M=n^{-1}\sum_iM_i$, and $B$ the
+Euclidean norm of the strong off-diagonal entries counted once per
+unordered column pair. Each pair has exactly one strong overlap row,
+$2q$ mixed rows, and $q^2-q$ weak rows. The strong overlap is the
+negative sum of all the others by trace preservation.
+Across all mixed overlaps the squared sum is at most
+$q^2\ell\sum_i M_i$, since for each weak vector the sum against
+all strong vectors in its row is at most $\ell M_i$.
+Cauchy--Schwarz on each pair and the triangle inequality give
+\[
+ B\le a_q\sqrt M+b_q,\quad
+ a_q=\sqrt{2q^3n\ell},\quad
+ b_q=(q^2-q)\sqrt{n(n-1)/2}\,\ell.
+\]
+A traceless Hermitian $d$-by-$d$ matrix has top eigenvalue at most
+$\sqrt{(d-1)/d}$ times its Frobenius norm, by Cauchy--Schwarz on
+the other $d-1$ eigenvalues. Applied with $d=q+1$ and averaged over rows,
+this gives $M\le h+c_q B$ with $c_q=\sqrt{2q/[n(q+1)]}$.
+Consequently $M\le M_q=[(c_qa_q+\sqrt{(c_qa_q)^2+4(h+c_qb_q)})/2]^2
+=O(q^{-1})$.
+
+The nonzero Choi eigenvalues also occur in the average of the row
+frame operators on the Kraus space. The weak vectors add operator
+norm at most $q^2\ell$ per row by their total squared norm. Thus
+$\lambda_1(J_\Phi)\le M_q+\eta$. Testing the support of a flat
+comparison Choi state, of rank at most $s^2$, gives
+$\varepsilon_q\ge1-s^2(M_q+\eta)$. This proves the lower bound
+even for unrestricted compatible targets.
+\end{proof}
+
+\begin{proposition}[Fixed-dimension minimax widths]\label{prop:width-minimax}
+For each $n\ge3$, the suprema of the table widths over real and
+complex devices, and of the coherent widths, over all bistochastic
+$W$ are $\Theta_n(\varepsilon^{-1})$ as $\varepsilon\downarrow0$.
+For $\varepsilon>0$ the table supremum is at most
+$\max\{1,\lceil\lfloor n/2\rfloor/\varepsilon\rceil\}$ even over the
+reals. The unital coherent supremum is at most
+$\max\{n,\lceil\lfloor n/2\rfloor/\varepsilon\rceil\}$.
+\end{proposition}
+
+\begin{proof}
+Use floor--ceiling transportation rounding of $sW$: the polytope
+between the entrywise floors and ceilings with both margins $s$ has
+an integral vertex $N$. A fractional cycle permits perturbation
+in both directions, and a fractional forest has a leaf with a
+nonintegral residual margin, proving integrality. In each column
+the positive and negative errors have equal sum, and the side with
+fewer entries is at most $\lfloor n/2\rfloor$. Each error is strictly
+less than one. Thus $d_T(W,N/s)\le\lfloor n/2\rfloor/s$.
+Decompose $N$ into $s$ permutations $\pi_a$ by successive
+bipartite perfect matchings. A controlled real permutation realizes
+the rounded table. For $s\ge n$ the joint permutation
+$(j,a)\mapsto(\pi_a(j),a+\pi_a(j)\bmod s)$ additionally destroys
+input off-diagonals, because their output bath indices at each $a$
+are distinct. The resulting classical channel is within half-diamond
+distance $d_T(W,N/s)$ of the classical channel for $W$: the difference
+dephases the input and its column $\ell^1$ bound holds even with
+a reference, with equality on a worst basis input.
+
+For the lower bound and any budget $H_0$, use the rectangle-free
+table $tI_3+(1-t)P_{(123)}$ padded by identity, with $t=1/(2H_0)$.
+The proof of Theorem~\ref{thm:local-c4} applies with $d_T$ in place of
+half-diamond error because its leakage and entry estimates use only
+basis probabilities. For every $s\le H_0$ the grid distance of $t$
+is $t$, giving error at least $1/[2(4n+1)H_0]$. The target may depend
+on the budget. This proves the minimax lower bound for tables and
+hence for coherent width.
+\end{proof}
+
+\section{Finite-Shot Certification of Flat Baths}
+\label{sec:experimental-certification}
+
+An experiment here uses one stationary channel on every call, with an
+independent fresh bath on each use of a flat-bath alternative. System
+basis preparations and readout are ideal. Error probabilities refer to
+the specified models.
+
+\subsection{Five-port leakage and exclusion of bath dimension two}
+
+For a prescribed mask of allowed cells write
+$L=\sum_{(i,j)\ {\rm forbidden}}W_{ij}$, so leakage is summed over
+input columns. Consider a marked allowed cell of weight $t$.
+A square through the mark is conformal if deleting both its rows and
+both its columns leaves a perfect matching in the mask.
+
+\begin{lemma}[Leakage at a nonconformal mark]\label{lem:marked-leakage}
+Suppose $r$ allowed squares meet the mark and none is conformal. Set
+$\delta=s(1-t)\in(0,1)$, $a=\sqrt{1-\delta}$, and $f=\sqrt{sL}$.
+There is $e\in[0,f]$ such that
+\begin{equation}\label{eq:marked-leakage}
+ \delta\le
+ \left(1+\frac1{2a}\right)(f^2-e^2)+\frac{\delta}{a}e
+                          +\frac{rs}{4a^2}e^2 .
+\end{equation}
+\end{lemma}
+
+\noindent\textbf{Proof roadmap.} Extract an invertible portion of the block at the mark. Bound the conflicting blocks using both orthogonality equations and the support of the complementary rows and columns.
+
+\begin{proof}
+Place the marked block in the top left and write $U=\left(\begin{smallmatrix}
+ M&B\\ C&H
+\end{smallmatrix}\right)$. The marked block has
+$\tr(I-M^*M)=\delta$. Thus $\sigma_{\min}(M)\ge a$ and
+$|\det M|\ge a$. The latter follows from
+$\prod_i(1-\delta_i)\ge1-\sum_i\delta_i$ for the nonnegative eigenvalue
+deficits $\delta_i$. Also $\|B\|_F=\|C\|_F=\sqrt\delta$.
+Put $K=CM^{-1}B$ and $T=H-K$. Row orthogonality gives
+$TH^*=I$. Taking traces and using $\tr(HH^*)=(n-1)s-\delta$ gives
+$\delta=-\operatorname{Re}\tr(KH^*)$.
+
+Let $I$ index exterior output blocks forbidden in the marked column and
+$J$ index exterior input blocks forbidden in the marked row.
+Write $b=\|C_I\|_F$, $c_0=\|B_J\|_F$ and let $e$ be the Frobenius
+norm of the forbidden entries in $H$. Then $b^2+c_0^2+e^2=f^2$.
+In the row slab $I$ the contribution to
+$-\operatorname{Re}\tr(KH^*)$ is $b^2$, by $BH^*=-MC^*$.
+In the column slab $J$ the corresponding contribution is $c_0^2$,
+by $C^*H=-M^*B$. The overlap has absolute contribution at most
+$bc_0/a$, by contraction of the $H$ submatrix and Cauchy--Schwarz.
+Outside these slabs the forbidden entries contribute at most
+$\|K\|_F e\le\delta e/a$.
+
+Each remaining allowed block $H_{kl}$ completes an allowed square
+through the mark. Take the minor with all marked rows and columns and
+one additional row and column in the blocks $k,l$. Its determinant is
+$\det M$ times the selected entry of $T_{kl}$.
+The complementary submatrix lies in $H$. Its allowed part is singular:
+a matching there, together with the $s$ marked pairs and the selected
+opposite pair, would give an $s$-regular bipartite multigraph on the
+system levels. It decomposes into $s$ perfect matchings, all using the
+mark. The matching containing the opposite pair then makes the square
+conformal. The full complementary submatrix is a contraction and its
+smallest singular value is at most $e$ by testing a kernel vector of the
+allowed part. Jacobi's identity now bounds the original minor by $e$.
+Changing the bath bases within the two exterior ports leaves all
+leakage norms invariant. Thus $\|T_{kl}\|_{\rm op}\le e/a$.
+Completing the square bounds
+$-\operatorname{Re}\tr(K_{kl}H_{kl}^*)$ by
+$\|T_{kl}\|_F^2/4\le se^2/(4a^2)$.
+Summing these estimates and using $bc_0\le(b^2+c_0^2)/2$ proves the claim.
+\end{proof}
+
+\begin{theorem}[Five-port leakage interval and a 396-shot test]
+\label{thm:396-shots}
+On five levels take allowed columns $124,123,25,34,15$ in row order,
+and mark cell $(1,1)$. At $t=3/4$ the minimum leakage $L_*$ over a
+flat two-dimensional bath obeys
+\[
+                  \frac{3-\sqrt5}{8}\le L_*\le\sqrt2-\frac54 .
+\]
+In independent basis trials, use $128$ shots of input $1$ and $67$ shots
+of each other input. Exclude bath dimensions at most two when no
+forbidden outcome occurs and the marked count lies in $[86,107]$.
+The worst false exclusion is below $0.045218$. Against any supported
+target with $t=3/4$, the power exceeds $0.97451064$.
+\end{theorem}
+
+\noindent\textbf{Proof roadmap.} Use the nonconformal square for a leakage floor and a two-layer orthogonal construction for the upper bound. A central binomial gate handles marks near the target, while its tails control the other marks.
+
+\begin{proof}
+There is one allowed square through the mark, on rows $1,2$ and columns
+$1,2$. The complement forces both rows $3,5$ into column $5$, so the
+square is nonconformal. In Lemma~\ref{lem:marked-leakage} use
+$s=2$, $\delta=1/2$, $a=1/\sqrt2$. If $f\le1/2$, the right side of
+\eqref{eq:marked-leakage} increases up to $e=f$. It follows that
+$1/2\le f/\sqrt2+f^2$. If $f>1/2$ the claimed lower bound already holds.
+
+For the upper bound use a permutation through the mark in one bath
+sector, for instance $(1,3,2,4,5)$ as the column choices of the five
+rows. In the other sector fix row $3$ to column $2$ and row $5$ to
+column $5$. The remaining rows $(1,2,4)$ and columns $(1,3,4)$
+form a three-port problem with forbidden entries $(1,2),(2,3),(3,1)$
+in local indices. Put $a=1/\sqrt2$ and
+$w=(\sqrt{1-a},\sqrt{2a-1},\sqrt{2-a})^{\mathsf T}/\sqrt2$.
+Use the reflection $I-2ww^{\mathsf T}$ with its last two columns
+interchanged and then transpose. Squaring its entries gives
+marked weight $1/2$ and leakage $2\sqrt2-5/2$. Taking the uniform
+average of both sectors proves the upper bound.
+
+For the test, bath size one embeds into bath size two. First take the
+null mark in $[119/200,89/100]$ and abbreviate $g=\sqrt{2(23/500)}$.
+On this interval Lemma~\ref{lem:marked-leakage} implies $L>23/500$.
+Indeed, with $a=\sqrt{2t-1}$, the right side of \eqref{eq:marked-leakage}
+at $f\le g$ is at most
+$\max(1+1/(2a),1/(2a^2))g^2+(1-a^2)g/a$.
+It is strictly less than $\delta=1-a^2$ when both
+\[
+  (1-a^2)(a-g)-g^2(a+1/2)>0,\qquad
+  (1-a^2)a(a-g)-g^2/2>0 .
+\]
+The first left side is concave since $-6a+2g<0$ throughout the interval.
+The positive product $(1-a)(1+a)a(a-g)$ is log-concave, so its minimum
+is at an endpoint. The exact arithmetic checks both inequalities at the
+endpoints. If $L_j$ is the forbidden probability at input $j$,
+the probability of zero forbidden outcomes is at most
+$\prod_j(1-L_j)^{67}\le(1-L/5)^{335}$. Outside the mark interval, bound
+the gate probability by the upper binomial tail at $119/200$ or the lower
+tail at $89/100$ by monotonicity. The zero-forbidden bound is at most $0.045217787$. The upper tail at $119/200$ is at most $0.045071716$, and the lower tail at $89/100$ is at most $0.040411812$.
+Under the target, forbidden outcomes are absent, and the power is
+$\Pr\{86\le\operatorname{Bin}(128,3/4)\le107\}$.
+All these comparisons use rational arithmetic. The minimal sample
+size for this five-port problem remains open.
+\end{proof}
+
+\subsection{Exact cap-13 sample complexity for the golden-ratio three-cycle}
+
+Let $P$ be the forward three-cycle and
+$\Phi_p=p\,\id+(1-p)\Ad_P$, with $p=(\sqrt5-1)/2$.
+The alternative is $\bigcup_{d=1}^{13}\mathcal F_d$, used
+independently with one fixed alternative channel. On every use a uniform
+basis input and basis readout give one of three displacement labels:
+stay, forward, and forbidden.
+
+\begin{theorem}[Exact threshold at two five-percent error constraints]
+\label{thm:exact-cap13}
+The least fixed number of uses for target miss and worst alternative
+false certification at most $1/20$ is $364\,448$. This minimum allows
+adaptive quantum protocols with entangled probes. At $364\,448$ uses,
+make the uniform basis experiment on each use. Certify only when no
+forbidden move occurs. Then certify if the stay count is in
+$[224\,760,227\,298]$, certify with probability $7789/10000$ at count
+$224\,759$, and decline at all other counts.
+\end{theorem}
+
+This zero-forbidden-outcome rule attains the exact minimax threshold
+under ideal state preparation and measurement (zero SPAM) and
+stationary fresh baths, and extending that guarantee to readout errors that
+can produce forbidden labels requires a SPAM-tolerant composite test
+in place of the zero-leakage gate.
+
+\noindent\textbf{Proof roadmap.} The lower bound selects a particular alternative and reduces every quantum protocol to a binary likelihood test. For the upper bound a single basis-count rule handles the whole class using the leakage constraints. Exact integer arithmetic distinguishes the two consecutive budgets.
+
+\begin{proof}
+Let $\ell$ be the probability of a forbidden result under a fixed
+alternative and $t$ the conditional stay probability when $\ell<1$.
+We first show $\dist(t,\{0,1/d,\ldots,1\})\le12\ell$ for an alternative
+of bath size $d$. In its bistochastic table write $a_j=W_{jj}$ and
+$f_j=W_{j-1,j}$ modulo three. Row and column sums give
+$a_j=(1-\ell)t+f_{j-1}-\ell$ and hence $|a_j-t|\le2\ell$.
+Choose $j$ with $f_j\ge\ell$. For $V=U_{jj}$, $D=VV^*$, and the
+normalized trace $\tau_d$, column unitarity gives
+\[
+ \tau_d(D-D^2)
+  =\sum_{i\ne j}\|VU_{ij}^*\|_{2,\tau_d}^2
+  \le f_j+(\sqrt{f_{j-1}}+\sqrt{f_{j+1}})^2 \le5\ell.
+\]
+The forbidden block contributes at most $f_j$. The product with the
+forward block is minus the sum of the other two terms in the
+orthogonality identity of rows $j,j+1$. Each term contains one forbidden
+factor, giving the two square roots. Rounding the spectrum of $D$ at
+$1/2$ changes its trace by at most $2\tau_d(D-D^2)$, giving the claim.
+
+Let $a=8/13$ and $b=5/8$. They both occur in the dimension-cap grid,
+and there is no grid fraction strictly between them since two positive
+integers $13m-8d$ and $5d-8m$ would have
+$8(13m-8d)+13(5d-8m)=d\ge21$. Clamp a nearest grid point to $t$ to
+$[a,b]$, giving one endpoint $q$. A fixed alternative uses this same
+endpoint for all accepted counts. For any accepted frequency $x$,
+$a\le x\le b$ and $12|x-q|\le3/26<q(1-q)$.
+If $q=a$ and $t\le a$, or $q=b$ and $t\ge b$, monotonicity towards
+$x$ bounds the probability mass by the mass at $q$.
+Otherwise $|t-q|\le12\ell$, and
+\[
+ \ln(1-\ell)+x\ln(t/q)+(1-x)\ln((1-t)/(1-q))
+ \le-\ell+\frac{(t-q)(x-q)}{q(1-q)}\le0 .
+\]
+Thus the physical probability of zero forbidden moves and any accepted
+count is bounded by the binomial probability at the fixed endpoint.
+The case $\ell=1$ yields zero acceptance. Both endpoint coins are
+physically attainable by integer controlled-permutation mixtures.
+The target miss is below $0.0499999535898694$ and false certification
+is below $0.0499999757093417$ at $a$ and $0.0497536703988240$ at $b$.
+
+For the lower bound take the single alternative $\Phi_a$. An observer
+given the independent hidden Bernoulli labels can simulate every
+adaptive quantum protocol under either parameter $p$ or $a$ by applying
+the identity or $P$ on each call. Averaging over the label words
+conditional on their count gives a randomized count test, since the words
+are uniform at fixed count under both parameters. This is a
+classical-environment simulation \cite{WangWilde2019}.
+For $n=364\,447$, let $B_x(k)=\binom nk x^k(1-x)^{n-k}$, $c=224\,758$,
+and $\lambda=B_p(c)/B_a(c)>0$. The likelihood ratio increases with $k$,
+so every test of size at most $1/20$ at $a$ has acceptance at $p$
+bounded by
+\[
+  \lambda/20+\sum_k (B_p(k)-\lambda B_a(k))_+
+     =\Pr_p(K>c)+\lambda\bigl(1/20-\Pr_a(K>c)\bigr).
+\]
+The verifier bounds the corresponding target miss in
+$[0.0500005262937602,0.0500005262937603]$. This excludes $n$ uses
+and all smaller budgets by padding with ignored calls.
+
+For the two budgets, the verifier starts at a binomial mode and
+propagates unnormalized masses towards both tails using the neighboring
+mass ratios and integer floors and ceilings. The discarded mass on a
+tail is bounded by its length times the last retained upper mass.
+Normalization and integer square-root bounds for the target odds
+$(1+\sqrt5)/2$ yield the stated probability comparisons.
+\end{proof}
+
+
+
+\section{Intermediate profiles and open problems}
+
+The polynomial and nearly exponential examples arise from different relation geometries. A concrete criterion for intermediate growth follows from the one-round counting bound of Douglas--Mghirbi \cite[Theorem 10.1]{DouglasMghirbi2026}. For one of their tracial gadget channels, suppose $M$ transported copies of $S_3$ can be reached by words of length $L_M$ with pairwise commutator filling area at most $A_M$, and $L_M+A_M+1\le C M^\beta$. Assume the other hypotheses of that theorem. For an $\varepsilon$-accurate tracial bath, the one-round parameter is at most $\varepsilon$ since entropy production vanishes and Choi-support leakage is at most the half-diamond error. The condition $\sqrt M(L_M+A_M+1)\sqrt\varepsilon\lesssim1$ is met with $M$ of order $\varepsilon^{-1/(1+2\beta)}$. Its entropy conclusion therefore gives
+\[
+ \log s_\Phi(\varepsilon)\gtrsim\varepsilon^{-1/(1+2\beta)}.
+\]
+A matching upper bound follows if the finite chunk that encodes the gadget has permutation models of log dimension $O(r^{1/(1+2\beta)})$ at accuracy $1/r$. Their Proposition 12.1 transfers such a model to a bath with diamond error $O(1/r)$. This criterion specifies both the required area bound and the required finite models. The Houghton and dyadic lamp examples discussed by Douglas--Mghirbi give starting points for testing whether both bounds can be matched in one construction.
+
+\paragraph{Five coordinates.}
+Is $\mathcal C_5=\mathcal F_5^{\mathrm{mom}}$? A strict inclusion requires a finite matrix unitary tuple outside the compact scalar hull, since the full matrix moments are dense in $\mathcal F_5^{\mathrm{mom}}$. Dykema and Juschenko prove equality on the real five-coordinate slice and exhibit separation at six coordinates \cite{DykemaJuschenko2011}. Thus a five-coordinate counterexample must escape every diagonal rephasing to the real slice. Proposition~\ref{prop:qubit-schur} rules out $M_2$ as the moment
+algebra for such a counterexample. Theorem~\ref{t:five} further bounds
+its possible static separation using every relative commutator.
+
+\paragraph{System dimension under a rank constraint.}
+Theorem~\ref{t:36} answers the smaller-system question of Theorem~\ref{thm:chain-compiler}: $36$ levels suffice even at Choi rank $16$. Determine the least dimension at Choi rank at most $19$, or at most $16$, and the minimum without a Choi-rank restriction. The qubit result in~\cite{MullerPerry} gives the unrestricted lower bound of three system levels.
+
+\paragraph{Finite certification.}
+Theorem~\ref{thm:exact-cap13} determines the fixed-budget optimum for the
+specified three-cycle. The exact five-port leakage minimum and the
+smallest shot budget for the guarantees in Theorem~\ref{thm:396-shots}
+remain open. The full positive branch for rank-two baths on the
+exceptional dephasing line $n=s+1$, $s\ge3$, also remains open.
+
+\paragraph{A matched intermediate rate.}
+Find a single fixed channel and an exponent $0<\gamma<1$ with
+$\log s_\Phi(\varepsilon)=\Theta(\varepsilon^{-\gamma})$ for all sufficiently
+small $\varepsilon$. For the fixed dyadic channel on $M_{236}$,
+Appendix~\ref{app:dyadic} gives
+$c\varepsilon^{-1/5}\le\log s_Y(\varepsilon)\le C\varepsilon^{-1/2}$.
+Its unrestricted logarithmic exponent remains open in $[1/5,1/2]$,
+including whether a single exponent exists. The one-round
+criterion above gives a concrete joint
+target for the area estimate and the finite models. Theorem~\ref{t:noise}
+transfers the same question to exact synthesis along the depolarizing ray.
+
+\paragraph{Equal-weight synthesis near depolarization.}
+Theorem~\ref{t:depolarizing-ball} rules out a super-polynomial slot
+requirement on the unital trace-preserving half-diamond ball of radius $1/(1056n^2)$.
+The optimal slot exponent on this ball remains open in $[2,4]$.
+The construction gives a flat-bath upper exponent of three.
+
+\paragraph{Verification and reproducibility.}
+The accompanying visibility verifier checks a Gaussian-integer Gram
+factor with $37$ reduced words of length at most two. It gives a separate
+rational upper certificate at $a_*<0.8938661182716502$. The cubic,
+the finite weighted phase representation, and exact nonattainment are
+proved in Theorem~\ref{prop:visibility}. The mask verifier checks the
+$89$ occupied cells, $19$ disjoint masks and signed relation cancellations
+for the $45$-level construction. The marked-bath and transition scripts
+verify the finite table and Seidel calculations. The cap-thirteen script
+checks the threshold and both errors at consecutive sample sizes.
+The file \texttt{verify\_final\_formulas.py} checks the new thermal,
+star, projective-plane and catalytic formulas by exact arithmetic.
+The analytical proofs specify which bounds hold over arbitrary bath
+unitaries and which conclusions use an independent fresh bath at each call.
+
+\begingroup\small\appendix
+
+\section{Exact synthesis inside the four-mode ray}
+In the appendices $d(\Phi,\Psi)=\|\Phi-\Psi\|_\diamond/2$ and $\D$ denotes complete depolarization on the system dimension in use.
+Let $X$ be the Gram matrix of $e_1,e_2,(e_1+e_2)/\sqrt2,(ie_1+e_2)/\sqrt2$ with the first argument conjugate-linear. Let $X_t=(1-t)I_4+tX$ and $\Phi_t(B)=X_t\circ B$. Put $c=\cos(\pi/8)$, $h=\sin(\pi/8)$. The results of Section~\ref{sec:moments} give the critical root $a=0.893866118271641\ldots$ of $(1+\sqrt2)a^3-4a^2-2\sqrt2 a+4=0$ and the degree-six irrational $w_*=a^2c^2$. It gives finite weighted attainment at $a$, exact full-matrix nonattainment there, and
+\[
+ d(\Phi_a,\F_s)\ge c_0\,\dist(sw_*,\Z)/s,\qquad c_0=1/86688 .
+\]
+These facts concern the ray posed in Example 4.3 of \cite{DykemaJuschenko2011}.
+
+\begin{theorem}\label{t:exact}
+For $0\le t<a$ there is an exact normalized finite diagonal phase bath for $\Phi_t$. Define
+\[
+ I(t)=\left[\max\{1/2,t^2c^2\},
+ \min\left\{\tfrac{1+t/\sqrt2}{2},1-\tfrac{t^2h^2}{1-t/\sqrt2}\right\}\right].
+\]
+Every $m/q\in I(t)$ gives an explicit $4q$-slot exact bath. If $S(t)$ is the least exact dimension over \emph{all} normalized full-matrix baths, then
+\[
+ \lim_{t\uparrow a}\frac{\log S(t)}{\log(1/(a-t))}=\tfrac12 .
+\]
+The same limit holds when restricted to uniform scalar phase baths.
+\end{theorem}
+\noindent\textbf{Proof roadmap.} Keep the four-atom boundary law as the source of the approximate moments. Use rational multiplicities and adjust phases away from the endpoint to meet the exact equations. The stability identity gives the converse near the endpoint.
+
+\begin{proof}
+In the gauge of Theorem~\ref{prop:visibility} the upper entries, in the order $12,13,14,23,24,34$, are
+\[
+ (t/\sqrt2)(0,e^{-i\pi/8},e^{i\pi/8},e^{i\pi/8},e^{-i\pi/8},1).
+\]
+Fix $w=m/q$ in the interval. In a branch of mass $w$ use
+\[
+ (1,e^{i\sigma u},e^{i\sigma u/2+i\tau b},e^{i\sigma u/2+i\tau b}).
+\]
+In the branch of mass $1-w$ use
+\[
+ (1,-1,-i e^{i\sigma v+i\tau d}, i e^{-i\sigma v+i\tau d}).
+\]
+The signs $\sigma,\tau$ are independent uniform signs in each branch. Choose nonnegative half-angle cosines by
+\[
+ \cos(u/2)=(2w)^{-1/2},\quad
+ \cos v=\sqrt{\frac{1-t/\sqrt2}{2(1-w)}},\quad
+ \cos b=\frac{tc}{\sqrt w},\quad
+ \cos d=\frac{th}{\sqrt{(1-w)(1-t/\sqrt2)}} .
+\]
+The four interval conditions put these numbers in $[0,1]$.
+The $12$ entry is $w\cos u-(1-w)=0$. The $34$ entry is
+$w-(1-w)\cos(2v)=t/\sqrt2$. The $13$ and $24$ entries are
+$w\cos(u/2)\cos b-i(1-w)\cos v\cos d=t(c-ih)/\sqrt2$.
+The other two cross entries are their conjugates. Undo the diagonal gauge.
+Each first-branch atom gets $m$ slots and each second-branch atom $q-m$.
+The construction is exact for real $t$, including transcendental values.
+
+Write $L(t)=t^2c^2$, $U(t)=1-t^2h^2/(1-t/\sqrt2)$ and $Y(t)=(1+t/\sqrt2)/2$.
+The crossing equation gives $L(a)=U(a)=w_*$ and $1/2<w_*<Y(a)$.
+$L$ increases and $U$ decreases strictly for $t>0$.
+$Y-L$ is concave and positive at both endpoints of $[0,a]$.
+Thus $I(t)$ has nonempty interior for $0<t<a$, and $I(0)=\{1/2\}$.
+Near $a$ both active endpoints have nonzero one-sided slopes of opposite sign.
+There are constants $b_1,b_2>0$ such that, for small $e>0$,
+\[
+ [w_*-b_1e,w_*+b_1e]\subset I(a-e)
+ \subset[w_*-b_2e,w_*+b_2e].
+\]
+
+Since $d(\Phi_{a-e},\Phi_a)\le e$ by linear interpolation of two channels,
+$S(a-e)\ge s_{\Phi_a}(e)$. Theorem~\ref{thm:four-cost} gives the lower exponent $1/2$.
+For the upper bound, Dirichlet gives $q\le Q$ with $\dist(qw_*,\Z)\le1/Q$.
+For every $\nu>0$, Roth's theorem \cite{Roth} gives $\dist(qw_*,\Z)\ge q^{-1-\nu}$
+eventually, so $q\ge Q^{1/(1+\nu)}$ for all large $Q$ for the chosen denominators.
+Consequently $|w_*-m/q|\le Q^{-1-1/(1+\nu)}$. Choose the least integer
+$Q$ making this last bound at most $b_1e$. The exact ensemble above gives
+the upper logarithmic exponent at most $1/(1+1/(1+\nu))$.
+Let $\nu\downarrow0$.
+\end{proof}
+
+For large $q$, let $t_{4q}$ be the largest $t\in[0,a]$ attained exactly in $\F_{4q}$.
+The following prescribed-size bounds follow from compactness, the endpoint obstruction, and choosing $m$ nearest to $qw_*$:
+\[
+ \frac{c_0}{4q}\dist(4qw_*,\Z)\ \le\ a-t_{4q}\ \le\
+ \frac{1}{b_1q}\dist(qw_*,\Z).
+\]
+Moreover $S(a-e)=\Theta(e^{-1/2})$ if and only if $w_*$ is badly approximable.
+Indeed a lower bound $\dist(qw_*,\Z)\ge b/q$ supplies the lower bound on $S$
+and forces Dirichlet's $q\ge bQ$, giving the upper bound. Conversely, if
+$q\dist(qw_*,\Z)\to0$ on a subsequence, choose $e=\dist(qw_*,\Z)/(b_1q)$
+there. Then $S(a-e)\sqrt e\to0$. This identifies the arithmetic condition;
+the partial quotients of this specific degree-six number are not determined here.
+
+\section{A 36-level channel at Choi rank 16}
+\begin{theorem}\label{t:36}\label{m2:E07}
+There is an explicit channel on $M_{36}$ of Choi rank $16$ with
+$s_\Phi(e)=\Theta(e^{-5/4})$. This improves both the system dimension and Choi rank of Theorem~\ref{thm:chain-compiler} at $k=5$.
+\end{theorem}
+\noindent\textbf{Proof roadmap.} Encode the nine cyclic covariances and a reduced list of commutator seeds in relation blocks. The induced ten-variable skew form gives the lower bound. A nine-layer rational Weyl model gives the matching upper exponent.
+
+\begin{proof}
+Use a nine-cycle to organize the covariances.
+Indices are in $\Z/9$. Put $\alpha=(\sqrt5-1)/2$, $\omega=e^{2\pi i\alpha}$,
+$B_{i,i+1}=1$, $B_{i+1,i}=-1$, all other entries zero. Use canonical group-trace
+unitaries satisfying $w_iw_j=\omega^{B_{ij}}w_jw_i$ and
+$Tw_iT^*=\zeta_iw_{i+1}$, with $\zeta_8=\omega$ and other $\zeta_i=1$.
+For example take the twisted group algebra of $\Z^9$ and its crossed product by
+the trace-preserving cyclic signed-phase automorphism. Nontrivial shift powers
+have trace zero, as do nonzero base-lattice monomials.
+
+For $ad=bc$ use the unitary $2^{-1/2}\left(\begin{smallmatrix}a&b\\d^*&-c^*\end{smallmatrix}\right)$.
+Make one block for each of the nine covariances. For even $i$ use
+$Tw_i=\zeta_i w_{i+1}T$. For odd $i$ use $T^*w_{i+1}=w_iT^*$.
+Make four blocks for the seed relations at $(0,1),(1,3),(0,3),(0,4)$.
+For $v=T,w_0,w_1,w_3,w_4$ use the five blocks
+$2^{-1/2}\left(\begin{smallmatrix}v&I\\I&-v^*\end{smallmatrix}\right)$.
+The target comes from this block-diagonal unitary in the tracial algebra.
+There are eighteen blocks and no singleton. Modulo scalar phases its bath entries
+are $I,T,T^*$, one orientation at every $w_i$, and the other orientation at
+$0,1,3,4$. These sixteen labels are trace-orthogonal; their scalar system masks
+have disjoint nonempty supports. The normalized Choi state has rank sixteen.
+
+For stability take an arbitrary joint-unitary comparison at half-diamond error $e$.
+Project its array of bath blocks orthogonally, in the system indices, onto the mask span.
+The sum of squared normalized bath Hilbert--Schmidt residuals is at most $36e$:
+it is 36 times the approximant's normalized Choi mass outside the target support.
+On each projected slot write $cY_v$ for its mask coefficient and unknown common bath
+operator. Averaging the scaled original slots gives $\|Y_v\|_{\rm op}\le\sqrt2$.
+Thus each block row inner product differs from its prescribed unitary row inner
+product by $O(\sqrt e)$ in normalized $2$-norm. All constants are independent
+of the bath size. Write $D_v=Y_vY_v^*-I$. Each row containing $a,b$ imposes
+$D_a+D_b=O_2(\sqrt e)$.
+
+Each of the five adjoint tests gives $D_v,D_{v^*}=-D_1+O_2(\sqrt e)$.
+A seed row with two tested labels therefore gives $D_1=O_2(\sqrt e)$.
+Every remaining label occurs with a tested $T$ or $T^*$ label in a covariance
+row. Hence all defects are $O_2(\sqrt e)$. Singular-value rounding costs this
+same order since $|x-1|\le|x^2-1|$ for $x\ge0$.
+Right-gauge every slot by the polar adjoint for $Y_1$. The anchor now rounds
+to $I$ and orthogonality in each adjoint block identifies its two rounded
+labels as adjoints up to $O_2(\sqrt e)$. Untested vertices occur in one
+orientation throughout, so the underlying rounded $w_i$ is well-defined.
+The remaining row orthogonalities recover all thirteen relations to this error.
+
+Conjugation translates the four seeds to every nonzero difference up to sign.
+The nine rounded generators and $T^9$ satisfy the ten-direction alternating
+relations with form
+\[
+ A=\begin{pmatrix}B&-\mathbf1\\\mathbf1^\top&0\end{pmatrix}.
+\]
+The kernel of $B$ consists of constants and the border pairs them nontrivially.
+For completeness, on the $s^2$-dimensional space $M_s$, a conjugation applied
+to an ordered unitary word with exponents $x\in[0,H)^{10}\cap\Z^{10}$ has
+residual $O(H\sqrt e)$ for its ideal eigenphase $\omega^{(Ax)_j}$.
+Different tuples $Ax$ differ in an integer coordinate of size $O(H)$.
+Bad approximability of the golden angle gives phase windows separated by
+$\gtrsim 1/H$ in each coordinate. Projecting onto each correct window loses
+$O(H^2\sqrt e)$ in vector norm. Ten successive projections retain a fixed
+success probability for $H=\lfloor c e^{-1/4}\rfloor$ and small $c$.
+Their distinguishable outcome effects sum to at most the identity of $M_s$.
+Taking traces gives $s^2\gtrsim H^{10}$, as in Theorem~\ref{thm:weyl-superlinear}.
+
+For the upper bound construct a finite model with nine layers. Rational symplectic reduction gives integral $E$ of full rank and
+$L>0$ with $E^\top J E=L^2A$ for the standard five-pair form $J$.
+Its columns supply Weyl monomials for $w_i$ on one layer and for the wrap $T^9$.
+Use conjugated monomials on successive layers so the cyclic shift, with the wrap
+on the final layer, realizes $Tw_iT^*=\zeta_iw_{i+1}$. In rational models
+evaluate these same layer formulas on finite Weyl pairs, and use the always-unitary
+bottom-right entry $-d^*a^*b$ in each relation block. Removing the singleton
+and moving a seed to another pair at the same distance preserve this construction.
+Every slot-pair trace is a fixed finite sum of closed-layer monomial traces:
+nonzero lattice exponents vanish at sufficiently large denominators, and
+zero exponents give smooth exponentials of the five angles. More explicitly the
+rational angles are consecutive Fibonacci approximants divided by $L^2$;
+dimensions $L^2q$ per coordinate suffice even before reducing fractions.
+The dimension-weighted Fibonacci bundles from the proof of Theorem~\ref{thm:weyl-superlinear}
+give dimension $O(q^5)$, coordinate displacements $O(q^{-2})$ and
+dimension-weighted first displacements $O(q^{-4})$. Taylor's formula gives
+$O(q^{-4})$ error in all entries, hence in diamond norm at fixed system size.
+Consecutive scales have bounded ratio.
+\end{proof}
+
+The same construction on an odd cycle of length $2k-1$ with a difference basis
+$D\ni0$ gives size $6k-2+2|D|$ and rank $2k+|D|+2$ for $k\ge2$.
+Use one seed for every distance $1,\ldots,k-1$ between two vertices of $D$.
+For $k=5$ any such difference basis needs four vertices because three yield
+at most three unoriented distances. This is a restriction of this encoding only.
+
+\section{Five-unitary moments from an averaged phase measurement}
+For matrices of scalar phase moments use the compact convex set $\mathcal C_5$.
+Normalize a tracial tuple on the left to $(I,U,V,W,Z)$ and write
+$G_{ij}=\tau(U_i^*U_j)$, $\delta=\|UV-VU\|_2$.
+The averaged first Fourier coefficient is the quantity used to control the moment error.
+
+\begin{theorem}\label{t:five}
+For $m\ge1$, put $c_j=\cos(\pi j/(2m+2))/\sqrt{m+1}$, $-m\le j\le m$,
+$\rho_m=\cos(\pi/(2m+2))$, $b_m=\sum |j|c_j^2$. Then
+\[
+ \dist_{\max}(G,\mathcal C_5)\le
+ \inf_{m\ge1}\max\{1-\rho_m,b_m\delta\}=O(\delta^{2/3})
+ \quad(\delta\downarrow0).
+\]
+The estimate applies to any relative triple after normalization and relabeling.
+\end{theorem}
+\noindent\textbf{Proof roadmap.} Average a phase measurement on one relative unitary and the spectral measurement of another. The first Fourier coefficient controls one error and repeated commutators control the other.
+
+\begin{proof}
+First take $V=\sum_\ell v_\ell E_\ell$ of finite spectrum. Set
+$F_\theta=\sum_j c_j e^{-ij\theta}U^j$ and
+$M_{\theta\ell}=F_\theta E_\ell F_\theta^*$. With normalized circle measure,
+$\sum_\ell\int M_{\theta\ell}=I$.
+At each point of positive mass use the state
+$A\mapsto \tau(M_{\theta\ell}A)/\tau(M_{\theta\ell})$ on $I,W,Z$.
+Its order-three correlation matrix belongs to the scalar phase hull:
+an extreme rank-$r$ Gram requires $r^2\le3$ by the Hermitian diagonal
+perturbation argument of \cite{LiTam}. Duplicate the first phase with
+multipliers $e^{i\theta}$ and $v_\ell$ for the two extra coordinates.
+Average the resulting matrices against $\tau(M_{\theta\ell})\,d\theta$.
+This belongs to $\mathcal C_5$ by convexity and compactness. The matrices
+being integrated are explicit, so there is no measurable-selection condition
+on their atomic representations.
+
+The $I,W,Z$ submatrix is unchanged. The effective first moment of the $U$
+coordinate is $\sum_\ell\int e^{i\theta}M_{\theta\ell}=\rho_m U$, since
+$\sum c_{j+1}c_j=\rho_m$. The $U,V$ entry is
+\[
+ \sum_\ell\int e^{-i\theta}v_\ell\,\tau(M_{\theta\ell})\,d\theta
+ =\sum_jc_j c_{j+1}\tau(U^j VU^{-j-1})
+ =\rho_m\tau(U^*V).
+\]
+Thus every affected entry involving $U$ incurs error at most $1-\rho_m$,
+and its diagonal is exact. The effective $V$ operator for entries against
+$I,W,Z$ is $V_m=\sum_j c_j^2 U^jVU^{-j}$. Telescoping gives
+$\|V_m-V\|_2\le b_m\delta$. This proves the maximum bound. Spectral
+step approximation and closedness extend it to arbitrary $V$.
+Finally $1-\rho_m\le\pi^2/[8(m+1)^2]$ and $b_m\le m$.
+Taking $m$ of order $\delta^{-1/3}$ proves the rate; at $\delta=0$ let $m\to\infty$.
+\end{proof}
+In particular a static separation of size $d_0$ forces each eligible
+relative commutator norm to be at least a constant times $d_0^{3/2}$
+in the small-defect regime. No converse, sharpness of this power, or
+five-coordinate separation is assumed.
+
+\paragraph{How many measured pairs can separate five unitaries?}
+A separating Hermitian linear witness on five coordinates must involve at
+least eight of the ten unordered off-diagonal pairs. If it uses exactly
+eight, the two missing pairs must be disjoint. Indeed, suppose one vertex
+has at most two measured neighbors $a,b$ (choose arbitrary distinct
+additional neighbors if necessary). On the other four vertices apply
+The four-unitary coupling in Theorem~\ref{thm:four-coupling}, specifying the spectral law of $u_a^*u_b$
+as one preserved relative marginal. On the three vertices $a,b$ and the
+removed vertex, use the same theorem with one repeated coordinate to
+preserve that marginal again. Divide both scalar tuples by the phase at
+$a$. Their common pair is now $(1,v)$ with identical law. Take conditional
+laws given $v$ in both tuples and multiply these two probability kernels.
+Regular conditional laws exist on compact tori. Integrating their product
+yields one five-phase law realizing every measured entry. A separating
+graph must therefore have minimum degree three; its complement in $K_5$
+is a matching. This proof also glues any number of four-coordinate tables
+from the same tracial tuple along a single common pair, when no cross-page
+moments are requested.
+
+The same argument cannot prescribe two overlapping relative spectral laws
+on a triple. For a counterexample take the normalized qubit trace and
+$X=\sigma_x$, $Z=\sigma_z$, $H=(X+Z)/\sqrt2$. The four unitaries
+$(I,X,Z,H)$ have a scalar Gram by the four-unitary theorem. If a model
+also preserved the spectral laws of $X$ and $Z$, their scalar values
+would be unbiased signs, and their zero correlation would give
+$\mathbb E|x+z|=1$. But the measured moments require
+$\mathbb E[\bar h(x+z)]=\tau(H^*(X+Z))=\sqrt2$.
+This rules out a direct extension of pair gluing that fixes these two
+relative laws simultaneously.
+
+
+There is a quantitative variant. Write $h_{\rm tr}(C),h_{\rm ph}(C)$
+for the suprema of $\sum C_{ij}G_{ij}$ over tracial and scalar moments,
+with $C$ Hermitian. For any vertex delete its two smallest incident
+coefficient moduli, calling their sum $u$. For the remaining objective
+the suprema agree by gluing. Both perturbations cost at most $2u$, hence
+$h_{\rm tr}(C)-h_{\rm ph}(C)\le4\min_{\rm vertices}u$.
+
+A scalar upper certificate for a proposed separator can use a three-angle
+grid. Fix $z_1=1$, round $z_2,z_3,z_4$ to $K$th roots of unity and
+maximize over $z_5$ analytically (its linear part contributes twice the
+modulus of its coefficient). Write $h_K$ for this grid maximum and
+$b_i=\mathbf1_{\{2,3,4\}}(i)$. Then
+\[
+ 0\le h_{\rm ph}(C)-h_K\le
+ \frac{\pi^2}{K^2}\sum_{i<j}|C_{ij}|(b_i+b_j)^2 .
+\]
+At a continuous global maximizer keep its fifth phase and round the middle
+three. The linear Taylor variation vanishes by stationarity. The edge
+remainder follows from $|e^{ix}-1-ix|\le x^2/2$ and the phase changes of
+size at most $\pi/K$. Optimizing the fifth phase on the grid can only help.
+For algebraic coefficients every fixed-grid value can be bounded outwards.
+
+A six-coordinate control tests whether a numerical search can detect a
+genuine advantage. Use three Pauli matrices $P_i$ and the three unitaries
+$(P_i+P_j)/\sqrt2$ for $i<j$, the real rank-three geometry of \cite{DykemaJuschenko2011}.
+Score a tuple by the negative sum of the three squared normalized
+Hilbert--Schmidt defects in these identities. This is a linear moment
+witness and the Pauli score is zero. For scalar phases, among three
+unoriented lines in the plane two have acute angle at most $\pi/3$.
+For that pair $|\Re(\bar z_i z_j)|\ge1/2$. The modulus of
+$(z_i+z_j)/\sqrt2$ is $\sqrt{1+\Re(\bar z_i z_j)}$, so the scalar
+score is at most $-(\sqrt{3/2}-1)^2<-0.0505$. This analytic bound certifies separation.
+
+
+
+\section{Exact synthesis after depolarizing noise}
+For fixed $n\ge2$ let $\D(X)=\tr(X)I/n$. The neighborhood result below gives
+common sizes for equal-weight ensembles and flat baths, in the setting of
+mixed-unitary synthesis with depolarizing noise~\cite{Watrous} and finite
+averaging sets~\cite{SZ}.
+
+\setcounter{theorem}{-1}
+\begin{theorem}[Explicit depolarizing ball]\label{t:depolarizing-ball}\label{m2:E05}
+Let $d=n^2-1$ and let $\Delta$ be Hermiticity-preserving with
+$\Delta(I)=0$ and $\tr(\Delta(X))=0$ for every $X$. Set
+$\delta(\Delta)=\frac12\|\Delta\|_\diamond$. If
+\[
+ \delta(\Delta)\le r(n):=\frac{1}{1056n^2},
+\]
+then $\D+\Delta$ is an average of exactly $m(n)=32n^2d$ unitary
+conjugations with equal weights, counting repetitions, and belongs to
+$\mathcal F_{m_{\rm flat}}$ for $m_{\rm flat}=128nd$.
+Every full ball centered at $\D$ in this affine space consisting of
+completely positive
+maps has half-diamond radius at most $1/n^2$.
+\end{theorem}
+
+\noindent\textbf{Proof roadmap.}
+Build a fixed-size ensemble for one rank-one perturbation of $\D$.
+A Gaussian basis estimate bounds the sum of the coefficients needed to
+assemble an arbitrary small perturbation. A separate implementation of
+the elementary block reduces the bath dimension.
+
+\begin{proof}
+\emph{Step A. Elementary block.}
+For traceless Hermitian contractions $A,B$, put
+\[
+ C_{A,B}(X)=\D(X)+\frac{A\tr(BX)}{4n}.
+\]
+Write $k=\lfloor n/2\rfloor$ and $Z=\diag(I_k,-I_k,0_{n-2k})$.
+To represent $A/2$, diagonalize $A$ and order its eigenvalues $a_i$
+so that all partial sums $s_i=\sum_{j\le i}a_j$ lie in $[-1,1]$.
+At a nonzero partial sum, a remaining eigenvalue of opposite sign
+exists because the remaining sum is $-s_i$. At zero, take any remaining
+eigenvalue. Each path edge $(i,i+1)$ contributes the two diagonal entries
+$(s_i,-s_i)$, and their sum is $\diag(a_1,\ldots,a_n)$ since $s_n=0$.
+Split the path edges into the two alternating matchings. Put on each
+edge the two choices of block
+\[
+ \begin{pmatrix}s_i&\pm\sqrt{1-s_i^2}\\
+                 \pm\sqrt{1-s_i^2}&-s_i\end{pmatrix}.
+\]
+In each matching, pair any two unused endpoints with the same blocks at
+$s_i=0$ and leave one zero singleton for odd $n$. For each matching use
+one common sign choice in all its blocks. Both sign matrices are unitarily
+conjugate to $Z$, and their average gives the diagonal contribution of
+that matching. Adding the two averages and dividing by two expresses $A/2$
+as an equal average of four conjugates of $Z$. The same argument applies
+to $B/2$.
+
+The core channel $X\mapsto\D(X)+Z\tr(ZX)/n$ first dephases the input, then
+acts on the diagonal by the table $(1+z_i z_j)/n$, where $z_i=Z_{ii}$.
+The numerator is the adjacency matrix of an $n$-regular bipartite
+multigraph. Hall's theorem gives a perfect matching, and removing
+one matching at a time decomposes the matrix into $n$ permutation
+matrices. Precede each permutation by each of the $n$ powers of the
+diagonal clock unitary. The resulting $n^2$ terms implement the core.
+Precompose by the four conjugations whose adjoints rotate $Z$ to the
+terms for $B/2$, and postcompose by the four rotations for $A/2$.
+Averaging gives $C_{A,B}$ in $16n^2$ slots, also when $A$ is scaled
+by any factor in $[0,1]$.
+
+\medskip
+\noindent\emph{Step B. Gaussian basis estimate.}
+Let $G$ be a standard real Gaussian on the traceless Hermitians with
+the Hilbert--Schmidt inner product, and let $\Psi$ be any CPTP map on
+$M_n$. Choose a Stinespring isometry $V$ for $\Psi$ and put
+$A_v=(\bra{v}\otimes I)V$ for $\|v\|_2=1$ or $v=0$. The centered Gaussian
+process $X_v=\langle v,\Psi(G)v\rangle$ has increments of standard deviation
+at most
+\[
+ \|A_v^*A_v-A_w^*A_w\|_F
+ \le 2\|A_v-A_w\|_F
+ = 2\|\Psi(I)^{1/2}(v-w)\|_2 .
+\]
+The first bound on standard deviation follows by projecting onto the
+traceless subspace, and the matrix inequality uses
+$\|A_v\|_{\rm op},\|A_w\|_{\rm op}\le1$. Apply the Sudakov--Fernique
+comparison~\cite{Vershynin2026} with the process
+$2\langle g,\Psi(I)^{1/2}v\rangle_{\mathbb R}$, where $g$ is standard
+Gaussian on the realification of $\mathbb C^n$. The expected
+positive supremum is at most $2\sqrt{2\tr\Psi(I)}=2\sqrt{2n}$.
+Applying the same bound to $-X_v$ gives
+$\mathbb E\|\Psi(G)\|_{\rm op}\le4\sqrt{2n}$. The map
+$G\mapsto\|\Psi(G)\|_{\rm op}$ is $\sqrt n$-Lipschitz since
+$0\le\Psi^*(\ketbra{v}{v})\le I$ for unit $v$ and therefore
+$\|\Psi^*(\ketbra{v}{v})\|_F\le\sqrt n$. Gaussian Poincar\'e gives
+\[
+ \mathbb E\|\Psi(G)\|_{\rm op}^2\le32n+n=33n.
+\]
+
+Write $\delta=\delta(\Delta)$. For $\delta>0$ the diamond dual
+SDP~\cite{WatrousSDP2013} yields $Y\ge\pm nJ_\Delta$ with
+$\tr_{\rm out}Y\le2\delta I$. The two positive operators
+$(Y\pm nJ_\Delta)/2$ have the same output partial trace
+$\tr_{\rm out}(Y)/2$, since $\tr_{\rm out}J_\Delta=0$.
+Add the same positive operator
+$(I/n)\otimes(\delta I-\tr_{\rm out}(Y)/2)$ to both and divide by $\delta$.
+These are the unnormalized Choi matrices of CPTP maps $\Psi_\pm$, with
+$\Delta=\delta(\Psi_+-\Psi_-)$. For $\delta=0$ take $\Psi_+=\Psi_-$.
+
+Let $(B_i)_{i=1}^d$ be a Haar-random orthonormal basis of the
+traceless Hermitians and put
+$Q=4n\sum_i\|B_i\|_{\rm op}\|\Delta(B_i)\|_{\rm op}$.
+Each column is uniform on the unit sphere. Gaussian radial independence
+and $\mathbb E\|G\|_F^2=d$ give
+\[
+ \mathbb E Q=4n\,\mathbb E\bigl[\|G\|_{\rm op}\|\Delta(G)\|_{\rm op}\bigr]
+ \le 264n^2\delta\le\tfrac14 .
+\]
+Indeed, apply Cauchy--Schwarz to each of the two CPTP terms, using the
+Gaussian second-moment bound also for the identity map. A basis with
+$Q<1/2$ exists. By continuity an enumeration of a dense algebraic
+sequence of orthogonal changes of basis finds one with this strict
+inequality. For example, products of coordinate-plane rotations with
+rational sine and cosine are dense in the rotation group, which acts
+transitively on oriented orthonormal bases.
+
+\medskip
+\noindent\emph{Step C. Equal-weight assembly.}
+Use $\Delta(X)=\sum_i\Delta(B_i)\tr(B_iX)$ and set
+$q_i=4n\|B_i\|_{\rm op}\|\Delta(B_i)\|_{\rm op}$.
+Each term with $q_i>0$ is $q_i(C_{A_i,\widehat B_i}-\D)$ for
+$A_i=\Delta(B_i)/\|\Delta(B_i)\|_{\rm op}$ and
+$\widehat B_i=B_i/\|B_i\|_{\rm op}$. Take $M=2d$ blocks of
+weight $1/M$. Give term $i$ exactly $\ell_i=\lceil Mq_i\rceil$ blocks
+and scale $A_i$ in those blocks by $Mq_i/\ell_i$. Since
+$\sum_{q_i>0}\ell_i\le MQ+d<2d$, fill the unused blocks with $\D$.
+Their average is $\D+\Delta$, with $M\cdot16n^2=m(n)$ equal slots.
+
+\medskip
+\noindent\emph{Step D. Flat-bath realization.}
+An elementary block lifts to $M_{2n}$ using $A\otimes I_2,B\otimes I_2$.
+Initializing with a flat qubit and tracing it out after the lifted
+channel returns $C_{A,B}$: the lifted correction on $X\otimes I_2/2$
+is $(A\otimes I_2)\tr(BX)/(8n)$. For the core on $M_{2n}$ choose
+$Z=I_n\otimes\diag(1,-1)$. Its action dephases the sign qubit, preserves
+its diagonal populations, and replaces the $n$-dimensional factor
+by $I_n/n$. Implement the sign dephasing with identity and the sign
+phase in a flat control qubit, and the replacement with a SWAP to
+a flat $n$-register. The core costs a bath of dimension $2n$.
+Including the sixteen equally weighted rotations and the lift qubit
+costs $64n$ per elementary block. The direct sum of the $2d$ block baths
+has dimension $128nd$.
+
+\medskip
+\noindent\emph{Radius obstruction.}
+On the ray $\D-\alpha(\id-\D)$ the normalized Choi eigenvalue on the
+Bell vector is $(1-\alpha d)/n^2$. At $\alpha=1/d$ the channel is the
+uniform mixture of the $d$ nonidentity Weyl conjugations. The distance
+from $\D$ is at most $1/n^2$ by the total variation of their weights
+against the uniform law on all $n^2$ Weyls, and the Bell input attains it
+because the Weyl Choi vectors are orthonormal. For $\alpha>1/d$ the
+eigenvalue is negative. By homogeneity on the ray any larger radius
+contains a map beyond this point.
+\end{proof}
+
+\paragraph{Sharp norm conversion.}
+For the perturbation $\Delta$ in Theorem~\ref{t:depolarizing-ball},
+let $L_\Delta$ denote its Liouville matrix on a Hilbert--Schmidt
+orthonormal traceless Hermitian basis. Then
+\[
+ \|L_\Delta\|_F=n\|J_\Delta\|_F
+ \le\frac{n}{\sqrt2}\|J_\Delta\|_1
+ \le\sqrt2\,n\,\delta(\Delta).
+\]
+The identity follows by reshuffling the entries of the unnormalized Choi
+matrix into the full Liouville matrix, whose identity row and column
+vanish. The positive and negative parts of $J_\Delta$ have trace
+$\|J_\Delta\|_1/2$ each, so the sum of their squared Frobenius norms is at
+most $2(\|J_\Delta\|_1/2)^2$. The last inequality tests the diamond norm on
+the Bell state. For the difference of two Hilbert--Schmidt orthogonal
+unitary conjugations, the Choi difference has one eigenvalue of each sign,
+$\pm1$. The Bell input attains diamond norm two, so all bounds are equalities.
+
+For $\Phi$ in the matrix-bath closure, write $E_\Phi(\eta)$ for the least
+exact full-matrix bath size of $(1-\eta)\Phi+\eta\D$. Here the target changes
+with $\eta$, whereas $s_\Phi$ approximates one fixed target.
+
+\begin{theorem}\label{t:noise}
+For $0<\eta\le1/2$ and $n\ge2$,
+\[
+ \begin{split}
+ s_\Phi(\eta)\le E_\Phi(\eta)
+ &\le \frac{m_{\rm flat}}{\eta}+
+       \frac{4}{r(n)}\,s_\Phi\bigl(r(n)\eta/4\bigr)\\
+ &=\frac{128n(n^2-1)}{\eta}
+     +4224n^2\,s_\Phi\bigl(\eta/(4224n^2)\bigr).
+ \end{split}
+\]
+Thus $E_\Phi(\eta)\le C_n(s_\Phi(c_n\eta)+\eta^{-1})$ with
+$c_n=1/(4224n^2)$ and $C_n=\max\{4224n^2,128n(n^2-1)\}$.
+In particular, for a fixed target known to have stretched-exponential lower
+growth, the lower and upper logarithmic exponents of these two profiles
+agree separately. For $0<\gamma<1$, a two-sided law
+$\log s_\Phi(e)=\Theta(e^{-\gamma})$ is equivalent to
+$\log E_\Phi(\eta)=\Theta(\eta^{-\gamma})$.
+\end{theorem}
+
+\noindent\textbf{Proof roadmap.}
+Round the correction bath size to a multiple of the common size first.
+Choose the approximate bath's replication so that the remaining correction
+lies inside the explicit depolarizing ball.
+
+\begin{proof}
+Put $r=r(n)$ and choose $\Psi\in\mathcal F_s$ with
+$s=s_\Phi(r\eta/4)$ and $d_\diamond(\Psi,\Phi)\le r\eta/4$.
+Let $B$ be the smallest positive multiple of $m_{\rm flat}$ with
+$B\ge4\eta s/r$, and put
+\[
+ A=s\left\lfloor\frac{(1-\eta)B}{\eta s}\right\rfloor,\qquad
+ \theta=\frac{B}{A+B}.
+\]
+The expression inside the floor is at least $4(1-\eta)/r\ge 2/r>1$,
+so $A\ge s$. The floor gives
+\[
+ 0\le \frac{\theta-\eta}{\theta}
+   =\frac{\eta}{B}\left(\frac{(1-\eta)B}{\eta}-A\right)
+   <\frac{\eta s}{B}\le r/4.
+\]
+The affine correction
+\[
+ R=\D+\frac{1-\eta}{\theta}(\Phi-\Psi)
+             +\frac{\theta-\eta}{\theta}(\Psi-\D)
+\]
+satisfies $d_\diamond(R,\D)\le r/2<r$, using $\theta\ge\eta$ and
+$d_\diamond(\Psi,\D)\le1$. Theorem~\ref{t:depolarizing-ball} realizes
+$R$ on a bath of dimension $m_{\rm flat}$. Amplifying $\Psi$ and $R$ to
+$A$ and $B$, respectively, gives
+$(1-\theta)\Psi+\theta R=(1-\eta)\Phi+\eta\D$ on the direct sum. Moreover
+\[
+ A+B\le B/\eta\le m_{\rm flat}/\eta+4s/r .
+\]
+Conversely the exact noisy target is within $\eta$ of $\Phi$.
+At stretched-exponential scales the additive $\eta^{-1}$ is negligible
+in the upper comparison and in its inverse at rescaled accuracy.
+Constant rescaling of the argument preserves liminf and limsup of
+$\log\log s(e)/\log(1/e)$, and preserves two-sided power comparisons.
+\end{proof}
+
+For an algebraic target one can test exact noisy-ray membership at any
+fixed bath budget $S$. For each $1\le r\le S$, impose unitarity on a complex
+matrix of size $nr$ and equality of its channel coefficients with those of
+$(1-\eta)\Phi+\eta\mathcal D$. In real and imaginary coordinates these are
+quadratic equations in the coupling variables, with affine dependence on
+$\eta$. Projection onto the $\eta$-axis gives a semialgebraic set with
+algebraic endpoints. This finite test supplies neither a complexity bound
+nor asymptotics for those endpoints.
+
+There is a geometric consequence. The closure of the union of the flat-bath
+classes is convex by block replication and rational weight approximation.
+Every relative-interior point has an exact finite flat bath: extend the
+ray from $\D$ through the point a short distance within the closure, and
+apply Theorem~\ref{t:noise} (use the Weyl twirl for $\D$ itself). In fact an
+entire neighborhood has a common exact bath size, since the correction $R$
+lies at distance at most $r/2$ from the center of the radius-$r$ ball.
+A compact interior subset has a common exact size by a finite subcover and
+amplification to a common multiple. Persistent growth for a fixed target
+in this closure therefore requires a boundary point.
+
+\paragraph{Slot count on the explicit ball.}
+Any common equal-weight slot count for this ball is at least $n^2$:
+the center $\D$ has Choi rank $n^2$, and each unitary term contributes
+rank one. Theorem~\ref{t:depolarizing-ball} gives $32n^2(n^2-1)$ slots,
+ruling out super-polynomial slot growth on this ball. The optimal
+exponent remains in $[2,4]$, and the flat-bath construction gives
+the upper exponent three.
+
+
+
+\section{The fixed dyadic bracket}\label{app:dyadic}
+
+For completeness, use the dyadic lamp group of
+\cite[Section~8.1]{DouglasMghirbi2026}: $t$ shifts the integer sites by
+one and fixes the noninteger dyadic sites, $u$ doubles site addresses,
+and $a,b$ are the lamps at zero generating $S_3$. Put
+$s_0=utu^{-1}$, $v=ts_0t^{-1}$ and $j=ab$. Use the relator words
+\[
+\begin{gathered}
+ a^2,\ b^2,\ (ab)^3,\ s_0^{-1}utu^{-1},\
+ v^{-1}ts_0t^{-1},\ t^2v^{-1}s_0^{-1},\ [s_0,v],\ j^{-1}ab,\\
+ [u,x],\ [v,x],\ [s_0,txt^{-1}],\ [x,tyt^{-1}]
+ \quad(x,y\in\{a,b\}).
+\end{gathered}
+\]
+Use singleton anchors for the empty word, the signed letters, and
+each proper prefix of length at least two, counted by occurrence.
+There are 72 anchors. Each prefix extension $xy=z$ gives a triangle
+block $2^{-1/2}\left(\begin{smallmatrix}1&y\\x&-xy\end{smallmatrix}\right)$,
+including the final extension with $z=1$. Together with an inverse
+triangle per generator there are 82 triangles. The group-trace
+channel $Y$ of these blocks is on $M_{236}$. Its basis-input table
+is realized by the real scalar blocks obtained by setting all
+labels to one. The one-round lower bound of
+\cite[Theorem~10.1]{DouglasMghirbi2026} gives
+$\log s_Y(\varepsilon)\gtrsim\varepsilon^{-1/5}$: the first $M$
+powers of $t$ have length $O(M)$ and pairwise commutator filling
+area $O(M^2)$ by their dyadic estimate, so the counting condition
+is $\sqrt M\,O(M^2)\sqrt\varepsilon\lesssim1$.
+
+For the upper bound take $N=8L$ cyclic sites with one regular
+six-dimensional $S_3$ representation at each site. Let $T_0,S_0,V_0$
+shift all sites by one and the even and odd sites by two, respectively,
+and tensor each with the forward shift of an $L$-state clock.
+Mean displacement over the two parities is additive and equals
+one for each of these three shifts, so equal base words also have
+equal clock shifts.
+Let $K_0$ be a site permutation sending $i$ to $2i$ for $|i|\le L$,
+and put $K_L=S_0^{-L}K_0T_0^L$, using the same symbols for induced
+unitaries. Both send $-h$ to $-2h$ for $0\le h\le L$. Thus
+$K_0^*K_L=e^{iD}$ has a self-adjoint logarithm $D$ of norm at most
+$\pi$ in the commutant of those site algebras. At clock position $h$
+take the dilation block
+$U_h=S_0^h K_0 e^{ihD/L}T_0^{-h}$. It fixes the zero-site lamps,
+and $U_L=U_0$. The relation $UT\approx S_0\otimes Z\, U$, with $Z$
+the forward clock shift, has defect at most $\pi/L$ by telescoping
+one interpolation step including at the wrap. Add a three-state
+register shifted by $U$ alone. The remaining generator relations
+hold exactly.
+
+For the fixed slot list, normalize each word as $ku^e$ where $k$
+uses integer-site lamps and parity translations and
+$e\in\{-1,0,1\}$. Moving $u$ to the right uses just the tested
+dilation and zero-site lamp relations. This follows by inspecting
+the prefixes in the displayed list; the only relators involving
+$u$ are the dilation of $t$ and its commutation with the zero-site
+lamps. For sufficiently large $L$ the finitely many integer
+residual words retain their equalities on the ring. Assign one
+representative per label, and in each triangle use the unitary
+block with its lower corner set by the actual product. Same-label
+slots are $O(L^{-1})$ apart in normalized Hilbert--Schmidt norm.
+Distinct heights have zero trace overlap by the three-state
+register; equal heights cancel the final dilation power.
+Distinct lamp patterns with equal permutations have zero trace
+overlap. Distinct parity translations differ on at least $N/2$
+sites, so the relative permutation has at most $3N/4$ cycles.
+Taking a tensor trace one cycle at a time bounds the remaining
+overlaps by $6^{-N/4}$.
+
+Tensor each assigned unitary with its complex conjugate. Each slot
+Gram coefficient then uses the squared modulus of its former
+normalized overlap. Different-label errors are $O(L^{-2})$.
+For equal labels use
+$1-|\tau(AB^*)|^2\le\|A-B\|_2^2$ on unitary slots. Thus every
+coefficient error is $O(L^{-2})$, and the finite matrix-unit
+expansion gives the same half-diamond order. The bath dimension
+is at most $(3L6^{8L})^2$, proving
+$\log s_Y(\varepsilon)=O(\varepsilon^{-1/2})$.
+
+\section*{Selected exact results and comparison classes}
+\begin{center}\small
+\begin{tabular}{@{}p{.21\linewidth}p{.31\linewidth}p{.40\linewidth}@{}}
+\toprule Result & Status and bath class & Value\\ \midrule
+Dephasing and depolarization & Exact optimum, flat matrix bath & \((1-s^2/R)_+\) in half-diamond distance, \(R=n,n^2\) respectively\\
+Depolarizing ball & {\raggedright Unital trace-preserving slice: certified radius, equal weights and flat bath\par} & \(1/(1056n^2)\); \(32n^2(n^2-1)\) slots; flat dimension \(128n(n^2-1)\)\\
+{\raggedright Six-coordinate Schur channel\par} & {\raggedright Certified half-diamond interval to the mixed unitaries\par} & \(0.05195<d_\diamond\le(1-2/\sqrt5)/2\)\\
+Weyl compiler & Matched exponent, fixed channel & \(M_{36}\), Choi rank \(16\), \(s_\Phi(e)=\Theta(e^{-5/4})\)\\
+\bottomrule\end{tabular}\end{center}
+\paragraph{Proofs and reproducibility.}
+Theorems 2.1--2.4 specify the spectrum and conservation model for the shell floors. In the Hermiticity-preserving slice $\Delta(I)=0$ and $\operatorname{tr}\Delta(X)=0$ for every $X$, Theorem~\ref{t:depolarizing-ball} gives, in the unital trace-preserving affine slice, a half-diamond ball of radius $1/(1056n^2)$, an equal-weight construction using $32n^2(n^2-1)$ slots, and a flat matrix bath of dimension $128n(n^2-1)$. Theorem~\ref{t:noise} applies to a changing noisy target. Proposition~\ref{prop:qubit-schur} uses distance to mixed unitaries. Section~5 and Theorem~\ref{t:36} concern a single use of a fixed channel.
+
+The file \path{anc/README.txt} gives entry points and expected outputs for the visibility, marked-bath, mask, transition, formula, dyadic-label, finite-shot and depolarizing-ball checks. Theorem~\ref{thm:exact-cap13} assumes ideal state preparation and readout and a stationary fresh bath on each use. The $364\,447$-use exclusion and $364\,448$-use construction refer to this experiment.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+
+\bibitem{Anantharaman2006}
+C.~Anantharaman-Delaroche, \emph{On ergodic theorems for free group actions on noncommutative spaces}, Probab. Theory Relat. Fields \textbf{135} (2006), 520--546.
+
+\bibitem{Boes2018}
+P.~Boes, H.~Wilming, R.~Gallego, and J.~Eisert, \emph{Catalytic quantum randomness}, Phys. Rev. X \textbf{8} (2018), 041016.
+
+\bibitem{DouglasMghirbi2026}
+S.~Douglas and N.~Mghirbi, \emph{Amenable groups with nearly exponential sofic profile, and quantum channels that need nearly linear memory}, \href{https://arxiv.org/abs/2610.04271v1}{arXiv:2610.04271v1} (2026).
+
+\bibitem{DykemaJuschenko2011}
+K.~Dykema and K.~Juschenko, \emph{Matrices of unitary moments}, Math. Scand. \textbf{109} (2011), 225--239. \href{https://doi.org/10.7146/math.scand.a-15186}{doi:10.7146/math.scand.a-15186}.
+
+\bibitem{Girard2022}
+M.~Girard, D.~Leung, J.~Levick, C.-K.~Li, V.~Paulsen, Y.~T.~Poon, and J.~Watrous,
+\emph{On the mixed-unitary rank of quantum channels}, Commun. Math. Phys.
+\textbf{394} (2022), 919--951. \href{https://arxiv.org/abs/2003.14405}{arXiv:2003.14405}.
+
+\bibitem{HaagerupMusat2011}
+U.~Haagerup and M.~Musat, \emph{Factorization and dilation problems for completely positive maps on von Neumann algebras}, Commun. Math. Phys. \textbf{303} (2011), 555--594. \href{https://doi.org/10.1007/s00220-011-1216-y}{doi:10.1007/s00220-011-1216-y}.
+
+\bibitem{HaagerupMusat2015}
+U.~Haagerup and M.~Musat, \emph{An asymptotic property of factorizable completely positive maps and the Connes embedding problem}, Commun. Math. Phys. \textbf{338} (2015), 721--752.
+
+
+\bibitem{Mozes2005}
+S.~Mozes, J.~Oppenheim, and B.~Reznik, \emph{Deterministic dense coding with partially entangled states}, Phys. Rev. A \textbf{71} (2005), 012311.
+
+\bibitem{Musat2025}
+M.~Musat, \emph{The Connes--Kirchberg Problem and infinite-dimensional phenomena in quantum information theory}, arXiv:2512.00432 (2025).
+
+\bibitem{MusatRordam2020}
+M.~Musat and M.~R\o{}rdam, \emph{Non-closure of quantum correlation matrices and factorizable channels that require infinite dimensional ancilla}, Commun. Math. Phys. \textbf{375} (2020), 1761--1776. \href{https://doi.org/10.1007/s00220-019-03449-w}{doi:10.1007/s00220-019-03449-w}.
+
+\bibitem{Beran2008}
+M.~R. Beran and S.~M. Cohen, \emph{Nonoptimality of unitary encoding with quantum channels assisted by entanglement}, Phys. Rev. A \textbf{78} (2008), 062337.
+
+\bibitem{Harris2018}
+S.~J. Harris, R.~H. Levene, V.~I. Paulsen, S.~Plosker, and M.~Rahaman, \emph{Schur multipliers and mixed unitary maps}, J. Math. Phys. \textbf{59} (2018), 112201.
+
+\bibitem{Khintchine}
+A.~Khintchine, \emph{\"Uber eine Klasse linearer diophantischer Approximationen}, Rend. Circ. Mat. Palermo \textbf{50} (1926), 170--195.
+
+\bibitem{Roth}
+K.~F. Roth, \emph{Rational approximations to algebraic numbers}, Mathematika \textbf{2} (1955), 1--20. Corrigendum, 168.
+
+\bibitem{RussoDye}
+B.~Russo and H.~A. Dye, \emph{A note on unitary operators in $C^*$-algebras}, Duke Math. J. \textbf{33} (1966), 413--416.
+
+\bibitem{Mori2024}
+M.~Mori, \emph{On the shape of correlation matrices for unitaries}, Math. Scand. \textbf{130} (2024), 359--363. \href{https://doi.org/10.7146/math.scand.a-142800}{doi:10.7146/math.scand.a-142800}.
+
+\bibitem{MullerPerry}
+A.~M\"uller-Hermes and C.~Perry, \emph{All unital qubit channels are 4-noisy operations}, Lett. Math. Phys. \textbf{109} (2019), 1--9. \href{https://doi.org/10.1007/s11005-018-1104-x}{doi:10.1007/s11005-018-1104-x}.
+
+\bibitem{LiTam} C.-K. Li and B.-S. Tam, \emph{A note on extreme correlation matrices}, SIAM J. Matrix Anal. Appl. 15 (1994), 903--908. \href{https://doi.org/10.1137/S0895479892240683}{doi:10.1137/S0895479892240683}.
+\bibitem{SZ} P. D. Seymour and T. Zaslavsky, \emph{Averaging sets: a generalization of mean values and spherical designs}, Adv. Math. 52 (1984), 213--240.
+\bibitem{Watrous} J. Watrous, \emph{Mixing doubly stochastic quantum channels with the completely depolarizing channel}, Quantum Inf. Comput. 9 (2009), 403--413. \href{https://arxiv.org/abs/0807.2668}{arXiv:0807.2668}.
+\bibitem{NechitaOuyangSzczepanek}
+I.~Nechita, Z.~Ouyang, and A.~Szczepanek,
+\emph{Generalized unistochastic matrices}, Linear Algebra Appl.
+\textbf{721} (2025), 339--365.
+\href{https://doi.org/10.1016/j.laa.2024.05.019}{doi:10.1016/j.laa.2024.05.019}.
+
+\bibitem{WangWilde2019}
+X.~Wang and M.~M.~Wilde,
+\emph{Resource theory of asymmetric distinguishability for quantum channels},
+Phys. Rev. Research \textbf{1} (2019), 033169.
+\href{https://doi.org/10.1103/PhysRevResearch.1.033169}{doi:10.1103/PhysRevResearch.1.033169}.
+
+\bibitem{HiguchiSudbery2000}
+A.~Higuchi and A.~Sudbery, \emph{How entangled can two couples get?},
+Phys. Lett. A \textbf{273} (2000), 213--217.
+\href{https://arxiv.org/abs/quant-ph/0005013}{arXiv:quant-ph/0005013}.
+
+\bibitem{BoseShrikhandeParker1960}
+R.~C.~Bose, S.~S.~Shrikhande, and E.~T.~Parker,
+\emph{Further results on the construction of mutually orthogonal
+Latin squares and the falsity of Euler's conjecture},
+Canad. J. Math. \textbf{12} (1960), 189--203.
+
+\bibitem{Rather2022}
+S.~A.~Rather, A.~Burchardt, W.~Bruzda, G.~Rajchel-Mieldzio\'c,
+A.~Lakshminarayan, and K.~\.Zyczkowski,
+\emph{Thirty-six entangled officers of Euler: Quantum solution to a
+classically impossible problem}, Phys. Rev. Lett. \textbf{128} (2022),
+110402. \href{https://arxiv.org/abs/2104.05122}{arXiv:2104.05122}.
+
+\bibitem{WatrousSDP2013}
+J.~Watrous, \emph{Simpler semidefinite programs for completely bounded
+norms}, Chicago J. Theoret. Comput. Sci. (2013), Article 8.
+\href{https://doi.org/10.4086/cjtcs.2013.008}{doi:10.4086/cjtcs.2013.008}.
+
+\bibitem{Vershynin2026}
+R.~Vershynin, \emph{High-Dimensional Probability: An Introduction with
+Applications in Data Science}, 2nd ed., Cambridge University Press, 2026.
+\href{https://doi.org/10.1017/9781009490672}{doi:10.1017/9781009490672}.
+
+\end{thebibliography}\endgroup
+\end{document}
+
+

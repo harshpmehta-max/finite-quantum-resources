@@ -1,0 +1,2 @@
+26 {'colored': 55, 'small column': 15}
+27 {'colored': 965, 'small column': 967}

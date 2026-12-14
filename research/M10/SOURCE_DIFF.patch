@@ -1,0 +1,95 @@
+--- baseline/M10_Paper_F_v2.tex
++++ M10_v2_repaired.tex
+@@ -46,7 +46,7 @@
+ \maketitle
+ \begin{center}
+ \textbf{Paper F --- Manuscript M10}\\[0.4em]
+-\textbf{Version 2: 35 allocated results and recovered proof appendices}
++\textbf{Repaired version 2: 35 allocated results and recovered proof appendices}
+ \end{center}
+ 
+ \begin{abstract}
+@@ -1160,8 +1160,10 @@
+  5\le r_{\min}(0)\le6.
+ \]
+ The upper bound is the exact contraction certificate specified by the
+-dyadic center and rational preconditioner in the original Cycle 8
+-archive. Rank-five feasibility remains \textnormal{[OPEN]}.
++dyadic center and rational preconditioner in
++\nolinkurl{anc/cycle8_certificate/mini1_q3_rank6_data.json}.
++The acceptance command is recorded in Section~\ref{sec:reader-certificates}.
++Rank-five feasibility remains \textnormal{[OPEN]}.
+ \end{proposition}
+ \begin{proof}[Certificate implication and source acceptance conditions]
+ There are exactly $81$ unordered column pairs sharing two rows.
+@@ -1907,8 +1909,11 @@
+ the Kraus ranks are at most those values
+ \cite[\textup{(A18)--(A21)}]{C8}.
+ 
+-The original input matrices, acceptance logic, and report are
+-identified in the source record. Inspection of that record is not
++The original input matrices are
++\nolinkurl{anc/cycle8_certificate/mini2_q3_c3_r13_rational.npz}
++and \nolinkurl{anc/cycle8_certificate/mini2_q3_c4_r17_rational.npz}.
++The acceptance logic and recorded report are shipped beside them;
++Section~\ref{sec:reader-certificates} gives the bounded replay command. Inspection of that record is not
+ a new execution of its integer-matrix verification. These are
+ finite-model feasible upper bounds: neither global optimality, exact
+ zero-noise feasibility at these budgets, nor an asymptotic
+@@ -2183,7 +2188,10 @@
+ \]
+ This integer is $B^2$ times the polynomial of
+ Lemma~\ref{res:F23} at $t=v/N$. The original exact acceptance record
+-checks $P(n_r)>0$ and $P(n_r+1)<0$ for all eleven entries
++checks $P(n_r)>0$ and $P(n_r+1)<0$ for all eleven entries.
++The exact integer calculations are the function
++\texttt{lower\_curve\_checks} in
++\nolinkurl{anc/cycle8_certificate/verify_cycle8_algebra.py}
+ \cite[\textup{(A25)--(A26)}]{C8}. The divisions are exact because
+ $B=rN^4$. Monotonicity places $t_r$ between these consecutive rational
+ endpoints, proving each lower bound. The upper endpoints in the two
+@@ -3015,6 +3023,44 @@
+ proximity and concludes normalized-Choi proximity to a repaired
+ channel. The two statements have different inputs and conclusions.
+ \end{itemize}
++
++\subsection{Reader acceptance paths for the finite certificates}
++\label{sec:reader-certificates}
++
++All paths below are relative to the root of this manuscript package.
++The original input data and three original acceptance programs are included
++unchanged in \nolinkurl{anc/cycle8_certificate/}. The file
++\nolinkurl{anc/README.md} records their prerequisites, hashes and acceptance
++criteria. No optimization program is needed for these checks.
++
++The characteristic-two $q=4$ scalar construction, the explicit
++$\mathbb F_3$ and $\mathbb F_4$ cap determinants, and all eleven rational
++brackets of Proposition~\ref{res:F24} are checked with
++\begin{verbatim}
++python3 -I -B anc/cycle8_certificate/verify_cycle8_algebra.py
++\end{verbatim}
++The dyadic center, selected variables, row permutations and rational
++preconditioner for Proposition~\ref{res:F13} are checked with
++\begin{verbatim}
++python3 -I -B anc/cycle8_certificate/verify_mini1_q3_rank6.py
++\end{verbatim}
++These two programs require only Python's standard library. The second
++certifies positive pivots, the center residual, the inverse-Jacobian
++estimate and the contraction and self-map inequalities. Its conclusion
++is rank at most six; it does not decide rank five.
++
++For Propositions~\ref{res:F19}--\ref{res:F20}, run
++\begin{verbatim}
++python3 -I -B anc/cycle8_certificate/verify_mini2_exact.py
++\end{verbatim}
++This program requires NumPy to read the two integer arrays and perform
++integer matrix products. It checks the integer-accumulator bounds before
++using those products, and uses arbitrary-precision integers and rational
++arithmetic for the final comparisons. It verifies the reference support,
++the polar correction bounds and the strict noncovariance and independent,
++nonorthogonal-direction margins. The conclusions are feasible rank-13 and
++rank-17 isometries with maximum-column total variation respectively below
++$27/500$ and $11/500$, not optimality or half-diamond bounds.
+ 
+ \subsection{Exact finite answers, certificate implications, and open minima}
+ 

@@ -1,0 +1,11 @@
+{
+  "q": 8,
+  "inputs": 4096,
+  "outputs": 64,
+  "principal_groups": 56,
+  "principal_labels": 112,
+  "exception_matching_labels": 120,
+  "full_output_multiple_after_integer_scaling": 4096,
+  "off_diagonal_input_residual": 0,
+  "off_diagonal_output_residual": 0
+}

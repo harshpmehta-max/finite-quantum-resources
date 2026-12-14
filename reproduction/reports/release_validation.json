@@ -1,0 +1,36 @@
+{
+  "papers/Paper_II_Verify.pdf": {
+    "pages": 24,
+    "bytes": 580820,
+    "first_page_has_orcid": true
+  },
+  "papers/Master_Scientific_Overview.pdf": {
+    "pages": 11,
+    "bytes": 323497,
+    "first_page_has_orcid": true
+  },
+  "papers/Paper_I_Construct.pdf": {
+    "pages": 30,
+    "bytes": 603954,
+    "first_page_has_orcid": true
+  },
+  "papers/Paper_III_Sustain.pdf": {
+    "pages": 38,
+    "bytes": 715338,
+    "first_page_has_orcid": true
+  },
+  "compendium/Complete_Source_Volumes.pdf": {
+    "pages": 753,
+    "bytes": 8765744,
+    "first_page_has_orcid": true
+  },
+  "compendium/Mathematical_Compendium.pdf": {
+    "pages": 144,
+    "bytes": 339874,
+    "first_page_has_orcid": true
+  },
+  "finite_checks": {
+    "passed": 6,
+    "total": 6
+  }
+}

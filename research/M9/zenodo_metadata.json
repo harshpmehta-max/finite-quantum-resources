@@ -1,0 +1,112 @@
+{
+  "title": "Sequential Finite-Bath Thermal Memory, Band-Exchange Scaling, and Shrinking-Intensity Limits",
+  "creators": [
+    {
+      "name": "Harsh Paresh Mehta",
+      "given_name": "Harsh Paresh",
+      "family_name": "Mehta"
+    }
+  ],
+  "publication_date": "2026-12",
+  "resource_type": "preprint",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": null,
+  "abstract": "\r\nWhat Gibbs bath can reproduce independent energy exchanges when each input must be released before the next arrives? For a ground level coupled to a \\(D\\)-fold excited band of the same Gibbs weight, deterministic exchange costs asymptotically \\((\\log_2D)/\\epsilon\\) bits of bath dimension per use at small error. Every fixed switching probability below one has bounded vanishing-error rate. Along \\(a_t\\to1\\), bounded rate with vanishing error is achievable exactly when \\(t(1-a_t)\\to\\infty\\). At fixed finite Poisson intensity \\(\\lambda>0\\), let \\(q=\\ln(1/\\epsilon)\\). A signed likelihood test gives a static lower bound with coefficient \\((\\log_2D)/2\\) at scale \\((\\ln q)^2\\); an adaptive construction gives an upper coefficient \\((\\log_2D)/\\lambda\\) at scale \\(q/\\ln q\\). The unrestricted order between these scales remains open. If \\(\\lambda\\asymp\\epsilon^\\alpha\\), both rates have order \\(\\log_2D\\,\\epsilon^{-\\min(\\alpha,1)}\\) in the horizon-first limit. We also give exact finite-horizon energy spans and a common-shell tracial constraint that separates physical records from scalar causal tables.\r\n",
+  "description": "\r\nWhat Gibbs bath can reproduce independent energy exchanges when each input must be released before the next arrives? For a ground level coupled to a \\(D\\)-fold excited band of the same Gibbs weight, deterministic exchange costs asymptotically \\((\\log_2D)/\\epsilon\\) bits of bath dimension per use at small error. Every fixed switching probability below one has bounded vanishing-error rate. Along \\(a_t\\to1\\), bounded rate with vanishing error is achievable exactly when \\(t(1-a_t)\\to\\infty\\). At fixed finite Poisson intensity \\(\\lambda>0\\), let \\(q=\\ln(1/\\epsilon)\\). A signed likelihood test gives a static lower bound with coefficient \\((\\log_2D)/2\\) at scale \\((\\ln q)^2\\); an adaptive construction gives an upper coefficient \\((\\log_2D)/\\lambda\\) at scale \\(q/\\ln q\\). The unrestricted order between these scales remains open. If \\(\\lambda\\asymp\\epsilon^\\alpha\\), both rates have order \\(\\log_2D\\,\\epsilon^{-\\min(\\alpha,1)}\\) in the horizon-first limit. We also give exact finite-horizon energy spans and a common-shell tracial constraint that separates physical records from scalar causal tables.\r\n",
+  "keywords": [
+    "Gibbs baths",
+    "energy conservation",
+    "Poisson regime",
+    "thermal memory",
+    "adaptive simulation"
+  ],
+  "subjects": [
+    {
+      "scheme": "arXiv",
+      "identifier": "quant-ph"
+    },
+    {
+      "scheme": "MSC2020",
+      "identifier": "81P45"
+    },
+    {
+      "scheme": "MSC2020",
+      "identifier": "82B30"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M1",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M2",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M3",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M4",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M5",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M6",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M7",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M8",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M10",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M11",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M12",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "PENDING_CONCEPT_DOI_M13",
+      "scheme": "doi",
+      "relation": "references"
+    }
+  ],
+  "source": {
+    "edition": "Thread1_Final_Release_Review_v3",
+    "manuscript": "M9",
+    "tex_sha256": "83df31b4c8f1e9664ac0f10f987a6a8b14578cdc07ed593ae6e808063045a908",
+    "pdf_sha256": "b6e0a70993aac9221cf9e4e44bee1f1e826b2cd4cfea4046cab2ba928081955b"
+  },
+  "deposit_status": {
+    "license": "Pending author selection and redistribution confirmation.",
+    "related_identifiers": "The twelve tokens are placeholders for companion Concept DOIs.",
+    "publication_date": "Month supplied by the author. Supply the confirmed day if the deposit form requires one.",
+    "subjects": "Suggested deposit tags."
+  }
+}

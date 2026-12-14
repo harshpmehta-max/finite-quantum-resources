@@ -1,0 +1,234 @@
+--- a/M12_Paper_H_v2.tex
++++ b/M12_v2_repaired.tex
+@@ -40,7 +40,7 @@
+ \begin{document}
+ \maketitle
+ \begin{center}
+-\textbf{Paper H --- Manuscript M12, version 2}\\[0.4em]
++\textbf{Paper H --- Manuscript M12, version 2, repaired}\\[0.4em]
+ \textbf{Parts I and II: Stationary laws, rectangular compression, and moment twins}
+ \end{center}
+ 
+@@ -1666,7 +1666,8 @@
+ value, while no entry exceeds it. Importing the exact cap
+ entropy $\tfrac58\log_2k-1$ from M10 gives the gap.
+ The cap's proof, its cubic cancellation, and its paired
+-construction remain allocated to M10 and are not repeated here.
++construction remain allocated to M10. Their supporting primary-source
++proof passages are supplied in Appendix~\ref{app:imported-proofs}.
+ The present reciprocal reduction and counterexample are
+ \cite[\S6.1]{R2}.
+ \end{proof}
+@@ -3073,8 +3074,8 @@
+ For full-domain vector quadratic tables with all constant and
+ linear coefficients in $\mathbb F_q^\nu$ and quadratic coefficients
+ in a set $C$, the natural equality $m^2=k$ forces $|C|=q^2$.
+-When $\nu=2$, the entire coefficient plane is forced and the
+-Fourier construction attains the marginal floor. When $\nu\ge3$,
++When $\nu=2$, the entire coefficient plane is forced. In characteristic
++two, the Fourier construction then attains the marginal floor. When $\nu\ge3$,
+ matching coloring gives
+ \[
+  e(Q)\le\log_2D,\qquad
+@@ -3088,8 +3089,9 @@
+ There are $m=q^{\nu+1}$ rows and $k=|C|q^{2\nu}$ columns.
+ Thus $m^2=k$ is equivalent to $|C|=q^2$; each row degree is
+ $D=|C|q^\nu=q^{\nu+2}$. At $\nu=2$ this set is all of
+-$\mathbb F_q^2$, and the full-plane Fourier compression imported
+-from M10, source R09, attains the marginal floor. For $\nu\ge3$
++$\mathbb F_q^2$. In characteristic two, the full-plane Fourier compression
++imported from M10, source R09, attains the marginal floor; the supporting
++proof passage is supplied in Appendix~\ref{app:imported-proofs}. For $\nu\ge3$
+ the bipartite maximum degree is $D$, so matching labels give the
+ displayed rank and entropy upper bound. The coefficient is
+ decreasing in $\nu$ and equals $5/8$ at $\nu=3$
+@@ -4797,7 +4799,8 @@
+ 
+ The authenticated original archive now supplies the integer Gram
+ matrices and support inputs. The separate recovery package supplies six
+-newly regenerated rounded eigenvector arrays and exact residual checks
++rounded eigenvector arrays regenerated in the supplied recovery work,
++together with its exact residual checks
+ \cite{W6Cert,RecoveryChecks}. Appendix~\ref{app:recovered-evidence} records
+ their input digests, positive spectral floors, directed bounds and
+ fresh-versus-original provenance. The supplied checks reproduce all six
+@@ -5104,8 +5107,8 @@
+   0.667060985641890497207111].\label{eq:v14-area-hi}
+ \end{align}
+ The defining polynomial and isolating intervals are original certificate
+-data. The displayed directed area enclosures are newly supplied checks of
+-those data, not recovered original tolerance metadata. This is a symbolic
++data. The displayed directed area enclosures are the supplied recovery
++checks of those data, not recovered original tolerance metadata. This is a symbolic
+ spectral construction; no incidence table of that order is materialized.
+ \end{proposition}
+ \begin{proof}[Original symbolic witness and supplied directed verification]
+@@ -5309,10 +5312,10 @@
+ is not identified with a global optimum. An exact certificate
+ implication is distinguished from inspection or replay of its
+ payload. In particular, Proposition~\ref{res:V14} now includes the
+-recovered rational polynomial and root brackets together with newly supplied
+-directed area enclosures. Original historical tolerance metadata remains
+-unrecovered. The six V05 spectral arrays are fresh deterministic
+-regenerations of original inputs, not original historical eigenvectors;
++recovered rational polynomial and root brackets together with the supplied
++recovery directed area enclosures. Original historical tolerance metadata remains
++unrecovered. The six V05 spectral arrays are deterministic
++regenerations from the supplied recovery work, not original historical eigenvectors;
+ their precise evidence status is recorded in
+ Appendix~\ref{app:recovered-evidence}.
+ 
+@@ -5364,7 +5367,9 @@
+ M10~\cite{M10}, specifically R02--R03, R09--R11, and R17.
+ They enter this manuscript through the reciprocal counterexample,
+ the all-size lower bound, and the comparison of quartic incidence
+-geometry. Their proofs and inventory counts are not duplicated.
++geometry. Appendix~\ref{app:imported-proofs} supplies the essential
++primary-source proof passages as supporting imports; their inventory
++counts remain with M10.
+ The finite profile $F$ in the present manuscript provides the
+ stationary-simplex interface to those rectangular examples.
+ 
+@@ -5413,8 +5418,9 @@
+ 
+ \bibitem{P1}
+ \emph{Extremal Coherification Geometry of Doubly Stochastic Processes}.
+-Original Paper 1, supplied final manuscript; the precise inherited
+-lemmas and theorems are identified where used.
++Original Paper 1, supplied final manuscript. The inherited proof passages
++are included in \href{supporting_proofs/M1_required_proofs.pdf}{\nolinkurl{supporting_proofs/M1_required_proofs.pdf}};
++Appendix~\ref{app:imported-proofs} gives the original and excerpt page map.
+ 
+ \bibitem{P2}
+ \emph{Quantitative Finite-Ancilla Factorizability of Quantum Channels}.
+@@ -5424,7 +5430,8 @@
+ \bibitem{M10}
+ \emph{Universal Channel Cancellation, Norm-Cap Collapse, and Finite-Source
+ Rank Rigidity}. Companion M10/Paper F; in particular source IDs
+-R02--R03, R09--R11, and R17.
++R02--R03, R09--R11, and R17. Essential imported primary proofs accompany
++this paper in \href{supporting_proofs/M10_required_primary_proofs.pdf}{\nolinkurl{supporting_proofs/M10_required_primary_proofs.pdf}}.
+ 
+ \bibitem{M13}
+ \emph{Projective-Plane Erasure Cliffs, Loss-Effect Geometry, and Sinkhorn
+@@ -5477,7 +5484,8 @@
+ certificate outputs \nolinkurl{M12-V14-directed-enclosures.json},
+ \nolinkurl{M12-six-gram-replay.jsonl}, and the six
+ \nolinkurl{M12-rounded-eigenvectors-q-seed.npz} arrays.
+-The archive digest and complete member manifest accompany this version.
++The provenance and byte digests of the packaged evidence are recorded in
++\nolinkurl{evidence/FILE_MANIFEST.json}.
+ 
+ \end{thebibliography}
+ 
+@@ -5591,13 +5599,14 @@
+ \section{Recovered and regenerated evidence for the finite certificates}
+ \label{app:recovered-evidence}
+ 
+-This appendix binds the original inputs to the newly supplied verification
+-outputs. It does not add baseline result records. The original authenticated
++This appendix binds the original inputs to the supplied recovery verification
++outputs. The present repair packages those existing inputs and outputs;
++it does not regenerate arrays or rerun the spectral fixtures. It does not add baseline result records. The original authenticated
+ archive is \nolinkurl{Cycle_6_Spectra_and_Certificates.zip}; its SHA-256 is
+ \begin{center}\footnotesize
+ \nolinkurl{b0328da43a060da1fdc1dcefbb0e8f07d07f5bcb9f7d47122c398f2255e711f7}.
+ \end{center}
+-Original Gram entries have denominator $2^{20}$. The six newly regenerated
++Original Gram entries have denominator $2^{20}$. The six recovery-generated
+ approximate eigenvector arrays are integer real and imaginary parts $P,Q$
+ on the $2^{-22}$ grid. They are supplied as
+ \nolinkurl{M12-rounded-eigenvectors-q-seed.npz}, with the corresponding
+@@ -5643,16 +5652,88 @@
+ the digest of its original Gram input and to a canonical digest of the
+ new $P,Q$ arrays. \nolinkurl{replay-six-grams.py} obtains support generation
+ and certificate kernels from the authenticated original archive; it does
+-not execute the optimization routine. This publication integration reuses
+-the supplied exact verification outputs and checks the input/output file
+-bindings; it does not claim another spectral replay.
++not execute the optimization routine. The saved version-2 integration reused
++the supplied exact verification outputs and checked the input/output file
++bindings. This repair checks the packaged file bindings only; it does not
++claim another spectral replay.
+ 
+ For V14, \nolinkurl{prime_and_moments.json} and its original generator supply
+ the polynomial, rational intervals and power-sum equations printed in
+-Proposition~\ref{res:V14}. The newly supplied
++Proposition~\ref{res:V14}. The supplied recovery
+ \nolinkurl{M12-V14-directed-enclosures.json} and
+ \nolinkurl{check-V14-directed.py} provide the directed logarithmic
+ evaluation. Original root data, fresh directed bounds, and unrecovered
+ historical tolerance metadata are three distinct provenance statements.
+ 
++
++\section{Reader-accessible supporting proof passages}
++\label{app:imported-proofs}
++
++The following companion files reproduce actual pages from the supplied
++baseline sources, including the statements, assumptions and proofs used
++here. They are supporting imports, not new allocated results. Original
++source pagination is retained inside each excerpt. The machine-readable
++\nolinkurl{supporting_proofs/SOURCE_PAGE_MAP.json} records each source
++file, its SHA-256, the original PDF page and the corresponding excerpt page.
++No new external search or independent proof review is asserted.
++
++\begin{center}\small
++\begin{tabular}{P{0.20\textwidth}P{0.18\textwidth}P{0.49\textwidth}}
++\toprule
++Source passage & Excerpt pages & Use in this manuscript\\
++\midrule
++Paper 1, pp.\ 3--4 & M1 file, 1--2 & Row-Gram realization and alignment;
++Theorem 3.2, all-dimension square lower bound; weighted-cell lemma,
++S07--S08 and the square endpoint.\\[0.4em]
++Paper 1, pp.\ 13--16 & M1 file, 3--6 & Theorem 5.2 with its full
++soft-pruning, Gaussian-chaos estimate, positive completion and entropy
++accounting; S03--S04, R01 and R23.\\[0.4em]
++Paper 1, p.\ 19 & M1 file, 7 & Theorem 5.7 and its complete
++fixed-table tensor-power proof; R30.\\[0.4em]
++R2, pp.\ 3--5 & M10 file, 1--3 & Norm-cap purity inequality, paired
++attainment, norm graph and all-size transfer, allocated as M10 R02;
++R12 and R29 here.\\[0.4em]
++R2, pp.\ 9--10 & M10 file, 4--5 & Full-code Fourier proof, vector
++extension and characteristic restrictions, allocated as M10 R09;
++R19 here.\\[0.4em]
++R3, p.\ 7 & M10 file, 6 & Complete triangle criterion and cubic
++cancellation proof, allocated as M10 R17; the geometric comparison
++following R18 here.\\
++\bottomrule
++\end{tabular}
++\end{center}
++
++The two files are
++\href{supporting_proofs/M1_required_proofs.pdf}{\nolinkurl{supporting_proofs/M1_required_proofs.pdf}}
++and
++\href{supporting_proofs/M10_required_primary_proofs.pdf}{\nolinkurl{supporting_proofs/M10_required_primary_proofs.pdf}}.
++The few adjacent passages on these original pages are retained only to
++preserve page context. No other companion manuscript is reproduced.
++Paper 1's proof retains its own cited analytic inputs, including the
++matrix-chaos theorems identified in the companion source note; those
++external papers are not represented as newly obtained or independently
++verified here.
++
++\paragraph{Portable finite-evidence paths.}
++The six raw integer Gram witnesses are supplied under
++\nolinkurl{evidence/original/rectangular/grams_q_seed.npz}, for
++$q\in\{3,4,5\}$ and $\mathrm{seed}\in\{211,809\}$.
++The authenticated original archive is under
++\nolinkurl{evidence/original/Cycle_6_Spectra_and_Certificates.zip}.
++The six rounded eigenvector arrays and the already supplied residual
++records are under \nolinkurl{evidence/recovered/}; their original names
++are retained. The accompanying \nolinkurl{evidence/README.md} specifies
++raw-array conventions, exact denominators, acceptance conditions and
++bounded read-only commands. It distinguishes the archived inputs from
++recovery-generated arrays and prior verification outputs.
++
++For V14, the original cubic coefficients and three rational brackets are
++in \nolinkurl{evidence/original/prime_and_moments.json}. The multiplicities
++and symbolic acceptance record are in
++\nolinkurl{evidence/recovered/V14_prior_original_symbolic_acceptance.json};
++the directed logarithmic checker and the two saved area ranges are
++\nolinkurl{evidence/recovered/check-V14-directed.py} and
++\nolinkurl{evidence/recovered/M12-V14-directed-enclosures.json}.
++The original historical tolerance metadata remains unrecovered.
++
+ \end{document}

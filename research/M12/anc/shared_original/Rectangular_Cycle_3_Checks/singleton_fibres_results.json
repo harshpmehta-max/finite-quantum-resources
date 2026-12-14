@@ -1,0 +1,27 @@
+[
+  {
+    "q": 4,
+    "checked": 12,
+    "min_singleton_values": 1
+  },
+  {
+    "q": 8,
+    "checked": 56,
+    "min_singleton_values": 3
+  },
+  {
+    "q": 16,
+    "checked": 240,
+    "min_singleton_values": 5
+  },
+  {
+    "q": 32,
+    "checked": 992,
+    "min_singleton_values": 11
+  },
+  {
+    "q": 64,
+    "checked": 4032,
+    "min_singleton_values": 21
+  }
+]

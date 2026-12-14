@@ -1,0 +1,62 @@
+[
+  {
+    "witness": "random_4x16_d3_both",
+    "finite_purity_exact": "1265510716495781631714853/5440166188265831286177792",
+    "finite_purity_decimal": 0.23262353992520035,
+    "psd_margin_integer": "470955044017599"
+  },
+  {
+    "witness": "random_4x16_d3_input",
+    "finite_purity_exact": "135510155979032579749471/604462909807314587353088",
+    "finite_purity_decimal": 0.224182747659785,
+    "psd_margin_integer": "470885586336727"
+  },
+  {
+    "witness": "random_5x25_d3_both",
+    "finite_purity_exact": "359889036883157082145039/2213609288845146193920000",
+    "finite_purity_decimal": 0.1625801981843478,
+    "psd_margin_integer": "469901150672113"
+  },
+  {
+    "witness": "random_5x25_d3_input",
+    "finite_purity_exact": "1078747062710705106560057/6640827866535438581760000",
+    "finite_purity_decimal": 0.1624416540212921,
+    "psd_margin_integer": "470079557845008"
+  },
+  {
+    "witness": "random_6x36_d3_both",
+    "finite_purity_exact": "3444083588204947915719985/27540841328095770886275072",
+    "finite_purity_decimal": 0.12505368108313628,
+    "psd_margin_integer": "469302936618930"
+  },
+  {
+    "witness": "random_6x36_d3_input",
+    "finite_purity_exact": "288065837540284174366229/2295070110674647573856256",
+    "finite_purity_decimal": 0.12551504906122704,
+    "psd_margin_integer": "469193127870658"
+  },
+  {
+    "witness": "random_7x49_d3_both",
+    "finite_purity_exact": "1752743320963708984748977/17007602888055027237126144",
+    "finite_purity_decimal": 0.1030564584850882,
+    "psd_margin_integer": "468210344496460"
+  },
+  {
+    "witness": "random_7x49_d3_input",
+    "finite_purity_exact": "293985292466889673485271/2834600481342504539521024",
+    "finite_purity_decimal": 0.10371313149839526,
+    "psd_margin_integer": "467779071514059"
+  },
+  {
+    "witness": "twist_7x49_d3_both",
+    "finite_purity_exact": "417133467706333022825155/4251900722013756809281536",
+    "finite_purity_decimal": 0.09810517577390025,
+    "psd_margin_integer": "468373736064131"
+  },
+  {
+    "witness": "twist_7x49_d3_input",
+    "finite_purity_exact": "551535868901322356631491/5669200962685009079042048",
+    "finite_purity_decimal": 0.09728634996916878,
+    "psd_margin_integer": "467999476017811"
+  }
+]

@@ -1,0 +1,127 @@
+[
+  {
+    "file": "research/M8/M8_v2_repaired.pdf",
+    "kind": "private conversation URL removed from PDF; scientific text retained"
+  },
+  {
+    "file": "research/M8/M8_v2_repaired.tex",
+    "kind": "private URL / editorial label normalization",
+    "old_sha256": "e4177791fb8965b8d904bb88a7e18202d207c1c7ea43b2d786ebd3dbb6595f5c",
+    "new_sha256": "b2be1a902eb0ee2258d535ba68715cf780386d3c0ccb4a1629c81ea6c3644021",
+    "line_count_preserved": true
+  },
+  {
+    "file": "research/M8/evidence/M9_Endpoint_Antecedents_Handoff_v1.md",
+    "kind": "private URL / editorial label normalization",
+    "old_sha256": "37816c955e0445bbad12534c5417b50a08d04a2755e2e0d8da0192b127d010ff",
+    "new_sha256": "48fabdc885b7dc74cf402a94a4e847a3b036ad200ad96f5361397ba44e59210f",
+    "line_count_preserved": true
+  },
+  {
+    "file": "research/M8/evidence/M9_Endpoint_Antecedents_Handoff_v1.pdf",
+    "kind": "private conversation URL removed from PDF; scientific text retained"
+  },
+  {
+    "file": "research/M8/evidence/M9_Endpoint_Antecedents_Handoff_v1.tex",
+    "kind": "private URL / editorial label normalization",
+    "old_sha256": "3d3d0081d59f5d1c11bf52691d052d242a0d2d530d30d98d0cd4989fc54a19a5",
+    "new_sha256": "1ffe30cac13904fd67d14e31c4223d670c1b77c7cedafb7825a7b721b14e643f",
+    "line_count_preserved": true
+  },
+  {
+    "file": "research/M9/anc/M9_Endpoint_Antecedents_Handoff_v1.md",
+    "kind": "private URL / editorial label normalization",
+    "old_sha256": "37816c955e0445bbad12534c5417b50a08d04a2755e2e0d8da0192b127d010ff",
+    "new_sha256": "48fabdc885b7dc74cf402a94a4e847a3b036ad200ad96f5361397ba44e59210f",
+    "line_count_preserved": true
+  },
+  {
+    "file": "research/M9/anc/M9_Endpoint_Antecedents_Handoff_v1.pdf",
+    "kind": "private conversation URL removed from PDF; scientific text retained"
+  },
+  {
+    "file": "research/M10/M10_v2_repaired.tex",
+    "kind": "private URL / editorial label normalization",
+    "old_sha256": "9af15d31695cf8bdd431b00b6dae352da99e28f54d053dc921c6b6d330146829",
+    "new_sha256": "3b182eb26b32482f3045f150726b231388ed6966c5426fe63bf4936fd06fd9a0",
+    "line_count_preserved": true
+  },
+  {
+    "file": "research/M10/anc/cycle8_certificate/CYCLE8_RESULTS.md",
+    "kind": "private URL / editorial label normalization",
+    "old_sha256": "bdaf19385bb3e145ca419f830580d859405bcb67189d485560838f0d069a4254",
+    "new_sha256": "71a19cc87fddb0a588c090a91db873e512fa07e88eefa0c3963bd826beb97222",
+    "line_count_preserved": true
+  },
+  {
+    "file": "research/M10/anc/cycle8_certificate/README_mini2_certificate.md",
+    "kind": "private URL / editorial label normalization",
+    "old_sha256": "42a1cb9474edbcbd9e8b837abe9aa978ab55731c5dd401ea51d78ec1925cff76",
+    "new_sha256": "d41d07861016f2b69f6e55ef4c91a29518fcd6bea07eda34c977f04bdadb69a4",
+    "line_count_preserved": true
+  },
+  {
+    "file": "research/M11/M11_v2_repaired.pdf",
+    "kind": "private conversation URL removed from PDF; scientific text retained"
+  },
+  {
+    "file": "research/M11/M11_v2_repaired.tex",
+    "kind": "private URL / editorial label normalization",
+    "old_sha256": "82568096347dc02066391156a530df4e0aeb2de95a50e898a50c9baaaba34c39",
+    "new_sha256": "7d4ad2e79a1e7dbc8f061aff4f2151d026526847492cb0bbdd354c85de35fbd5",
+    "line_count_preserved": true
+  },
+  {
+    "file": "research/M11/SOURCE_DIFF.patch",
+    "kind": "private URL / editorial label normalization",
+    "old_sha256": "c0f29c08131396f7176f85b429ba5d094faf0cbd262fdaa9680d37b91ef380c0",
+    "new_sha256": "0157feb46a1095a0dbdb619fa2f0e1eca70caaf834656983d9e314af67731f52",
+    "line_count_preserved": true
+  },
+  {
+    "file": "research/M11/evidence/inherited_v2/integration_map.json",
+    "kind": "private URL / editorial label normalization",
+    "old_sha256": "dfe748a7e84c5598b243fd679d103203986e739646cc939b3101616f1c191027",
+    "new_sha256": "cb5ffe3cb950d80fd2c423624f100f534e73c98b76df92c368d0ea28860085a0",
+    "line_count_preserved": true
+  },
+  {
+    "file": "research/M11/integration_map.json",
+    "kind": "private URL / editorial label normalization",
+    "old_sha256": "3ba5224c5e61030781984134634aa21f99e9b3f1a54636cde549bedadff3470c",
+    "new_sha256": "50b3524d915ede08311d91fbe3a317e7a6909958d74163831375f516962f0937",
+    "line_count_preserved": true
+  },
+  {
+    "file": "research/M12/M12_v2_repaired.tex",
+    "kind": "private URL / editorial label normalization",
+    "old_sha256": "0e8936bf6b960c7ecc29aa5d52d69f837a9c7baa75c44d719ba6c52625f6eb12",
+    "new_sha256": "c3278d78625f08297b0c2345a91f5b738f5feed34a256fc11605e57598815240",
+    "line_count_preserved": true
+  },
+  {
+    "file": "research/M12/anc/source_context/SOURCE_INDEX.json",
+    "kind": "private URL / editorial label normalization",
+    "old_sha256": "25011746f86d5d5e2e5c0a297ae601880bd241ffa294964c3398d2ea61e5debc",
+    "new_sha256": "c39037b78b464b331c8e1801843984815aaa02d347624d6b2d5e31c935f8c1c2",
+    "line_count_preserved": true
+  },
+  {
+    "file": "research/M13/M13_v2_repaired.pdf",
+    "kind": "private conversation URL removed from PDF; scientific text retained"
+  },
+  {
+    "file": "research/M13/M13_v2_repaired.tex",
+    "kind": "private URL / editorial label normalization",
+    "old_sha256": "e94bfc2c96f3ecba3b99ae7415bf43d32746ddbcd08c7258a2f16db6f5b12d28",
+    "new_sha256": "834632d6afd39a1c06ff9393a89e1bf00f922d2281aff7391afd8d8bf9b7f8e7",
+    "line_count_preserved": true
+  },
+  {
+    "file": "research/M13/SOURCE_DIFF.patch",
+    "kind": "private URL / editorial label normalization",
+    "old_sha256": "0681dc9cf9ca835715e509b7917a237dcb6d5090ac61213a481871d75951a9e2",
+    "new_sha256": "442108b27eec07b989659dd4443fcb1ffb5bf707005f884b422a89415cd97ce1",
+    "line_count_preserved": true
+  }
+]

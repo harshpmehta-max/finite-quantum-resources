@@ -1,0 +1,1 @@
+{"exact_path_cases": 10376, "exact_core_matchings": 29, "exact_ray_rounding_cases": 1404, "exact_block_allocation_cases": 585, "exact_flat_core_matrix_coordinates": 35084, "exact_weyl_weight_cases": 39}

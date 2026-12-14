@@ -1,0 +1,130 @@
+{
+  "metadata_status": "draft_deposit_sidecar_pending_author_license_and_companion_DOIs",
+  "intended_repositories": [
+    "HAL"
+  ],
+  "title": "Single-Use Energy-Conserving Finite-Bath Shells, Full-Bohr Coherent Hierarchy, and Thermal Memory Bounds",
+  "title_tex_verbatim": "Single-Use Energy-Conserving Finite-Bath Shells,\\\\\nFull-Bohr Coherent Hierarchy, and Thermal Memory Bounds",
+  "creator": "Harsh Paresh Mehta",
+  "creators": [
+    {
+      "name": "Harsh Paresh Mehta"
+    }
+  ],
+  "publication_date": "2026-12",
+  "publication_date_precision": "month",
+  "publication_date_provenance": "User-specified deposit month; the manuscript contains an empty date command. No publication event is asserted.",
+  "resource_type": "preprint",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": null,
+  "license_status": "NOT_SELECTED_IN_FINALIZED_INPUTS — author decision required; no licence granted by packaging",
+  "abstract": "\nWe study quantum channels implemented in a single use of a finite Gibbs\nbath by a strictly total-energy-conserving unitary. Complete operator\nshift laws, weighted coherence-transfer Grams, and row and column\nunitarity give an exact Full-Bohr shell compatibility criterion.\nFor a generalized Landau--Streater qutrit channel, projection onto the\ntarget Kraus span yields a bath-dimension-independent half-diamond\nseparation of $[36C_{\\rm LS}(x)^2]^{-1}$, where\n$C_{\\rm LS}(x)=3+x+x^{-1}+\\sqrt{x}+x^{-1/2}$ and\n$x=e^{-\\beta\\Omega}\\in(0,1]$; the degenerate value is $1/1764$.\nAn explicit signed-permutation comparator shows why populations and\nretained coherences alone miss the obstruction.\nFor simple system energies, the Bohr-sector mass distribution gives\nsimultaneous exact covariant entropy, purity, and rank optima.\nPetz detailed balance costs at most one additional bit of weighted\nChoi entropy on a reversible basis table. Restricted two-band and\npaired-prior families exhibit the corresponding population-transport\nlaws. For an explicit balanced exchange channel retaining a coherent\nsubsystem, the finite Gibbs-bath dimension satisfies\n$\\ln s_{\\rm thermal}(\\epsilon)=(\\ln R)/\\epsilon\n+O_R(\\ln(1/\\epsilon))$, despite a covariant Kraus-rank optimum $2R$.\nIts distance from KMS-symmetric quantum Markov semigroup channels\nhas infimum $1/2$.\nRecovered primary proofs establish the fixed-instance classical thermal moment hierarchy and explicit all-order coherent KMS families. Reciprocal common-symbol extraction gives the mixed thermal--tracial law; a fixed golden-ratio channel separates weighted/Gibbs and flat bath costs as $\\Theta(\\epsilon^{-1/4})$ and $\\Theta(\\epsilon^{-1/2})$. Exact beta-swap profiles and distinct scalar and matrix shared-shell witnesses are retained with their original scopes. Sequential bath-memory\ntheorems are cross-referenced to the companion Paper E2 and are not\ncounted again here.\n",
+  "abstract_format": "LaTeX, exact source substring including whitespace",
+  "description": "\nWe study quantum channels implemented in a single use of a finite Gibbs\nbath by a strictly total-energy-conserving unitary. Complete operator\nshift laws, weighted coherence-transfer Grams, and row and column\nunitarity give an exact Full-Bohr shell compatibility criterion.\nFor a generalized Landau--Streater qutrit channel, projection onto the\ntarget Kraus span yields a bath-dimension-independent half-diamond\nseparation of $[36C_{\\rm LS}(x)^2]^{-1}$, where\n$C_{\\rm LS}(x)=3+x+x^{-1}+\\sqrt{x}+x^{-1/2}$ and\n$x=e^{-\\beta\\Omega}\\in(0,1]$; the degenerate value is $1/1764$.\nAn explicit signed-permutation comparator shows why populations and\nretained coherences alone miss the obstruction.\nFor simple system energies, the Bohr-sector mass distribution gives\nsimultaneous exact covariant entropy, purity, and rank optima.\nPetz detailed balance costs at most one additional bit of weighted\nChoi entropy on a reversible basis table. Restricted two-band and\npaired-prior families exhibit the corresponding population-transport\nlaws. For an explicit balanced exchange channel retaining a coherent\nsubsystem, the finite Gibbs-bath dimension satisfies\n$\\ln s_{\\rm thermal}(\\epsilon)=(\\ln R)/\\epsilon\n+O_R(\\ln(1/\\epsilon))$, despite a covariant Kraus-rank optimum $2R$.\nIts distance from KMS-symmetric quantum Markov semigroup channels\nhas infimum $1/2$.\nRecovered primary proofs establish the fixed-instance classical thermal moment hierarchy and explicit all-order coherent KMS families. Reciprocal common-symbol extraction gives the mixed thermal--tracial law; a fixed golden-ratio channel separates weighted/Gibbs and flat bath costs as $\\Theta(\\epsilon^{-1/4})$ and $\\Theta(\\epsilon^{-1/2})$. Exact beta-swap profiles and distinct scalar and matrix shared-shell witnesses are retained with their original scopes. Sequential bath-memory\ntheorems are cross-referenced to the companion Paper E2 and are not\ncounted again here.\n",
+  "keywords": [
+    "finite-bath quantum thermodynamics",
+    "energy-conserving channels",
+    "Full-Bohr shell compatibility",
+    "KMS symmetry",
+    "coherent thermal resource laws"
+  ],
+  "keywords_status": "editorial suggestions derived from the existing title and abstract",
+  "subjects": [
+    {
+      "scheme": "arXiv",
+      "identifier": "quant-ph",
+      "status": "suggested_metadata_tag_not_author_submission_choice"
+    }
+  ],
+  "related_works": [
+    {
+      "manuscript_id": "M1",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M1"
+    },
+    {
+      "manuscript_id": "M2",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M2"
+    },
+    {
+      "manuscript_id": "M3",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M3"
+    },
+    {
+      "manuscript_id": "M4",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M4"
+    },
+    {
+      "manuscript_id": "M5",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M5"
+    },
+    {
+      "manuscript_id": "M6",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M6"
+    },
+    {
+      "manuscript_id": "M7",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M7"
+    },
+    {
+      "manuscript_id": "M9",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M9"
+    },
+    {
+      "manuscript_id": "M10",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M10"
+    },
+    {
+      "manuscript_id": "M11",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M11"
+    },
+    {
+      "manuscript_id": "M12",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M12"
+    },
+    {
+      "manuscript_id": "M13",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M13"
+    }
+  ],
+  "related_identifiers": [],
+  "related_identifiers_note": "The 12 companion placeholders are in related_works. No fake DOI is submitted as an assigned related identifier.",
+  "source_binding": {
+    "tex_filename": "M8_v2_repaired.tex",
+    "tex_sha256": "e4177791fb8965b8d904bb88a7e18202d207c1c7ea43b2d786ebd3dbb6595f5c",
+    "abstract_byte_start": 2595,
+    "abstract_byte_end": 4515,
+    "abstract_sha256": "0d8bf3b29e5870614289b2dd985f7190df9eeadd06d10eb5f614ddd891128ce4"
+  },
+  "deposit_pending": [
+    "author licence selection and rights confirmation",
+    "12 companion Concept DOI values",
+    "repository-specific import validation and any required full calendar date"
+  ],
+  "validation_scope": "Local JSON parsing and exact source extraction only. No repository/API/network validation or upload; not represented as an accepted deposit payload.",
+  "format_note": "Platform-neutral preparation fields; no claim that HAL accepts a generic JSON upload. Values and pending choices are the same as zenodo_metadata.json."
+}

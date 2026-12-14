@@ -1,0 +1,5 @@
+aligned spectrum [Fraction(1, 4), Fraction(1, 4), Fraction(7, 32), Fraction(5, 32), Fraction(3, 32), Fraction(1, 32)]
+input-only optimum purity 53/256
+two-marginal purity upper 211/1024
+exact two-marginal spectrum: [Fraction(1, 4), Fraction(1, 4), Fraction(7, 32), Fraction(1, 8), Fraction(1, 8), Fraction(1, 32)]
+exact two-marginal purity: 105/512

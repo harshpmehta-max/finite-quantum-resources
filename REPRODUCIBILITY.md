@@ -1,0 +1,78 @@
+# Reproducing this research release
+
+## What has been checked
+
+The portable suite runs six specified finite checks. The full mathematical arguments and their assumptions are in the papers and source volumes. The suite tests finite inputs and certificates; it does not replace those arguments or certify every historical claim in the source archive.
+
+| Check | Arithmetic and scope | Main document |
+| --- | --- | --- |
+| `verify_396.py` | Exact rational/binomial bounds; outward square-root bounds; explicit five-port target marking | Verify |
+| `verify_revision_examples.py` | Exact signed-permutation, beta-swap and shell-table identities; ten floating-point two-use Pauli fixtures | Sustain |
+| `verify_finite_constructions.py` | Exact GF(4) affine/projective incidence and completion identities; worked headline arithmetic | Construct / Overview |
+| `equatorial/closure_endpoint_check.py` | Explicit eight-atom law and two finite word-list certificates using 360-bit Arb interval arithmetic | Verify |
+| `verify_cap13.py` | Exact interval bounds for the 364,448-shot count test and its 364,447-shot lower certificate; repeated precision agreement | Verify |
+| `verify_m36_masks.py` | Exact integer Weyl-mask identities and ranks for the stated finite construction | Sustain |
+
+The two-use Pauli fixtures use ordinary numerical linear algebra. They are labeled separately from exact rational and rigorous interval calculations. No measured laboratory performance is inferred from them.
+
+## Install and run
+
+Python 3.12 is the checked version. Create a virtual environment, then install the pinned packages:
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/check_repository.py
+python scripts/run_checks.py --profile quick
+python scripts/run_checks.py --profile full
+```
+
+On Windows, `py` can be used instead of `python` if that is the installed launcher. You do not need Python to read the PDFs or open the offline compendium.
+
+The quick profile runs the first three checks. The full profile runs all six. It does not traverse the entire historical code archive. Each check runs in a temporary copy so it cannot overwrite the preserved reference outputs. Current results, standard output and package versions are written to `reproduction/reports/quick/` or `reproduction/reports/full/`. The runner disables optimized Python assertions and records a nonzero exit if a selected check fails or exceeds its time allowance.
+
+`reproduction/reference/` retains the outputs supplied with the preceding paper release. New execution reports identify the actual scripts by SHA-256. A missing dependency, timeout, failed numerical fixture and failed exact assertion have different meanings; inspect the saved output before interpreting a failure mathematically.
+
+## Source archive and large inputs
+
+The native research files are under `research/M1` through `research/M13`. Their own READMEs document their historical commands. Some require specialized software such as FLINT, SageMath, Julia, C++ or optimization solvers. The portable requirements file does not claim to install every historical environment. `metadata/native_scripts.csv` indexes the retained native programs.
+
+The M5 native Gram input is stored as a lossless gzip because its uncompressed size exceeds GitHub's 50 MiB warning threshold. Restore it only when running a native checker that needs it:
+
+```bash
+python scripts/restore_payloads.py
+```
+
+The restoration checks both the exact original length and SHA-256 digest. It refuses to overwrite different existing data. The restored file is ignored by Git and is excluded from release archives; the compressed bytes and digest are tracked.
+
+All 1,162 supplied-source files are mapped in `metadata/source_file_manifest.csv`. That manifest preserves original hashes separately from current repository hashes. Historical checksum files inside the source folders describe their original releases; use the repository manifest for this editorially normalized package. Main source PDFs were rebuilt from retained TeX. Private conversation links and editorial verdict labels were normalized with source line counts preserved. No proof status is upgraded by those changes.
+
+## Rebuild documents
+
+A standard TeX Live or MiKTeX installation with the packages listed in `papers/compile_papers.py` is needed to rebuild the four papers:
+
+```bash
+python papers/compile_papers.py
+python scripts/update_claim_locations.py
+python scripts/prepare_arxiv.py
+python scripts/check_arxiv_packages.py
+```
+
+To rebuild the printable and searchable compendium and the submission guide:
+
+```bash
+python -m pip install -r requirements-docs.txt
+python scripts/build_compendium.py
+python scripts/build_publishing_guide.py
+```
+
+The DejaVu fonts bundled for the compendium keep its Unicode notation and page layout consistent across operating systems. Their license is preserved separately. The seven mathematical figures are regenerated by `python verification/make_figures.py`; they use explicit equations and construction data, with schematic envelopes labeled as such.
+
+The historical main volumes can also be re-typeset with `python scripts/rebuild_source_volumes.py`. This checks TeX compilation and references, not proof completeness. It updates the current hash of each rebuilt PDF while retaining the original supplied hash. Unchanged native inputs retain their original hashes.
+
+## Integrity, changes and releases
+
+`python scripts/check_repository.py` checks the 457 inventory IDs / 456 distinct-record keys, 55 families, thirteen source volumes, retained-file hashes, payload restoration, arXiv ZIP inputs and GitHub file-size limits. It writes its current report under ignored `build/`. It does not evaluate theorem truth or journal readiness.
+
+`python scripts/package_release.py` regenerates the full release-file hash manifest, runs integrity checks and writes a versioned ZIP plus SHA-256 file under ignored `dist/`. It never publishes externally. After intentionally modifying a retained source file, review and record that change in the source manifest before packaging; do not change a digest merely to conceal an unexplained difference.
+
+The GitHub workflow performs the structural check and quick finite suite on pushes and pull requests. The full selected suite can be requested manually from the workflow's Run workflow menu. No historical open action is silently closed by a green workflow status.

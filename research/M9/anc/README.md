@@ -1,0 +1,4 @@
+Python 3 standard library, assertions enabled. Run python span-four-sevenths.py to evaluate all subset moments of the displayed mixture and its 10/1029 tolerance cutoff. Run python span-two-thirds.py to check the sign of every path coefficient for N=5, all cancelled height masses, ideal functional -7/27 and cutoff 7/297. This second program checks a necessary condition below span 6E; the three length-two ladders supply the upper bound. The endpoint/shrinking proof and the register allocation are in the manuscript. Rights and final distribution licence are for the author to approve.
+The additional finite permutation/Gibbs calibration checks run with python verify_pool.py. The finite fixtures are separate from the analytic horizon limit.
+
+For the six plateaus and static three-use tables see span-certificates/README.md and its exact replay.

@@ -1,0 +1,37 @@
+{
+  "baseline_labels": 42,
+  "all_labels": 168,
+  "duplicate_labels": [],
+  "unresolved_references": [],
+  "unresolved_bibliography_keys": [],
+  "latex_warnings": [],
+  "overfull_boxes": 0,
+  "missing_destinations": 0,
+  "original_tex_sha256": "c66498c515767bd91fc8ae31fca429400e312ce93345c0820289aa93544caca1",
+  "new_tex_sha256": "23ec0efe4244d30429d86638be6bf67e27e2428851c8e91670b2f642793a9964",
+  "new_pdf_sha256": "984289ab963705e9c4eb8ae233672fa515e3f9d340dc3fa0a23afe9bd6d44d15",
+  "compiled_pages": 134,
+  "new_optimization_run": false,
+  "originals_modified": false,
+  "visual_checks": {
+    "pages_rendered": [
+      1,
+      30,
+      38,
+      75,
+      110,
+      128,
+      134
+    ],
+    "pages_independently_inspected": [
+      1,
+      30,
+      75,
+      128,
+      134
+    ],
+    "issues": "No clipping, overlap or missing symbols seen in inspected pages; common-precision spectrum table fits."
+  },
+  "w26_supplement_pages": 7,
+  "w26_supplement_latex_warnings": []
+}

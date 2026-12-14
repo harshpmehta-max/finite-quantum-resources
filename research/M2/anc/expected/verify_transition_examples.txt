@@ -1,0 +1,16 @@
+{
+  "four_port": {
+    "original_threshold": 2,
+    "original_score": "6/25",
+    "weighted_constraint_example": [
+      "0",
+      "1/16"
+    ],
+    "explicit_threshold_family_tested_through": 67
+  },
+  "five_port": {
+    "nonconformal_squares_at_mark": 1,
+    "minimum_lower_bound": "3/8 - sqrt(5)/8",
+    "constructed_upper_bound": "-5/4 + sqrt(2)"
+  }
+}

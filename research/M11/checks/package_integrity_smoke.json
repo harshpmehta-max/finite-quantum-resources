@@ -1,0 +1,13 @@
+{
+  "scope": "Package byte integrity, JSON/CSV dimensions, and saved-status reading only",
+  "original_assets_sha256_matched": 171,
+  "inherited_v2_assets_sha256_matched": 15,
+  "trace_labels": 55,
+  "distinct_parameter_pairs": 53,
+  "isolating_intervals": 1031,
+  "eigenvalues_with_multiplicity": 1055,
+  "display_decimal_places": 13,
+  "inherited_precision_status": "All saved 13-place cells accepted; five 14-place failures retained",
+  "certificate_or_interval_replay_performed": false,
+  "eigensolver_or_search_performed": false
+}

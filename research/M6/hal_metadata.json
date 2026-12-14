@@ -1,0 +1,83 @@
+{
+  "title": "Multi-Port Unitary Correlation Cones, Minimal Nonclassicality, and Tracial Positivstellensätze",
+  "creators": [
+    {
+      "name": "Harsh Paresh Mehta",
+      "given_name": "Harsh Paresh",
+      "family_name": "Mehta"
+    }
+  ],
+  "publication_date": "2026-12",
+  "resource_type": "preprint",
+  "license": null,
+  "language": "en",
+  "abstract": "\r\nEight measured overlaps are necessary and sufficient for a family of unitary correlations to admit a separating linear inequality from classical phase mixtures. At five ports, a degree-four tracial extension forces classicality on every four-port principal block, and a rational example shows that these five local tests are strictly weaker. A singular four-port block forces the entire tracial five-port Gram to be classical. For a general base the remaining question is an explicit trace-norm inequality with a thirteen-atom scalar extremum. We prove phase domination for rank-one cuts, a seven-atom criterion for independent leaves, and dimension-independent stability estimates governed by the intersection of two projective circles. We also give the scalar phase classification on the anchored four-cycle sector, cyclic certificates on specified regions, and an unrestricted commutative sum-of-squares theorem at finite contact. Schur--tracial minimax duality gives an exact five-port visibility threshold with a certified positive distance bound beyond it. At six ports the equatorial ray has an exact distance formula, while the Pauli ray has zero tracial distance even beyond its classical endpoint. Bounds under loss and post-selection depend on the retention model. The unrestricted equality of the five-port phase and tracial bodies remains open.\r\n",
+  "keywords": [
+    "unitary correlations",
+    "tracial moment cones",
+    "cyclic sums of squares",
+    "semidefinite programming",
+    "visibility thresholds"
+  ],
+  "subjects": {
+    "MSC2020": [
+      "46L10",
+      "90C22",
+      "81P45"
+    ],
+    "arXiv": [
+      "math.OA",
+      "quant-ph"
+    ]
+  },
+  "related_works": [
+    {
+      "manuscript": "M1",
+      "concept_doi": "<M1_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M2",
+      "concept_doi": "<M2_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M3",
+      "concept_doi": "<M3_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M4",
+      "concept_doi": "<M4_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M5",
+      "concept_doi": "<M5_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M7",
+      "concept_doi": "<M7_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M8",
+      "concept_doi": "<M8_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M9",
+      "concept_doi": "<M9_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M10",
+      "concept_doi": "<M10_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M11",
+      "concept_doi": "<M11_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M12",
+      "concept_doi": "<M12_CONCEPT_DOI>"
+    },
+    {
+      "manuscript": "M13",
+      "concept_doi": "<M13_CONCEPT_DOI>"
+    }
+  ]
+}

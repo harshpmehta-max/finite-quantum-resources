@@ -1,0 +1,83 @@
+{
+  "scope": "Finite repair build, named-label continuity, specified changed-page visual inspection, and W26 package checks only",
+  "pdf_pages": 135,
+  "allocated_result_labels": 42,
+  "named_result_numbers_unchanged": true,
+  "unresolved_reference_or_citation_warnings": 0,
+  "multiply_defined_label_warnings": 0,
+  "overfull_boxes": 0,
+  "underfull_hboxes": 59,
+  "saved_v2_log_underfull_hboxes": 59,
+  "visual_inspection_pages": [
+    1,
+    5,
+    6,
+    24,
+    25,
+    26,
+    27,
+    28,
+    85,
+    86,
+    96,
+    109,
+    110,
+    111,
+    112,
+    113,
+    120,
+    127,
+    128,
+    129
+  ],
+  "visual_inspection_outcome": "Specified repair text legible, with no observed clipping or overlap on inspected pages",
+  "key_successor_pages": {
+    "hyp:H_F": {
+      "number": "10",
+      "page": 24
+    },
+    "res:G08": {
+      "number": "10.1",
+      "page": 25
+    },
+    "res:G14": {
+      "number": "10.5",
+      "page": 26
+    },
+    "res:G07": {
+      "number": "11.1",
+      "page": 27
+    },
+    "res:G11": {
+      "number": "11.2",
+      "page": 27
+    },
+    "res:G12": {
+      "number": "11.4",
+      "page": 27
+    },
+    "guard:fourth-uniformity": {
+      "number": "12.11",
+      "page": 109
+    },
+    "app:w26precision": {
+      "number": "C",
+      "page": 128
+    }
+  },
+  "w26_printed_spectral_table_unchanged": true,
+  "w26_mathematical_acceptance": "Inherited from saved v2; not replayed",
+  "original_assets_extracted": 171,
+  "inherited_v2_assets_copied": 15,
+  "certificate_replay_run": false,
+  "interval_recovery_run": false,
+  "eigensolver_run": false,
+  "search_or_optimizer_run": false,
+  "installations_performed": false,
+  "external_research_performed": false,
+  "review_or_readiness_certification": false,
+  "final_tex_sha256": "82568096347dc02066391156a530df4e0aeb2de95a50e898a50c9baaaba34c39",
+  "final_pdf_sha256": "d663897ddc31aeefda41831ade33f0282021efdfb3fc962ccc846da0e0ebcec1",
+  "build_command": "bash build.sh",
+  "final_log": "checks/M11_v2_repaired.log"
+}

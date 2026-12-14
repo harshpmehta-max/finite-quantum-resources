@@ -1,0 +1,28 @@
+[
+  {
+    "a": "3/4",
+    "span": 15,
+    "cut": 6,
+    "normalized_disagreements": [
+      "0",
+      "0",
+      "0",
+      "1/2"
+    ],
+    "product_channel_sector_entries": 16,
+    "forward_and_reverse_causality": "exact"
+  },
+  {
+    "a": "4/5",
+    "span": 20,
+    "cut": 8,
+    "normalized_disagreements": [
+      "0",
+      "0",
+      "0",
+      "2/5"
+    ],
+    "product_channel_sector_entries": 16,
+    "forward_and_reverse_causality": "exact"
+  }
+]

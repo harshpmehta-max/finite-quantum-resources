@@ -1,0 +1,70 @@
+{
+  "m": 256,
+  "k": 65536,
+  "d": 16,
+  "D": 4096,
+  "distinct_input_supports": 65536,
+  "macro": {
+    "relative_difference_set": [
+      1,
+      6,
+      8,
+      14,
+      38,
+      48,
+      49,
+      52
+    ],
+    "rank_mod_1009": 63,
+    "parallel_class": [
+      0,
+      9,
+      18,
+      27,
+      36,
+      45,
+      54,
+      63
+    ]
+  },
+  "packet": {
+    "local_unitary_dimension": 32,
+    "local_gram_multiple": 16,
+    "pair_differences_distinct": true,
+    "mask_coset_count": 32
+  },
+  "exact_floor_rank": 256,
+  "deterministic_min_width_lower": 4,
+  "attained_width_upper": 7,
+  "scalar_width_one_rank": 480,
+  "large_order_existence": [
+    {
+      "L": 8,
+      "q": 16,
+      "b": 1,
+      "existence_certified": false,
+      "failure_at_most_one_over_two_to": 0
+    },
+    {
+      "L": 32,
+      "q": 64,
+      "b": 3,
+      "existence_certified": false,
+      "failure_at_most_one_over_two_to": 0
+    },
+    {
+      "L": 128,
+      "q": 256,
+      "b": 11,
+      "existence_certified": true,
+      "failure_at_most_one_over_two_to": 155
+    },
+    {
+      "L": 512,
+      "q": 1024,
+      "b": 43,
+      "existence_certified": true,
+      "failure_at_most_one_over_two_to": 992
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+name: Scientific or reproducibility correction
+description: Identify a precise claim, input, script or documentation issue.
+title: 'Correction: '
+body:
+  - type: textarea
+    id: location
+    attributes:
+      label: Affected location
+      description: Paper/section/theorem, source ID, or file and release version.
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: Finding and evidence
+      description: State the problem, assumptions and a reproducible example where available.
+    validations:
+      required: true
+  - type: textarea
+    id: consequence
+    attributes:
+      label: Proposed correction and consequence
+      description: Explain which conclusions change and which remain supported.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Execution environment
+      description: For code issues, include Python/package versions, command and relevant output. Do not include credentials.

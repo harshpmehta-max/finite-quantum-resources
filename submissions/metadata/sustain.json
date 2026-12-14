@@ -1,0 +1,12 @@
+{
+  "title": "The Cost of Reusing Finite Quantum Resources",
+  "series_label": "Paper III · Sustain",
+  "author": "Harsh Paresh Mehta",
+  "orcid": "https://orcid.org/0009-0002-6027-9982",
+  "abstract_tex": "Repeated quantum processing requires resources for retaining information, reaching it through local interactions, preparing control programs and restoring auxiliary systems. We study these obligations for closed finite baths and strictly energy-conserving thermal implementations. Starting from the established unrestricted memory characterization, we give a sharp universal fixed-error threshold and a specialized local construction with matching exponential-in-depth-squared memory excess. An explicit four-qubit line realizes two adaptive Pauli-channel calls in six matching layers. Arithmetic classifies exactly reusable digital eigenprograms, while return and reset results distinguish a small entropy gain from a genuinely reusable auxiliary system. Complete thermal-shell compatibility yields an explicit dimension-independent error floor and a physical comparator with identical populations and retained coherences. Exact beta-swap calibration, a matched balanced-exchange bath law and shrinking-intensity sequential bounds show several distinct accuracy costs. A common-shell test excludes multi-round records that pass separate scalar consistency checks. Each result identifies its initialization, interaction, error and limit conventions, with the selected constructions and proofs included locally.",
+  "suggested_primary_category": "quant-ph (subject to author choice and moderation)",
+  "license": "CC BY 4.0",
+  "arxiv_id": null,
+  "status": "Prepared local source package; not an arXiv submission",
+  "comments": "Includes mathematical appendices; source mathematics and finite verification accompany the research package."
+}

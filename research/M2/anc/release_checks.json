@@ -1,0 +1,44 @@
+{
+  "prior_source_sha256": "504a6d6e8a3141e392376ff2c854999aafbbc1b7b623e333b2bfaed4866da847",
+  "prior_pdf_sha256": "a7666b77ba08ef4e523a65a3272194578f3e25c6eb12f011ad01340f9274c2f2",
+  "pages": 38,
+  "internal_links_checked": 118,
+  "compile_warnings": 0,
+  "previous_theorem_and_equation_labels_preserved": 43,
+  "previous_bibliography_numbers_preserved": 25,
+  "verifiers_passed": 7,
+  "landmarks": {
+    "Explicit depolarizing ball": [
+      34
+    ],
+    "SPAM-tolerant composite test": [
+      28
+    ],
+    "Sharp norm conversion": [
+      35
+    ],
+    "Slot count on the explicit ball": [
+      36
+    ],
+    "Four-unitary moment representation": [
+      17
+    ]
+  },
+  "appendix_d_exact_construction_checks": {
+    "exact_path_cases": 10376,
+    "exact_core_matchings": 29,
+    "exact_ray_rounding_cases": 1404,
+    "exact_block_allocation_cases": 585,
+    "exact_flat_core_matrix_coordinates": 35084,
+    "exact_weyl_weight_cases": 39
+  },
+  "verification_outputs": {
+    "verify_cap13": "{\n  \"certificate\": {\n    \"precision_decimal_digits\": 54,\n    \"radius\": 5500,\n    \"minimum_shots\": 364448,\n    \"guards\": [\n      \"8/13\",\n      \"5/8\"\n    ],\n    \"accepted_in_full\": [\n      224760,\n      227298\n    ],\n    \"randomized_count\": 224759,\n    \"tie_accept\": \"7789/10000\",\n    \"randomized\": {\n      \"target_miss\": [\n        \"0.0499999535898693\",\n        \"0.0499999535898694\"\n      ],\n      \"false_at_8_over_13\": [\n        \"0.0499999757093416\",\n        \"0.0499999757093417\"\n      ],\n      \"false_at_5_over_8\": [\n        \"0.0497536703988239\",\n        \"0.0497536703988240\"\n      ]\n    },\n    \"ordered_tie_accept\": [\n      \"0.7788297668364515\",\n      \"0.7788297668364516\"\n    ],\n    \"ordered\": {\n      \"target_miss\": [\n        \"0.0499999783128903\",\n        \"0.0499999783128904\"\n      ],\n      \"false_at_8_over_13\": [\n        \"0.0499999510742186\",\n        \"0.0499999510742187\"\n      ],\n      \"false_at_5_over_8\": [\n        \"0.0497536703988239\",\n        \"0.0497536703988240\"\n      ]\n    },\n    \"lower_bound_shots\": 364447,\n    \"lower_dual_cut\": 224758,\n    \"optimum_single_guard_tie\": [\n      \"0.3948291571956114\",\n      \"0.3948291571956115\"\n    ],\n    \"optimum_single_guard_miss\": [\n      \"0.0500005262937602\",\n      \"0.0500005262937603\"\n    ]\n  },\n  \"repeat\": {\n    \"digits\": 38,\n    \"radius\": 4600\n  },\n  \"agreement_at_16_decimal_places\": true\n}\n",
+    "verify_dyadic_labels": "{\n  \"anchors\": 72,\n  \"triangles\": 82,\n  \"system_dimension\": 236,\n  \"occupied_slots\": 400,\n  \"class_count\": 40,\n  \"ones_in_ordered_gram\": 16638\n}\n",
+    "verify_final_formulas": "{\n  \"curve_grid_cases\": 7406,\n  \"threshold_r\": \"1/3\",\n  \"strict_interior_floor\": \"1/1440\",\n  \"star_scale_checked_through\": 512,\n  \"exact_plane_orders\": [\n    2,\n    3,\n    5,\n    7\n  ],\n  \"hopf_gram_entries\": 36,\n  \"ame_3_pair_marginals\": 6\n}\n",
+    "verify_marked_bath": "{\n  \"seidel\": {\n    \"octagon_exact\": \"6+4*sqrt(2)\",\n    \"octagon_witness\": [\n      0,\n      0,\n      1,\n      2,\n      2,\n      1\n    ],\n    \"sixth_root_witness\": [\n      1,\n      5,\n      5,\n      0,\n      1,\n      0\n    ],\n    \"sixth_root_value\": 12,\n    \"signed_permutations_mod_sign\": 60,\n    \"ordered_pair_orbit\": 30\n  },\n  \"seidel_gap\": {\n    \"grid_size\": 64,\n    \"integer_grid_upper_scaled_by_1e9\": 11993454833,\n    \"phase_optimum_upper\": 12.022400405003191,\n    \"half_diamond_lower\": 0.05195159069486439,\n    \"half_diamond_upper\": 0.05278640450004206\n  },\n  \"five_port\": {\n    \"shot_count\": 396,\n    \"null_upper_each_case\": [\n      0.04507171541200423,\n      0.04041181187933945,\n      0.04521778672553761\n    ],\n    \"maximum_null_upper\": 0.04521778672553761,\n    \"power\": 0.9745106461207186\n  }\n}\n",
+    "verify_masks": "M45: 22 two-by-two blocks, 89 occupied entries, 19 nonempty disjoint masks\n45 row and 45 column masses equal one; all row and column inner products cancel exactly\n",
+    "verify_transition_examples": "{\n  \"four_port\": {\n    \"original_threshold\": 2,\n    \"original_score\": \"6/25\",\n    \"weighted_constraint_example\": [\n      \"0\",\n      \"1/16\"\n    ],\n    \"explicit_threshold_family_tested_through\": 67\n  },\n  \"five_port\": {\n    \"nonconformal_squares_at_mark\": 1,\n    \"minimum_lower_bound\": \"3/8 - sqrt(5)/8\",\n    \"constructed_upper_bound\": \"-5/4 + sqrt(2)\"\n  }\n}\n",
+    "verify_visibility": "Cubic enclosure: 0.89386611827164121956511457928310 0.89386611827164121956511457928311\nInteger Gram factor: 37 words, 33 columns\nIndependent 37-word tracial upper bound: 0.8938661182716502\nWeight enclosure: 0.681986288920283183826705004441 0.681986288920283183826705004442\nPrimitive weight polynomial: degree six, irreducible modulo five\n"
+  }
+}

@@ -1,0 +1,6 @@
+PASS: exact rational center residual < 2^-48
+PASS: exact rational inverse residual < 1/64; ||R||_infinity < 15
+PASS: all nine 6x6 pivots positive; ||B^-1||_infinity < 9
+PASS: radius 2^-40; contraction < 1/32; self-map radius < rho/8
+CERTIFIED: a zero-noise CPTP realization exists with Kraus rank at most 6.
+NOT CERTIFIED: minimality of rank 6; rank 5 remains unresolved.

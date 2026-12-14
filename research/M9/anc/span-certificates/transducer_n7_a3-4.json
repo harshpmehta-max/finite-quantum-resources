@@ -1,0 +1,13 @@
+{
+  "t": 3,
+  "N": 7,
+  "a": "3/4",
+  "exact": {
+    "estimate": 0.02256944444444456,
+    "dual": "13/576",
+    "primal": "13/576",
+    "matched": true,
+    "variables": 529
+  },
+  "tag": "transducer_n7_a3-4"
+}

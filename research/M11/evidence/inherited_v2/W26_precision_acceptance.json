@@ -1,0 +1,9 @@
+{
+  "rows": 55,
+  "intervals": 1031,
+  "eigenvalues_with_multiplicity": 1055,
+  "strict_13_place_containment": true,
+  "14_place_failures": 5,
+  "computation_in_this_pass": "exact Fraction checks of supplied intervals against archived display rounding cells; no isolation rerun or optimization",
+  "supplied_interval_sha256": "9523dea45beefa6c010329fad6d874f29382be2a07b0cddcca55bbe8dfcb52f6"
+}

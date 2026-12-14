@@ -1,0 +1,89 @@
+{
+  "title": "Exact Word-Support Thresholds and K3 Picard Descent on Free-Group Moment Cones",
+  "creators": [
+    {
+      "name": "Mehta, Harsh Paresh",
+      "given_name": "Harsh Paresh",
+      "family_name": "Mehta"
+    }
+  ],
+  "publication_date": "2026-12",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": null,
+  "description": "\r\nWe determine the least word support of cyclic sums of Hermitian squares for two sharp five-port forms in the degree-two ball of a free group. The four-cycle requires ten words; all sixteen minimum supports have a unique Gram matrix of rank five. The transitive form requires eight words and has minimum rank four on minimum supports. On arbitrary supports in the ball we exclude transitive rank two by computing the geometric Picard lattice of a real K3 surface: it has rank eleven, discriminant \\(128\\), and every conjugation-invariant class descends. A nuclear-norm dual detects failure of cyclic lifting.\r\n",
+  "keywords": [
+    "free-group moments",
+    "word-support thresholds",
+    "cyclic sums of squares",
+    "K3 surfaces",
+    "Picard descent",
+    "MSC 2020 14J28",
+    "MSC 2020 12D15",
+    "MSC 2020 46L10",
+    "math.AG",
+    "math.OA"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "<M1_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M2_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M3_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M4_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M5_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M6_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M8_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M9_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M10_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M11_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M12_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "<M13_CONCEPT_DOI>",
+      "scheme": "doi",
+      "relation": "references"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+26 {'colored': 55, 'small column': 15}
+27 {'colored': 965, 'small column': 967}
+28 {'colored': 13052, 'small column': 11977, 'transpose shared pair': 452, 'two rectangles': 48}
+29 {'parallel rectangles': 2, 'small column': 5471, 'colored': 6550, 'transpose shared pair': 191, 'two rectangles': 54}

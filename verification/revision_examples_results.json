@@ -1,0 +1,256 @@
+{
+  "pauli_two_use": [
+    {
+      "probabilities_I_X_Y_Z": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_process_choi_entry_error": 0.0,
+      "unitary_operator_residual": 0.0
+    },
+    {
+      "probabilities_I_X_Y_Z": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "max_process_choi_entry_error": 0.0,
+      "unitary_operator_residual": 0.0
+    },
+    {
+      "probabilities_I_X_Y_Z": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "max_process_choi_entry_error": 0.0,
+      "unitary_operator_residual": 0.0
+    },
+    {
+      "probabilities_I_X_Y_Z": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "max_process_choi_entry_error": 0.0,
+      "unitary_operator_residual": 0.0
+    },
+    {
+      "probabilities_I_X_Y_Z": [
+        0.5,
+        0.25,
+        0.25,
+        0.0
+      ],
+      "max_process_choi_entry_error": 2.7755575615628914e-17,
+      "unitary_operator_residual": 5.551115123125784e-16
+    },
+    {
+      "probabilities_I_X_Y_Z": [
+        0.5,
+        0.3,
+        0.15,
+        0.05
+      ],
+      "max_process_choi_entry_error": 1.3877787807814457e-17,
+      "unitary_operator_residual": 2.7842762919310327e-16
+    },
+    {
+      "probabilities_I_X_Y_Z": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "max_process_choi_entry_error": 4.163336342344337e-17,
+      "unitary_operator_residual": 4.440892098500626e-16
+    },
+    {
+      "probabilities_I_X_Y_Z": [
+        0.7,
+        0.0,
+        0.0,
+        0.3
+      ],
+      "max_process_choi_entry_error": 4.163336342344337e-17,
+      "unitary_operator_residual": 1.795819508129106e-17
+    },
+    {
+      "probabilities_I_X_Y_Z": [
+        0.0,
+        0.7,
+        0.3,
+        0.0
+      ],
+      "max_process_choi_entry_error": 4.163336342344337e-17,
+      "unitary_operator_residual": 1.795819508129106e-17
+    },
+    {
+      "probabilities_I_X_Y_Z": [
+        0.625,
+        0.125,
+        0.125,
+        0.125
+      ],
+      "max_process_choi_entry_error": 2.7755575615628914e-17,
+      "unitary_operator_residual": 2.4100309445960184e-16
+    }
+  ],
+  "signed_permutation": {
+    "arithmetic": "Exact SymPy rational/surd matrices",
+    "joint_dimension": 6,
+    "bath_dimension": 2,
+    "unitary": true,
+    "populations_equal": true,
+    "retained_coherences_equal": true,
+    "support_leakage": "1/3",
+    "target_transfer": "1/2",
+    "comparator_transfer": "0"
+  },
+  "beta_swap": {
+    "arithmetic": "Exact rational permutation/channel calculations",
+    "fixtures": [
+      {
+        "z": "1/2",
+        "dimension": 2,
+        "exact_half_diamond_error": "1/3"
+      },
+      {
+        "z": "1/2",
+        "dimension": 3,
+        "exact_half_diamond_error": "1/7"
+      },
+      {
+        "z": "1/2",
+        "dimension": 4,
+        "exact_half_diamond_error": "1/15"
+      },
+      {
+        "z": "1/2",
+        "dimension": 5,
+        "exact_half_diamond_error": "1/31"
+      },
+      {
+        "z": "1/2",
+        "dimension": 6,
+        "exact_half_diamond_error": "1/63"
+      },
+      {
+        "z": "1/2",
+        "dimension": 7,
+        "exact_half_diamond_error": "1/127"
+      },
+      {
+        "z": "1/2",
+        "dimension": 8,
+        "exact_half_diamond_error": "1/255"
+      },
+      {
+        "z": "1/2",
+        "dimension": 9,
+        "exact_half_diamond_error": "1/511"
+      },
+      {
+        "z": "1/3",
+        "dimension": 2,
+        "exact_half_diamond_error": "1/4"
+      },
+      {
+        "z": "1/3",
+        "dimension": 3,
+        "exact_half_diamond_error": "1/13"
+      },
+      {
+        "z": "1/3",
+        "dimension": 4,
+        "exact_half_diamond_error": "1/40"
+      },
+      {
+        "z": "1/3",
+        "dimension": 5,
+        "exact_half_diamond_error": "1/121"
+      },
+      {
+        "z": "1/3",
+        "dimension": 6,
+        "exact_half_diamond_error": "1/364"
+      },
+      {
+        "z": "1/3",
+        "dimension": 7,
+        "exact_half_diamond_error": "1/1093"
+      },
+      {
+        "z": "1/3",
+        "dimension": 8,
+        "exact_half_diamond_error": "1/3280"
+      },
+      {
+        "z": "1/3",
+        "dimension": 9,
+        "exact_half_diamond_error": "1/9841"
+      },
+      {
+        "z": "2/3",
+        "dimension": 2,
+        "exact_half_diamond_error": "2/5"
+      },
+      {
+        "z": "2/3",
+        "dimension": 3,
+        "exact_half_diamond_error": "4/19"
+      },
+      {
+        "z": "2/3",
+        "dimension": 4,
+        "exact_half_diamond_error": "8/65"
+      },
+      {
+        "z": "2/3",
+        "dimension": 5,
+        "exact_half_diamond_error": "16/211"
+      },
+      {
+        "z": "2/3",
+        "dimension": 6,
+        "exact_half_diamond_error": "32/665"
+      },
+      {
+        "z": "2/3",
+        "dimension": 7,
+        "exact_half_diamond_error": "64/2059"
+      },
+      {
+        "z": "2/3",
+        "dimension": 8,
+        "exact_half_diamond_error": "128/6305"
+      },
+      {
+        "z": "2/3",
+        "dimension": 9,
+        "exact_half_diamond_error": "256/19171"
+      }
+    ]
+  },
+  "common_shell": {
+    "arithmetic": "Exact rational conditional tables",
+    "shell_scores": [
+      "1",
+      "4",
+      "4",
+      "4",
+      "4",
+      "4",
+      "4",
+      "-1"
+    ],
+    "average_score": "3",
+    "physical_upper": "2*sqrt(2)",
+    "interpretation": "Nonphysical comparison table, not a realizable CHSH violation"
+  }
+}

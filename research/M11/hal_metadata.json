@@ -1,0 +1,130 @@
+{
+  "metadata_status": "draft_deposit_sidecar_pending_author_license_and_companion_DOIs",
+  "intended_repositories": [
+    "HAL"
+  ],
+  "title": "Weyl–MUB Contractions, Cubic Airy Monodromy, and Additive-Combinatorial Obstructions",
+  "title_tex_verbatim": "Weyl--MUB Contractions, Cubic Airy Monodromy,\\\\\nand Additive-Combinatorial Obstructions",
+  "creator": "Harsh Paresh Mehta",
+  "creators": [
+    {
+      "name": "Harsh Paresh Mehta"
+    }
+  ],
+  "publication_date": "2026-12",
+  "publication_date_precision": "month",
+  "publication_date_provenance": "User-specified deposit month; the manuscript contains an empty date command. No publication event is asserted.",
+  "resource_type": "preprint",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": null,
+  "license_status": "NOT_SELECTED_IN_FINALIZED_INPUTS — author decision required; no licence granted by packaging",
+  "abstract": "\nWe study positive contractions whose overlaps with a complete set of\nWeyl mutually unbiased bases obey a common cap. The problem arises\nfrom an exact odd-order reduction of projective-plane loss effects to\na single matrix of order $q$. MUB reconstruction gives global purity\nbounds and quantitative centered-hole-frame certificates. In odd\nprime dimension the feasible projections are completely classified:\napart from zero and the identity, they are precisely Weyl-displaced\nodd-parity projections. An exact upper-trace purity branch holds over\nall odd prime powers. Signed phase-space expansions and cubic-chirp\nreductions give additional, explicitly class-dependent obstructions,\nwhile a degree-two moment counterexample explains why pairwise data\ndo not settle the fractional problem.\nFor quadratic-offset Airy alignment, exact rounding corrections,\nshrinking zero-set estimates, and distinct-leaf star counts isolate\nthe surviving averaged-cancellation problem. Fourier--Deligne\ninequivalence and the uniform fourth-moment reduction are conditional on\nthe explicit local Fourier hypothesis $H_F$: the stated generic ranks,\nlissity and tame behavior at zero, slope bound at infinity, and normalized\npure trace realization. The exact binomial identities do not require\nthat hypothesis. The fourfold invariant pairing rule and its harmonic\nconsequences remain conditional. The manuscript retains the original finite\ncertificates and the saved rational spectral enclosures as inherited evidence,\nwithout inferring global quadratic optimality from a tangent linear dual. Recovered primary proofs establish the\ncharacteristic-$p\\ge7$ quantitative nonnegativity bounds, the strict\nprime-field subconstant range $\\gamma_{\\rm amp}<1/164$ under its quantitative\ndefect hypothesis, and fixed-amplitude prime-power exclusion for $p>3$.\nThe unresolved local-monodromy derivation and three separate unavailable\ncounterexample texts remain explicitly identified. The paper's\ncontraction, harmonic-analysis, and arithmetic-geometric questions\nare distinct from the unital channel-rank problem of Paper 1.\n",
+  "abstract_format": "LaTeX, exact source substring including whitespace",
+  "description": "\nWe study positive contractions whose overlaps with a complete set of\nWeyl mutually unbiased bases obey a common cap. The problem arises\nfrom an exact odd-order reduction of projective-plane loss effects to\na single matrix of order $q$. MUB reconstruction gives global purity\nbounds and quantitative centered-hole-frame certificates. In odd\nprime dimension the feasible projections are completely classified:\napart from zero and the identity, they are precisely Weyl-displaced\nodd-parity projections. An exact upper-trace purity branch holds over\nall odd prime powers. Signed phase-space expansions and cubic-chirp\nreductions give additional, explicitly class-dependent obstructions,\nwhile a degree-two moment counterexample explains why pairwise data\ndo not settle the fractional problem.\nFor quadratic-offset Airy alignment, exact rounding corrections,\nshrinking zero-set estimates, and distinct-leaf star counts isolate\nthe surviving averaged-cancellation problem. Fourier--Deligne\ninequivalence and the uniform fourth-moment reduction are conditional on\nthe explicit local Fourier hypothesis $H_F$: the stated generic ranks,\nlissity and tame behavior at zero, slope bound at infinity, and normalized\npure trace realization. The exact binomial identities do not require\nthat hypothesis. The fourfold invariant pairing rule and its harmonic\nconsequences remain conditional. The manuscript retains the original finite\ncertificates and the saved rational spectral enclosures as inherited evidence,\nwithout inferring global quadratic optimality from a tangent linear dual. Recovered primary proofs establish the\ncharacteristic-$p\\ge7$ quantitative nonnegativity bounds, the strict\nprime-field subconstant range $\\gamma_{\\rm amp}<1/164$ under its quantitative\ndefect hypothesis, and fixed-amplitude prime-power exclusion for $p>3$.\nThe unresolved local-monodromy derivation and three separate unavailable\ncounterexample texts remain explicitly identified. The paper's\ncontraction, harmonic-analysis, and arithmetic-geometric questions\nare distinct from the unital channel-rank problem of Paper 1.\n",
+  "keywords": [
+    "Weyl–MUB contractions",
+    "cubic Airy sums",
+    "finite fields",
+    "additive combinatorics",
+    "conditional monodromy"
+  ],
+  "keywords_status": "editorial suggestions derived from the existing title and abstract",
+  "subjects": [
+    {
+      "scheme": "arXiv",
+      "identifier": "quant-ph",
+      "status": "suggested_metadata_tag_not_author_submission_choice"
+    }
+  ],
+  "related_works": [
+    {
+      "manuscript_id": "M1",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M1"
+    },
+    {
+      "manuscript_id": "M2",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M2"
+    },
+    {
+      "manuscript_id": "M3",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M3"
+    },
+    {
+      "manuscript_id": "M4",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M4"
+    },
+    {
+      "manuscript_id": "M5",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M5"
+    },
+    {
+      "manuscript_id": "M6",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M6"
+    },
+    {
+      "manuscript_id": "M7",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M7"
+    },
+    {
+      "manuscript_id": "M8",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M8"
+    },
+    {
+      "manuscript_id": "M9",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M9"
+    },
+    {
+      "manuscript_id": "M10",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M10"
+    },
+    {
+      "manuscript_id": "M12",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M12"
+    },
+    {
+      "manuscript_id": "M13",
+      "relation": "companion_manuscript",
+      "concept_doi": null,
+      "placeholder": "PENDING_CONCEPT_DOI_M13"
+    }
+  ],
+  "related_identifiers": [],
+  "related_identifiers_note": "The 12 companion placeholders are in related_works. No fake DOI is submitted as an assigned related identifier.",
+  "source_binding": {
+    "tex_filename": "M11_v2_repaired.tex",
+    "tex_sha256": "82568096347dc02066391156a530df4e0aeb2de95a50e898a50c9baaaba34c39",
+    "abstract_byte_start": 3554,
+    "abstract_byte_end": 5649,
+    "abstract_sha256": "643b02812188956885f645c9a324c82391204d8acad9049798872afffb191e06"
+  },
+  "deposit_pending": [
+    "author licence selection and rights confirmation",
+    "12 companion Concept DOI values",
+    "repository-specific import validation and any required full calendar date"
+  ],
+  "validation_scope": "Local JSON parsing and exact source extraction only. No repository/API/network validation or upload; not represented as an accepted deposit payload.",
+  "format_note": "Platform-neutral preparation fields; no claim that HAL accepts a generic JSON upload. Values and pending choices are the same as zenodo_metadata.json."
+}

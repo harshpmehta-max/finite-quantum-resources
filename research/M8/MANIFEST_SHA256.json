@@ -1,0 +1,50 @@
+{
+  "BUILD.md": {
+    "size_bytes": 1847,
+    "sha256": "0cd1bb88ffad5688a041f1afe4665e45a114d81de012d4a191934dd57a9f0f89"
+  },
+  "CHANGES.md": {
+    "size_bytes": 5165,
+    "sha256": "cc76bfb05d16228d802bf96483ce0c5ef2a88c05ccd28f2a2569ac1e57dcb7fd"
+  },
+  "M8_v2_repaired.pdf": {
+    "size_bytes": 798831,
+    "sha256": "5f1a4f1c5e85d0d4ea2c70fa08af8458ff1028c3c691ef0057dfe4f0c785c1fc"
+  },
+  "M8_v2_repaired.tex": {
+    "size_bytes": 238652,
+    "sha256": "e4177791fb8965b8d904bb88a7e18202d207c1c7ea43b2d786ebd3dbb6595f5c"
+  },
+  "README.md": {
+    "size_bytes": 826,
+    "sha256": "13dfa91d35ea0032d2ebe8ff2c366dec046a4e10aa3c58436f9a0963365fb302"
+  },
+  "SOURCE_DIFF.patch": {
+    "size_bytes": 18890,
+    "sha256": "8d0eac49a2f1a55594c80486939a0ff3641f5cd162b8be5fcf07d7c8aed2f7c9"
+  },
+  "THEOREM_LABEL_MAP.csv": {
+    "size_bytes": 1107,
+    "sha256": "9a1c1325c4e17ec6180b2fcd4d28db393d88fda749562b685625b8428a020bc0"
+  },
+  "build_logs/M8_v2_repaired.log": {
+    "size_bytes": 33897,
+    "sha256": "caf9cc1a7c55499b619142d60a7948f7a0c4c6387187a5de5b361d5ddf922f96"
+  },
+  "checks/LIMITED_QA.json": {
+    "size_bytes": 3929,
+    "sha256": "78a4afde038de3bf84285e92cee450128e442e4fd6ab5602249ec7a2ecb02129"
+  },
+  "evidence/DEPENDENCIES.md": {
+    "size_bytes": 2667,
+    "sha256": "7274bf183b17bb780512fa709241ef3c6c166a305fe0675df61a81c7c608f89e"
+  },
+  "evidence/Paper2_Theorem5_2_pp12-14.pdf": {
+    "size_bytes": 238366,
+    "sha256": "19749c03a82df3fe97a9a506f997b00c0ff148a3362d73f5c8c7401863b5ee26"
+  },
+  "evidence/S1_uniform_rectangles_pp9-10.pdf": {
+    "size_bytes": 64231,
+    "sha256": "a456bdb95955ce8a76b99c2e7e146f1967a83db42859105bcd1a316c59c910c9"
+  }
+}

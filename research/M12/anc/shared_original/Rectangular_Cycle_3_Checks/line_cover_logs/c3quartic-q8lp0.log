@@ -1,0 +1,1 @@
+{"q": 8, "c": 0, "sl": "c", "status": 0, "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "objective": 2.6495124556207806e-05, "active": 355, "A_shape": [520, 512], "sol": [0, 250, 275]}

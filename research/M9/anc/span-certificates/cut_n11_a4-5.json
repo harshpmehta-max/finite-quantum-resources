@@ -1,0 +1,20 @@
+{
+  "N": 11,
+  "t": 3,
+  "a": "4/5",
+  "tag": "cut_n11_a4-5",
+  "exact": {
+    "estimate": 0.0,
+    "dual": "0",
+    "primal": "0",
+    "matched": true,
+    "variables": 1217
+  },
+  "diagnostics": [
+    [
+      0.0,
+      0
+    ]
+  ],
+  "cuts": []
+}

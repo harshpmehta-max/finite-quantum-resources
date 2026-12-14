@@ -1,0 +1,339 @@
+{
+  "paper": "M13",
+  "scope": "Inventory and presence checks only; existing scientific statuses and prior receipts are unchanged. Historical generation/search code is retained as existing data, not executed.",
+  "groups": [
+    {
+      "result": "L18 / Proposition 7.4",
+      "description": "Six original affine frequency sets and inherited 1,086-line acceptance",
+      "files": [
+        "anc/l18/L18_original_affine_loss.json",
+        "anc/l18/L18_prior_original_frequency_acceptance.json",
+        "anc/l18/README.md",
+        "anc/l18/verify_l18.py",
+        "checks/l18_acceptance.json"
+      ],
+      "existing_reader_command": "python3 -I -B anc/l18/verify_l18.py --check-expected",
+      "execution_this_pass": "NOT_RUN"
+    },
+    {
+      "result": "S22 / Theorem 10.2",
+      "description": "Existing M1 entropy proof excerpt and page/hash provenance",
+      "files": [
+        "anc/dependencies/M1_Theorem_5_2_proof.pdf",
+        "anc/dependencies/PROVENANCE.json",
+        "anc/dependencies/README.md"
+      ],
+      "existing_reader_command": null,
+      "execution_this_pass": "NOT_RUN"
+    },
+    {
+      "result": "L-series / projective loss finite evidence",
+      "description": "Existing shared Quartic/Loss and Cycle 5 original assets; historical generation/search routines are not run",
+      "files": [
+        "anc/shared_original/Cycle_5_Finite_Certificates/README.md",
+        "anc/shared_original/Cycle_5_Finite_Certificates/affine_loss.json",
+        "anc/shared_original/Cycle_5_Finite_Certificates/affine_loss.py",
+        "anc/shared_original/Cycle_5_Finite_Certificates/c5_crosscheck.json",
+        "anc/shared_original/Cycle_5_Finite_Certificates/c5_crosscheck.py",
+        "anc/shared_original/Cycle_5_Finite_Certificates/c5_inc_checks.json",
+        "anc/shared_original/Cycle_5_Finite_Certificates/c5_inc_checks.py",
+        "anc/shared_original/Cycle_5_Finite_Certificates/c5_loss_checks.json",
+        "anc/shared_original/Cycle_5_Finite_Certificates/c5_loss_checks.py",
+        "anc/shared_original/Cycle_5_Finite_Certificates/local_relaxation.json",
+        "anc/shared_original/Cycle_5_Finite_Certificates/local_relaxation.py",
+        "anc/shared_original/Cycle_5_Finite_Certificates/proof_note.md",
+        "anc/shared_original/Cycle_5_Finite_Certificates/verify_all.py",
+        "anc/shared_original/Quartic_and_Loss_Certificates/README.md",
+        "anc/shared_original/Quartic_and_Loss_Certificates/direct_quartic.json",
+        "anc/shared_original/Quartic_and_Loss_Certificates/direct_quartic.py",
+        "anc/shared_original/Quartic_and_Loss_Certificates/projective_loss.json",
+        "anc/shared_original/Quartic_and_Loss_Certificates/projective_loss.py",
+        "anc/shared_original/Quartic_and_Loss_Certificates/quartic_cones.json",
+        "anc/shared_original/Quartic_and_Loss_Certificates/quartic_cones.py",
+        "anc/shared_original/Quartic_and_Loss_Certificates/quartic_fourier_rank.json",
+        "anc/shared_original/Quartic_and_Loss_Certificates/quartic_fourier_rank.py",
+        "anc/shared_original/Quartic_and_Loss_Certificates/random_supports.json",
+        "anc/shared_original/Quartic_and_Loss_Certificates/random_supports.py",
+        "anc/shared_original/Quartic_and_Loss_Certificates/singer_modes.json",
+        "anc/shared_original/Quartic_and_Loss_Certificates/singer_modes.py",
+        "anc/shared_original/Quartic_and_Loss_Certificates/verify_all.py"
+      ],
+      "existing_reader_command": null,
+      "execution_this_pass": "NOT_RUN"
+    }
+  ],
+  "all_existing_python_and_certificate_files": [
+    {
+      "path": "MANIFEST_SHA256.json",
+      "size_bytes": 2416,
+      "sha256": "d7dd828df95789a2808f06d8d0c24432fa63ff5b5e68ec83fee3a97b9c905a16",
+      "maps_to": [
+        "existing provenance / manifest / earlier receipt; not an additional theorem"
+      ]
+    },
+    {
+      "path": "THEOREM_LABEL_MAP.csv",
+      "size_bytes": 781,
+      "sha256": "21551cacf188e9f9bee378d32f88b3db129095dc8d94df64432cb86e4b848199",
+      "maps_to": [
+        "existing provenance / manifest / earlier receipt; not an additional theorem"
+      ]
+    },
+    {
+      "path": "anc/dependencies/PROVENANCE.json",
+      "size_bytes": 564,
+      "sha256": "027d0f2699648f33bfb6a8bd3c9200f6346f7e91e6098aedc46ae8b12beb9308",
+      "maps_to": [
+        "S22 / Theorem 10.2"
+      ]
+    },
+    {
+      "path": "anc/l18/L18_original_affine_loss.json",
+      "size_bytes": 9008,
+      "sha256": "145f8082f8fb2330dd4f08aa24d0764bc264d0520582cdb265eb018082a4ab52",
+      "maps_to": [
+        "L18 / Proposition 7.4"
+      ]
+    },
+    {
+      "path": "anc/l18/L18_prior_original_frequency_acceptance.json",
+      "size_bytes": 19385,
+      "sha256": "12d3285a47d415c4f1a22d16602561dc7b3c63caba1152c0bf0ad7e3844735ae",
+      "maps_to": [
+        "L18 / Proposition 7.4"
+      ]
+    },
+    {
+      "path": "anc/l18/verify_l18.py",
+      "size_bytes": 3474,
+      "sha256": "77e0aeb4d9feae6570940ae1c4f70894aa21c4078cede475fed3a27f67c1ee34",
+      "maps_to": [
+        "L18 / Proposition 7.4"
+      ]
+    },
+    {
+      "path": "checks/BUILD_AND_ACCEPTANCE.json",
+      "size_bytes": 614,
+      "sha256": "166f208e5a46dcbc510df417876282d42e90c4353942fb2a65b3ee4b8eb9d595",
+      "maps_to": [
+        "existing provenance / manifest / earlier receipt; not an additional theorem"
+      ]
+    },
+    {
+      "path": "checks/l18_acceptance.json",
+      "size_bytes": 1440,
+      "sha256": "a86060706390e3395e1cf5971a609ecad33dfbaa165ba6fba1f8c0697b5a11b4",
+      "maps_to": [
+        "L18 / Proposition 7.4"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/direct_quartic.json",
+      "size_bytes": 264,
+      "sha256": "c5d7c046a20bc97ea9c16de48978f0fe12752f3e5923fbb846899dbfba615766",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/direct_quartic.py",
+      "size_bytes": 3047,
+      "sha256": "27cb8ad21598fd6df2764c018cffcb251b4ecabb3bed6820222c24d2aa43b146",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/projective_loss.json",
+      "size_bytes": 7953,
+      "sha256": "1edcc76dd005ca19ebd0bfeb89b6568be84668b460d8ed5808d465e77e12d04e",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/projective_loss.py",
+      "size_bytes": 2418,
+      "sha256": "8da517b758f320df6d7c7691a6e58037ed3698588b45b028ba3f4b0eceb63c45",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/quartic_cones.json",
+      "size_bytes": 2730,
+      "sha256": "377464762292a3f1f23d4bd1f47d163ba48b9ae45b407b9a0e69bd27d16a1515",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/quartic_cones.py",
+      "size_bytes": 5297,
+      "sha256": "5c5d7591c85ace850aad6c92479c7910ce200e5469ae416492dccf724510b1d9",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/quartic_fourier_rank.json",
+      "size_bytes": 1342,
+      "sha256": "d18c82eb44b48d2e34d53c2680012e1eff41c01a38d14c890fbd0f378d71f127",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/quartic_fourier_rank.py",
+      "size_bytes": 2678,
+      "sha256": "92ac877a417a35b54179e46079dcf7f425dafb53fdd6f2c77747492b40328dbc",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/random_supports.json",
+      "size_bytes": 3419,
+      "sha256": "ecf5b410cc5dbc3698b6686b9e7753fdf4cb3eadf98d055fdc6609528ea65ee2",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/random_supports.py",
+      "size_bytes": 4088,
+      "sha256": "5f25dae41ffdcb5a3e213941d6a02511ee3b89eda24611cffb426f85d2e024dc",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/singer_modes.json",
+      "size_bytes": 12097,
+      "sha256": "2b491eeff7ff630d93fafc1b5a2bd0713634a91dea34f02b2e8d7afd111b1c89",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/singer_modes.py",
+      "size_bytes": 2356,
+      "sha256": "de2e27d46386b65e040cfe01d0fb62e6701362d83eb9305dd7b35f5c211c3de3",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Quartic_and_Loss_Certificates/verify_all.py",
+      "size_bytes": 769,
+      "sha256": "9b865d08c2b3cf2c13c34304af8d40a7cc312c1043de74cdbfd97dc1e5f86656",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/affine_loss.json",
+      "size_bytes": 9008,
+      "sha256": "145f8082f8fb2330dd4f08aa24d0764bc264d0520582cdb265eb018082a4ab52",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/affine_loss.py",
+      "size_bytes": 1902,
+      "sha256": "127d65385661e003e9d3ed9aedc2e6d86d571fbbb44af05ad984b50038fb76ca",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/c5_crosscheck.json",
+      "size_bytes": 1217,
+      "sha256": "b173043d05bae14e1ee19cf1b9031762c8888a1533a12764da690a51449d0303",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/c5_crosscheck.py",
+      "size_bytes": 5012,
+      "sha256": "e36f000e34b38e5ffce035c771739d925a364cc2ee59f439fd7f705add8a8dc8",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/c5_inc_checks.json",
+      "size_bytes": 2565,
+      "sha256": "747da1ee87ba09b6879f44258cd22c3686258c86a3c801dce7606bccbb1df00f",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/c5_inc_checks.py",
+      "size_bytes": 4557,
+      "sha256": "a3e1d4897a841b3e851eabab000a1df63a32f25738497aa643d8c6c305166510",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/c5_loss_checks.json",
+      "size_bytes": 1329,
+      "sha256": "214a428a4106f366a6183abf924aee5727949ba0776590926102740e9ba058e0",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/c5_loss_checks.py",
+      "size_bytes": 2469,
+      "sha256": "c22875d18892d51df0bcda35db7e19f2b2d676c2d24e9609a16fba65747ab914",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/local_relaxation.json",
+      "size_bytes": 1552,
+      "sha256": "bb8644e359cafcef4fda1e4ec8d43e0ed817916eb7ffbf06159095509285229a",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/local_relaxation.py",
+      "size_bytes": 1534,
+      "sha256": "73f5ec99b8b2f007d42e56675963ce5d963805ed48760b4e01067d42d37245ae",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    },
+    {
+      "path": "anc/shared_original/Cycle_5_Finite_Certificates/verify_all.py",
+      "size_bytes": 1352,
+      "sha256": "861d045af55be9cd6d2f359ce7c79990fa441eca983a4226ba81931fd3ce7159",
+      "maps_to": [
+        "L-series / projective loss finite evidence"
+      ]
+    }
+  ],
+  "literal_manuscript_script_json_references": [
+    {
+      "literal": "anc/l18/L18_original_affine_loss.json",
+      "resolved_paths": [
+        "anc/l18/L18_original_affine_loss.json"
+      ],
+      "resolution": "exact_relative_path"
+    },
+    {
+      "literal": "anc/l18/verify_l18.py",
+      "resolved_paths": [
+        "anc/l18/verify_l18.py"
+      ],
+      "resolution": "exact_relative_path"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Title: Finite Resources in Quantum Processing:\\What Can Be Built, Verified, and Reused?
+Author: Harsh Paresh Mehta
+ORCID: https://orcid.org/0009-0002-6027-9982
+
+Abstract:
+A quantum device has finite auxiliary memory, restricted interactions and a specified way of preparing, returning or discarding its environment. Including those resources in the problem produces design opportunities that a transition table or channel rank alone cannot identify. This overview connects constructive compression, observation-based resource tests and repeated-use operation through twelve scientific messages and concrete examples. It explains when global support structure reduces an implementation, how small experiments can exclude a source model, why reusable control depends on arithmetic, and how energy conservation changes accuracy costs. A shared resource glossary and practical decision table connect the mathematics to channel synthesis, verification software, finite circuits and thermal architectures. The intended readers are quantum-information researchers, experimentalists, engineers and mathematicians entering a neighbouring area. Three companion papers provide selected local proofs and executable checks. A catalogue preserves the wider mathematical programme and its individually stated conditions. The examples establish theoretical constructions and test specifications; they do not report experimental hardware demonstrations.
+
+Suggested comments:
+Scientific overview of the programme; companion research papers and source archive supplied separately.
+
+License: CC BY 4.0

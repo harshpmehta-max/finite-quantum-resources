@@ -1,0 +1,176 @@
+{
+  "cubic": {
+    "m": 16,
+    "k": 256,
+    "lambda_field_element": 2,
+    "serialized_digits": "a,b,h,g from low to high",
+    "output_projections": 16,
+    "sum_is_identity": true,
+    "purity": "1/16",
+    "entropy_bits": 4,
+    "frequency_classes": [
+      {
+        "x": 0,
+        "dual_class_size": 64,
+        "fiber_size": 64,
+        "integer_projection_rank": 16,
+        "nonzero_kernel_entries": 4
+      },
+      {
+        "x": 1,
+        "dual_class_size": 64,
+        "fiber_size": 64,
+        "integer_projection_rank": 16,
+        "nonzero_kernel_entries": 4
+      },
+      {
+        "x": 2,
+        "dual_class_size": 64,
+        "fiber_size": 64,
+        "integer_projection_rank": 16,
+        "nonzero_kernel_entries": 4
+      },
+      {
+        "x": 3,
+        "dual_class_size": 64,
+        "fiber_size": 64,
+        "integer_projection_rank": 16,
+        "nonzero_kernel_entries": 4
+      }
+    ]
+  },
+  "affine_line": {
+    "m": 256,
+    "k": 16384,
+    "leading_coefficient_direction": [
+      1,
+      0,
+      0
+    ],
+    "number_of_uniform_environment_eigenvalues": 64,
+    "purity": "1/64",
+    "entropy_bits": 6,
+    "frequency_classes": [
+      {
+        "x": 0,
+        "dual_class_size": 4096,
+        "fiber_size": 256,
+        "integer_projection_rank": 64,
+        "nonzero_kernel_entries": 4
+      },
+      {
+        "x": 1,
+        "dual_class_size": 4096,
+        "fiber_size": 256,
+        "integer_projection_rank": 64,
+        "nonzero_kernel_entries": 4
+      },
+      {
+        "x": 2,
+        "dual_class_size": 4096,
+        "fiber_size": 256,
+        "integer_projection_rank": 64,
+        "nonzero_kernel_entries": 4
+      },
+      {
+        "x": 3,
+        "dual_class_size": 4096,
+        "fiber_size": 256,
+        "integer_projection_rank": 64,
+        "nonzero_kernel_entries": 4
+      }
+    ]
+  },
+  "mixed_plane_cap": [
+    {
+      "t": 0,
+      "plane_slopes": 0,
+      "cap_slopes": 16,
+      "distinct_leading_coefficients": 16,
+      "m": 256,
+      "k": 65536,
+      "support_cells": 262144,
+      "row_degree": 1024,
+      "column_degree": 4,
+      "row_pair_codegree_histogram": {
+        "0": 8064,
+        "16": 24576
+      },
+      "rectangles": 2949120,
+      "line_branch_rank": 0,
+      "cap_branch_rank": 512
+    },
+    {
+      "t": 1,
+      "plane_slopes": 4,
+      "cap_slopes": 12,
+      "distinct_leading_coefficients": 16,
+      "m": 256,
+      "k": 65536,
+      "support_cells": 262144,
+      "row_degree": 1024,
+      "column_degree": 4,
+      "row_pair_codegree_histogram": {
+        "0": 8064,
+        "16": 24576
+      },
+      "rectangles": 2949120,
+      "line_branch_rank": 64,
+      "cap_branch_rank": 384
+    },
+    {
+      "t": 2,
+      "plane_slopes": 8,
+      "cap_slopes": 8,
+      "distinct_leading_coefficients": 16,
+      "m": 256,
+      "k": 65536,
+      "support_cells": 262144,
+      "row_degree": 1024,
+      "column_degree": 4,
+      "row_pair_codegree_histogram": {
+        "0": 8064,
+        "16": 24576
+      },
+      "rectangles": 2949120,
+      "line_branch_rank": 128,
+      "cap_branch_rank": 256
+    },
+    {
+      "t": 3,
+      "plane_slopes": 12,
+      "cap_slopes": 4,
+      "distinct_leading_coefficients": 16,
+      "m": 256,
+      "k": 65536,
+      "support_cells": 262144,
+      "row_degree": 1024,
+      "column_degree": 4,
+      "row_pair_codegree_histogram": {
+        "0": 8064,
+        "16": 24576
+      },
+      "rectangles": 2949120,
+      "line_branch_rank": 192,
+      "cap_branch_rank": 128
+    },
+    {
+      "t": 4,
+      "plane_slopes": 16,
+      "cap_slopes": 0,
+      "distinct_leading_coefficients": 16,
+      "m": 256,
+      "k": 65536,
+      "support_cells": 262144,
+      "row_degree": 1024,
+      "column_degree": 4,
+      "row_pair_codegree_histogram": {
+        "0": 8064,
+        "16": 24576
+      },
+      "rectangles": 2949120,
+      "line_branch_rank": 256,
+      "cap_branch_rank": 0
+    }
+  ]
+}

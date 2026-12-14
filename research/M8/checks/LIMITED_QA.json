@@ -1,0 +1,125 @@
+{
+  "scope": "Owner-specified finite M8 repair list only; no publication-clearance decision",
+  "baseline_sha256": {
+    "M8_Paper_E1_v2.tex": "ec7d9de780984c9d7b6aa6b060c69b01ee1baf6efa1ea715db2859a100c21d24",
+    "M8_Paper_E1_v2.pdf": "6fe135caef64d17cf344fe16a956e9e17c9dba0e72428e138993d30f5c4102f0"
+  },
+  "successor_sha256": {
+    "M8_v2_repaired.tex": "e4177791fb8965b8d904bb88a7e18202d207c1c7ea43b2d786ebd3dbb6595f5c",
+    "M8_v2_repaired.pdf": "5f1a4f1c5e85d0d4ea2c70fa08af8458ff1028c3c691ef0057dfe4f0c785c1fc",
+    "SOURCE_DIFF.patch": "8d0eac49a2f1a55594c80486939a0ff3641f5cd162b8be5fcf07d7c8aed2f7c9"
+  },
+  "baseline_preserved": true,
+  "pdf_pages": 88,
+  "static_checks": {
+    "label_count": 192,
+    "unique_label_count": 192,
+    "duplicate_labels": [],
+    "distinct_reference_targets": 88,
+    "undefined_reference_targets": [],
+    "undefined_citations": [],
+    "missing_original_labels": [],
+    "literal_markdown_heading_present": false,
+    "original_res_label_count": 23,
+    "repaired_res_label_count": 23,
+    "recovered_package_label_count": 13
+  },
+  "unchanged_scope_checks": [
+    {
+      "scope": "Full-Bohr operator compatibility",
+      "byte_equal": true,
+      "sha256": "7b28db31ffd1821c0094ee6d123a6b79ae74f956faa0be9ef487d3ba580ef4b2"
+    },
+    {
+      "scope": "A7 entire common-symbol extraction proof",
+      "byte_equal": true,
+      "sha256": "6fdc13d42b53237e5af363d3996c91ead524dc7ab3e082f6411f2150943ab509"
+    },
+    {
+      "scope": "A1 entire hierarchy and no-mismatch scopes",
+      "byte_equal": true,
+      "sha256": "f58e19c26e7053d94f6f2439c6670ba0eb54c0dad514e0d7e4c0a7e38f2280dd"
+    }
+  ],
+  "no_mismatch_lower_bound_line_preserved": true,
+  "last_pass_log": {
+    "latex_or_package_warning_count": 0,
+    "undefined_reference_citation_count": 0,
+    "multiply_defined_count": 0,
+    "overfull_box_count": 0,
+    "underfull_box_count": 21,
+    "underfull_note": "21 underfull hbox notices in existing bibliography paragraphs; no broadened bibliography cleanup undertaken."
+  },
+  "result_map": {
+    "res:ER03": {
+      "number": "5.3",
+      "page": 15
+    },
+    "rec:M8-A7": {
+      "number": "7.8",
+      "page": 53
+    },
+    "rec:M8-A8": {
+      "number": "7.9",
+      "page": 58
+    },
+    "scope:M8-A8": {
+      "number": "7.10",
+      "page": 58
+    },
+    "rec:M8-A9": {
+      "number": "7.11",
+      "page": 62
+    }
+  },
+  "visual_check": {
+    "pages": [
+      16,
+      17,
+      43,
+      58,
+      59,
+      60,
+      61,
+      64,
+      65,
+      66,
+      67,
+      84,
+      85
+    ],
+    "method": "PyMuPDF page rendering followed by visual inspection",
+    "result": "No clipped or overlapping material observed on the inspected pages"
+  },
+  "primary_web_check": {
+    "source": "https://arxiv.org/pdf/1408.6476",
+    "theorem": "Haagerup–Musat Theorem 5.6(1)–(2)",
+    "preprint_pages": [
+      20,
+      21
+    ],
+    "method": "Text and rendered-page inspection",
+    "scope": "Exact Werner–Holevo cb distance and finite factorization witness only"
+  },
+  "source_dependency_selections": {
+    "S1_uniform_rectangles_pp9-10.pdf": {
+      "original_sha256": "96ac7bcb86d22c3a5fa2cd4e37fc9fe1e597ec3b36dd42c0aae5d1f7a411668b",
+      "excerpt_sha256": "a456bdb95955ce8a76b99c2e7e146f1967a83db42859105bcd1a316c59c910c9",
+      "original_pages": [
+        9,
+        10
+      ]
+    },
+    "Paper2_Theorem5_2_pp12-14.pdf": {
+      "original_sha256": "28b647d3ed08f0840f061f66c55c21b7f7ab822267547d43514d3722f1e2cffb",
+      "excerpt_sha256": "19749c03a82df3fe97a9a506f997b00c0ff148a3362d73f5c8c7401863b5ee26",
+      "original_pages": [
+        12,
+        13,
+        14
+      ]
+    }
+  },
+  "remaining_dependency": "HΓ lower and upper quantitative inputs remain conditional; the external Douglas–Mghirbi theorem was not newly verified",
+  "expensive_work": "No historical optimization, certificate sweep, installation or paid API was run"
+}

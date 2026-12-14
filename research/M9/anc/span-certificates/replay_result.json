@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "rational_lp_files": 51,
+  "qutrit_unitary": 9,
+  "exact_channel_entries": 81,
+  "three_round_quartic": "110183/400000 - 99*sqrt(3)/625",
+  "two_round_weight": "sqrt(2)/4 + 1/2"
+}

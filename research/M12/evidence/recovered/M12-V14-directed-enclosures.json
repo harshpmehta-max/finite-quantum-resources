@@ -1,0 +1,13 @@
+{
+  "A": [
+    "0.001381880299253035823242",
+    "0.001381880299253035823243"
+  ],
+  "B": [
+    "0.667060985641890496898274",
+    "0.667060985641890497207111"
+  ],
+  "trace_and_first_three_moments_verified": true,
+  "outward_decimal_places": 24,
+  "original_tolerance_metadata_recovered": false
+}

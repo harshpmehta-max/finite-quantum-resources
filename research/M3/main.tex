@@ -1,0 +1,1163 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.4in}
+\setlength{\oddsidemargin}{0.05in}
+\setlength{\evensidemargin}{0.05in}
+\setlength{\textheight}{8.7in}
+\setlength{\topmargin}{-0.38in}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open problem}
+\newcommand{\todo}[1]{\par\smallskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\textbf{Source attachment.} #1}}\par\smallskip}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\srcid}[1]{\texttt{#1}}
+\title{Locality and Arithmetic in Sequential Quantum Memory}
+\author{Harsh Paresh Mehta}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite bath at a fixed spatial port must retain information between uses and bring it to the system at the rate set by the circuit depth. For an explicit rank-sixteen channel on \(M_{36}\) defined by irrational Weyl relations, we obtain matching bounds \(e^{-\Theta(D^2)}\) on the memory-rate excess above half the maximal complementary entropy in a two-dimensional depth-\(D\) circuit. The converse allows arbitrary initial bath spectra and the construction has vanishing adaptive error. At a qubit leaf, all channels of Choi rank two are feasible at depth two. Nonunital rank-two channels attain their optimal compression rate there; the unital compression statement assumes the specified flat-qubit construction. A port-cut rank bound limits the refreshes possible at depth three, although three bath qubits suffice for two exact adaptive uses of every Pauli channel at that depth. For Clifford+T gates with a counted, reusable eigenprogram, a phase is finitely exactly programmable precisely when it is integral over \(\mathbb Z[1/2]\) and every conjugate has modulus one. Every other algebraic unit phase has fixed-error depth \(\Theta_z(\sqrt{\ln\ln t})\) for \(t\) uses. A computable transcendental example has the same order.
+\end{abstract}
+\section{Introduction and architectural overview}\label{sec:intro}
+In round \(j\) an input \(S_j\) interacts unitarily with a single bath \(B\). The bath starts in a finite state independent of all inputs. The system is released before the next input arrives. The target is a sequence of independent calls to the same channel \(\Phi:M_n\to M_n\). A static test compares the joint \(t\)-input channel to \(\Phi^{\otimes t}\) in half diamond norm. An adaptive tester may retain a reference, act coherently between calls, and supply its next input using earlier outputs. Its error is half strategy distance. Exact agreement with every such tester is equality of the two causal processes.
+
+The bath occupies qubit sites of a square nearest-neighbour grid. In each elementary layer disjoint pairs may interact, and a site belongs to at most one gate. The fixed system interface is a leaf. In the qubit results it has a single neighbouring port qubit; in the Weyl construction a fixed-size encoding of 36 system levels is transferred through the interface at constant cost. Gates may be predetermined and time-dependent. All program, routing, scratch, retained tokens and overflow registers count toward bath dimension. Bath-only work may proceed in parallel subject to the same matching constraint.
+
+Let \(b_{t,D}(\Phi,\epsilon)\) be the minimum physical bath dimension achieving static error at most \(\epsilon\) at depth at most \(D\) per input and let \(b^{\rm ad}_{t,D}\) denote the adaptive version. Write
+\[
+ R_D=\lim_{\epsilon\downarrow0}\liminf_{t\to\infty}
+            t^{-1}\log_2 b_{t,D}(\Phi,\epsilon),
+\]
+and analogously \(R_D^{\rm ad}\). Depth is fixed before the horizon limit. The feasibility depth \(D_{\rm feas}\) concerns full-process approximation with error tending to zero. The compression depth \(D_{\rm comp}\) also requires attainment of the unrestricted rate. In the programmable-phase problem we instead fix the full-process tolerance \(0<\epsilon<1\) and ask for the least depth as a function of \(t\). Sections~\ref{sec:weyl} and~\ref{sec:port} use continuous elementary gates; Section~\ref{sec:phase} uses Clifford+T. All entropies and dimension logarithms are in bits; \(\ln\) denotes the natural logarithm.
+
+\paragraph{The unrestricted reference rate.}
+For a complementary channel \(\Phi^c\), define \(H(\Phi)=\max_\rho S(\Phi^c(\rho))\). For an exact physical dilation \(K=(U,\sigma)\), put
+\[
+ g_K(\rho)=S(\Tr_S U(\rho\otimes\sigma)U^*)-S(\sigma),
+ \qquad \Delta_{\rm irr}(\Phi)=\inf_{K\ {\rm finite,\ exact}}\max_\rho g_K(\rho).
+\]
+The unrestricted static and adaptive rates equal \((H+\Delta_{\rm irr})/2\) \cite{memory,adaptive}. Membership in the closure of normalized matrix factorizations is equivalent to \(\Delta_{\rm irr}=0\). The companion finite-attainment theorem identifies exact optimality at one fixed finite continuous depth with existence of a finite exact minimax-optimal dilation \cite{post}. A trace on a finite direct sum can assign arbitrary sector weights. Exact factorization with these weights and membership in the matrix closure play different roles below.
+
+\paragraph{Main contributions.}
+The Weyl channel in Theorem~\ref{thm:F08} belongs to the closure and has no exact finite tracial factorization. The local excess is strictly positive at every fixed finite depth, and its logarithm has order \(-D^2\). The proof joins the support estimate of Paper~2, Theorem B.1, to the mixed-bath spectral cut and cone converse, and to an explicit local compression construction. Proposition~\ref{prop:I12} transfers finite nonattainment to a channel of positive irreversibility. Under its stated compiler hypothesis, Proposition~\ref{prop:I15} gives fixed-depth attainments outside the mixed-unitary class, including the icosahedral channel of Paper~2, Proposition~6.4. On the Pauli face, Theorem~\ref{thm:I16} counts information crossing the port and Proposition~\ref{prop:E09} shows exactly what two successive depth-three rounds can achieve.
+
+Theorem~\ref{thm:F09} classifies finite exact programming in terms of the coefficient ring and algebraic conjugates. For the algebraic phases outside that class, the finite-section construction and the processor converse give matching depth orders. The quantitative bounds, including the degree--height envelope, appear in Proposition~\ref{prop:S16}. Example~\ref{ex:X07} distinguishes a named computable transcendental phase from an almost-everywhere lower bound. In each case the initial eigenprogram is an allowed resource of counted size. Exact preparation of its amplitudes from a clean register is a different assumption.
+
+\subsection*{Exact mathematical answers}
+\begin{center}\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.236\linewidth}p{.225\linewidth}p{.180\linewidth}p{.160\linewidth}p{.140\linewidth}@{}}
+\toprule
+Quantity & Exact optimum & Necessary floor & Certified interval & Feasible relaxation point\\
+\midrule
+Weyl excess \(\xi\) & Depth \(\Theta(\sqrt{\ln(1/\xi)})\) & \(c_1e^{-C_1D^2}\) excess & --- & ---\\
+Weyl sector size \(s\) & --- & Flat-bath leakage \(c s^{-4/5}\); exact-dilation gain \(c's^{-8/5}\) & --- & ---\\
+Qubit Choi rank two (unital compression subject to the flat-qubit hypothesis) & \(D_{\rm comp}=D_{\rm feas}=2\) & --- & --- & ---\\
+Depth-three port--refresh--port schedule: full-rank refreshes \(u\), support \(r\) & --- & \(u\ge t(\log_2 r-1)-2\) exactly & --- & ---\\
+Two Pauli benchmarks, arbitrary horizon & --- & --- & \(3\le D_{\rm feas}\le4\) & ---\\
+Algebraic \(z\) outside the exact class & Depth \(\Theta_z(\sqrt{\ln\ln t})\) & --- & --- & ---\\
+Phase \(e^i\) & --- & \(\Omega(\sqrt{\ln\ln t})\) & Upper \(O(\sqrt{\ln t})\) & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+The discrete growing-depth entries use fixed \(0<\epsilon<1\). The Weyl depth has a static converse and an adaptive construction. At qubit Choi rank two the optimal rate is \(H\) for a nonunital channel and \(H/2\) for a unital one. Proposition~\ref{prop:E09} gives an exact finite construction for two Pauli uses with three bath qubits, seven two-qubit gates and six layers. Dashes indicate that the specified category does not apply to the entry.
+
+\section{Two-dimensional local depth and interleaved compilation}\label{sec:weyl}
+\begin{theorem}[Local memory excess of the irrational Weyl channel]\label{thm:F08}
+For the rank-sixteen channel \(\Phi_\omega:M_{36}\to M_{36}\) specified below, there are positive constants \(c_1,c_2,C_1,C_2\) such that, at every sufficiently large fixed matching depth \(D\),
+\[
+ c_1e^{-C_1D^2}\le R_D(\Phi_\omega)-H(\Phi_\omega)/2
+ \le R_D^{\rm ad}(\Phi_\omega)-H(\Phi_\omega)/2
+ \le C_2e^{-c_2D^2}.
+\]
+Consequently the minimum depth achieving excess at most \(\xi\) is of order \(\sqrt{\ln(1/\xi)}\) as \(\xi\downarrow0\), for either error criterion.
+\end{theorem}
+The lower bound follows from Proposition~\ref{prop:I13} and Lemma~\ref{lem:S15}. The proof of the upper bound concludes after Lemma~\ref{lem:banks}. It uses the specific block masks of \(\Phi_\omega\), rather than a general adaptive compilation theorem \cite{weyl}.
+
+\begin{proposition}[Tensoring with a pure replacer]\label{prop:I12}
+For a finite square channel \(\Phi\) and a pure \(m\)-dimensional replacer \(P_m\),
+\(\Delta_{\rm irr}(\Phi\otimes P_m)=\Delta_{\rm irr}(\Phi)+\log_2m\).
+Finite minimax attainment holds on the left exactly when it holds for \(\Phi\).
+\end{proposition}
+\begin{proof}
+For the upper bound, tensor a nearly optimal physical dilation with a swap into a pure \(m\)-level bath. On any entangled joint input subadditivity bounds gain by the sum of the two marginal worst gains. For the lower bound, run any exact product dilation on \(\rho\otimes I_m/m\), reclassifying the \(m\)-register as part of the bath. Its output marginal is pure and hence product with all other registers. The resulting exact \(\Phi\) dilation has gain \(g_K(\rho\otimes I_m/m)-\log_2m\) at every input. This proves the identity and both attainment implications. Thus Paper 2's irrational Weyl channel tensored with a pure qubit replacer has \(\Delta_{\rm irr}=1\), and no finite minimax-optimal dilation. By the finite-attainment theorem of the companion paper its unrestricted rate is approached over depths and is strictly missed at every fixed depth. Its nonattainment comes from the exact irrational commutator in every positive-weight sector.
+\end{proof}
+\begin{proposition}[Entropy price of a bounded causal cone]\label{prop:I13}
+Let \(s_D\) bound the bath Hilbert dimension accessible in one depth-\(D\) causal cone. For nonempty exact dimension-bounded dilation classes put
+\[
+ v_s(\Phi)=\sup_\rho\inf_{K:\,\dim B\le s,\,\Phi_K=\Phi}g_K(\rho).
+\]
+The static rate satisfies \(R_D(\Phi)\ge[H(\Phi)+v_{s_D}(\Phi)]/2\), with \(s_D\le 2^{C(D+1)^2}\) on the stated grid. For the Weyl target \(v_s\ge c' s^{-8/5}\) whenever the class is nonempty.
+\end{proposition}
+\begin{proof}
+Separate the current interaction on its cone \(C\) from the final bath-only evolution, and write the rest of the bath as \(R\). On a fresh independent input the entropy increase is
+\[
+ S(C'R)-S(CR)=S(C')-S(C)+I(C:R)-I(C':R)\ge S(C')-S(C)
+\]
+by data processing on \(C\). The irreversibility experiment in the two-probe converse therefore charges at least the gain of the local dilation. At fixed \(s_D\), compactness allows passage from vanishing one-slot error to the exact local infimum at the chosen probe. The complementary-entropy probe uses the same initial bath entropy with opposite sign. Adding gives the displayed bound \cite{memory,post}. A radius-\(O(D+1)\) ball has \(O((D+1)^2)\) qubit sites. The support estimate follows from Lemma~\ref{lem:S15}.
+\end{proof}
+\begin{lemma}[Direct spectral-cut leakage bound]\label{lem:S15}
+Fix any Choi support projector \(P\) and define \(L(\Psi)=\operatorname{tr}[(I-P)J_\Psi]\). Let
+\[
+ \ell_d(P)=\inf_{1\le s\le d,\ V\in U(ns)}L(\Psi_{V,I_s/s}).
+\]
+For every physical dilation of dimension \(d\), with gain \(g\) on the \textbf{maximally mixed input}, one has
+\[
+ g\ \ge\ \frac{(\sqrt{\ell_d(P)}-\sqrt{L(\Psi)})_+^4}{4\ln2}.
+\]
+In particular an exact supported channel obeys \(g\ge\ell_d(P)^2/(4\ln2)\). The infimum also bounds leakage of finite weighted direct sums of the specified sectors, by affinity of \(L\).
+\end{lemma}
+\begin{proof}
+Let \(p=\sigma,\ q\) be the outgoing bath on \(I/n\) and \(X=U(I/n\otimes p)U^\dagger,\ Y=I/n\otimes q\). Direct substitution gives \(D_{\rm nat}(X\|Y)=g\ln2\). With \(X,Y\) in their respective eigenbases and \(X\)-eigenvalues \(x_i\), use weights \(x_i|\langle i|j\rangle|^2\) and scalar Jensen on \((y_j/x_i)^{1/2}\). This gives \(D_{\rm nat}\ge-2\ln\operatorname{tr}\sqrt X\sqrt Y\ge\|\sqrt X-\sqrt Y\|_2^2\). Zero eigenvalues follow by restriction or limits. In the Hilbert--Schmidt norm divided by \(\sqrt n\), the distance between \(U(I\otimes\sqrt p)U^\dagger\) and \(I\otimes\sqrt q\) is thus at most \(\sqrt{g\ln2}\). The Euclidean distance of their ordered eigenvalue lists in this normalization is no larger: the overlap squares of two eigenbases form a doubly stochastic matrix and the rearrangement inequality maximizes the cross term on matching sorted eigenvalues. A bath-output gauge aligning eigenvectors of \(q\) with those of \(p\) leaves the channel unchanged. By the triangle inequality, after this gauge
+\[
+ \|[U,I\otimes\sqrt p]\|_{2,n}\le2\sqrt{g\ln2}.
+\]
+Write \(\lambda_i\) for the bath eigenvalues and \(w_{ij}=\operatorname{tr}(U_{ij}^\dagger U_{ij})/n\) for the bath-indexed system blocks. The row and column sums of \(w\) are one. With \(Q_x=I\otimes1_{\{p\ge x\}}\), the integrated crossing weight is
+\[
+ A=\int_0^1\|(I-Q_x)UQ_x\|_{2,n}^2 dx
+  =\tfrac12\sum_{ij} w_{ij}|\lambda_i-\lambda_j|
+  \le \|[U,I\otimes\sqrt p]\|_{2,n}.
+\]
+Indeed the signed sum of eigenvalue differences is zero. Factor each absolute difference into a difference and a sum of square roots. The weighted sum of squared sums is at most four; Cauchy--Schwarz proves the bound.
+
+On each nonempty cut let \(M_x=Q_xUQ_x\) on the cut space and extend its polar factor to a unitary \(V_x\) there. Every singular value \(s\) of \(M_x\) belongs to \([0,1]\), hence \((1-s)^2\le1-s^2\). It follows that \(\int\|V_x-M_x\|_{2,n}^2 dx\le A\). Form the rounded flat-channel mixture with weight \(r_x dx\), \(r_x=\operatorname{rank}(1_{\{p\ge x\}})\). These weights sum to one. Vectorize each system block with the normalized Bell vector. Its squared norm is its normalized squared Hilbert--Schmidt norm. In the direct integral of the projected block vectors for \(M_x\), the squared norm is at most \(L(\Psi)\): each incoming column \(j\) occurs for length at most \(\lambda_j\), and omitting outgoing rows only reduces the sum. The projected \(V_x-M_x\) vectors have total squared norm at most \(A\). Minkowski gives
+\[
+ \sqrt{\ell_d(P)}\le \sqrt{L(\Psi_{\rm rounded})}
+         \le\sqrt{L(\Psi)}+\sqrt A
+         \le\sqrt{L(\Psi)}+\sqrt2\,(g\ln2)^{1/4}.
+\]
+All cuts are finite matrix sectors of dimension at most \(d\). This proves the formula, including for nonflat and rank-deficient input baths. It uses squared block leakage before any conversion to diamond distance.
+\end{proof}
+
+\textbf{Application.} Paper 2's Weyl support bound \(\ell_d\ge c d^{-4/5}\), with the source constant decreased to cover finite small dimensions, gives
+\[
+ v_d(\Phi_\omega)\ge c^2d^{-8/5}/(4\ln2),\qquad
+ R_D-H/2\ge c^2 d_D^{-8/5}/(8\ln2).
+\]
+For a local channel within half-diamond error \(\epsilon\) of the supported target, \(L(\Psi)\le\epsilon\) directly by the binary Choi test. Thus Lemma~\ref{lem:S15} applies before taking the local error to zero as well. For \(d_D\le2^{C(D+1)^2}\), the exponent multiplying the \textbf{same cone constant} improves fourfold compared with \(32/5\). The resulting order of the required depth remains \(\Omega(\sqrt{\ln(1/\xi)})\) for excess \(\xi\). Proposition~\ref{prop:S14} supplies the matching compilation upper bound.
+
+\textbf{Positive-gain locality penalty.} Proposition~\ref{prop:I12} also transfers the quantitative estimate. For a \(d\)-dimensional dilation of \(\Phi_\omega\otimes P_m\), reclassifying the flat \(m\)-register gives an exact \(md\)-dimensional dilation of \(\Phi_\omega\). At the joint flat input its gain is the product gain minus \(\log_2m\). Therefore the product's \(v_d\) is at least \(\log_2m+c^2(md)^{-8/5}/(4\ln2)\). The local converse turns half the latter excess into a rate penalty at every fixed depth.
+
+\subsection{Sixteen signal labels and a finite instrument}
+Index the nine-cycle by \(i\pmod9\); \(Be_{i+1}\) has \(i\)th component \(1\), \(B_{i+1,i}=-1\), other entries zero. Put \(\omega=\exp(2\pi i(\sqrt5-1)/2)\) and \(Re_i=e_{i+1}\). On a position \((x,h)\in\mathbb Z^9\times\mathbb Z\), let
+\[
+ w_i|x,h\rangle=\omega^{e_i^TBx/2}|x+e_i,h\rangle,\quad
+ T|x,h\rangle=\omega^{x_8}|Rx,h+1\rangle .
+\]
+Here powers use the displayed real argument. These weighted permutations obey \(w_iw_j=\omega^{B_{ij}}w_jw_i\) by skew symmetry and \(Tw_i=\omega^{[i=8]}w_{i+1}T\) by rotation invariance of \(B\). The system-bath gate has 18 diagonal two-by-two blocks. For \(ad=bc\) use \((a,b;d^\ast,-c^\ast)/\sqrt2\). Nine blocks encode the nine covariances with the orientations in Paper 2, Appendix B, four encode the pairs \((0,1),(1,3),(0,3),(0,4)\); five more have entries \((v,I;I,-v^\ast)/\sqrt2\), with \(v=T,w_0,w_1,w_3,w_4\). Group equal bath labels, including their scalar coefficients in the system masks \(K_a\). The label set has size 16. It consists of \(I,T^{\pm1}\), one signed orientation per base generator, and the extra orientations at \(0,1,3,4\). Distinct labels have orthogonal tracial vectors. Their positions on any \emph{single} initial coordinate are also all different: the shifts \(T^{\pm1}\) change \(h\) by \(+1,-1\) and all other nonidentity displacements are different signed unit base vectors. Thus the system map is precisely \(\Phi(\rho)=\sum_aK_a\rho K_a^\ast\).
+
+For explicit mask recovery, in each relation block put \(2^{-1/2}(a,b;d^\ast,-c^\ast)\) on consecutive basis rows/columns \(2j,2j+1\), with \(j\) starting at zero. The first nine tuples \((a,b,c,d)\), in increasing \(i\), are \((T,\zeta_i w_{i+1},T,w_i)\) for even \(i\), and \((T^\ast,w_i,T^\ast,w_{i+1})\) for odd \(i\); the next indices are modulo nine, \(\zeta_8=\omega\), and all other \(\zeta_i=1\). The next four tuples in the listed pair order are \((w_i,\omega^{B_{ij}}w_j,w_i,w_j)\). The final five blocks are exactly the displayed adjoint blocks with \(v\) in the displayed order. Equivalently they are relation tuples \((v,I,v,I)\). The signed labels on base indices \(i\) are \(w_i^\ast\) for even \(i\) and \(w_i\) for odd \(i\), with both signs present on \(0,1,3,4\). This algorithm fixes every scalar phase and sign; moving the relation phase between factors is unnecessary.
+
+\begin{lemma}[Signal entropy and conditional surprise]\label{lem:score}
+For the sixteen masks of \(\Phi_\omega\), the maximum output entropy of the complementary channel equals the largest Shannon entropy of the attainable mask distribution. Some maximizing distribution \(\pi\) has full support and the conditional mean of \(-\log_2\pi_a\) on each ideal adaptive call is at most \(H(\Phi_\omega)\).
+\end{lemma}
+\begin{proof}
+Each \(K_a\) has at most one occupied entry in each row and each column. This follows by inspecting the blocks: a covariance or seed block has distinct labels on each row/column, and the repeated \(I\) in the adjoint block occupies its two anti-diagonal positions. Blocks have disjoint system indices. Different masks have disjoint entry supports. Therefore all \(K_a^\ast K_a\) are diagonal, and for a diagonal input the complementary output \([\operatorname{tr}(K_a\rho K_{a'}^\ast)]_{a,a'}\) is diagonal. For an arbitrary \(\rho\), its complementary diagonal is the same as for its diagonal input. Dephasing increases entropy (it is a mixture of phase conjugations). Thus \(H=\max_\rho S(\Phi^c(\rho))\) is the largest Shannon entropy of the attainable 16-symbol distribution \(p_a=\operatorname{tr}(\rho K_a^\ast K_a)\). Pick a maximizer \(\pi\). Every component is positive: the flat system input has positive mass on each nonzero mask, and mixing in a small amount of it would otherwise gain an infinite positive first derivative at a zero component, while the positive entries have finite derivatives. For any attainable \(p\), the directional derivative toward \(p\) from \(\pi\) is nonpositive, hence
+\[
+              \sum_a p_a(-\log\pi_a)\le H .
+\]
+Consequently the recorded surprise of a hypothetical environment label has conditional expectation at most \(H\) and range in \([0,B]\), \(B=\max_a(-\log\pi_a)<\infty\), even in a coherent adaptive experiment conditioned on earlier ideal environment readings. Read each ideal environment using the Kraus basis; the next independent channel always has a density matrix as input. Reading a past environment commutes with every subsequent ideal tester operation. These statements also hold for a subsequence of calls interspersed with other independent ideal operations.
+\end{proof}
+\begin{proposition}[Local interleaving for the Weyl instrument]\label{prop:S14}
+For \(N=2^m>16\), \(k=N\), the Weyl instrument has a finite rectangular realization on good columns with \(g/k\le10\log_2(N/(N-8))+1/k\). Interleaved logical groups implement it at depth \(C_0\sqrt m+C_1\) per released input with adaptive error tending to zero and rate at most \(H/2+O(1/N)\). The constants in the foreground depth are independent of \(N\).
+\end{proposition}
+The general finite-dilation interleaving result is the inherited upper-bound input in the M4 finite-attainment theorem \cite{post}. We give the specialized construction and its estimates here so that Proposition~\ref{prop:S14} and Theorem~\ref{thm:F08} are proved independently of the general compiler in \cite{local}.
+
+\begin{lemma}[Unitary completion on the collar]\label{lem:collar}
+The \(k\)-token instrument has coefficient maps \(A_v:\mathbb C^P\to\mathbb C^Q\) satisfying \(A_v^*A_v=I_P\) and \(\Tr(A_v^*A_{v'})/P=\delta_{vv'}\). On the occupied columns its system channel is exact, including operations interposed between the \(k\) calls.
+\end{lemma}
+\begin{proof}
+Fix \(N=2^m>16\), then \(k=N\). Put every one of the ten coordinates on the cyclic register \([0,N-1]\). Use the same phases evaluated on unsigned coordinates and genuine inverses of the finite permutations. Complete every relation block by the product
+\[
+ \operatorname{diag}(a,d^\ast)(H_2\otimes I)\operatorname{diag}(I,a^\ast b)
+   = (a,b;d^\ast,-d^\ast a^\ast b)/\sqrt2 .
+\]
+It is unitary everywhere. On \(I_N^{10}\), \(I_N=\{4,\ldots,N-5\}\), each corrected word of length at most three agrees with the infinite relation; none of its partial moves wraps. At each such input coordinate the reduced channel on the system is exactly \(\Phi\). Put \(s=(N-8)^{10}\), \(P=2^{\lfloor k\log s\rfloor}\), \(Q=N^{10k}\), \(\kappa=Q/P\), \(g=\log\kappa\). Both dimensions and \(\kappa\) are powers of two, and
+\[
+                     g/k\le10\log[N/(N-8)]+1/k.
+\]
+Encode \(P\) basis columns injectively into \(P\) distinct good words of \(k\) raw tokens. Use lexicographic base-\((N-8)\) conversion plus collar offsets. This is an injective map into \(Q\) labels and extends to a permutation after adjoining zero work bits. Any permutation on this fixed finite register is reversibly realizable, for example by transpositions along Gray paths using multi-controlled NOTs and cleaned scratch. Its cost can depend on \(N,k\); it will run entirely outside the system's active time.
+
+The resulting map on a \(k\)-input block is a rectangular isometry \(W\) with expansion \(\sum_v K_v\otimes A_v\), \(K_v=\bigotimes_{i=1}^kK_{v_i}\), \(v\in[16]^k\). Each \(A_v:\mathbb C^P\to\mathbb C^Q\) maps every selected starting word to the raw output word obtained by applying its \(k\) corresponding weighted single-token permutations. It is an isometry because each of these permutations is injective. At the same starting word, two distinct \(v,v'\) have different destinations. In particular
+\[
+       A_v^\ast A_v=I_P,\qquad P^{-1}\operatorname{Tr}(A_v^\ast A_{v'})=\delta_{vv'}.
+\]
+On an independent flat \(P\)-register the resulting causal block channel is exactly \(k\) independent copies, including with arbitrary operations between its \(k\) inputs. Conditioning on the starting token word proves this immediately. With a possibly coherent, entangled physical input register, its path expansion still uses the \textbf{same} \(A_v\) and the \(k\) successive \(K_{v_i}\) with all the external tester tensors inserted in their causal order. No gate takes joint possession of the \(k\) system inputs.
+\end{proof}
+\begin{lemma}[Foreground matching depth]\label{lem:foreground}
+The completed single-token gate is a nearest-neighbour circuit of depth \(C_0\sqrt m+C_1\) on \(O(m)\) sites with a fixed-size system landing region.
+\end{lemma}
+\begin{proof}
+One foreground interaction on a raw \(10m\)-qubit token costs \(C_0\sqrt m+C_1\) two-dimensional nearest-neighbor layers, with constants independent of \(N\). Assign \(O(m)\) sites in a square tile, including clean workspace. A fixed six-qubit code can represent the 36 system levels; extend the interaction by identity on the others. The fixed-size system can be moved into and out of its landing region serially through the one port, a constant number of qubit transits. For a word gate, basis control bits of the system can be coherently distributed by CNOTs along a column and then all rows of the tile and subsequently uncomputed in \(O(\sqrt m)\) depth. The displayed phase linear in a coordinate has one bitwise local rotation per binary digit (possibly several digits/coordinates of fixed number), in parallel using those control copies. These are arbitrary exact continuous angles in the stated alphabet. Modular \(\pm1\) addition needs prefix ANDs of all lower one/zero bits: compute separate row prefixes into clean registers, gather row ANDs at a spine, compute prefixes along the spine, broadcast back to the rows and combine. Each pass costs \(O(\sqrt m)\) local layers and \(O(m)\) space; uncompute scratch. To achieve an in-place update, compute into a blank word, swap, then evaluate the inverse on the new word to clear the old one. Coordinate permutations can be routed in \(O(\sqrt m)\) using the mesh permutation established in Lemma~\ref{lem:banks} below. There are only a fixed number of mutually controlled words, block selectors and normalized two-level Hadamards, independent of \(m\). Their composition returns all local scratch/selection copies to zero. No raw token is transmitted down the single system edge.
+\end{proof}
+\subsection{Rectangular histories and adaptive alignment}
+\begin{lemma}[Rectangular-history concentration]\label{lem:history}
+For a group of \(M\) macroblocks, let \(G_j\) be the normalized history Gram after \(j\) blocks, and \(P_j\) the prefix-typical projection specified below. Then \(\mathbb EG_j=I\) and
+\[
+ \mathbb E[(G_j-I)P_j(G_j-I)]\preceq 2\kappa M\,2^{-2Mu}I .
+\]
+For any ideal adaptive tester the probability outside \(P_j\) is at most \(M\exp[-2Mu^2/(kB^2)]\), where \(B=\max_a(-\log_2\pi_a)\).
+\end{lemma}
+\begin{proof}
+For a length-\(M\) group of macroblocks set \(h=kH,\ u=1,\ b_0\) equal to the smallest power of two at least \(\max(P,2,2^{M((h-g)_++3u)/2})\), and \(b_i=\kappa^i b_0\). At step \(i+1\) the active \(b_i\)-register is scrambled by a uniformly random Clifford \(C_{i+1}\), independent across the \(M\) steps. Then let the \(P\)-factor of this active register provide the encoded token, growing that factor to \(Q\). The other \(b_i/P\) dimensions are untouched. Explicitly the extended coefficient \(A_a^{(i)}=A_a\otimes I_{b_i/P}\) maps \(b_i\) to \(b_{i+1}\) and still satisfies the isometry and normalized trace identities. Superscripts on these coefficients are omitted below. In a live qubit implementation all active dimensions are subfactors of a reserved final register with the remaining qubits initially zero; these operations are unitary on enlarged hardware, owing to the encoded-input permutation and the physical \(k\) unitaries.
+
+For a macro-history \(v\) let \(O_\varnothing=I_{b_0}\), \(O_{av}=A_a C_{i+1}O_v\) at length \(i+1\), ordering the most recent letter first. All \(O_v\) are isometries. Define \(L_i|v\rangle=\operatorname{vec}(O_v)/\sqrt{b_0}\) and \(G_i=L_i^\ast L_i\). The normalized squared norm of every column is one. Conjugating any operator by a uniform Clifford has scalar expectation equal to its normalized trace (already the Pauli subgroup averages to this value). Induction on the last letter gives \(\mathbb E G_i=I\).
+
+Here is the second moment used below. The representation by conjugation of the Clifford group on traceless \(b_i\times b_i\) matrices is irreducible. Indeed Pauli conjugations are diagonal on the normalized Pauli basis with distinct characters: two different Pauli labels have different symplectic inner products with some label. An invariant subspace is a sum of their character spaces, and Cliffords permute the nonidentity Pauli labels transitively. Transitivity follows by turning each occupied one-qubit Pauli into \(Z\), then clearing all but the first occupied qubit by CNOTs and a SWAP. Thus averaging a rank-one operator on this traceless Hilbert--Schmidt space under conjugation yields its usual trace divided by \(b_i^2-1\) times identity, by irreducibility (or by averaging the Pauli signs then the transitive permutations). Polarization yields the same second moments for mixed matrix coefficients. These arguments require only finite Cliffords modulo global phase.
+
+Fix a word \(w\), at each stage using its prefix of corresponding length. Let \(\tau_i=\operatorname{Tr}/b_i,\ r_i=b_i/b_0,\ X_v=O_v O_w^\ast\), and define two positive Gram matrices
+\[
+ C^{(i)}_{vv'}=r_i^2\,\mathbb E[\tau_i(X_v)\overline{\tau_i(X_{v'})}],\qquad
+ D^{(i)}_{vv'}=r_i^2\,\mathbb E\tau_i(X_v X_{v'}^\ast).
+\]
+Projection onto scalar matrices gives \(0\le C^{(i)}\le D^{(i)}\). Because \(O_w^\ast O_w=I_{b_0}\) and \(\mathbb E G_i=I\), cyclicity gives the particularly simple exact equality \(D^{(i)}=r_i I\). Initially \(C^{(0)}=1\).
+
+Let \(j\) be the next letter of \(w\), \(B_a=A_j^\ast A_a\), \(R_{aa'}=\tau_i(B_a B_{a'}^\ast)\), \(E_j=|j\rangle\langle j|\). The coefficient family \(A_a\) is orthonormal under input-normalized Hilbert--Schmidt norm, and left multiplication by \(A_j^\ast\) is a contraction, so \(R\le I\). Projection on scalar matrices gives \(0\le R-E_j\), because \(\tau_i(B_a)=\delta_{ja}\). Move the rectangular last factors around the normalized trace to get
+\[
+ r_{i+1}\tau_{i+1}(X_{av})=r_i\tau_i(B_a C_{i+1} X_v C_{i+1}^\ast).
+\]
+Separate scalar and traceless parts and apply the preceding conjugation average to the product of two matrix coefficients, first conditioning on all earlier Cliffords. The scalar pair is \(\tau B_a\,\overline{\tau B_{a'}}\,\tau X_v\,\overline{\tau X_{v'}}\). The traceless pair is
+\((\tau(B_aB_{a'}^\ast)-\tau B_a\overline{\tau B_{a'}})(\tau(X_vX_{v'}^\ast)-\tau X_v\overline{\tau X_{v'}})/(b_i^2-1)\).
+After the average over earlier steps,
+\[
+ C^{(i+1)}=E_j\otimes C^{(i)}
+         +(R-E_j)\otimes(D^{(i)}-C^{(i)})/(b_i^2-1).
+\]
+The added term is positive, depends only on \(w\)'s prefix of length \(i+1\), and has norm at most \(r_i/(b_i^2-1)\le2/(b_0b_i)\). Subsequent first terms merely prepend the fixed suffix projector. Iteration decomposes \(C^{(j)}-|w\rangle\langle w|\) into \(j\) positive increments with projectors onto the prescribed suffix. Its transpose is \(\mathbb E[(G_j-I)|w\rangle\langle w|(G_j-I)]\), since \(\mathbb E G_j=I\).
+
+At each boundary \(j\), let \(P_j\) retain macrohistories for which every length-\(i\) prefix (\(i\le j\)) has cumulative microscopic surprise at most \(ih+Mu\). Under \emph{any} ideal adaptive tester, the outside mass is
+\[
+       \beta_M\le M\exp[-2M u^2/(k B^2)] .
+\]
+Indeed each microscopic score is in an interval of width \(B\) with predictable mean at most \(H\), by Lemma~\ref{lem:score}. Conditional scalar Hoeffding gives the moment bound \(\exp(\theta^2B^2/8)\) per centered score (convexity compares to a binary variable at the two endpoints). Multiply through \(ik\) steps, optimize \(\theta\) for excess \(Mu\), and sum over prefixes. The number of retained prefixes of \(i\) macroblocks per fixed continuation is at most \(2^{ih+Mu}\), since their distinct microscopic product-reference probabilities are each at least \(2^{-ih-Mu}\) and sum to at most one. Summing the positive-increment estimate over the retained words and using orthogonality of distinct suffix projectors gives
+\[
+ \mathbb E[(G_j-I)P_j(G_j-I)]
+       \le \sum_{i=1}^j 2\,2^{ih+Mu}/(b_0 b_{i-1})\,I
+       \le 2\kappa M\,2^{-2Mu} I=:\eta_M I .
+\]
+In particular this is an operator bound independent of the dimension of tester memory.
+\end{proof}
+\begin{lemma}[Polar alignment with a shared seed]\label{lem:align}
+For fixed \(N\), a common seed works in the averaged physical simulator for arbitrary coherent testers. With \(M=\lfloor t^{1/20}\rfloor\), \(b=\lceil t/(2kM)\rceil\) and \(t'=2bkM\), its half-strategy error is at most \(2(t'/k)\sqrt{a_M}\), where \(a_M\le C_N M e^{-c_N M}\).
+\end{lemma}
+\begin{proof}
+The dimension of the typical span at boundary \(j\) is at most \(2^{jh+Mu}\le b_0 b_j\), by the definitions of \(b_0,b_j\). Write \(L=L_j,P=P_j,G=L^\ast L\). The polar partial isometry of \(LP\) on its typical initial span can be completed there to an isometry into the actual \(b_0 b_j\) dimensional output (choose orthonormal images of any missing kernel vectors). Extend to an isometry \(J_j\) on the whole history basis by adjoining comparison-only dimensions. On the typical span, \(\|(L-J_j)y\|^2=\|(\sqrt{PGP}-I)y\|^2\le\|(PGP-I)y\|^2\le\|(G-I)y\|^2\). The first inequality is functional calculus for \((\sqrt{x}-1)^2\le(x-1)^2,\ x\ge0\). The expectation bound needed here is on \(P(G-I)P(G-I)P\), which is bounded by \(\eta_M P\) by the last display in Lemma~\ref{lem:history}. These statements tensor with the identity on any reference.
+
+For a unit unembedded ideal tester vector \(\xi\) at this boundary, \(\|(I-P)\xi\|^2\le\beta_M\); it is independent of the seed. Also \(\mathbb E G=I\), so \(\mathbb E\|L(I-P)\xi\|^2=\|(I-P)\xi\|^2\), and \(J_j\) is an isometry. Applying \(\|z+w\|^2\le2(\|z\|^2+\|w\|^2)\) twice gives
+\[
+       \mathbb E\|(L_j-J_j)\xi\|^2\le 2\eta_M+8\beta_M=:a_M .
+\]
+Set \(J_0=L_0=|\operatorname{vec}(I_{b_0})\rangle/\sqrt{b_0}\), the purification of the flat active input. The untouched copy purifying this state is mathematical and is never a physical simulator register. For comparisons one can adjoin an infinite-dimensional orthogonal direct summand at each boundary. Extend the actual unitary steps to isometries there by sending fictitious summands to fictitious summands, preserving the physical action exactly. All tester steps act trivially on this supplementary space.
+
+Let \(\mathcal V_j\) be one ideal causal block together with its actual external tester interspersed between calls, lifted to a pure isometry by retaining discarded registers. For the corresponding actual group block and tester write \(\mathcal U_{r,j}\), where \(r\) is the scrambler seed. On arbitrary vectors in the previous ideal space one has the \emph{exact} network identity
+\[
+         \mathcal U_{r,j} L_{r,j-1}=L_{r,j}\mathcal V_j .
+\]
+Tensor identities on external systems are implicit. To see it, fix a preceding history \(v\) and expand every one of the \(k\) individual system gates in its input/output basis on the occupied columns. In a sequence of environment outcomes \(a_1,\ldots,a_k\), the product of bath coefficients, with the preparation and scrambler included, multiplies \(O_v\) on the left by \(A_aC_j\). Its system/tester coefficient is exactly the product of the individual \(K_{a_l}\), with the external tester isometries in the same order. Summing over system indices and \(a\) gives the identity. This is valid on a coherent superposition of previous histories and does not assert a tester-independent norm bound on \(L_j\).
+
+Use \(M=\lfloor t^{1/20}\rfloor\), \(b=\lceil t/(2kM)\rceil\) groups in each of two banks, and \(t'=2bkM\). During \(2M\) alternating bank phases of \(bk\) inputs each, each group in the active bank serves one consecutive block of \(k\) inputs. Simulate the causal prefix of length \(t\) (an arbitrary tester on it can be extended by fixed inputs to \(t'\)). All groups use the \emph{same} single classical seed \(r=(C_1,\ldots,C_M)\), independent of the tester, with independently uniform entries for the successive group indices. Group bath initializations are independent conditional on this seed. No independence of actual errors across groups is needed.
+
+At a global block boundary with group counts \(j_\ell\), compare with the ideal vector in the embedding \(\bigotimes_\ell J_{r,j_\ell}\). When active group \(\ell\) advances, the other embeddings commute with the entire updated subnetwork, including tester operations, and are isometries. Remove them when taking the norm of the one-boundary discrepancy. The unembedded global ideal vector \(\xi_-\) just before this boundary update and the succeeding \(\xi_+=\mathcal V_j\xi_-\) are independent of \(r\). Restricted to the history of \(\ell\), their ideal tail probabilities obey Lemma~\ref{lem:history}: include all other independent ideal channels, their environment registers, and all intervening tester operations in the enlarged reference for this experiment. Hypothetical past measurements on the \(\ell\) environment commute with those operations, and each new realized input is still a density operator after conditioning. Consequently the two individual polar estimates just proved apply to these exact vectors. The triangle inequality and the network identity give
+\[
+ \left(\mathbb E\|\mathcal U_{r,j}J_{r,j-1}\xi_- - J_{r,j}\xi_+\|^2\right)^{1/2}
+       \le 2\sqrt{a_M}.
+\]
+Here the first discrepancy \(\mathcal U_{r,j}(J_{r,j-1}-L_{r,j-1})\xi_-\) preserves norm because the extended actual map is an isometry. The second is \((L_{r,j}-J_{r,j})\xi_+\). Telescoping the global evolution in the Hilbert direct sum over \(r\), weighted by its classical probability, accumulates at most \(2(t'/k)\sqrt{a_M}\) in vector norm. In each summand every subsequent physical and tester map preserves norm. The final ideal embedding acts only on environment registers, so the ideal accessible state is unchanged. Half trace distance after tracing all environments is at most the vector error, by purification and contraction. This is uniform over all testers including coherent and feedback-assisted testers. Since for each fixed \(N\), \(a_M\le C_N M e^{-c_N M}\) for positive finite constants \(c_N,C_N\), the half strategy error tends to zero. Polynomially many shared seed values are unnecessary here. Lemma~\ref{lem:banks} counts the entire classical description of a full random Clifford tuple exactly.
+\end{proof}
+\subsection{Local banks, storage and the depth limit}
+\begin{lemma}[Bank schedule and charged storage]\label{lem:banks}
+At fixed \(N\), the two-bank schedule uses \(2b\log_2 b_M+o_N(t)\) physical bath bits and \(O_N(t^2)\) elementary gates. Background work fits in the inactive phases with one additional matching layer per physical input.
+\end{lemma}
+\begin{proof}
+All constants written \(C_N\) in this section can depend on \emph{fixed} \(N\) and \(k=N\). Only the foreground depth coefficient and additive per-round overhead must be uniform in \(N\). A binary token holds precisely \(10m\) data qubits. Clean arithmetic sites required by an active token are located in the single port tile; using an equal square area for every storage token is also harmless because their count is sublinear. Choose square token tiles of side \(\lceil C\sqrt m\rceil+C\) with identical layouts. An arbitrary prescribed permutation of an \(a\)-by-\(b'\) rectangular qubit mesh is possible in \(O(a+b')\) layers with no ancillary qubits: join each source row to its destination row by an edge for each token, a regular bipartite multigraph of degree \(b'\). Every such graph has a perfect matching by Hall's neighbor-count argument; iteratively delete matchings to color all edges. Permute within source rows to put each color in its own column, permute down columns to destination rows, permute within rows to final columns. Each line permutation is implemented by the odd-even transposition network for its fixed classical wire destinations (the exchanges are prescribed in advance). Thus two adjacent token tiles can be exchanged in \(O(\sqrt m)\) layers, simultaneously on each disjoint tile pair. This also supplies the mesh permutation used for a single modular gate in Lemma~\ref{lem:foreground}.
+
+Place two bank rectangles west and east of a fixed square working tile with the system at its leaf side. In each bank place a nearest-neighbor snake of \(bk\) token tiles, with an endpoint touching the working tile. A square-ish snake strip along the port-facing boundary suffices: fold rows successively, leaving dummy sites only on the final incomplete row; it may have width \(O_N(\sqrt t)\), height \(O_N(\sqrt t)\) and area \(O_N(bk+\sqrt t)\). Choose the two endpoints at opposite edges of the working tile. Each bank additionally has a rectangular array of \(b\) group storage tiles of side \(\lceil\sqrt{\log b_M+C_N}\rceil\), with one-cell aisles. Unused tiles in an incomplete final row may be filled and counted. The snake can occupy an extra strip across this array, to make the full rectangle routable by the preceding permutation. Choose the token row width a multiple of its tile side and within \(O_N(1)\) of the bank width, leaving \(O_N(\sqrt t)\) cells along the strip boundaries. Each bank then has diameter \(O_N(\sqrt t)\). Reserve an extra \(O_N(1)\) qubits per group and \(O_N(\sqrt M)\) if needed for a boundary path and controls. Across both banks, the resulting total numbers of qubits above \(2b\log b_M\), excluding the classical program, are at most
+\[
+       O_N(b\sqrt M+\sqrt b\,M+bk+\sqrt t+1)=o(t).
+\]
+Here \(b=O_N(t/M)\), and the second term charges the incomplete group row. An initial flat state on \(b_0\) dimensions and zero qubits on all other occupied group sites supply the specified initial data.
+
+An active phase uses only its own bank's token snake and the adjacent working tile. At each input exchange the endpoint with the initially blank working tile, apply the system gate scheduled in Lemma~\ref{lem:foreground}, exchange back, and advance the snake by the two alternating odd-edge and even-edge matching layers of tile swaps. Their product cycles all \(bk\) positions (starting from an end one traverses alternating positions to the other end and returns along the opposite parity). Arrange the initial snake contents in chronological order according to this visit sequence. Exactly one distinct token is served per input for \(bk\) inputs; the end permutation of all tokens is known. Each output raw token returns to the snake and the working tile is blank before the next input, including on a bank switch. There are \(C_0\sqrt m+C_1\) elementary layers per round on these active sites, with constants independent of \(N,k,t\). The fixed-size logical system remains in its landing area only during its own round. Its transfers can be implemented by swapping its bounded number of physical qubits through the leaf serially, then reversing those swaps to release the output. No computation depends on a measurement.
+
+Here are full background timing and program charges. On \(n\) qubits a Clifford modulo phase has an \(O(n^2)\) gate description in the elementary alphabet \(H,S,\mathrm{CNOT},\mathrm{SWAP},X,Z\) with arbitrary named wires. One explicit reduction sends its image of \(Z_1\) to \(Z_1\) using single-qubit Cliffords followed by CNOTs and one swap; the transformed image of \(X_1\) anticommutes and has an \(X\) or \(Y\) on wire 1. A phase gate makes it \(X\); controlled single-qubit Paulis from wire 1 clear the other factors one at a time while fixing \(Z_1\). Each controlled Pauli has a constant-size Clifford expression, sign errors on the chosen pair are fixed by Paulis, and the other images commute with that pair and hence act only on the residual \(n-1\) wires. Iterate. Pad with identities to \(C n^2\) time slots. In each slot enumerate all \(O(n^2)\) named elementary gates and encode in separate indicator bits which gate is present. With \(n=\log b_i=O_N(M)\), this uses at most \(C_N M^4\) bits per scrambler and \(C_N M^5=o(t)\) for the full shared tuple. Initialize a single classical register with their joint distribution, using a deterministic choice of one description per Clifford and independent uniform Cliffords. This specified finite mixed state is an allowed initial bath. No uncounted random source or normalization by uniformity on the redundant bit strings is used.
+
+Within each inactive bank phase first redistribute all used raw tokens from its prior phase to their predetermined group output registers by one full rectangular permutation, restoring blank snake sites by exchange. All labels fit because the growing logical registers already reserve their final \(Q\)-factor positions. Tile aisles and other scratch can be fixed at the end of that permutation. The groups now run their common next scrambler on their active \(b_i\) dimensions. Store the program in a square of \(O_N(M^5)\) cells adjacent to the two near-port corners, e.g. below the two bank rectangles; a selected bit can be moved to a fixed feed point and returned in \(O_N(M^{5/2})\) layers. A binary indicator can be broadcast from there through empty aisles to all groups of the inactive bank in \(O_N(\sqrt t)\) layers, using a tree of maximum degree four and radius \(O_N(\sqrt t)\) that follows the grid rows/columns along tile boundaries. Copy by CNOT along tree edges in order of increasing level, serializing at most four edges at a node per level. The leaf at each group controls one fixed named Clifford gate there: route its one or two designated qubits along a tile path to the control, apply the constant-size controlled elementary operation, and restore the permutation in \(O_N(\sqrt M)\) layers. Arbitrary continuous two-qubit gates exactly implement the finite controlled primitives, including Toffoli by the usual finite controlled-square-root decomposition. Undo the tree in reverse and return the program bit. Gates which share data across different instructions are executed sequentially. Thus the time taken over all potential instructions per inactive phase is at most
+\[
+          C_N M^4(\sqrt t+M^{5/2}+\sqrt M+1).
+\]
+Gates of the group-local, fixed-size \(P\)-to-good-word encoder, reversible scratch and raw \(k\)-token registers use \(O_N(1)\) work sites per group and at most \(O_N(M)\) time to route/fix their positions. Perform one further whole-bank permutation to deliver each prepared token to the appropriate snake location and leave the group data in the prescribed empty-slot arrangement. All of these gates occur \textbf{before} that bank's forthcoming active phase. The group output qubits parked on the snake are part of the same counted final active register; no information has been discarded. The first active phase can be preloaded in the independent initial bath. The first bank's scrambler and encoder may equivalently be implemented in that initialization conditional on the counted program; arbitrary mixed initial states are permitted. Thereafter the banks alternate without a port idle step. The very last group outputs need no restoring once all inputs have left, although their physical sites remain counted. Group operations on completed banks can be identity.
+
+For \(M=\lfloor t^{1/20}\rfloor\), the preceding preparation depth including the two complete permutations is \(o(t/M)\) at every fixed \(N\), since \(4/20+1/2<19/20\) and \(6.5/20<19/20\). Each inactive phase has \(bk\ge t/(2M)\) physical rounds. Schedule up to one background elementary matching layer per input round in addition to its active layers. Placing this as a separate layer also removes any port-boundary conflict. For all sufficiently large \(t\) this absorbs all inactive work regardless of its fixed \(N\)-dependent prefactors, without any \(N\)-dependent cost in the \textbf{per-input depth}. With program and group overhead charged, the bath cost is
+\[
+ \log_2 b_{\rm phys}\le 2b\log b_M+o_N(t)
+ \le (t'/k)\big[g+\tfrac12((h-g)_++3u)\big]+o_N(t).
+\]
+The rounding of \(b_0\) contributes \(O_N(b)=o(t)\). For large fixed \(N\), \(h>g\) (the channel has multiple nonzero Kraus labels and positive \(H\)), \(u=1\), \(g/k=O(1/N)\), and \(t'/t\to1\). The adaptive asymptotic memory rate achieved is at most \(H/2+O(1/N)\), with exact per-round matching depth \(\le C_0\sqrt m+C_1\). The initial phase program, local scratch, routing, endpoint tile and both banks have been included. At most \(O_N(t^2)\) elementary gates are used. Choose \(m=\lfloor((D-C_1)/C_0)^2\rfloor\) for large \(D\), fix \(N=2^m\), then send \(t\to\infty\). This proves the claimed upper bound. Neither one-use approximation nor increasing depth with the horizon is used.
+\end{proof}
+\begin{proof}[Conclusion of Theorem~\ref{thm:F08}]
+With \(m=\lfloor((D-C_1)/C_0)^2\rfloor\) fixed, the bank overhead per use vanishes in the horizon limit and \(1/N=2^{-m}\). This gives the adaptive upper bound. The static cone converse and support estimate above give the lower bound even for arbitrary mixed, rank-deficient initial bath states. Static tests are among the adaptive tests. Taking the depth required by each side of the two inequalities gives the asserted order in \(\xi\).
+\end{proof}
+\begin{proposition}[Finite-depth compression beyond mixed-unitary channels]\label{prop:I15}
+Assume the finite-dilation interleaving and compression theorem for a fixed optimal dilation in the continuous local model \cite{post}. Then the icosahedral Schur channel has adaptive rate \(\tfrac12\log_2 3\) at a fixed finite depth. The qutrit Werner--Holevo depolarizing ray at \(\eta=1/9\) has adaptive rate
+\[
+ \tfrac12\bigl[\log_2 3+2/27+h_2(2/27)\bigr]
+\]
+at a fixed finite depth. Neither assertion requires the full routing bath to be returned exactly at every prefix.
+\end{proposition}
+\begin{proof}
+Paper~2, Proposition~6.4, gives a strict flat-qubit dilation of the icosahedral channel outside the mixed-unitary class \cite{paper2}. In the local compression construction, a group of \(M\) uses with \(m\) flat bath qubits and symplectic Pauli-pair scramblers has per-history collision probability at most \((3^M-1)/(4^m-1)\). Choosing \(m=\lceil (M/2)\log_2 3+M^{3/4}\rceil\) and sharing the program across groups gives the first upper rate \cite{memory,local}. For the second target, the finite tracial boundary realization supplies zero worst gain. Its complementary entropy is \(\log_2 3+x+h_2(x)\) at \(x=2/27\). The finite-dilation interleaving theorem gives the adaptive upper rate; the unrestricted entropy converse gives both lower bounds \cite{critical,local,post}. Here \(h_2\) denotes binary entropy.
+\end{proof}
+\section{Leaf-port depth and qubit communication cuts}\label{sec:port}
+Denote by \(\mathcal C_2\) the qubit channels realized by one unitary on system and qubit bath with an arbitrary initial state of that bath. A flat-qubit realization uses \(I_2/2\). A port contact \(P\) acts on the system and the port qubit \(B_0\); a refresh \(R\) acts on \(B_0\) and a bath neighbour. The same \(B_0\) persists across the boundary of two consecutive rounds.
+\begin{theorem}[Depth two at a qubit leaf]\label{thm:I14}
+Every nonunitary channel feasible at depth two belongs to \(\mathcal C_2\), and every member of \(\mathcal C_2\) is feasible at depth two. For compression on flat-qubit realizations the rate assertion below assumes the flat-qubit depth-two compression construction cited in the proof. With that hypothesis in the unital case, every Choi-rank-two qubit channel has \(D_{\rm comp}=D_{\rm feas}=2\), with rate \(H\) in the nonunital case and \(H/2\) in the unital case.
+\end{theorem}
+The depth-one obstruction, depth-two single-port characterization and flat-qubit upper construction are the local-port results of \cite{adaptive,local}. Depth two allows a fresh logical qubit to reach the port between successive system contacts. In the converse, one system contact with a fresh input and the reduced port state gives a member of \(\mathcal C_2\); compactness supplies the separation outside that class. The depth-two characterization accounts as well for runs with consecutive port contacts \cite{local}. We give the rank-two compression argument from \cite{post} because ordinary one-shot qubit realizability alone does not bound the memory rate.
+
+\subsection{Reversible compression for a rank-two channel}
+\begin{lemma}[Binary emission code at depth two]\label{lem:emission}
+For \(0<\gamma\le1\), \(D_{\rm comp}(A_\gamma)=D_{\rm feas}(A_\gamma)=2\) with continuous nearest-neighbor two-qubit gates and arbitrary adaptive testers. The rate is \(h_2(\min(\gamma,1/2))\). This extends the exact depth-two conclusion to a nonunital, pure-qubit-dilation family. The earlier amplitude-damping construction gave an unspecified finite depth. For \(\gamma\ge1/2\) a single pure fresh qubit per use on a depth-two conveyor already has the required rate. Assume \(0<\gamma<1/2\) below.
+\end{lemma}
+\begin{proof}
+\textbf{Schedule.} Choose \(k=\lceil(\ln(t+2))^2\rceil\), \(v=(\ln(t+2))^{-1/4}\), and a phase length \(\ell=k\lfloor t^{3/4}/k\rfloor\), for large \(t\). Alternate phases between two disjoint bath rectangles, both touching the common port at a different neighbor. In each rectangle reserve a simple path of at least \(\ell\) vertices starting next to the port; a serpent through consecutive rows suffices. Choose an initial segment of exactly \(\ell\) such vertices. With port numbered zero, layer one applies the fixed excitation-exchange gate on the current input and port, together with \((1,2),(3,4),\ldots\) SWAPs on the path. Layer two applies \((0,1),(2,3),\ldots\) SWAPs. The two matchings compose to a cycle on \(0,\ldots,\ell\): the orbit starting at zero first visits 1, then proceeds through odd vertices to the far end and returns along even vertices. Exactly \(\ell\) distinct clean input tokens are used in a full phase. An unused pure spare is at zero after its last layer. The old emissions are entirely in the departing bank. The next phase uses that spare with its first physical input. Other-bank operations avoid the common port. No interphase refresh layer is needed. The initial port and all bank qubits are zero. A short last phase may leave its emissions raw.
+
+\textbf{Reversible code.} For each \(k\)-word with at most \(k(\gamma+v)\) ones reserve \(h_k=\lceil k h_2(\gamma+v)\rceil\) code bits, valid eventually when \(\gamma+v<1/2\). The cardinality bound follows by summing binomial probabilities with Bernoulli parameter \(\gamma+v\), for which every retained word has probability at least \(2^{-k h_2(\gamma+v)}\). Compute the threshold flag and, on success, the lexicographic rank in the retained set. Compute the inverse word from this rank, XOR it against the raw block, then uncompute scratch. The map on every good basis word is \(|x\rangle|0\rangle\mapsto |0^k\rangle|\operatorname{rank}(x)\rangle\). Conditional on failure leave the raw word in place with a separate permanent flag. Using distinct flag and code registers for each block makes each transformation a unitary circuit on all basis states with reversible scratch. Previously dirty tokens on an overflow history may be used by subsequent gates; an already set permanent flag keeps that entire branch orthogonal to the good one. No attempted erasure is required. Computing prefix counts by binomial sums of integers of \(O(k)\) bits, comparing, adding/subtracting and reversing the computation gives polynomial-size and polynomial-workspace circuits in \(k\). Their classical controls are implemented coherently; a Toffoli has a fixed finite two-qubit continuous decomposition.
+
+\textbf{Routing and cost.} Reserve each bank's permanently assigned \((h_k+1)\) bits per complete block plus \(O(\ell\,\mathrm{poly}(k))\) sites for its path, temporary parallel block work and rounding its rectangle to a near square. Its total area equals its permanent allocation plus \(o(t)\); for square rounding add \(O(\sqrt t)\). Use opposite quadrants meeting the two neighbors, with near-square side lengths \(O(\sqrt t)\). During the other bank's active phase, permute the known emission positions and blank registers into disjoint polynomial-in-\(k\) block work regions, compute in parallel, and permute codes and flags to known permanent slots and token positions back to the path. Work-region packing on a tiled subrectangle costs \(O(\ell\,\mathrm{poly}(k))\); a local gate inside such a tile can always be routed there and back in \(\mathrm{poly}(k)\) depth. Any permutation of a rectangle of height and width \(O(\sqrt t)\) costs \(O(\sqrt t)\) matching layers: the regular bipartite multigraph of source and target rows has one edge per object and degree equal to the width. Repeated perfect matchings (Hall's condition by regularity) color these edges by columns. Permute within each row to the assigned color, within columns to the target row and within rows to target columns. Odd-even transposition implements each line permutation in at most its length plus one layers. This uses occupied sites as reversible carriers, including occupied permanent slots, which the permutation restores to their assigned locations. A constant number of these permutations plus \(\mathrm{poly}(k)\) layers fits strictly inside \(\ell\) active rounds. The two final unfinished buffers can simply be retained, at most \(O(\ell\,\mathrm{poly}(k))=o(t)\) sites already charged. The fixed schedule uses no random seeds or external program states, has at most two layers per input, and at most \(O(t^2)\) two-qubit gates.
+
+\textbf{Accuracy.} Compare to the ideal circuit with untouched emissions. A hypothetical computational-basis measurement of each ideal emission has conditional probability at most \(\gamma\) of one for every tester and previous emission record, since its input effect is \(\gamma|1\rangle\langle1|\). Iteration of the bounded Bernoulli moment estimate gives \(\Pr(\mathrm{bad\ block})\le e^{-2kv^2}\). This measurement serves only to calculate the norm of the rejected subspace. The good projection on all ideal blocks has omitted squared norm at most \(t e^{-2kv^2}=o(1)\), also for coherently purified testers. On the branch with all flags good, the physical circuit equals the corresponding good ideal projection after isometric code relabelling, by induction as each raw buffer becomes zero. Branches with a prior failed flag never contribute to the all-good projection. The norm of either complementary branch is the square root of the omitted probability. Align the two good environments and apply the triangle inequality to obtain strategy error at most \(2\sqrt{t e^{-2kv^2}}\). Counting the permanent bits gives \((h_k+1)t/k+o(t)=t h_2(\gamma)+o(t)\). The rate converse is proved in \cite{memory} and the depth-one exclusion in \cite{adaptive,local}. A flat bath cannot realize this channel since a flat-bath channel is unital.
+\end{proof}
+\begin{proof}
+For the rank-two assertion of Theorem~\ref{thm:I14}, use the preceding code in a complementary-output eigenbasis.
+
+\textbf{Nonunital case.} Take two linearly independent minimal Kraus operators. If Choi extremality fails there is a nonzero Hermitian \(2\times2\) coefficient matrix \(h\) with \(\sum_{ij}h_{ij}K_i^\dagger K_j=0\): this is the fixed-trace partial-trace kernel on the Choi support (equivalently, perturb the Choi state in both signs on its support). Such \(h\) cannot be semidefinite, since after diagonalizing it, a positive sum of squares can vanish only when the involved Kraus combinations vanish. Rotate the Kraus pair to the eigenbasis of \(h\). Then \(aL_1^\dagger L_1=bL_2^\dagger L_2\) for some \(a,b>0\). Trace preservation makes both effects scalar identities. Since the channel is square, each \(L_i\) is proportional to a unitary and the channel is unital. Hence every nonunital channel here is Choi-extreme. The unrestricted converse gives rate \(H\).
+
+Its pure Stinespring bath is one qubit. Choose a maximum-entropy complementary output \(\tau\) with eigenvalues \(1-q,q\). Minimality gives a full-rank complementary output on the flat input, since its Kraus Hilbert--Schmidt Gram is positive definite. Therefore \(0<q\le1/2\). If \(q=1/2\), exact pure fresh tokens already reach rate one at depth two. Otherwise, for every complementary output \(\nu\) the first derivative of \(S((1-u)\tau+u\nu)\) at \(u=0\) is nonpositive. In the eigenbasis of \(\tau\) this is \((\nu_{11}-q)\log_2((1-q)/q)\le0\). Thus measuring the rare eigenvector gives probability at most \(q\) on \textbf{every} conditional fresh input, including measurements of earlier ideal emissions and any coherent tester history. Complete the Stinespring isometry to a two-qubit gate, absorbing the emission basis rotation into this gate. Use the preceding two-bank code with \(q\) in place of \(\gamma\). Every layer, site, overflow and error estimate for that code depends only on the one-qubit token and this probability bound. It yields the required \(h_2(q)=H\).
+
+\textbf{Unital case.} A signed singular-value decomposition of the unital Bloch matrix, with proper rotations implemented by system unitaries, reduces it to a Pauli-diagonal channel. Its four Pauli weights are its Bell-basis Choi eigenvalues; exactly two are nonzero. Removing a fixed Pauli and rotating axes gives a mixture of \(I\) and \(Z\) conjugations of weights \(p,1-p\). It multiplies system coherence by \(2p-1\). The controlled bath gates \(I\) and \(\operatorname{diag}(e^{i\theta},e^{-i\theta})\) on \(I_2/2\), with \(\cos\theta=2p-1\), realize this map exactly. Absorb the input and output basis unitaries at the port. The flat-qubit depth-two theorem gives the rate. In both cases depth one is excluded by the nonunitary leaf-port converse.
+\end{proof}
+\subsection{A cut through the persistent port}
+\begin{theorem}[Port-cut Choi-rank bound]\label{thm:I16}
+For arbitrary entanglement in the initial bath, let \(r_\ell\) be the operator-Schmidt ranks of the gates crossing the cut separating the system and \(B_0\) from the remaining bath. Then
+\[
+ \operatorname{rank}J_{\Psi_t}\le 4\prod_\ell r_\ell .
+\]
+In a depth-three \(PRP\) run with \(u\) full-rank refresh gates the right side is at most \(4\,2^{t+u}\). For Pauli law \(p\), exact simulation needs \(u\ge t(\log_2|\operatorname{supp}p|-1)-2\). At vanishing full-product error, \(\liminf u/t\ge H(p)-1\).
+\end{theorem}
+\begin{proof}
+Expand each crossing gate as a sum of \(r_\ell\) products across the cut. All gates within either side can be absorbed into the corresponding ordered factors, including gates after the last contact. The full unitary is a sum of at most \(\prod r_\ell\) products \(A_w\otimes B_w\). Resolving the incoming and outgoing port labels, its system Kraus operators belong to the span of the four system blocks of each \(A_w\). This remains true for a mixed initial bath after purifying it on the remote side and contracting its vectors with final bath bras. The stated span bounds the Choi support. The same proof on any consecutive block works after conditioning on earlier local Bell-probe outcomes and discarding the measured systems.
+
+For a target outside \(\mathcal C_2\), any vanishing-error family must, eventually, use the pattern \(P R P\) in \textbf{every} round. With at most three layers, all other schedules have at most one contact, or have only consecutive contacts up to commuting bath gates and free one-qubit rotations. Bath-only gates preceding a contact prepare its possibly correlated program, and bath-only gates following it disappear on tracing the bath. The unconditioned one-round fresh-probe map is then in \(\mathcal C_2\). Its Choi distance has the positive lower bound of \cite{local}, which also bounds full-product error by marginalization. This argument includes \(R P R\), consecutive port contacts and omitted contacts.
+
+In a \(P R P\) run let \(u\) count middle gates of rank greater than two. Then the support bound is \(4\,2^{t+u}\), since the other middle gates have rank at most two and every two-qubit gate has rank at most four. In fact a bipartite two-qubit unitary has ranks 1, 2 or 4. One way to see the exclusion of rank 3 is to use its Cartan form, up to single-qubit factors. The four Pauli-product coefficients of \(\exp[i(\alpha XX+\beta YY+\gamma ZZ)]\) have real and imaginary parts given, up to signs, by complementary products of sines and cosines. In a Weyl chamber \(|\gamma|\le\beta\le\alpha\le\pi/4\) all cosines are nonzero. If two canonical angles are nonzero, all four coefficients are nonzero. With at most one nonzero angle there are at most two. The rank bound itself also applies if ranks are counted directly without this classification.
+
+For a Pauli channel of probabilities \(p\), exact simulation requires
+\[
+ u\ge t(\log_2|\operatorname{supp}p|-1)-2.
+\]
+At any fixed full-product error bounded below one, \textbf{on a run with the stipulated schedule}, \(\liminf u/t\ge H(p)-1\). Indeed the target has orthogonal Bell words of weights \(p^{\otimes t}\). On the typical surprise event \(-\log_2p^{\otimes t}\ge t(H(p)-v)\) each eigenvalue is at most \(2^{-t(H(p)-v)}\); the complementary probability tends to zero by the weak law. The physical support projector must capture at least \(1-\epsilon\). Apply its rank bound and let \(v\downarrow0\). This applies automatically to vanishing error outside \(\mathcal C_2\).
+\end{proof}
+
+\begin{corollary}[Conditional Choi tests on an infeasible block]\label{cor:block}
+If, for a fixed length \(k\), the product target lies outside the union of the feasible process-Choi sets of all depth-three schedules in its finite cone, static full-product error tends exponentially to one.
+\end{corollary}
+\begin{proof}
+For fixed horizon \(k\) use a backward cone for all \(k\) emitted systems. It lies within distance \(3k+O(1)\) of the port. On a square lattice it has \(O(k^2)\) bath qubits. Moving discarded bath-side gates to after the observed circuit and tracing them shows that an arbitrary density matrix on this cone covers all remote entanglement. Conversely any such state is an admissible independent initialization. Enumerate the finitely many matching patterns with the required \(P R P\) per round. Set real and imaginary gate variables, impose \(V^\dagger V=I\), and impose \(\sigma\succeq0,\ \operatorname{tr}\sigma=1\). For system input and output indices \(a,c\) and \(b,d\) (each a \(k\)-bit word), the exact equations are
+\[
+ \operatorname{tr}(W_{ba}\sigma W_{dc}^\dagger)
+       =\prod_{i=1}^k [\Phi(|a_i\rangle\langle c_i|)]_{b_i d_i}.
+\]
+Here \(W_{ba}=\langle b|W|a\rangle\) for the full ordered gate product on those same physical port wires. These equations are real polynomial conditions for rational Pauli weights. They enforce the full channel. Proposition~\ref{prop:E09} realizes two independent adaptive uses for every Pauli law. Its direct third-round continuation fails for the two benchmarks. Whether another depth-three circuit works at arbitrary horizons remains open.
+
+For completeness, if some block is infeasible for \textbf{all} allowed schedules (including the other patterns, already excluded for an exact product), compactness of the finite union of unitary/state parameter spaces gives a minimum normalized Choi distance \(\delta_k>0\). A sequence of fresh Bell-probe blocks then amplifies the gap. After any earlier outcomes the physical conditional bath gives an allowed \(k\)-block; take the positive-part test for the signed ideal-minus-physical Choi difference, chosen from the observed history. Its ideal success probability minus physical success probability is at least \(\delta_k\). Subtract from each Bernoulli outcome the midpoint of those two predictable probabilities. Under the ideal process the conditional drift is at least \(\delta_k/2\); under the physical process it is at most \(-\delta_k/2\). Conditional Hoeffding for an increment of range one gives a wrong-sign probability at most \(\exp(-\lfloor t/k\rfloor\delta_k^2/2)\) in each experiment, by iterating the centered moment bound \(\exp(s^2/8)\). These history-dependent output measurements form one final POVM on the fixed parallel probes. Thus this is already a static diamond test. Conversely if every finite horizon has an exact realization, taking that realization at its own horizon gives exact feasibility. No infeasibility decision for the unrestricted two-round equations is claimed.
+\end{proof}
+\subsection{A finite construction for all Pauli laws}
+The explicit circuit and its continuation test are from the two-round Pauli construction \cite{pauli}.
+\begin{proposition}[Two adaptive uses in six matching layers]\label{prop:E09}
+For any Pauli law \(p\) in the order \(I,X,Y,Z\), a bath of three qubits realizes two independent adaptive uses exactly. It uses seven two-qubit gates, six matching layers and no intermediate measurement.
+\end{proposition}
+\begin{proof}
+Identify label \((a,b)\in\{0,1\}^2\) with conjugation by \(Z^bX^a\). Denote its probability by \(p_{ab}\), in the listed order \(00,10,11,01\). Put \(s=p_{10}+p_{11}\), and \(c_j=\sqrt{\Pr(b=0\mid a=j)}\), \(d_j=\sqrt{\Pr(b=1\mid a=j)}\); an unused conditional row may be arbitrary. Let
+\[
+ V_j=\begin{pmatrix}c_j&d_j\\-d_j&c_j\end{pmatrix},\qquad
+ u_0=(1,0)^T,\quad u_1=(c_0c_1-d_0d_1,\;d_0c_1+c_0d_1)^T.
+\]
+Both programs have norm one. Direct multiplication gives \(V_j u_0=(c_j,-d_j)^T\) and \(V_j u_1=(c_{1-j},d_{1-j})^T\). Consequently \(|(V_j u_m)_b|^2=\Pr(b\mid a=j\oplus m)\).
+
+Use the four-vertex line \(S-B_0-T_1-T_2\) at every input. Sample a single initial mixed bath
+\[
+ \sigma=\sum_{a,m}p_{am}\,|a\rangle\langle a|_{B_0}
+       \otimes|m\rangle\langle m|_{T_1}\otimes|u_m\rangle\langle u_m|_{T_2}.
+\]
+This is a specified density matrix on three qubits, independent of all physical inputs; a classical sampling register external to these qubits is unnecessary. The persistent port is \(B_0\).
+
+\begin{center}\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+Round & Layer one & Layer two & Layer three\\
+\midrule
+1 & controlled \(X\), \(B_0\to S_1\) & \(\mathrm{SWAP}(B_0,T_1)\) &
+ controlled \(Z\), \(B_0\to S_1\); \(\mathrm{SWAP}(T_1,T_2)\)\\
+2 & \(\sqrt{1-s}I+i\sqrt{s}X_{S_2}X_{B_0}\) &
+ \(\mathcal U(B_0,T_1)\) & controlled \(Z\), \(B_0\to S_2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(\mathcal U|j,v\rangle=|V_jv,j\rangle\). The two gates in the last layer of round one are disjoint.
+The pulse is unitary since \(X\otimes X\) is a Hermitian involution. The middle operation is an allowed elementary continuous \(U(4)\) on neighboring qubits. The images of the two \(j\)-subspaces are orthogonal and each restriction is isometric, proving unitarity. Its operator Schmidt rank is exactly four: in the expansion by \(|b\rangle\langle j|\) the four companion operators are \(|j\rangle\langle b|V_j\), which are orthonormal in Hilbert--Schmidt inner product. The only nonport matching shares neither vertex with the simultaneous port gate. Total resources are three bath qubits, no other sites or work, seven two-qubit gates in six matching layers and no intermediate measurements. The discarded spent registers are counted.
+
+Condition on the initial \emph{classical} pair \((a,m)\) for the proof. Round 1 effects exactly \(Z^mX^a\), leaves \(B_0=|m\rangle\) and brings the prescribed (generally nonorthogonal) program \(u_m\) to \(T_1\). After the round-2 pulse the terms have \(X^e\) on the system with amplitude \(t_e\), where \(t_0=\sqrt{1-s}, t_1=i\sqrt{s}\), and \(j=m\oplus e\) on the port. The refresh stores the orthogonal label \(j\) in \(T_1\). The last coupling stores the Pauli phase label \(b\) in \(B_0\). The orthogonal \((j,b)\) output bath vectors therefore yield Kraus operators
+\[
+        t_e (V_{m\oplus e}u_m)_b\,Z^bX^e
+\]
+of squared weights \(p_{eb}\), independently of \((a,m)\). This is a channel identity on the second input with any reference. Even if a tester's round-2 system and reference depend on the first branch through round-1 output, round 2 applies the same target channel conditionally. Averaging the first classical pair gives the product comb with zero adaptive error.
+
+For \(s=0\) or \(1\) only one value of \(e\) ever contributes. The formulas remain valid, including coincident rows or opposite deterministic rows. Thus the witness decides the full unrestricted \(k=2\) Choi feasibility equations affirmatively without a nonconvex search. Any all-schedule finite-block impossibility certificate must start at \(k\ge3\).
+\end{proof}
+\begin{example}[Two restrictions on extending a port schedule]\label{ex:X06}
+For either \(p^{(1)}=(1/2,1/4,1/4,0)\) or \(p^{(2)}=(1/2,3/10,3/20,1/20)\), a preloaded SWAP conveyor with two successive binary Pauli readings per token cannot realize the product channel under the hypotheses below. Direct continuation of Proposition~\ref{prop:E09} with the specified first and last contacts also fails. Its conditional off-diagonal defect is \(1/4\) or \(\sqrt{22}/20\), respectively.
+\end{example}
+\begin{proof}
+Consider the specific architecture in which the middle gate delivers a preloaded token by SWAP. The last contact of round \(i\) is a binary Pauli control in token \(i\)'s basis \(a_i\); the first contact of round \(i+1\) is a binary Pauli control in another basis \(b_i\) of that same token. For each round the two generators are independent Pauli labels modulo phase. Tokens may have an arbitrary joint state, and their bases and orientations may vary with time. Used tokens do not interact again with future programs. Local basis changes are included. This is a restriction on the conveyor, not the general \(P R P\) model.
+
+Measure every output Bell label on parallel Bell probes. It uniquely specifies the two binary controls of its round, because the four Pauli words are distinct. In the computational expansion the diagonal probability of each complete labelled history therefore comes from a single ket path and its identical bra path. For tokens whose two contacts are observed, its weight is the joint first-basis diagonal probability times \(\prod_j|\langle b_j|a_j\rangle|^2\), by the two rank-one projectors on each token. Tracing unobserved last readings sums a stochastic row to one. Thus, given all first readings, each second reading is produced by a private classical transition using only that token's first reading. For a product target \(a_{i-1}\) and \(a_i\) are independent. Hence \(b_{i-1}\) and \(a_i\), the two bits of round \(i\), are independent. The within-round Pauli probability table must have zero determinant in its associated ordering. Neither benchmark factors under any permutation of its four weights. For the second benchmark the three possible comparisons of pair products are \(10\ne18,\ 30\ne6,\ 60\ne3\) in units \(1/400\); for the first exactly three entries are positive. The two-round contradiction persists for vanishing error by continuity of joint probabilities and bounded stochastic matrices. This calculation explicitly retains the token across the round boundary.
+
+The second claim concerns the port left by the two-use witness. The assertion that the same pulse/refresh/readout construction can simply be used again in round 3 is false for both benchmarks. Here is a test allowing even an arbitrary third refresh. Condition the first Bell measurement on a positive \((a,m)\), and in the second Bell pair project onto its entire \(e_2=1\) subspace, keeping the two \(b\) alternatives coherent. The conditional state then contains
+\[
+       \alpha_0|\mathrm{Bell}_{1,0}\rangle|0\rangle_{B_0}
+       +\alpha_1|\mathrm{Bell}_{1,1}\rangle|1\rangle_{B_0},
+\]
+with \(|\alpha_0\alpha_1|=c_1d_1>0\). Other spent bath labels are fixed and independent of \(b\) under this conditioning. Suppose round 3 uses the same first \(XX\) pulse with both \(t_e\ne0\), followed by any refresh with other bath registers and the same terminal controlled \(Z\). Use a third Bell probe. The two histories \((b,e_3)=(0,0),(1,1)\) enter that third refresh with the \emph{identical} physical port \(j_3=0\) and the same rest. For each given third phase label \(k\), the joint Choi off-diagonal coefficient between these histories equals \(\alpha_0\overline{\alpha_1}t_0\overline{t_1}\) times the probability of reading \(k\) after that common refresh. Summing these two off-diagonal coefficients over \(k\) leaves a nonzero quantity, whereas the product Pauli Choi matrix has every such coefficient zero. Its absolute value is \(c_1d_1\sqrt{s(1-s)}\), equal to \(1/4\) at the rank-three benchmark. This argument allows arbitrary mixed unused registers independent of \(b\) in that conditional circuit. Merely copying the coherent \(b\) for free between the two outer contacts would violate the geometry. The argument does not cover a different second-round dilation designed to distribute additional information to the remote bath, or a different third first/last contact.
+\end{proof}
+\begin{openproblem}[Minimum depth for the two Pauli benchmarks]\label{op:port}
+Both laws lie outside \(\mathcal C_2\). Every Pauli channel is feasible at depth four. Thus for each benchmark \(3\le D_{\rm feas}\le4\). The construction for two uses, and the failure of its direct continuation, leave the arbitrary-horizon feasibility depth and the depth-three compression question open.
+\end{openproblem}
+
+\section{Arithmetic classification of finite quantum programming and Mahler bounds}\label{sec:phase}
+Write \(D_z=\operatorname{diag}(1,z)\), \(|z|=1\). A program is prepared independently of all inputs and its entire Hilbert space counts toward memory. The processor, including controlled operations, is a circuit over elementary Clifford+T gates. Depth includes routing, synthesis scratch and reversible cleanup. For an eigenprogram the processor returns the same program decoupled from the system. This convention permits arbitrary initial amplitudes. The classification and constructions use the discrete-programming reports \cite{phase,allalg,height}.
+\begin{theorem}[Arithmetic classification of reusable finite programs]\label{thm:F09}
+A finite circuit implements \(\Ad_{D_z}\) exactly with a finite quantum program if and only if \(z\) is algebraic, integral over \(\mathbb Z[1/2]\), and every algebraic conjugate has modulus one. In this case one fixed program suffices at all horizons. For every other fixed algebraic unit phase, the optimal depth at fixed full-process tolerance \(0<\epsilon<1\) is \(\Theta_z(\sqrt{\ln\ln t})\) as \(t\to\infty\), with constants allowed to depend on the fixed tolerance. The lower bound holds for static tests and the constructive upper bound for adaptive tests. In particular \(z=(3+4i)/5\) has this matching depth law.
+\end{theorem}
+A successful one-use processor constrains the value at \(z\) of an integer polynomial. In the other direction an eigenvector of a finite, locally implementable reflection product supplies a reusable program.
+\subsection{Finite processors and exact phase programming}
+\begin{lemma}[Contraction determinant of a discrete processor]\label{lem:det}
+For one depth-\(D\) cone of program dimension \(d\) containing \(G\) elementary gates, there is a nonzero integer polynomial \(P\) of degree \(4d\) whose roots lie in the closed disk. A Bell-probe acceptance of \(1-\delta\) bounds the determinant in the physical embedding by \(2^d\sqrt{\delta}\). For fixed algebraic targets outside the exact class this gives \(\delta\ge\exp[-C_zd(G+1)]\) after changing the target-dependent constant.
+\end{lemma}
+\begin{proof}
+For a discrete depth \(D\) one-round cone use \(d\le 2^{C(D+1)^2}\) program dimension and \(G\le C(D+1)^3\) elementary gates by the square-grid cone bound. If \(V\) is the cone processor and \(T=V_{00}^\dagger V_{11}\), a Bell-probe acceptance at least \(1-\delta\) implies \(\|(T-zI)p\|\le2\sqrt\delta\) on a pure program \(p\): by convexity one may select a pure program maximizing the acceptance. Expanding \(\|(V_{00}+\bar z V_{11})p\|^2/4\) yields the claim using the contraction property. Thus
+\[
+                   |\det(zI-T)|\le 2^d\sqrt\delta .
+\]
+In the coefficient field \(K_0=\mathbb Q(\zeta_8)\) each embedding takes every elementary gate to a unitary (and commutes with complex conjugation). There is \(Q=2^{cG}\) such that \(QT\) has algebraic-integer entries. Let
+\[
+ P(X)= Q^{4d}\prod_{\sigma:K_0\hookrightarrow\mathbb C}\det(XI-\sigma T).
+\]
+This is a nonzero integer polynomial of degree \(M=4d\), leading coefficient \(A_*=Q^{4d}\), all roots in the closed unit disk. Its log height is at most \(4d\ln Q+M\ln2\). In particular at the physical target \(|z|=1\) the three nondesignated determinant factors have moduli at most \(2^d\) each.
+
+Write \(\mathbb{D}=\mathbb{Z}[1/2]\). For any fixed algebraic unit phase \(z\) nonintegral over \(\mathbb{D}\), \(P(z)\ne0\): the roots of each factor are integral over that ring. Choose integer \(c_z>0\) making \(c_z z\) an algebraic integer. The algebraic norm of \(c_z^M P(z)\) in \(\mathbb Q(z)\) is a nonzero integer; each other embedding has \(|P(\sigma z)|\le Q^{4d}(1+\max_\sigma|\sigma z|)^M\). Thus \(|P(z)|\ge\exp[-C_z d(G+1)]\), giving the requisite one-use deficit bound. This is the program-inclusive algebraic lower beyond the one rational-complex example.
+
+At unit acceptance the processor norm polynomial \(P\) vanishes at \(z\). Every root of \(P\) is integral over \(\mathbb D\), by transitivity of integrality since the elementary gate ring is integral over \(\mathbb D\). All conjugates of \(z\) are roots of \(P\) and hence lie in the closed unit disk. Since \(\bar z=z^{-1}\) is itself a conjugate of \(z\), the inverse of each conjugate is a conjugate as well (compose the embeddings in a normal closure). They must all have modulus one. If this fails, \(P(z)\ne0\) for every processor, so the algebraic norm estimate above applies verbatim. Compactness at bounded depth also gives the exact-program criterion for fixed depth at vanishing full-product error.
+\end{proof}
+\begin{lemma}[Dyadic Gram factorization]\label{lem:dyadicgram}
+Every real symmetric positive-definite matrix \(C\) with dyadic entries admits a rectangular dyadic matrix \(D\) with \(D^\top D=C\).
+\end{lemma}
+\begin{proof}
+Choose positive dyadic \(\tau<\lambda_{\min}(C)\). Approximate the real square root of \(C-\tau I\) entrywise by a dyadic matrix \(A\), so closely that \(E=C-A^\top A\) is strictly diagonally dominant with positive diagonal (it tends to \(\tau I\)). Represent \(E\) as the sum over unordered pairs of \(|E_{ij}|(e_i+\mathrm{sign}(E_{ij})e_j)(e_i+\mathrm{sign}(E_{ij})e_j)^\top\), plus diagonal terms \(E_{ii}-\sum_{j\ne i}|E_{ij}|>0\). Any nonnegative dyadic coefficient equals a sum of four dyadic squares: choose an even power of two for its denominator and apply Lagrange's theorem to the numerator. Each summand is consequently a sum of outer products of dyadic vectors. Stacking the resulting rows under \(A\) gives the factor.
+\end{proof}
+\begin{lemma}[Exact synthesis from a dyadic symmetric contraction]\label{lem:exact}
+Let \(z\) be integral over \(\mathbb D=\mathbb Z[1/2]\), with all conjugates on the unit circle. There is a finite dyadic orthogonal \(W\) with eigenvalue \(z\). Its controlled implementation gives the sufficient direction of Theorem~\ref{thm:F09}.
+\end{lemma}
+\begin{proof}
+Suppose the two conditions hold and \(z\ne\pm1\), the latter two having elementary exact realizations. Set \(x=(z+\bar z)/2\), \(y=\sqrt{(1+x)/2}\) with the positive square root. All conjugates of \(x\) lie strictly inside \((-1,1)\); an endpoint conjugate would force the rational value itself. Thus \(y\) is totally real and every conjugate has modulus strictly less than one. Both \(x,y\) are integral over \(\mathbb D\) by transitivity. Choose \(k\) so that \(2^k y\) is an algebraic integer, by clearing the powers of two in a monic equation. By the Estes theorem or the stronger finite tree theorem of Salez, a finite integer symmetric adjacency matrix has \(2^k y\) as an eigenvalue. Divide it by \(2^k\) to obtain the dyadic symmetric matrix \(T_0\). This invocation does not give a bound on its other eigenvalues. \cite{salez}
+
+Let \(p\) be the monic minimal polynomial of \(y\), with dyadic coefficients since they are rational and integral over the integrally closed ring \(\mathbb D\). On the distinct eigenvalues \(s\) of \(T_0\) with \(p(s)\ne0\), interpolate the real data \(-s/p(s)\) by one polynomial. Approximate its finitely many coefficients by dyadics, sufficiently closely that \(|s+p(s)q(s)|<1\) at all these points. On the other eigenvalues, \(s+p(s)q(s)=s\in(-1,1)\). Thus \(H=T_0+p(T_0)q(T_0)\) is dyadic, symmetric, satisfies \(\|H\|<1\), and has \(y\) as an eigenvalue. Empty interpolation data cause no difficulty.
+
+Lemma~\ref{lem:dyadicgram} applied to \(I-H^2\) provides a rectangular dyadic \(D\) with \(D^\top D=I-H^2\).
+
+Take the dyadic isometry \(V:u\mapsto(Hu,Du)\) and the top-coordinate isometry \(J:u\mapsto(u,0)\). Both range projections are dyadic. The product \(W=(2JJ^\top-I)(2VV^\top-I)\) is a dyadic real orthogonal matrix. For a real normalized \(Hu=yu\), the vectors \(Ju,Vu\) have inner product \(y\). The two projections carry these vectors into their own span by \(J^\top V=V^\top J=H\), so on the span \(W\) is the product of the two line reflections with angle \(\arccos y\). Its eigenvalues are \(\exp(\pm 2i\arccos y)\), precisely \(z,\bar z\). Use the selected eigenstate as the finite physical program. Pad \(W\) by identity to a qubit dimension and use its exact controlled unitary. The Giles--Selinger theorem supplies exact Clifford+T synthesis of this entire matrix with one clean ancilla returned, since its entries are dyadic. A fixed finite circuit can be routed to the single leaf port by finitely many nearest-neighbor swaps and uncomputed routes, with the physical input entering and leaving at its designated site. Count program, padding sites, synthesis ancilla and routes; all are fixed in the horizon. \cite{gs}
+
+All steps give existence with a finite search if desired: enumerate finite tree adjacencies for a root of the specified minimal polynomial after scaling, then enumerate dyadic candidate polynomial coefficients and test the strict spectral norm bound by exact algebraic arithmetic. There is no quantitative constant uniform in the target in this bounded-depth statement.
+\end{proof}
+\begin{example}[Root-of-unity and nontorsion phases]\label{ex:dyadic}
+For dyadic \(x\), a finite signed diagonal on a power-of-two coin with a suitable number of positive and negative signs has uniform-state compression \(x\); use its eigenprogram exactly. Every root of unity is exactly an eigenphase of a fixed-length classical cycle, embedding the cycle into an address register and fixing unused states. For rational nondyadic \(x\), \(2x\notin\mathbb Z[1/2]\); if \(z\) were integral over this ring, so would its complex conjugate be, hence so would rational \(2x=z+\bar z\). A rational integral over \(\mathbb Z[1/2]\) has only a power-of-two denominator, by its monic equation. Thus fixed depth is excluded. 
+
+An explicit eight-dimensional dyadic orthogonal eigenprogram has \(y=(1+\sqrt5)/8\) and \(x=2y^2-1=(-13+\sqrt5)/16\). The first two rows of \(4V\) are \((0,1),(1,1)\), its other six rows are \((1,-1),(3,0),(2,0),(1,0),(0,3),(0,2)\). Exact arithmetic verifies \(V^\top V=I_2\) and the product of reflections has characteristic polynomial \((z-1)^4(16 z^4+52 z^3+73 z^2+52 z+16)/16\). The target is nontorsion since a root of unity would make \(2x=z+z^{-1}\) an algebraic integer, while its quadratic trace is \(-13/4\).
+\end{example}
+\subsection{Signed walks and localized eigenvalues}
+\begin{lemma}[Finite signed-walk compression on a square grid]\label{lem:walk}
+The following elementary construction will be used twice. Given a symmetric real matrix \(H_N\) on \(s\) internal states and a path of \(N=2^m\) addresses, suppose its entries are dyadic with one fixed denominator, all row sums of absolute values are at most one, and it has only onsite and nearest-neighbor address blocks. Assume these blocks come from a fixed finite collection of computably selectable types as specified below. There is a signed permutation involution \(U\) on this space enlarged by a constant-size binary coin such that its compression to the uniform coin state is \(H_N\).
+\end{lemma}
+\begin{proof}
+Choose \(M\) a power of two making every \(M H_{ij}\) an even integer. For each off-diagonal edge \(ij\), reserve \(M|H_{ij}|\) coin labels at \(i\) and equally many at \(j\). Match these by ordinal number, swap the corresponding basis states and multiply by the sign of \(H_{ij}\). Within each remaining fiber fix the labels and choose signs summing to \(M H_{ii}\). The absolute row-sum bound ensures enough labels, and the even choice ensures parity. With \(\Pi=|+\rangle\langle+|_{\rm coin}\otimes I\), the matrix on the image of \(\Pi\) is exactly \(H_N\). This joint signed permutation can change the coin label; it need not split into separately colored matchings.
+
+If \(H_N u=\lambda u\), \(-1<\lambda<1\), write \(a=|+\rangle u\), \(b=(U-\lambda)a/\sqrt{1-\lambda^2}\). Then \(U^2=I\) and \(\Pi b=0\) give the exact eigenphase \(\lambda+i\sqrt{1-\lambda^2}\) of \(W=(2\Pi-I)U\) on \((a+ib)/\sqrt2\). The conjugate eigenstate gives the other branch. When the target real part \(x\) is fixed in \((-1,1)\), error in the phase is at most \(C_x|\lambda-x|\) locally. Use this \emph{true eigenstate} as the initial program. One system-controlled \(W\) then leaves the entire program unchanged and decoupled on every input; telescoping the two isometries gives half strategy error at most \(C_xt|\lambda-x|\).
+
+For fixed internal dimension, coin size and address-type logic, a step in the first construction only asks for equality to \(0,1,N-2,N-1\), finite lookup, and controlled modular \(\pm1\); padding unused internal states by fixed permutations is harmless. In the second construction the only extra test is a parallel at-most-one-bit check and a selected-bit OR described below. Use a square of \(O(m)\) sites. Reversible row prefix controls, a spine computing prior-row summaries, and horizontal broadcasts compute add/subtract carries in \(O(\sqrt m)\) matching depth. Recompute to erase them after XOR into an output. Fixed-size lookups and neighbor-type detection use these same comparisons and the current/proposed address. For the joint permutation, compute the destination into a blank register, swap, and apply the reversible destination evaluation again to clear the old input because the unsigned permutation is an involution. Apply each sign once before this permutation. A system control is coherently fanned out from its unique leaf and uncomputed. All Boolean logic uses fixed-size exact Toffoli decompositions. Reflection on the uniform coin conjugates a controlled zero-test sign and the necessary scalar sign by ordinary Hadamards. The input program occupies \(m+O_z(1)\) qubits, scratch \(O_z(m)\); conservative gate count \(O_z(t m^{3/2})\). Unknown internal eigenvector amplitudes occur only in the allowed initial program. The lower bound permits precisely this resource.
+\end{proof}
+\begin{lemma}[Totally real conjugates and rational boundary data]\label{lem:real}
+Write \(z\bar z=1\), \(x=(z+z^{-1})/2\). If each algebraic conjugate of \(z\) has modulus one, \(x\) is totally real with all conjugates in \([-1,1]\). If a conjugate is \(1\) or \(-1\), irreducibility forces \(x=1\) or \(-1\), which are trivial exact cases. For every cyclotomic field, all embeddings commute with complex conjugation: \(z\bar z=1\) remains the modulus-one relation at each embedding. The same conclusion holds for a CM field by its conjugation property. There is no assumption that every algebraic unit phase in an arbitrary extension has all conjugates of unit modulus.
+\end{lemma}
+\begin{proof}
+In \(K=\mathbb Q(x)\), multiplication by \(x\) is rational and self-adjoint for the positive rational form \(\operatorname{Tr}_{K/\mathbb Q}(uv)\). Positivity follows by summing \(u_\sigma^2\) over real embeddings; the spectrum of the multiplication is precisely the conjugates of \(x\). Rational diagonalization of the form by completing squares gives positive diagonal rational entries. A positive rational \(a/b\) is the sum of four rational squares by representing the integer \(ab\) by four squares and dividing coordinates by \(b\). Hence the form admits a rational isometric embedding \(J\) into a standard finite Euclidean space, using four separate coordinates per diagonal entry. The induced multiplication matrix on \(J(K)\), extended by zero on its rational orthogonal complement, is rational and symmetric (the projector is \(J(J^\top J)^{-1}J^\top\)). Its spectrum consists of the desired conjugates and possibly zeros. Approximate a proper orthogonal eigenbasis by rational orthogonal matrices until the resulting rational symmetric matrix \(X\) has \(\max_i\sum_j|X_{ij}|<1\). This is possible by the strict spectral margin and continuity. Rational orthogonals are dense, e.g. products of plane rotations with rational sine/cosine (rational parametrization of the circle and ordinary plane-rotation decomposition). All constant data can be chosen by finite search with exact arithmetic. The strict margin may depend on \(z\).
+
+Choose an integer \(b\ge2\) clearing \(X\)'s denominators. Approximate its entries symmetrically to arbitrary dyadic precision by the matrix \(H_0\), and put
+\[
+       r=1/b,\qquad A=b(X-H_0),\qquad B=H_0-bA.
+\]
+Both \(A,B\) are rational dyadic. Give \(H_N\) onsite block \(H_0\) at zero and \(B\) at every other address, with off-diagonal blocks \(A=A^\top\). For this fixed \(b\), \(A\to0\) and \(B,H_0\to X\) as precision increases, so choose the dyadic precision once to guarantee absolute row sums at most one independently of \(N\). If \(Xu=xu,\ \|u\|=1\), the trial vector of blocks \(r^j u\) has zero residual at the first and all interior rows because \(H_0+rA=B+(r+r^{-1})A=X\). The finite last residual is \(-r^N A u\), and the vector norm is at least one. Spectral proximity, Lemma~\ref{lem:walk} and \(N\asymp_z\ln(t/\epsilon)\) prove the stated upper. This implementation uses only a fixed finite selection table and boundary tests. A rational scalar shortcut for \(x=a/b\) in lowest terms and nondyadic uses \(c=2^\ell a-b\lfloor2^\ell a/b\rfloor>0,\ H_0=2^{-\ell}\lfloor2^\ell a/b\rfloor,\ A=c/2^\ell,\ B=H_0-bA\).
+\end{proof}
+For conjugates off the circle, the following construction isolates the desired real eigenvalue before passing to dyadic matrices.
+\begin{lemma}[A localized rational mode for unrestricted conjugates]\label{lem:localmode}
+Fix \(z\ne\pm1\) and put \(y=\sqrt{(1+\operatorname{Re}z)/2}\in(0,1)\). The only arithmetic assumption used in the upper bound below is that \(y\) is real algebraic. All coefficient sizes, address-neighborhood radii and auxiliary indices described as fixed can depend on \(y\). No restriction is made on its other embeddings. There is a finite-type rational self-adjoint half-line model having \(y\) as an isolated eigenvalue and admitting finite sections with exponentially small residual.
+\end{lemma}
+\begin{proof}
+Let \(p\in\mathbb Q[T]\) be the minimal polynomial of \(y\), and let \(X\) be its rational companion matrix of size \(s\). It is diagonalizable over \(\mathbb C\) by separability. Write \(P_y=u\ell^\top\) for the real spectral projector onto \(y\), with \(Xu=yu,\ \ell^\top X=y\ell^\top,\ \ell^\top u=1\). By real polynomial interpolation on the eigenvalues, the real matrix \(Q_*=2P_y\) is a real polynomial in \(X\): the interpolation data are real and conjugation invariant. Choose a rational polynomial in \(X\), denoted \(Q\), arbitrarily close to \(Q_*\), and invertible. This is possible by rational approximation, followed if necessary by an arbitrarily small rational scalar shift avoiding finitely many eigenvalues. Require its eigenvalue on \(u\) to lie in \((3/2,5/2)\) and all other eigenvalues to have modulus less than \(1/2\). Put \(R=Q^{-1}\), with stable eigenvalue \(r\in(2/5,2/3)\) on \(u\) and all other eigenvalues of modulus greater than two.
+
+The matrix \(Q_*^\top Q_*\) is proportional to \(\ell\ell^\top\), so is a symmetric symmetrizer of \(X\), i.e. \(S X=X^\top S\). These linear equations, including symmetry, have rational coefficients, so rational solutions are dense in their real solution space. Choose such an \(S\) close to \(Q_*^\top Q_*\). With sufficiently accurate approximations the rational matrix
+\[
+               G=I-Q^\top Q+S
+\]
+is positive definite, since it can be made arbitrarily close to the identity. On the half-line of \(s\)-vectors take the Hilbert norm \(\|v_0\|^2+\sum_{j\ge1}v_j^*Gv_j\), equivalent to the standard norm. Use the rational blocks
+\[
+  B=XQ,\qquad P=S X-Q^\top(X+X^\top)Q=P^\top .
+\]
+Define the nearest-neighbor Hermitian quadratic form by onsite blocks zero at \(j=0\) and \(P\) at later sites, with upper off-diagonals \(B\) and lower off-diagonals \(B^\top\). This gives a bounded self-adjoint operator \(H\) in the stated metric (multiply form rows by the inverse metric). At \(v_j=r^j u\) its eigenvalue is \(y\). In fact at the boundary \(BR=X\); in the bulk \(B^\top Q+P+BR=GX\), because \(QX=XQ\). This verifies the eigenvector equations without requiring \(X\) to be symmetric.
+
+On the same domain define \((Cv)_j=v_{j+1}-Rv_j\) with ordinary square-summable codomain. Its kernel is exactly the line through the above \(v\). It has a bounded right inverse: diagonalize \(R\) by a fixed complex matrix. On each coordinate the backward shift \(A\) of the unilateral half-line is replaced by \(A-\rho I\). For \(|\rho|<1\), with forward shift \(S_f\), use \(S_f(I-\rho S_f)^{-1}\); for \(|\rho|>1\), use \(-\rho^{-1}(I-A/\rho)^{-1}\). Both series converge in operator norm. Conjugate back and use equivalence of domain norms. If \(M\) bounds this right inverse, \(\|Cv\|\ge M^{-1}\|v\|\) for \(v\perp\ker C\): subtract the projection onto the kernel from the right inverse applied to \(Cv\). Hence \(L=H+c C^*C\) has eigenvalue \(y\) and its spectrum on the orthogonal complement lies in a compact interval \([h,H_*]\), with \(h\ge c/M^2-\|H\|\). Choose integer \(c\) making \(h\) exceed \(2\) and all real roots of \(p\) by a positive margin. The form of \(L\) is still rational nearest-neighbor and constant away from the boundary.
+
+For an ordinary Euclidean rational matrix representation, take a rational rectangular full-rank matrix \(J\) with \(G=J^\top J\). Rational diagonalization of the positive form and four rational squares per diagonal entry supply \(J\). Embed the left block into the first \(s\) coordinates of the padded blocks and later blocks via \(J\); the blockwise left inverses \((J^\top J)^{-1}J^\top\) are rational. On the image transfer the quadratic form through these inverses; on the orthogonal complements add any fixed rational energy at least \(h\). This gives a real symmetric rational nearest-neighbor operator in standard coordinates with the stated bottom eigenvalue and a compact higher band (increase \(H_*\) if needed).
+
+Compress this operator to its first \(N=2^m\) sites by zero extension. The truncated eigenvector has norm bounded below by its nonzero boundary component, and the only residual at a retained row occurs at the last one, of norm \(O(r^N)\). Hence the lowest finite eigenvalue \(y_N\) lies in \([y,y+O(r^N)]\) for all sufficiently large \(N\). All other eigenvalues lie in \([h,H_*]\): every two-dimensional subspace of the finite section contains a vector orthogonal to the infinite bottom eigenvector after zero extension, and the upper bound follows from the operator norm or spectral bound. The finite section has uniformly bounded row sparsity, finitely many entry values and simple bulk and boundary address types.
+\end{proof}
+\begin{lemma}[Uniform contraction and local reflection synthesis]\label{lem:reflection}
+The finite sections of Lemma~\ref{lem:localmode} give exactly implementable local reflection products. For \(N=2^m\) the adaptive error over \(t\) calls is at most \(C_z t(r^N+b^{-N})\), for fixed \(0<r<1,\ b\ge2\), at depth \(O_z(\sqrt m)\).
+\end{lemma}
+\begin{proof}
+On the interval \([h,H_*]\), approximate the continuous real function \(-s/p(s)\) uniformly well by a rational-coefficient polynomial \(q\), by polynomial approximation followed by rational rounding. Set \(F(s)=s+p(s)q(s)\), so \(F(y)=y\) and arrange \(\sup_{[h,H_*]}|F|<1/2\). For the finite sections, \(X_N=F(L_N)\) has \(\|X_N\|\le1-\kappa\) for fixed \(\kappa>0\) at all sufficiently large \(N\) and an eigenvalue within \(O(r^N)\) of \(y\). Its band radius is fixed, as are bulk/boundary types and all rational coefficients.
+
+Let \(b\ge2\) clear the common denominators of every \(X_N\) entry. Round the entries symmetrically, preserving structural zeros, into a dyadic matrix \(H_0\). Its operator error can be made less than any fixed \(\eta\), independently of \(N\), by bounded row sparsity. In a second \(N\)-site address coordinate give the left end onsite block \(H_0\), all other sites onsite \(B'=H_0-b A'\), and nearest-neighbor blocks \(A'=b(X_N-H_0)\). All these matrices are dyadic. Call the resulting finite matrix \(K_N\). Its norm differs from the upper bound \(\|X_N\|\) by at most \((1+b^2+2b)\eta\) by summing the block shift norms. Choose \(\eta\) to give \(\|K_N\|\le1-\kappa/2\). If \(w\) is the above \(X_N\)-eigenvector, the trial blocks \(b^{-j}w\) load only a final residual at most \(b^{-N}\|A'\|\), because \(H_0+A'/b=B'+(b+b^{-1})A'=X_N\). It follows that some eigenvalue of \(K_N\) differs from \(y\) by \(O(r^N+b^{-N})\). This bounded-norm two-coordinate matrix uses a fixed finite set of rational-dyadic blocks and has bounded propagation in each coordinate. It need not have absolute row sums below one.
+
+Choose a fixed positive dyadic \(\tau\) small enough that \((1-\kappa/2)^2/(1-\tau)=s_0<1\). To form a Gram factor of \(I-K_N^2\), first approximate \(\sqrt{(1-\tau)I-K_N^2}\) by a polynomial \(A_N\) in \(K_N^2\) of a fixed degree \(k\), with dyadic coefficients. The binomial expansion of \(\sqrt{1-z}\) on \(|z|\le s_0\) has tail bounded by \(s_0^{k+1}/(1-s_0)\), since its coefficients have modulus at most one. Approximate the resulting finitely many real coefficients to make extra uniform error at most \(s_0^k\), using \(\|K_N\|\le1\). Thus \(A_N\) is real symmetric dyadic with norm error at most \(C s_0^k\). The residual \(E_N=I-K_N^2-A_N^2\) differs from \(\tau I\) in operator norm by at most \(C' s_0^k\). Its row has at most \(C''(k+1)^2\) possible nonzero entries since the address grid is two-dimensional with fixed internal dimension and propagation radii bounded by a constant times \(k+1\). The absolute off-diagonal row sum is bounded by \(C''(k+1)^2 C's_0^k\), so choosing one sufficiently large \(k\) makes \(E_N\) strictly diagonally dominant and positive-diagonal, uniformly in \(N\).
+
+Decompose \(E_N\) into dyadic Gram rows locally exactly as in Lemma \ref{lem:exact}. For each unordered neighboring pair there are at most four rows, each supported on the pair; anchor these at its smaller address and use its finitely many offset types. The remaining diagonal terms use at most four rows on each site. The coefficient values and their chosen four-square representations belong to a fixed finite list because every computation involved fixed-radius walks on a grid with finitely many local types. Allocate unused rows as zeros. Stacking \(K_N\), \(A_N\) and all these rows gives a real dyadic isometry \(V_N\), with each column supported within a constant-radius neighborhood of its input address in the padded output grid. The first block of \(V_N\) is \(K_N\). With \(J\) the isometry onto this first block, the product of the reflections about the two images has exact eigenphase \(\exp(\pm 2i\arccos y'_N)\) when \(y'_N\) is the positive eigenvalue within \(O(r^N+b^{-N})\) of \(y\). Select the sign appropriate for the target.
+
+Here is an implementation of these reflections whose depth depends on address length rather than grid size. It suffices to implement \(I-2V_NV_N^\top\) and \(I-2JJ^\top\) because their product has the same sign and the latter is a fixed internal-label test. The columns of \(V_N\) are orthonormal. Color their centers by internal index and both coordinate residues modulo a power of two \(L>2R_0+2\), where \(R_0\) exceeds their fixed support radius. For each of the constant many colors, perform the product of the reflections in its columns. After a fixed modular displacement of each coordinate, the center of that color is at the middle of its \(L\times L\) tile; each column is supported within that tile including at physical boundaries (the modular displacement is a relabeling, with unused wrap terms zero). For sufficiently large \(N\) the tiling is exact because \(L\mid N\). Thus these operations are direct sums over the tile address of fixed-size real dyadic unitaries \(I-2 v_c v_c^\top\). Use a finite selection of the matrices determined by boundary tests on the tile high bits and the current color. Bulk tiles share one fixed unitary. Padding words in the local fiber are fixed. Implement the resulting finite table of controlled unitaries by exact Giles--Selinger synthesis since all entries are dyadic. Uncompute tile-boundary indicators, modular displacement and coherent system-control fans. Repeat for each constant color. Every address operation is a fixed-constant increment or boundary equality, achievable on a square of \(O(m)\) qubits in \(O(\sqrt m)\) local matching layers as in the finite-walk construction. There are two \(m\)-bit address registers and fixed local labels; one extra clean synthesis ancilla, compare/carry/fanout workspace and routes together take \(O_z(m)\) qubits. A single system-facing control is brought from the leaf and restored. The conservative total gate count is \(O_z(t m^{3/2})\). The predetermined logical operations require only the grid size, the fixed target data and its fixed finite boundary types.
+
+The exact finite eigenprogram is allowed as the counted initial state and returns decoupled for every system input. The resulting full adaptive error is at most \(C_z t(r^N+b^{-N})\) by telescoping and local Lipschitz continuity of the phase at \(0<y<1\). Choose \(N\) the next power of two above a sufficiently large target-dependent multiple of \(\ln(t/\epsilon)\). This proves the asserted bound. Difficult initialization of the eigenprogram would change the model; no free online high-dimensional operations or external feedforward are used here.
+\end{proof}
+\begin{proof}
+\textit{Conclusion of Theorem~\ref{thm:F09}.} Lemma~\ref{lem:det} gives the necessity statement and Lemma~\ref{lem:exact} supplies the fixed finite realization. In the remaining algebraic cases the polynomial is nonzero at the target. With \(d\le2^{C(D+1)^2}\) and \(G\le C(D+1)^3\), the one-use Bell deficit is at least \(\delta_D=\exp[-\exp(C_z(D+1)^2)]\), after adjusting constants. On the all-pass history the next cone has an admissible program state, so the probability of passing \(t\) independent Bell probes is at most \((1-\delta_D)^t\). The target passes with certainty. Thus \(t\delta_D\le-\ln(1-\epsilon)\). Lemma~\ref{lem:reflection} gives the matching adaptive upper bound. For \(z=(3+4i)/5\) its rational real part \(3/5\) is nondyadic.
+\end{proof}
+\begin{example}[Integral phase with a conjugate outside the disk]\label{ex:offcircle}
+Take \(y=(3-\sqrt5)/2\), \(x=2y^2-1=6-3\sqrt5\), and \(z=x+i\sqrt{1-x^2}\). The conjugate of \(x\) exceeding one gives a conjugate phase outside the disk: extend this embedding to \(\mathbb Q(z)\), then use the fact that inverse phases are conjugate if needed. Here \(z\) satisfies \(z^4-24 z^3-34 z^2-24 z+1=0\), a monic integer equation. Here one may take \(X=\left(\begin{smallmatrix}0&-1\\1&3\end{smallmatrix}\right)\), \(Q=(21I-8X)/9\), \(S=\left(\begin{smallmatrix}505/81&64/27\\64/27&71/81\end{smallmatrix}\right)\). The associated metric is \(G=\mathrm{diag}(1,79/81)\).
+\end{example}
+\subsection{The degree--height estimate and Mahler formulation}
+\begin{proposition}[Elementary degree--height envelope for the eigenprogram]\label{prop:S16}
+Let \(s=[\mathbb Q(z):\mathbb Q]\), \(|z|=1\), and let \(h\) be its absolute logarithmic Weil height in natural units. Use the square-grid Clifford+T model with a qubit leaf, a counted input-independent eigenprogram of arbitrary initial amplitudes, and counted clean scratch. Put
+\[
+ B_0=2^{64(s+1)^4(1+\lceil h\rceil)},\qquad
+ B_{i+1}=2^{\,2^{\,2^{B_i^{100}}}},\qquad C(s,h)=B_{12}.
+\]
+For \(t\ge1\) and \(0<\epsilon<1\) there is a measurement-free simulator of the \(t\) calls of depth per input at most
+\[
+ C(s,h)\sqrt{\,1+\ln(1+\ln(t/\epsilon))\,}.
+\]
+It uses at most \(C(s,h)[1+\ln(1+\ln(t/\epsilon))]\) qubits in its bath and workspace. Its error is adaptive half strategy distance. The bound is deliberately large. Its purpose is to remove every ineffective parameter choice in the approximate upper bound. It does not give sharp dependence on \(s,h\). For the exactly programmable class this approximate construction is still available.
+\end{proposition}
+\begin{proof}
+For \(z=1\), \(D_z=I\), and for \(z=-1\), \(D_z=Z\). Use the identity or the one-qubit Clifford \(Z\) on the current system qubit in every round. The program has dimension one, no scratch qubit is required, the depth is at most one, and the adaptive error is zero for every \(t\). Both phases have degree one and height zero, so the displayed resource bounds include these realizations. They are in the exact class and do not satisfy the hypotheses of the outside-class program-dimension lower bound. For the remainder of this construction \(z\ne\pm1\). Hence \(y=\sqrt{(1+\operatorname{Re}z)/2}\) lies strictly between zero and one, and its primitive irreducible polynomial has neither 0 nor 1 as a root.
+
+\textbf{Budget convention.} A bound on rational data bounds the \emph{magnitudes} of reduced numerators and positive denominators, dimensions, counts and support radii. It is much larger than a bit-length budget. Integer ceilings can always be taken before exponentiation. For \(b\ge 2^{64}\), at most \(2^{b^{20}}\) rational additions, subtractions, multiplications or nonzero divisions on data initially bounded by \(2^{b^{20}}\) produce rationals bounded by \(E(b)=2^{2^{2^{b^{100}}}}\). In fact one arithmetic step sends a magnitude bound \(u\) to \(2u^2\), giving bit length at most \((2+\log_2 u)2^L\) after \(L\) steps. We use a new budget when an operation count depends on the output of a preceding stage. A rational positive number \(v=a/d\) has a rational four-square decomposition: write the integer \(ad\) as four squares and divide their roots by \(d\). The root magnitudes are at most \(\sqrt{ad}\). Loop counts for finding witnesses offline are immaterial to circuit depth. Lagrange's four-square theorem guarantees termination.
+
+\textbf{1. Arithmetic of the target.} For a primitive minimal polynomial \(P\) of \(z\), \(\|P\|_\infty\le 2^s e^{s h}\) by the root product for the Mahler measure. A nonzero integer equation for \(y\) is the resultant in \(Z\) of \(P(Z)\) and \(Z^2+(2-4Y^2)Z+1\). No root of \(P\) is zero, and the product formula gives degree \(2s\) in \(Y\). The Sylvester determinant bounds its coefficient-sum norm by \((s+2)!\,[6+(s+1)2^s e^{s h}]^{s+2}\). A primitive factor has coefficients bounded by \(2^{2s}\) times the coefficient-sum norm of the full polynomial: each factor's Mahler measure is at most the product's, because the other integral factors have Mahler measure at least one. The last two bounds are less than \(B_0\). Take the primitive positive-leading minimal factor \(p\) of \(y\), degree \(d\le2s\). Its roots have moduli at most \(1+B_0\). Distinct roots are separated by at least \((4B_0+4)^{-2(d+1)^2}\): use the nonzero integer discriminant, bounding every other distance by \(2(1+B_0)\) and the leading coefficient by \(B_0\). Evaluating the nonzero integers \(p(0),p(1)\) similarly bounds \(1/y,1/(1-y)\) by \(B_0(2+B_0)^d\). The degree-one case uses the same endpoint estimates and has no distinct-root separation requirement.
+
+Let \(X\) be the rational companion of the monic normalization of \(p\). For each root \(\alpha\) the spectral projector \(P_\alpha\) is the Lagrange polynomial \(\prod_{\nu\ne\alpha}(X-\nu I)/\prod_{\nu\ne\alpha}(\alpha-\nu)\). The above size and distance bounds give a bound \(B_1\) on all projector norms, all coefficients of these polynomials and \(\|X\|^d\). For example one may bound each numerator matrix norm by \((2+d(1+B_0)+B_0)^d\) and use the separation bound to power \(d\) in the denominator. The coefficients of \(P_y\) are real.
+
+\textbf{2. Isolating one stable mode.} Construct \(Q\), a rational polynomial in \(X\), by rounding the coefficients of \(2P_y\) to mesh \(2^{-\lceil B_1^{12}\rceil}\). Shift its constant by one of \(0,1,\ldots,d\) mesh units to avoid zero eigenvalues. For any root the rounding error in the polynomial value is at most \(2d(2+B_0)^d\) mesh units. For the operator, the error is bounded by \(2d(1+\|X\|)^d\) mesh units. These give eigenvalues in \((3/2,5/2)\) on the prescribed line and modulus \(<1/2\) elsewhere. Set \(R=Q^{-1}\). The stable eigenvalue \(r\) belongs to \((2/5,2/3)\).
+
+Choose a symmetric rational solution of \(SX=X^\top S\) close to \(S_*=4P_y^\top P_y\), which solves the equation because \(XP_y=P_yX=yP_y\). In an echelon parametrization choose the free coordinates of \(S_*\) to the same dyadic mesh. The equations have at most \(d^2\) unknowns. Clearing denominators row by row and Cramer's rule bound the log base two of each nullspace-basis coefficient's numerator and denominator by \(10(d+1)^6\log_2(2+B_0)\); use determinant expansion on matrices of size at most \(d^2\), with each row initially containing companion coefficients all of common denominator at most \(B_0\). The errors in \(Q,S\) thus give
+\(\|I-Q^\top Q+S-I\|<1/2\), also when multiplied by the indicated factors \(d^2\) and \(1+4\|P_y\|\). All rational entries of \(Q,R,S,G=I-Q^\top Q+S,B=XQ,P=SX-Q^\top(X+X^\top)Q\) fit \(B_2\). Gaussian elimination and matrix products here require fewer than \(100(d+1)^8\) scalar operations besides coefficient rounding. We have \(I/2\prec G\prec3I/2\).
+
+\textbf{3. A quantitative gap and finite section.} The half-line form with diagonal \(0,P,P,\ldots\), upper off-diagonal \(B\), and metric \(I,G,G,\ldots\) has the eigenvector \(r^ju\), \(Xu=yu,\ \|u\|=1\). The two identities are \(BR=X\) and \(B^\top Q+P+BR=GX\). Its norm is at most \(H_0=2(\|P\|+2\|B\|)\le 6d B_2\). For \(Cv=(v_{j+1}-Rv_j)_j\), diagonalize by the projectors \(P_\alpha\). Each scalar shift minus its eigenvalue has a right inverse of norm at most 3: on the stable line sum a forward-shift Neumann series, and on each other line sum an inverse-eigenvalue series. Thus \(M=10dB_1\) bounds a right inverse in the stated metric. The kernel is precisely the one decaying line. On its orthogonal complement \(C^*C\ge M^{-2}I\), by projecting a right inverse onto that complement.
+
+Use \(l_0=4+2B_0\) and integer \(c=\lceil M^2(6dB_2+l_0+1)\rceil\). Adding \(cC^*C\) to the operator leaves the desired eigenvalue and puts the complementary spectrum above \(l_0\). The upper bound \(H_*=10+6dB_2+2c(1+d B_2)^2+l_0\) suffices since \(\|R\|\le dB_2\). Obtain a Euclidean rational block representation from \(G=J^\top J\) using rational \(LDL^\top\) and four squares per positive pivot, and use \((J^\top J)^{-1}J^\top\) on its image. The boundary is padded isometrically, and take constant energy \(l_0\) on unused dimensions. All block types, rational entries and these bounds fit \(B_3\): factorization uses \(O(d^3)\) arithmetic, its pivots are ratios of minors of \(G\) of entry magnitude at most \(B_2\), the four-square numerators are bounded as in the budget convention, and the remaining inverses and products use fewer than \(1000(d+1)^6\) arithmetic operations. Equivalently, combine common denominators in those minors first, for a direct bound independent of pivot algorithms.
+
+On the first \(N\) sites, the norm of the truncated eigenvector is at least one, and its last-row residual is bounded by \(10H_*(2/3)^N\) (the omitted component has Euclidean norm at most \(2r^N\)). The finite compression has all other eigenvalues in \([l_0,H_*]\) by the two-dimensional subspace test against the infinite bottom eigenvector. Hence some bottom eigenvalue \(y_N\) is in \([y,y+10H_*(2/3)^N]\) once the latter interval is below \(l_0\).
+
+\textbf{4. An explicit filter.} For \(l_0\le u\le H_*\), \(1\le p(u)\le (B_3+1)(H_*+2+B_0)^d\) by the factorization into roots and positive leading sign. Choose the smallest power of two \(C\) at least twice this last integer upper bound (round it up). Use \(k=\lceil C(4+H_*)\rceil\) and
+\[
+ F(u)=u[1-p(u)/C]^k .
+\]
+Then \(F(y)=y\) and \(|F(u)|<1/4\) on the higher band. This replaces any unquantified polynomial approximation in the isolation step. Degree \(d'=1+kd\), integer exponent \(k\), and the number of entries required to evaluate \(F(L_N)\) in a window of radius \(2d'+2\) are each bounded by \(2^{B_3^{10}}\). Computing these entries, their finitely many endpoint types, and \(K_0=1+\sum_j j|F_j|2^j\), for \(F(u)=\sum F_j u^j\), needs fewer than \(2^{B_3^{20}}\) scalar arithmetic operations (dense matrix powering in each such window already suffices, of dimension at most \(4d(4d'+5)\)). Consequently all fit \(B_4\). Choose a dyadic \(\kappa\in[\min(1/8,(1-y)/4)/2,\min(1/8,(1-y)/4)]\), whose reciprocal is at most \(B_4\) by stage 1. For \(N\ge B_5\), the last-row error times \(K_0\) is below \(\kappa\). Then \(X_N=F(L_N)\) has norm \(\le1-\kappa\) and an eigenvalue within \(10H_*K_0(2/3)^N\) of \(y\). Its finite propagation radius and all local coefficient types are now fixed.
+
+\textbf{5. Dyadic coefficients without a fixed accuracy floor.} Take \(b\ge2\) to be twice the product of the denominators of the distinct local entries of \(X_N\), bounded by \(B_5\) since their number and size fit \(B_4\). Round entries symmetrically to the dyadic mesh \(2^{-B_5^4}\), keeping zeros, to form \(H_1\). The operator error is at most the number of live entries per row times the mesh, hence less than \(\kappa/[4(1+b)^2]\). In a second address direction use the onsite \(H_1\) at zero, bulk onsite \(H_1-bA\), and hopping \(A=b(X_N-H_1)\). These entries are dyadic. The norm is at most \(1-\kappa/2\) by the shift triangle inequality. The trial state \(b^{-j}w\) for the \(X_N\) eigenvector \(w\) has only a final residual \(b^{-N}\|A\|\). Thus the resulting \(K_N\) has an eigenvalue within \(B_6(2/3)^N\) of \(y\). All matrix entries, including their denominators, and the fixed local-type and row-size bounds fit \(B_6\). Both address lengths are \(\log_2N\), and the total number of encoded coordinates \(N^2\) never enters a synthesis loop.
+
+\textbf{6. Effective dyadic Gram factor.} Choose a positive dyadic \(\tau\in[\kappa/8,\kappa/4]\). Then \(\|K_N^2\|/(1-\tau)\le1-\kappa/2\). Truncate the binomial series for \(\sqrt{(1-\tau)I-K_N^2}\) at degree \(k_1=\lceil B_6^8\rceil\) in \(K_N^2\). Round its coefficients to within \(2^{-3k_1}\) by dyadics. The norm error is at most
+\[
+ d_1= (2/\kappa)e^{-k_1\kappa/2}+(k_1+1)2^{-3k_1}.
+\]
+Indeed the binomial coefficients of \(\sqrt{1-u}\) have modulus at most one and the geometric tail bounds the first error. Each actual coefficient before rounding has modulus at most \(2^{k_1}\). For the rounded polynomial \(A_N\), \(E_N=I-K_N^2-A_N^2\) differs from \(\tau I\) by at most \(3d_1\). Its row has at most \(B_6(8k_1B_6+5)^2\) live entries, counting internal labels and both address displacements. Multiplying this row bound by \(3d_1\) gives less than \(\tau/2\) since \(\kappa^{-1}\le B_4\le B_6\). This proves strict diagonal dominance uniformly in \(N\). Increase the lower admissible \(N\) to \(B_8\) to separate its two ends in all local windows.
+
+Each off-diagonal entry \(e_{ij}\) uses the positive two-site Gram form \(|e_{ij}|(e_i+\operatorname{sgn}(e_{ij})e_j)(\cdot)^\top\), and the diagonal remainder is positive. A nonnegative dyadic \(a/2^b\) is a sum of four \emph{dyadic} squares by making \(b\) even first and using four integer squares for its numerator. Stack these Gram rows, \(A_N\) and \(K_N\) to make an exact dyadic isometry \(V_N\) with top block \(K_N\). The bounds on coefficient size, support and number of local types fit \(B_7\) before four-square factoring and \(B_8\) afterwards. Explicitly, the matrices needed to evaluate a type can be restricted to a square of side \(16k_1B_6+9\) and internal dimension at most \(B_6\); there are at most \((32k_1B_6+20)^2\) boundary types times the polynomially many internal indices and offset types. Repeated matrix products with dyadic rounding only in the polynomial coefficients require fewer than \(2^{B_6^{20}}\) operations. Four-square factors have numerator and denominator no larger than twice the bounds on the dyadic entry when written with even denominator exponent. Allocating four rows per edge and per residual diagonal gives the stated padded-size bound.
+
+\textbf{7. Gate and horizon budget.} Let \(J_0\) embed into the top block of \(V_N\). The product of reflections in \(J_0,V_N\) has an eigenphase \(\exp(\pm 2i\arccos y'_N)\) for an eigenvalue \(y'_N\) of \(K_N\) near \(y\). On \(|y'_N-y|\le(1-y)/2\), the phase map is Lipschitz with constant at most \(4/(1-y)\). Choose \(N\) as the next power of two above
+\[
+ B_9+10[\,\ln B_9+\ln(t/\epsilon)+1\,].
+\]
+This meets all preceding size conditions and makes the phase error at most \(\epsilon/t\), since \(10\ln(3/2)>1\) and \(4B_6/(1-y)<B_9\). A true eigenstate is used as the counted initial program, so the system sees the same approximating phase on every call and the program returns exactly. A telescoping comparison of the controlled isometries costs at most \(\epsilon\) for an adaptive tester.
+
+Here are explicit elementary implementation bounds for a reflection. Color columns by internal index and the two coordinate residues modulo the least power of two \(L>4R+4\), where \(R\le B_8\) bounds both support and boundary-type radii. After a constant address displacement each color has at most one center per tile, supported inside that tile. Clipped physical boundaries are handled by zero coefficients. The high address labels select whether the tile is at an end, and the low bits and internal indices select the finite vector inside it. The number of colors, types and padded tile entries per type are each at most \((100 B_8)^{12}\), since there are two address axes, at most \(B_8\) internal row and column types and side \(L\le 16(B_8+1)\). The dyadic vector in a tile has denominator \(2^e\) with \(e\le B_8\). A unit reflection is compiled by taking this vector to a basis vector, changing its sign and undoing. For an integer vector of squared length \(4^e\), the number of odd entries is divisible by four when \(e>0\). In groups of four, use signs to make the odd entries \(1\bmod4\), then apply the two-bit Walsh matrix divided by two (i.e. the normalized two-bit Hadamard). All four resulting entries are even in the original denominator units. The other entries already are even. Divide all entries and the denominator by two and iterate at most \(e\) times. At exponent zero the normalized vector is a signed basis vector. An arbitrary selected quartet is moved to a binary two-bit face by at most four basis transpositions up to a constant factor (extend the bijection on its union of at most eight words), then moved back. A transposition on \(q\)-bit words uses at most \(2q-1\) adjacent Hamming-word swaps along a Gray path. Each is an equality-controlled NOT, using \(O(q)\) Toffolis and clean scratch. A controlled Hadamard has an exact constant Clifford+T realization by rotating \(Z\) to \((X+Z)/\sqrt2\) through a \(Y\)-axis \(\pi/4\) rotation and conjugating a controlled \(Z\). Multi-controls are computed into clean bits and erased. Thus each color's fixed table, with arbitrary system and boundary controls, uses fewer than \(B_9\) sequential local gates and sites even by routing each such finite gate with a round trip through the entire finite patch. This count follows also from the crude bound \(10^8(e+1)(q+1)^6\) times the fourth power of the number of finite tile entries and table types. The simple top-block reflection is just an internal-label test.
+
+Each modular displacement and its reversal needs one controlled carry in the high address after a low-bit constant addition. On \(m=\log_2 N\) bits, put at most \(\lceil\sqrt m\rceil\) bits in each row of a square. Compute row prefix ANDs, then row-total prefixes on a spine, then broadcast back and XOR into a blank output. Reverse the prefix computation. Swap the words and use subtraction to clear the old word. Boundary equality tests use the same reductions and their reversals. The number of row or spine passes per such operation is below 100; one pass uses at most 20 logical adjacent-cell Toffoli, NOT, swap or CNOT stages per cell along a row. Fixed \(32\times32\) physical cells can route these bounded-arity gates with fewer than \(10^5\) elementary layers per stage, even by serial swaps. Keep the output, controls and scratch in the same grid; a second address uses an adjacent grid with spine endpoints near the fixed synthesis patch. The finite-size transit through that patch can be charged at most \(B_9\) per color. Thus depth is at most \(B_{10}(1+\sqrt m)\), total space at most \(B_{10}(1+m)\). All controls return and the system leaves through its leaf. Since \(m\le 4+\log_2(B_9+10\ln B_9+10)+\log_2(1+\ln(t/\epsilon))\), both asserted bounds follow with \(B_{12}\).
+\end{proof}
+\subsection*{The arithmetic criterion and its finite-resource bounds}
+The following proof uses the degree \(s\) of the phase, the accessible program dimension \(d\), and the relevant elementary-gate count \(G\), as in \cite[\S\S6.1--6.5]{recovery-arith}. The constructive envelope in Proposition~\ref{prop:S16} concerns a different direction of the bound.
+\smallskip\noindent\textbf{6.1 Exact Mahler-measure characterization}\par
+
+Let \(z\) be an algebraic number with \(|z|=1\), and let
+
+\[
+P_z(X)=a\prod_{i=1}^{s}(X-z_i)
+\]
+
+be its primitive irreducible integer polynomial, with positive leading coefficient \(a\).
+
+Define its Mahler measure and logarithmic Weil height by
+
+\[
+M(P_z)=a\prod_{i=1}^{s}\max(1,|z_i|),
+\]
+
+\[
+m(P_z)=\ln M(P_z)=s\,h(z).
+\]
+
+The primitive integer normalization is essential: multiplying a polynomial by an arbitrary dyadic unit changes its Mahler measure.
+
+For every algebraic unit phase,
+
+\[
+\boxed{
+\begin{aligned}
+&\operatorname{diag}(1,z)
+\text{ is finitely exactly programmable}\\
+&\quad\Longleftrightarrow\quad
+M(P_z)\in\{2^k:k\in\mathbb Z_{\ge0}\}\\
+&\quad\Longleftrightarrow\quad
+s\,h(z)\in(\ln2)\mathbb Z_{\ge0}.
+\end{aligned}
+}
+\]
+
+Here finite exact programmability has the locked meaning: a finite Clifford+T processor with a counted arbitrary initial quantum program.
+
+\smallskip\noindent\textbf{Proof}\par
+
+The previously established arithmetic classification requires:
+
+\noindent\(\bullet\)\quad Integrality over \(\mathbb Z[1/2]\).\par
+\noindent\(\bullet\)\quad All algebraic conjugates of \(z\) on the unit circle.\par
+
+If both conditions hold, every factor in the Mahler product equals one. Hence
+
+\[
+M(P_z)=a,
+\]
+
+and integrality over \(\mathbb Z[1/2]\) means that \(a\) is a power of two.
+
+For the converse, I prove the stronger algebraic observation:
+
+For an irreducible integer polynomial having a root on the unit circle, rationality of its Mahler measure forces every root to lie on the unit circle.
+
+Indeed, let \(S\) be the subset of roots strictly outside the unit disk.
+
+Because the polynomial has real coefficients, \(S\) is closed under complex conjugation. Its root product
+
+\[
+\alpha=\prod_{z_i\in S}z_i
+\]
+
+is real, and
+
+\[
+|\alpha|=M(P_z)/a.
+\]
+
+If the Mahler measure is rational, then \(\alpha\) is rational, up to its sign.
+
+Every automorphism of the splitting field must preserve this product.
+
+Among all subsets of roots of cardinality \(|S|\), the absolute product is strictly maximized by \(S\) itself: every member of \(S\) has modulus greater than one, and every root outside \(S\) has modulus at most one.
+
+Consequently every Galois automorphism must preserve \(S\).
+
+Irreducibility makes the Galois action on the roots transitive. Therefore \(S\) is either empty or the entire root set.
+
+It cannot be the entire set because \(z\) lies on the unit circle. Hence \(S\) is empty.
+
+Finally, \(\bar z=z^{-1}\) is a conjugate of \(z\). The same inverse-conjugacy property holds throughout its Galois orbit. Thus no conjugate can lie strictly inside the disk either.
+
+Every conjugate has modulus one.
+
+If \(M(P_z)=2^k\), it now follows that \(a=2^k\), proving the two conditions of the locked classification.
+
+\smallskip\noindent\textbf{Consequence}\par
+
+The distinction is not merely between height zero and positive height.
+
+It is an \textbf{exact arithmetic condition on the logarithmic Mahler measure}.
+
+\begin{center}\small\begin{tabular}{@{}p{.20\linewidth}p{.22\linewidth}p{.18\linewidth}p{.27\linewidth}@{}}\toprule
+Algebraic phase & Primitive polynomial & Mahler measure & Exact bounded-depth programming\\ \midrule
+\(i\) & \(X^2+1\) & \(1\) & Yes\\
+\((1+i\sqrt{15})/4\) & \(2X^2-X+2\) & \(2\) & Yes\\
+\((3+4i)/5\) & \(5X^2-6X+5\) & \(5\) & No\\
+\bottomrule\end{tabular}\end{center}
+
+The second example has strictly positive height and is not a root of unity, yet satisfies the exact finite-program criterion.
+
+That demonstrates why ordinary positive-height lower bounds are insufficient as programmability obstructions.
+
+\smallskip\noindent\textbf{6.2 Quantitative resultant certificate}\par
+
+Suppose \(M(P_z)\) is not an integral power of two.
+
+Consider a discrete processor with:
+
+\noindent\(\bullet\)\quad Accessible bath-program dimension \(d\).\par
+\noindent\(\bullet\)\quad \(G\) elementary Clifford+T gates in its relevant causal cone.\par
+\noindent\(\bullet\)\quad Arbitrary initially prepared program states.\par
+
+If its single-use normalized Choi infidelity for the target phase is \(\delta\), then
+
+\[
+\boxed{
+\delta
+\ge
+\exp\left[
+-8ds\big((2G+1)\ln2+h(z)\big)
+\right].
+}
+\]
+
+This is an explicit degree--height--resource inequality. Its constants do not hide a target-dependent transcendence measure.
+
+\smallskip\noindent\textbf{Proof}\par
+
+Let \(V\) denote the processor unitary, and put
+
+\[
+T=V_{00}^\dagger V_{11}.
+\]
+
+This is a contraction.
+
+The same Bell-probe argument as in Lemma~\ref{lem:det} implies that acceptance \(1-\delta\) supplies a normalized program \(p\) satisfying
+
+\[
+\|(T-zI)p\|\le2\sqrt\delta.
+\]
+
+Hadamard's determinant inequality, using \(p\) as the first basis vector, gives
+
+\[
+|\det(zI-T)|\le2^d\sqrt\delta.
+\]
+
+The entries of the processor belong to
+
+\[
+K_0=\mathbb Q(\zeta_8).
+\]
+
+A conservative denominator bound is
+
+\[
+Q=2^{2G},
+\]
+
+so that \(QT\) has algebraic-integer entries.
+
+Every embedding \(\sigma:K_0\hookrightarrow\mathbb C\) sends the elementary gates to unitaries. Hence every \(\sigma(T)\) is a contraction.
+
+Form the integer polynomial
+
+\[
+F_T(X)
+=
+Q^{4d}
+\prod_\sigma
+\det(XI-\sigma(T)).
+\]
+
+Its degree is \(4d\), its leading coefficient is \(Q^{4d}\), and every root lies in the closed unit disk.
+
+Every root is integral over \(\mathbb Z[1/2]\).
+
+Since \(z\) violates the exact programmability criterion,
+
+\[
+F_T(z)\ne0.
+\]
+
+The integer resultant satisfies
+
+\[
+1\le
+|\operatorname{Res}(P_z,F_T)|
+=
+a^{4d}\prod_{i=1}^{s}|F_T(z_i)|.
+\]
+
+For \(i\ne1\), use
+
+\[
+|F_T(z_i)|
+\le
+Q^{4d}2^{4d}
+\max(1,|z_i|)^{4d}.
+\]
+
+This yields
+
+\[
+|F_T(z)|
+\ge
+Q^{-4d(s-1)}
+2^{-4d(s-1)}
+M(P_z)^{-4d}.
+\]
+
+On the other hand, the physical determinant estimate and the bounds on the other three embedded determinants give
+
+\[
+|F_T(z)|
+\le Q^{4d}2^{4d}\sqrt\delta.
+\]
+
+Combining the two inequalities,
+
+\[
+\delta
+\ge
+Q^{-8ds}2^{-8ds}M(P_z)^{-8d}.
+\]
+
+Substituting \(Q=2^{2G}\) and \(m(P_z)=s h(z)\) proves the displayed theorem.
+
+\smallskip\noindent\textbf{6.3 Finite-horizon program-dimension lower bound}\par
+
+In this program-dimension lower bound assume that \(z\) is an algebraic unit-modulus phase outside the finitely exactly programmable class of Section~4. Suppose the processor must realize \(t\) independent rotations with full-product half-diamond error \(0<\epsilon<1\). The logarithmic conclusion below applies for \(t>L_\epsilon\); otherwise the dimension is at least one.
+
+Set
+
+\[
+L_\epsilon=-\ln(1-\epsilon).
+\]
+
+If each invocation has accessible program dimension at most \(d\) and at most \(G\) relevant elementary gates, the conditional Bell-probe argument gives
+
+\[
+t\exp[-8ds((2G+1)\ln2+h(z))]
+\le L_\epsilon.
+\]
+
+Thus, whenever the numerator below is positive,
+
+\[
+\boxed{
+d\ge
+\frac{\ln(t/L_\epsilon)}
+{8s((2G+1)\ln2+h(z))}.
+}
+\]
+
+In qubits, the accessible program-and-workspace requirement is at least the base-two logarithm of this expression, rounded up and truncated below at zero.
+
+The bound holds for arbitrary initial entanglement with inaccessible bath degrees of freedom.
+
+A minimum program dimension independent of gate count would not be meaningful: if sufficient online depth is allowed, ordinary direct gate synthesis can use no separate quantum program.
+
+The result is a joint finite-resource tradeoff.
+
+\smallskip\noindent\textbf{6.4 Explicit two-dimensional depth bound}\par
+
+In the square-grid matching-layer architecture, a conservative depth-\(D\) causal-cone bound is
+
+\[
+d_D\le2^{2D(D+1)},
+\]
+
+and
+
+\[
+G_D\le D[1+2D(D+1)].
+\]
+
+Consequently, every qualifying simulator of a phase outside the exact class must satisfy
+
+\[
+\boxed{
+8s\,2^{2D(D+1)}
+\left[
+(2D[1+2D(D+1)]+1)\ln2+h(z)
+\right]
+\ge
+\ln(t/L_\epsilon).
+}
+\]
+
+This is an explicit, integer-checkable necessary condition on its online depth.
+
+For \(D\ge1\) and \(t>L_\epsilon\), the explicit bound below applies. For \(t\le L_\epsilon\) use the trivial lower bound zero.
+
+\[
+\boxed{
+D\ge
+\sqrt{
+\frac{
+\left[
+\ln\left(
+\frac{\ln(t/L_\epsilon)}
+{8s(11\ln2+h(z))}
+\right)
+\right]_+
+}
+{4\ln2+3/2}
+}.
+}
+\]
+
+It follows directly by bounding
+
+\[
+2D(D+1)\le4D^2,
+\qquad
+G_D\le5D^3,
+\]
+
+and absorbing \(D^3\) into \(\exp(3D^2/2)\).
+
+This recovers the locked \(\Omega_z(\sqrt{\ln\ln t})\) lower order while exposing its dependence on the degree and height.
+
+\smallskip\noindent\textbf{6.5 Exact eigenprogram size and denominator resource}\par
+
+For a finitely exactly programmable phase, the contraction \(T\) must have \(z\) as an eigenvalue.
+
+Its characteristic polynomial over \(K_0\) has degree \(d\). Consequently,
+
+\[
+\boxed{
+d\ge[K_0(z):K_0]\ge s/4.
+}
+\]
+
+Moreover, if
+
+\[
+M(P_z)=a=2^k,
+\]
+
+then \(P_z\) divides \(F_T\) over the rationals. Gauss's lemma implies that its leading coefficient divides \(Q^{4d}\).
+
+Therefore
+
+\[
+2^k\mid2^{8dG},
+\]
+
+and
+
+\[
+\boxed{
+dG\ge\frac{m(P_z)}{8\ln2}.
+}
+\]
+
+Even inside the exactly programmable class, algebraic denominator complexity therefore imposes a finite processor resource requirement.
+
+\textit{Scope.} These are lower bounds on the necessary program dimension and gate resources, not an exact formula for the minimum dimension of every arithmetic eigenprogram.
+
+\subsection{A computable transcendental witness}
+\begin{example}[Sparse-defect phase with the algebraic depth order]\label{ex:X07}
+An explicit computable transcendental unit phase obeys the same matched growing order at every horizon. Therefore a universal asymptotic algebraic-versus-transcendental depth dichotomy is false even without taking subsequences. For \(e^i\) itself the new explicit lower is \(\Omega(\sqrt{\ln\ln t})\); the elementary Fourier-counter upper is \(O(\sqrt{\ln(t/\epsilon)})\). The proposed strictly larger lower \(\Omega((\ln t)^c)\) for that particular phase remains open.
+\end{example}
+\begin{proof}
+Define \(n_j=2^{3^j}\) for \(j=0,1,\ldots\), so \(n_0=2,\ n_{j+1}=n_j^3\). On the half-line indexed from zero take a real Jacobi matrix \(H\) with hopping \(1/4\), left diagonal \(1/2\), and bulk diagonal \(-1/8\) except that \(H_{kk}=0\) at \(k=n_j\). Let \(x\) be its top spectral value, \(z=x+i\sqrt{1-x^2}\). These formulas specify one fixed number. The operator is bounded self-adjoint. Here are the necessary localization, arithmetic and circuit details.
+
+\textbf{Isolation and approximations.} With all diagonal defects removed, \((2/5)^k\) is an exact \((3/5)\)-eigenvector; the top value with any subset of the positive defects is at least \(3/5\). On the complement of site zero the tail \(J=D+C\) has \(D\le0\) diagonal, and nearest-neighbor hopping \(C\) of norm at most \(1/2\); hence \(\sup\mathrm{spec}(J)\le1/2\). The full operator has only an isolated simple eigenvalue above \(1/2\): for \(s>1/2\) the Schur complement is \(s-1/2-(1/16)\langle e_1,(s-J)^{-1}e_1\rangle\), strictly increasing with \(s\). Any spectral point there is its zero and an eigenvalue; existence for the top follows by the bound from the trial vector. The row absolute bound gives \(x\le3/4\). In the tail of a normalized eigenvector, the resolvent can be expanded in \((x-D)^{-1}C\), a nonnegative nearest-neighbor matrix with operator norm at most \(5/6\). Reaching site \(k\ge1\) from site one takes at least \(k-1\) powers. Thus
+\[
+                    0<u_k\le C_0(5/6)^{k-1}
+\]
+after choosing \(u_0>0\); strict positivity follows from the direct path. The bound is uniform in the selected subset of defects. In particular the eigenvalues \(x_j\) with only the first \(j+1\) defects increase strictly, and
+\[
+ 0<x-x_j \le \langle u,(H-H^{(j)})u\rangle
+                    \le C_1(5/6)^{2 n_{j+1}} .
+\]
+The strict lower inequality follows by testing the positive \(x_j\) eigenvector against at least one omitted positive defect.
+
+The \(N\)-point truncation keeping the diagonals and deleting the bond after \(N-1\) has eigenvalue within \(C_2(5/6)^N\) of \(x\): truncating \(u\) leaves only one residual of size \(u_N/4\), and its truncated norm tends to one. The exponentially decaying tail and finite rational matrices also make \(x\) computable; e.g. take the top finite eigenvalue, whose variational upper bound is \(x\) and whose distance below \(x\) is at most the above error. One can use a uniform normalization bound for large \(N\), or the same tail estimate explicitly. The dyadic rows have absolute sum at most \(3/4\). The site-defect predicate for a binary address is 'exactly one bit set, and its bit number is in the hardwired set \(\{1,3,9,\ldots\}\)'. One may compute the saturated count \(0,1,\ge2\) and a selected-bit OR with row reductions and a column spine in \(O(\sqrt m)\) depth, then reverse. To obtain the destination's neighbor-type table compute the corresponding predicate on \(j-1\) and \(j+1\) as well with the same resources. The physical gate uniformity requires no hidden oracle or array of \(N\) loaded zeros and ones: wire those selected bit positions in advance with \(O(m)\) total cell count. By Lemma~\ref{lem:walk} the resulting \(z\) is implementable to fixed or growing tolerance in \(O(\sqrt{\ln\ln(t/\epsilon)})\) depth.
+
+\textbf{Algebraic approximants with controlled heights.} With last retained defect \(n=n_j\), define rational polynomials \(P_0=1,\ P_1=4X-2,\ P_{k+1}=(4X+c_k)P_k-P_{k-1}\), with \(c_k=0\) at retained defects and \(1/2\) elsewhere. On the top eigenvector the ratio of its \(k\)-th component to its zeroth is \(P_k(x_j)\). Beyond \(n\) it decays geometrically, with ratio \(\rho\in(0,1)\) satisfying \(\rho+\rho^{-1}=4x_j+1/2\). Indeed the constant-coefficient recurrence there has two distinct positive reciprocal roots and square summability excludes the larger one. Recurring also at \(n+1\) gives \(P_{n+1}(x_j)=\rho P_n(x_j)\). Set \(p_k=2^k P_k\); then \(p_1=8X-4,\ p_{k+1}=(8X+2c_k)p_k-4p_{k-1}\). The integer polynomial
+\[
+        Q_n=p_{n+1}^2-(8X+1)p_{n+1}p_n+4p_n^2
+\]
+vanishes at \(x_j\). Its degree is at most \(2n+2\); the coefficient sum norms are at most \(13^k\) for \(p_k\) by induction, so \(\ln H(Q_n)\le C(n+1)\). It is nonzero since at the final defect \(p_{n+1}/p_n=8X+O(1/X)\) as real \(X\to\infty\), whence \(Q_n/p_n^2=-8X+O(1)\).
+
+\textbf{Uniform separation from algebraic reals.} Let a real \(\beta\) be a root of a nonzero integer polynomial of degree \(d\ge1\) and coefficient height at most \(H_*\ge1\). Then
+\[
+                   |x-\beta|\ge \exp[-C(d+\ln(H_*+1)+1)^{20}].       \tag{*}
+\]
+To prove this choose the smallest defect index value \(n=n_j\) exceeding \(K(d+\ln(H_*+1)+1)\), where the universal fixed \(K\) is large; if \(\beta=x_j\), use the next index value instead. At most one extra step is needed by strict increase. The chosen \(n\) is at most the ninth power of the initial threshold, up to a universal factor. Consider the minimal primitive integer polynomials of \(\beta,x_j\). Different roots can be conjugate, so both cases must be treated. Each root of the first is bounded in modulus by \(1+H_*\), each of the second by \(1+e^{C(n+1)}\) by the elementary leading-coefficient root bound. Their respective leading coefficients divide those of the given defining polynomials by Gauss's lemma. When the minimal polynomials differ, their nonzero integer resultant, writing all factors other than \(\beta-x_j\) as bounded differences of roots, gives \(|\beta-x_j|\ge e^{-C d n(n+\ln(H_*+1))}\). When the two different roots are \emph{conjugates}, use the discriminant of their common primitive minimal polynomial instead: it is a nonzero integer, degree at most \(d\) and \(2n+2\), leading coefficient at most \(H_*\) and \(e^{C(n+1)}\). Bound the other pairwise root differences by \(2(1+e^{C(n+1)})\). The discriminant identity gives the same lower bound since the number of factors is at most \(O(d n)\). This covers conjugacy without assuming distinct eigenvalues imply coprime minimal polynomials.
+
+For sufficiently large \(K\), \(d n(n+\ln(H_*+1))\ll_K n^3\), so the upper bound on \(x-x_j\) is less than half the lower bound on \(|\beta-x_j|\). The triangle inequality and \(n=O((d+\ln(H_*+1)+1)^9)\) prove (*). In particular \(x\) is transcendental, hence so is \(z\). The explicit exponent in (*) is a convenient coarse constant, not an optimized Diophantine result.
+
+For the sparse transcendental target in Example \ref{ex:X07} there is also a one-use deficit \(\delta\ge\exp[-\operatorname{poly}(d,G+1)]\). Write \(\alpha_i\) for the \(M\) roots of \(P\). The nonzero polynomial
+\[
+ R(X)=\operatorname{Res}_Y(P(Y),P(2X-Y))
+      =\pm A_*^{2M}\prod_{ij}(2X-\alpha_i-\alpha_j)
+\]
+has integer coefficients, degree \(M^2\) and coefficient-sum norm at most \(A_*^{2M}4^{M^2}\). Every real part of a \(T\)-eigenvalue is a root of \(R\), since conjugate pairs are roots of \(P\). By (*) each is separated from \(x\) by at least \(\exp[-\operatorname{poly}(d,G+1)]\), so every eigenvalue of \(T\) has at least this distance to \(z\). Multiplying over the \(d\) eigenvalues and applying the determinant upper gives the claimed bound even when \(T\) is nonnormal.
+
+For \(z=e^i\), apply instead Waldschmidt's imported transcendence-type theorem for \(e^\beta\), \(\beta\ne0\) algebraic. Its definition and Figure 1 grant a constant depending only on fixed \(\beta\), with \(\ln |P(e^\beta)|\ge-C_\beta(M+\ln\max(16,H(P)))^3\). The hypothesis permits the nonzero complex algebraic exponent \(i\). This bound is uniform in the polynomial degree; a fixed-degree estimate with arbitrary degree-dependent constants would be insufficient. Combining with the upper bounds on \(Q^{4d}\) and the three other factors at \(z=e^i\) gives again \(\delta\ge\exp[-\operatorname{poly}(d,G+1)]\). This circuit consequence uses the classical transcendence measure intact. See \cite{wald}.
+
+In all three settings, under a conditional all-pass Bell-test history the fresh cone may start in any state, including the reduction of any entangled bath. Thus each further Bell probe has acceptance at most \(1-\delta_D\) with \(\delta_D\ge\exp[-\exp(C_z(D+1)^2)]\); the physical all-pass probability is at most \((1-\delta_D)^t\). A fixed error \(\epsilon<1\) imposes \(t\delta_D\le-\ln(1-\epsilon)\), yielding depth \(\Omega_z(\sqrt{\ln\ln t})\).
+\end{proof}
+\section*{Structural counterexamples and limitations}
+Example~\ref{ex:X06} gives two obstructions with different hypotheses. The factorized Pauli law obstructs the prescribed binary readings on preloaded SWAP tokens. The explicit third-round conditional defects obstruct direct repetition of the two-use witness. Neither establishes the infeasibility of a general depth-three process. The port-cut bound counts every crossing gate and permits initially entangled remote bath sites.
+
+Example~\ref{ex:X07} disproves a positive-power lower bound in \(\ln t\) for every transcendental unit phase. For \(e^i\) the processor estimate gives \(\Omega(\sqrt{\ln\ln t})\). For \emph{every} target phase, choose the nearest \(2^m\)-th root of unity with \(2^m\ge \pi t/\epsilon\). The Fourier eigenstate of the modulo-\(2^m\) increment produces that phase exactly by kickback, with one counted persistent register, fully cleared carry scratch and no measurements. The local addition described in Lemma~\ref{lem:walk} costs \(O(\sqrt m)\) depth. This supplies the indicated \(e^i\) upper. 
+\begin{openproblem}[Depth of the phase \(e^i\)]\label{op:phase}
+At fixed tolerance the stated lower and upper bounds leave the asymptotic depth of this individual phase open. The almost-everywhere lower bound \(\Omega((\ln t)^{1/3})\) for discrete processors does not specialize to an individual angle.
+\end{openproblem}
+This elementary envelope and the lower bound involving the resultant do not determine the optimal coefficient as a function of degree and height. Also, a requirement to synthesize the initial eigenprogram \emph{exactly} with Clifford+T is a different model. For instance a three-cycle has a primitive cubic-root eigenphase and a finite eigenprogram. An exact clean Clifford+T preparation followed by that controlled cycle would make the output off-diagonal coefficient on \(|+\rangle\) an element of \(\mathbb Q(i,\sqrt2)\); a primitive cubic root is outside that field (its imaginary part would require \(\sqrt3\in\mathbb Q(\sqrt2)\)). No finite exact Clifford+T preparation cost for that example follows from, or is needed by, the initial-program theorem.
+
+\paragraph{Cross-manuscript use.}
+The support projection and irrational relations in the Weyl example come from Paper~2, Theorem B.1. Its real icosahedral Schur example, Proposition~6.4, is used in Proposition~\ref{prop:I15}. The complementary entropy, irreversibility and finite-attainment results enter from the single-letter memory manuscript (M4), including F03. The Weyl upper bound uses the channel-specific construction of Section~\ref{sec:weyl}. The resource in Section~\ref{sec:phase} is the depth of repeated independent calls with a counted program.
+
+\section*{Support leakage and the two entropy budgets}
+\label{app:mask}
+We give the mask construction and the dimension estimate used in Section~\ref{sec:weyl}, following the proof of the 36-level example in the companion work. In the leakage estimate below the bath is initially flat, the tracial $2$-norm is normalized, and $e$ may be taken to be just the Choi mass outside the target mask span: this is the only comparison estimate used in the projection step. The rational models give comparisons for the full channel.
+
+Use a nine-cycle to organize the covariances.
+Indices are in $\mathbb Z/9$. Put $\alpha=(\sqrt5-1)/2$, $\omega=e^{2\pi i\alpha}$,
+$B_{i,i+1}=1$, $B_{i+1,i}=-1$, all other entries zero. Use canonical group-trace
+unitaries satisfying $w_iw_j=\omega^{B_{ij}}w_jw_i$ and
+$Tw_iT^*=\zeta_iw_{i+1}$, with $\zeta_8=\omega$ and other $\zeta_i=1$.
+For example take the twisted group algebra of $\mathbb Z^9$ and its crossed product by
+the trace-preserving cyclic signed-phase automorphism. Nontrivial shift powers
+have trace zero, as do nonzero base-lattice monomials.
+
+For $ad=bc$ use the unitary $2^{-1/2}\left(\begin{smallmatrix}a&b\\d^*&-c^*\end{smallmatrix}\right)$.
+Make one block for each of the nine covariances. For even $i$ use
+$Tw_i=\zeta_i w_{i+1}T$. For odd $i$ use $T^*w_{i+1}=w_iT^*$.
+Make four blocks for the seed relations at $(0,1),(1,3),(0,3),(0,4)$.
+For $v=T,w_0,w_1,w_3,w_4$ use the five blocks
+$2^{-1/2}\left(\begin{smallmatrix}v&I\\I&-v^*\end{smallmatrix}\right)$.
+The target comes from this block-diagonal unitary in the tracial algebra.
+There are eighteen blocks and no singleton. Modulo scalar phases its bath entries
+are $I,T,T^*$, one orientation at every $w_i$, and the other orientation at
+$0,1,3,4$. These sixteen labels are trace-orthogonal; their scalar system masks
+have disjoint nonempty supports. The normalized Choi state has rank sixteen.
+
+For stability take an arbitrary joint-unitary comparison at half-diamond error $e$.
+Project its array of bath blocks orthogonally, in the system indices, onto the mask span.
+The sum of squared normalized bath Hilbert--Schmidt residuals is at most $36e$:
+it is 36 times the approximant's normalized Choi mass outside the target support.
+On each projected slot write $cY_v$ for its mask coefficient and unknown common bath
+operator. Averaging the scaled original slots gives $\|Y_v\|_{\rm op}\le\sqrt2$.
+Thus each block row inner product differs from its prescribed unitary row inner
+product by $O(\sqrt e)$ in normalized $2$-norm. All constants are independent
+of the bath size. Write $D_v=Y_vY_v^*-I$. Each row containing $a,b$ imposes
+$D_a+D_b=O_2(\sqrt e)$.
+
+Each of the five adjoint tests gives $D_v,D_{v^*}=-D_1+O_2(\sqrt e)$.
+A seed row with two tested labels therefore gives $D_1=O_2(\sqrt e)$.
+Every remaining label occurs with a tested $T$ or $T^*$ label in a covariance
+row. Hence all defects are $O_2(\sqrt e)$. Singular-value rounding costs this
+same order since $|x-1|\le|x^2-1|$ for $x\ge0$.
+Right-gauge every slot by the polar adjoint for $Y_1$. The anchor now rounds
+to $I$ and orthogonality in each adjoint block identifies its two rounded
+labels as adjoints up to $O_2(\sqrt e)$. Untested vertices occur in one
+orientation throughout, so the underlying rounded $w_i$ is well-defined.
+The remaining row orthogonalities recover all thirteen relations to this error.
+
+Conjugation translates the four seeds to every nonzero difference up to sign.
+The nine rounded generators and $T^9$ satisfy the ten-direction alternating
+relations with form
+\[
+ A=\begin{pmatrix}B&-\mathbf1\\\mathbf1^\top&0\end{pmatrix}.
+\]
+The kernel of $B$ consists of constants and the border pairs them nontrivially.
+For completeness, on the $s^2$-dimensional space $M_s$, a conjugation applied
+to an ordered unitary word with exponents $x\in[0,H)^{10}\cap\mathbb Z^{10}$ has
+residual $O(H\sqrt e)$ for its ideal eigenphase $\omega^{(Ax)_j}$.
+Different tuples $Ax$ differ in an integer coordinate of size $O(H)$.
+Bad approximability of the golden angle gives phase windows separated by
+$\gtrsim 1/H$ in each coordinate. Projecting onto each correct window loses
+$O(H^2\sqrt e)$ in vector norm. Ten successive projections retain a fixed
+success probability for $H=\lfloor c e^{-1/4}\rfloor$ and small $c$.
+Their distinguishable outcome effects sum to at most the identity of $M_s$.
+Taking traces gives $s^2\gtrsim H^{10}$.
+
+For the upper bound construct a finite model with nine layers. Rational symplectic reduction gives integral $E$ of full rank and
+$L>0$ with $E^\top J E=L^2A$ for the standard five-pair form $J$.
+Its columns supply Weyl monomials for $w_i$ on one layer and for the wrap $T^9$.
+Use conjugated monomials on successive layers so the cyclic shift, with the wrap
+on the final layer, realizes $Tw_iT^*=\zeta_iw_{i+1}$. In rational models
+evaluate these same layer formulas on finite Weyl pairs, and use the always-unitary
+bottom-right entry $-d^*a^*b$ in each relation block. Removing the singleton
+and moving a seed to another pair at the same distance preserve this construction.
+Every slot-pair trace is a fixed finite sum of closed-layer monomial traces:
+nonzero lattice exponents vanish at sufficiently large denominators, and
+zero exponents give smooth exponentials of the five angles. More explicitly the
+rational angles are consecutive Fibonacci approximants divided by $L^2$;
+dimensions $L^2q$ per coordinate suffice even before reducing fractions.
+The following direct sums give the required cancellation. Write $\alpha=(\sqrt5-1)/2$, $q=F_j$, $Q=F_{j+1}$, with signed errors $e_q=(-1)^j\alpha^j/q$, $e_Q=-\alpha(q/Q)e_q$. For two pairs use $(q,q)$ and $(Q,Q)$: the weighted numerator is $qe_q(q-\alpha Q)$. For three pairs take each permutation of $(q,q,Q)$ and $(q,Q,Q)$ and two copies of $(Q,Q,Q)$. With $x=Q/q$ each numerator is $q^3e_q[2x+x^2-\alpha(1+2x+2x^2)]$. The bracket vanishes at $\alpha^{-1}$, and $x=\alpha^{-1}+O(q^{-2})$. In both cases the mean first error is $O(q^{-4})$ after division by total dimension. Tensor one pair-bundle and one triple-bundle for the five coordinates. The common fixed denominator scaling by $L^2$ preserves the orders. These bundles give dimension $O(q^5)$, coordinate displacements $O(q^{-2})$ and
+dimension-weighted first displacements $O(q^{-4})$. Taylor's formula gives
+$O(q^{-4})$ error in all entries, hence in diamond norm at fixed system size.
+Consecutive scales have bounded ratio.
+
+\paragraph{The entropy budgets.} In Proposition~\ref{prop:I13} let $d_e$ denote the supremum over inputs of the infimum of the gain over admissible one-use comparisons of error at most $e$, and put $s_0=S(\sigma_B)$. With $b$ the total bath dimension the inequalities are
+\[
+td_e\le\log_2 b-s_0,\qquad tH-2te\log_2 n-h_2(e)\le\log_2 b+s_0
+\]
+for sufficiently small $e$. 
+Feed product copies of a state approaching the supremum defining \(d_e\). The reduced incoming bath is independent of the new input. Fixing the other inputs and discarding other outputs gives a one-slot channel within \(e\) of \(\Phi\). Its entropy increment therefore telescopes to at most \(\log_2b-s_0\). Separately feed purified copies of an entropy-maximizing input. The reference--output state has entropy \(S(B'F)\le\log_2 b+s_0\), where \(F\) purifies the initial bath. The ideal state has entropy \(tH\) on dimension \((n^2)^t\). Entropy continuity gives the second inequality. Its rank on the actual experiment is at most \(b^2\); typical eigenvalues of the ideal tensor power force this rank to capture mass at least \(1-e\). For the local version the mutual-information inequality and the fixed-cone compactness argument are given in the proof of Proposition~\ref{prop:I13}.
+
+\paragraph{Finite checks.} The reader files \texttt{anc/verify\_port.py} and \texttt{anc/verify\_locality.py} reproduce the finite Bell and Weyl checks. The bank and dimension asymptotics use the separate horizon-first estimates in Section~\ref{sec:weyl}.
+
+\begin{thebibliography}{99}
+\bibitem{paper2} \emph{Quantitative Finite-Ancilla Factorizability of Quantum Channels: Spectral Floors, Graph-Dimension Exponents, and Nonuniform Environments}, Proposition~6.4 and Appendix~B, Theorem~B.1.
+\bibitem{memory} \emph{Sequential Bath Memory Proof}, Thread~1, Cycle~1. Unrestricted memory conservation law, entropy repair and growing-support compression.
+\bibitem{critical} \emph{Sequential Bath Cycle 2}, uniform input-operator and seed-concentration estimates; \emph{Sequential Bath Cycle 3}, catalytic and continuous-time results.
+\bibitem{adaptive} \emph{Sequential Bath Cycle 4}, adaptive strategy version of the sequential memory law.
+\bibitem{local} Thread~1, \emph{Cycle 5 operational record}, continuous local depth, causal cones, leaf-port classification, interleaved finite-dilation compilation and discrete gate walls. The general compiler is invoked in the established companion result, M4, F03; the special Weyl upper proof is in \cite{weyl}.
+\bibitem{post} \emph{Thread 1 Post-Cycle 5 Research Report}, sections A (port schedules and compression), B (finite minimax attainment) and C1/C1b (support leakage and locality).
+\bibitem{weyl} Thread~1 continuation, \emph{Standalone Weyl depth--memory compiler}, sections 1--5 (W.standalone).
+\bibitem{pauli} Thread~1 closure report and supporting proof, \emph{Frontier P}, two exact adaptive Pauli uses at a persistent leaf port.
+\bibitem{phase} Thread~1 continuation, \emph{Discrete eigenprogram depth}, signed walks, contraction determinants, sparse-defect phase and exact programming.
+\bibitem{allalg} Thread~1 continuation, \emph{Algebraic phases with unrestricted conjugates}, localized mode, uniform contractions and local reflection circuits.
+\bibitem{height} Thread~1, \emph{An elementary degree--height envelope for the local eigenprogram} (L.height).
+\bibitem{salez} J.~Salez, \emph{Every totally real algebraic integer is a tree eigenvalue}, J.~Combin. Theory Ser.~B, \href{https://doi.org/10.1016/j.jctb.2014.09.001}{doi:10.1016/j.jctb.2014.09.001}.
+\bibitem{gs} B.~Giles and P.~Selinger, \emph{Exact synthesis of multiqubit Clifford+T circuits}, Phys.~Rev.~A \textbf{87}, 032332, \href{https://doi.org/10.1103/PhysRevA.87.032332}{doi:10.1103/PhysRevA.87.032332}.
+\bibitem{wald} M.~Waldschmidt, \emph{Transcendence measures for exponentials and logarithms}, J.~Austral. Math. Soc. Ser.~A \textbf{25}, 445--465, Fig.~1, \href{https://doi.org/10.1017/S1446788700021431}{doi:10.1017/S1446788700021431}.
+\bibitem{recovery-arith} H.~P. Mehta, \emph{Causal reverse-Choi duality, resolvent certificates and arithmetic depth}, \S\S6.1--6.5, Thread~1 proof record.
+\end{thebibliography}
+
+\end{document}
+
