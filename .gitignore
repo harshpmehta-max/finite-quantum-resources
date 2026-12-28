@@ -30,3 +30,5 @@ submissions/manuscript_diff_summary.md
 *.log
 *.out
 *Notes.bib
+
+reproduction/reports/
