@@ -24,11 +24,18 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - name: Install pinned check dependencies
-        run: python -m pip install -r requirements.txt
+      - name: Install pinned check and test dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install pytest
+          python -m pip install -e . --no-deps --no-build-isolation
       - name: Check inventory and archive integrity
         run: python scripts/check_repository.py
       - name: Run selected finite checks
         env:
           CHECK_PROFILE: ${{ inputs.profile || 'quick' }}
         run: python scripts/run_checks.py --profile "$CHECK_PROFILE"
+      - name: Run pytest unit and integration suite
+        run: pytest -q
+      - name: Run full fqr CLI verification suite
+        run: fqr verify --all

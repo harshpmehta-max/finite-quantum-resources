@@ -1,0 +1,36 @@
+{
+  "shot_count": 396,
+  "null_upper_each_case": [
+    0.04507171541200423,
+    0.04041181187933945,
+    0.04521778672553761
+  ],
+  "maximum_null_upper": 0.04521778672553761,
+  "power": 0.9745106461207186,
+  "explicit_target": {
+    "permutation_columns_by_row": [
+      [
+        1,
+        3,
+        2,
+        4,
+        5
+      ],
+      [
+        4,
+        1,
+        2,
+        3,
+        5
+      ]
+    ],
+    "weights": [
+      "3/4",
+      "1/4"
+    ],
+    "flat_bath_dimension": 4,
+    "construction": "Controlled block diagonal with three first-permutation blocks and one second-permutation block"
+  },
+  "arithmetic": "Exact fractions; decimal output for readability",
+  "scope": "Stationary independent calls; normalized flat bath of dimension at most two; ideal preparation/readout"
+}

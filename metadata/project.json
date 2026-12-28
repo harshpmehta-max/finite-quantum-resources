@@ -1,21 +1,23 @@
 {
   "title": "Finite Quantum Resources: Construction, Verification and Sustained Processing",
   "repository_name": "finite-quantum-resources",
-  "version": "1.0.0",
-  "release_status": "prepared locally; not published",
-  "prepared_date": "2026-12-12",
+  "version": "2.0.0",
+  "release_status": "v2.0.0 pre-submission and benchmark hub",
+  "prepared_date": "2026-12-29",
   "author": {
     "given_names": "Harsh Paresh",
     "family_names": "Mehta",
     "name": "Harsh Paresh Mehta",
-    "orcid": "0009-0002-6027-9982"
+    "orcid": "0009-0002-6027-9982",
+    "affiliation": "Independent Researcher, Sydney, Australia",
+    "email": "harshpmehta@gmail.com"
   },
   "licenses": {
     "original_code": "MIT",
     "papers_documentation_original_data": "CC-BY-4.0"
   },
-  "github_url": null,
-  "zenodo_version_doi": null,
+  "github_url": "https://github.com/harshpmehta-max/finite-quantum-resources",
+  "zenodo_version_doi": "10.5281/zenodo.25207380",
   "zenodo_concept_doi": null,
   "papers": {
     "overview": {

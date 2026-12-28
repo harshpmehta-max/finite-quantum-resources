@@ -1,0 +1,39 @@
+{
+  "scope": "selected finite checks only; historical archive is not automatically revalidated",
+  "profile": "quick",
+  "environment": {
+    "python": "3.13.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.3.4",
+    "sympy": "1.14.0",
+    "python-flint": "0.9.0",
+    "matplotlib": "3.10.7"
+  },
+  "checks": [
+    {
+      "script": "verification/verify_396.py",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.06,
+      "script_sha256": "5dd67ae69dd833ac8bb6e33351ab7244a09bd2896d5f0ab675abdef9eb182372",
+      "output_file": "reproduction/reports/quick/verify_396.txt"
+    },
+    {
+      "script": "verification/verify_revision_examples.py",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.522,
+      "script_sha256": "73f08d31e637508d67ebfa9d3859eb78ec5fcf02d38170dbae364ed5fef422cd",
+      "output_file": "reproduction/reports/quick/verify_revision_examples.txt"
+    },
+    {
+      "script": "verification/verify_finite_constructions.py",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 0.075,
+      "script_sha256": "b08d8a1094514d271693c5ffcd9fa333306e7dc3e9f3d4e8f8bf7bed1a692daa",
+      "output_file": "reproduction/reports/quick/verify_finite_constructions.txt"
+    }
+  ],
+  "all_selected_checks_passed": true
+}

@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "unitary_blocks": 18,
+  "system_dimension": 36,
+  "distinct_trace_labels": 16,
+  "nonempty_disjoint_masks": true,
+  "row_defect_system_rank": 16,
+  "seed_pairs_covered": 36,
+  "alternating_form_rank": 10,
+  "alternating_form_determinant": 81,
+  "label_slot_counts": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    5,
+    5,
+    5,
+    5,
+    10,
+    10,
+    10
+  ],
+  "scope": "Exact structural certificate only; does not verify asymptotic approximation or stability constants"
+}
