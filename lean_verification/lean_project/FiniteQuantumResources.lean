@@ -1,0 +1,5 @@
+import FiniteQuantumResources.Target1_DykemaJuschenko
+import FiniteQuantumResources.Target2_PauliReuse
+import FiniteQuantumResources.Target3_ThermalFloor
+import FiniteQuantumResources.Target4_MahlerMeasure
+import FiniteQuantumResources.Target5_CouplingAndMUB

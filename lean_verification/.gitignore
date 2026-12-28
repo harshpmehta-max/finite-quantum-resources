@@ -1,0 +1,7 @@
+.lake/
+.venv/
+venv/
+__pycache__/
+output.txt
+*.olean
+*.ilean
