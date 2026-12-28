@@ -16,3 +16,17 @@ papers/*_build.txt
 **/missfont.log
 # Restored native data are reproducible from the tracked gzip payload
 research/M5/anc/cycle7/cycle4_base/gram.bin
+
+# Private journal submission packages & outreach drafts (kept local only)
+outreach/
+submissions/paper_1_pra/
+submissions/paper_2_qst/
+submissions/paper_3_cmp/
+submissions/citation_audit.md
+submissions/manuscript_diff_summary.md
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*Notes.bib

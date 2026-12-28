@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finite-quantum-resources"
+version = "2.0.0"
+description = "Constructive benchmarks, exact rational/interval verification certificates, and closed-form resource calculators for finite quantum auxiliary systems."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+  {name = "Harsh Paresh Mehta", email = "harshpmehta@gmail.com"}
+]
+requires-python = ">=3.10"
+keywords = [
+  "quantum-information",
+  "quantum-channels",
+  "quantum-thermodynamics",
+  "verification",
+  "finite-resources",
+  "benchmarks",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+  "numpy>=1.26",
+  "sympy>=1.12",
+]
+
+[project.optional-dependencies]
+flint = ["python-flint>=0.9.0"]
+plots = ["matplotlib>=3.8"]
+dev = ["pytest>=8.0", "python-flint>=0.9.0"]
+
+[project.urls]
+Homepage = "https://github.com/harshpmehta-max/finite-quantum-resources"
+Repository = "https://github.com/harshpmehta-max/finite-quantum-resources"
+Archive = "https://doi.org/10.5281/zenodo.25207380"
+
+[project.scripts]
+fqr = "fqr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

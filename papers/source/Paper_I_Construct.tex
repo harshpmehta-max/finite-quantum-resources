@@ -1,8 +1,8 @@
 \input{common}
-\newcommand{\runningtitle}{Construct · Finite-source design}
+\newcommand{\runningtitle}{Designing Quantum Processes with Finite Sources}
 \begin{document}
 
-\papertitle{Paper I · Construct}{Designing Quantum Processes with Finite Sources}{A finite quantum implementation can be optimized only after specifying what it must preserve. We study constructions for transition tables, complete channels, stationary flows and lossy operations, and show how these requirements change the auxiliary dimension, channel entropy and admissible error. For square bistochastic tables the worst minimum channel entropy is one half of the logarithm of system dimension, up to a bounded term, including when the channel must preserve the identity. Collective realizations compress table behaviour while a prescribed coherent operation can require exponentially growing memory. Two finite incidence families have identical pairwise support statistics but different exact minimum ranks; an explicit approximation reaches the absolute dimension floor. A transport formula covers every full-support stationary prior with a sharp double-logarithmic remainder, and simultaneous orthogonalization controls the cost of a second marginal. Coherent completion, measured flags and independent erasure produce sharply different resource demands. These results provide constructive design rules and exact benchmarks for synthesis, stationary processing and loss specifications. Complete arguments are given in the mathematical appendices.}
+\papertitle{}{Designing Quantum Processes with Finite Sources}{A finite quantum implementation can be optimized only after specifying what it must preserve. We study constructions for transition tables, complete channels, stationary flows and lossy operations, and show how these requirements change the auxiliary dimension, channel entropy and admissible error. For square bistochastic tables the worst minimum channel entropy is one half of the logarithm of system dimension, up to a bounded term, including when the channel must preserve the identity. Collective realizations compress table behaviour while a prescribed coherent operation can require exponentially growing memory. Two finite incidence families have identical pairwise support statistics but different exact minimum ranks; an explicit approximation reaches the absolute dimension floor. A transport formula covers every full-support stationary prior with a sharp double-logarithmic remainder, and simultaneous orthogonalization controls the cost of a second marginal. Coherent completion, measured flags and independent erasure produce sharply different resource demands. These results provide constructive design rules and exact benchmarks for synthesis, stationary processing and loss specifications. Complete arguments are given in the mathematical appendices.}
 
 \section{What a finite-source construction makes possible}
 
@@ -12,6 +12,12 @@ A classical routing table says how often an input label should become each outpu
 This paper develops design rules for that freedom. Its contributions answer six connected questions: how much channel entropy a table can force; whether many uses can share a collective realization; which support patterns impose a large auxiliary rank; how much probability error releases that constraint; how a nonuniform stationary distribution changes the answer; and what is gained or lost by different erasure requirements. Each question is accompanied by an explicit realization or a sharp obstruction. The guarantees specify dimensions and spectra before a particular hardware realization is chosen.
 
 \impact{Use of the results}{A channel-synthesis researcher can compare admissible realizations before choosing an environment. A network designer can specify what loss must mean on coherent inputs. A researcher modelling stationary traffic can determine whether a uniform-input resource estimate remains applicable.}
+
+\paragraph*{Relationship to earlier work.}
+The optimization over quantum channels with a prescribed classical transition table is the coherification problem studied by Korzekwa et al.~\cite{korzekwa2018}. Their entropy and purity bounds, optimal examples, and general rank-$n$ construction are the starting point, not claims of this paper. Here we treat the worst-table asymptotic problem, including the unital constraint, and sharpen the unrestricted worst-case rank to $n-1$. The collective, rectangular, stationary and loss-constrained constructions address different feasible sets: in particular, a full quantum-channel guarantee cannot be inferred from exact reproduction of a basis table. Repeatable memory channels and catalytic randomness~\cite{m1:RybarZiman2008,m1:LieJeong2021} provide relevant reuse models; our collective result fixes the entire basis-history table, while the contrasting prescribed-channel example fixes the full product operation.
+
+\paragraph*{Related work in companion preprints.}
+Companion studies address observation-based resource verification~\cite{mehta:verify} and repeated-use resource accounting under locality, return, and thermal conservation constraints~\cite{mehta:sustain}. The stationary marginal constraint in this paper is not an energy-conserving implementation condition. All mathematical arguments needed for the results of this paper are supplied here.
 
 \subsection{The three resource quantities}
 For a channel $\Phi:M_k\to M_m$, let $J_\Phi=(\Phi\otimes\id)(|\Omega_k\rangle\langle\Omega_k|)$ be the normalized Choi state, where $|\Omega_k\rangle=k^{-1/2}\sum_j|jj\rangle$. Its rank is the smallest pure-environment dimension in an isometric realization. Its entropy $S(J_\Phi)$ measures the spectrum of the channel on the maximally entangled probe. A mixed initial environment obeys a different dimension constraint. These quantities should not be substituted for one another.
@@ -32,6 +38,49 @@ where $E(W)$ is the positive support and $p(W)$ counts column pairs sharing a po
 
 The impact is a universal benchmark for synthesis: one need not assign a separate independent classical random choice to every allowed transition. Coherent row factors can share auxiliary directions while preserving the table exactly. The corresponding dimension question has a different answer: the largest minimum Kraus rank over these tables is exactly $n-1$ in the unrestricted problem. With unitality it lies between $n-1$ and $n$, and equals $n-1$ for $n=3,4,5,6$ (Appendix~\ref{app:rank}). Entropy-efficient and rank-efficient design can therefore select different realizations.
 
+Let $\mathcal B_n$ denote the set of $n\times n$ bistochastic matrices, $E(W)=\{(i,j):W_{ij}>0\}$, $p(W)$ the number of unordered column pairs sharing a positive row, and $B(W):=|E(W)|+2p(W)$. The main entropy and rank benchmarks are established by the following theorems.
+
+\begin{theorem}[Universal Choi entropy upper bound]\label{m1:thm:extremal-entropy}\label{m1:m1:I36}
+For $W\in\Birk$,
+\begin{equation}\label{m1:eq:sparse-entropy-ub}
+ \min_{\Phi\sim W} S(J_\Phi)
+ \le \frac12\log_2\!\left(\frac{\pi e B(W)}{6n}\right).
+\end{equation}
+Consequently $E^*(n):=\max_{W\in\Birk}\min_{\Phi\sim W} S(J_\Phi)$ satisfies
+\begin{equation}\label{m1:eq:global-entropy-ub}
+ E^*(n)\le \frac12\log_2\!\left(\frac{\pi e(2n-1)}6\right)
+ <\frac12\log_2 n+0.754615.
+\end{equation}
+If $|E(W)|=o(n^2)$, the same method bounds the minimum by $\frac12\log_2 n+\frac12\log_2(\pi e/6)+o(1)$.
+\end{theorem}
+
+\begin{theorem}[All-dimension projective-plane entropy lower bound]\label{m1:thm:entropy-lb}
+As $n\to\infty$, $E^*(n)\ge\frac12\log_2 n-O(n^{-0.2375}\log n)$. For $n=q^2+q+1$ with $q$ a prime power, the normalized incidence table has minimum compatible entropy exactly $\log_2(q+1)$.
+\end{theorem}
+
+\begin{theorem}[Universal unital entropy and purity]\label{m1:thm:unital-scaling}
+Let $E_u^*(n)=\max_{W\in\Birk} E_u(W)$. Then
+\[
+ E_u^*(n)=\tfrac12\log_2 n+O(1).
+\]
+An explicit upper bound using matrix Bernstein is
+\[
+ E_u^*(n)\le\tfrac12\log_2 n+\tfrac32\log_2(1+\ln n)+10.
+\]
+Every $W$ also has a real unital realization of Choi purity $\Omega(n^{-1/2})$, with an absolute implicit constant.
+\end{theorem}
+
+\begin{theorem}[Exact worst-case unrestricted and low-dimensional unital ranks]\label{m1:thm:kraus-rank}
+For $n\ge2$ the worst-case minimum unrestricted Kraus rank is $n-1$. Every table has a real realization within this bound. For unital channels,
+\[
+ n-1\le r_u^*(n)\le n,\qquad
+ r_u^*(3)=2,\quad r_u^*(4)=3,\quad r_u^*(5)=4,\quad r_u^*(6)=5.
+\]
+The dimension-three and dimension-four upper bounds have real realizations. The dimension-five and dimension-six statements allow complex Kraus operators.
+\end{theorem}
+
+\noindent\emph{Proof idea.} For Theorem~\ref{m1:thm:extremal-entropy}, extreme points of the compact convex set of row-Gram tuples obey the support-dependent rank bound $\sum_i r_i^2\le B(W)$; canonical orthogonal Kraus alignment majorizes the Choi spectrum by an average of uniform distributions whose differential entropy is bounded by a half-normal comparison. For Theorem~\ref{m1:thm:entropy-lb}, normalized incidence tables of projective planes $\mathrm{PG}(2,q)$ force diagonal row Grams and Ky Fan majorization, extended to all dimensions via the Baker--Harman--Pintz prime-gap bound. Theorem~\ref{m1:thm:unital-scaling} combines soft leverage pruning, greedy edge coloring of the sparse residual, and positive Gram corrections controlled by matrix Bernstein and Gaussian chaos inequalities. Theorem~\ref{m1:thm:kraus-rank} uses a hub-star lower bound, continuous real rank descent for the unrestricted upper bound, and Stiefel-manifold/two-column completion alignments for $n\le 6$. Complete proofs are given in Appendices~\ref{app:entropy} and~\ref{app:rank}.
+
 \section{When collective processing changes the answer}
 For every fixed bistochastic table $W$, there are exact real unital realizations of $W^{\otimes t}$ with Choi entropy $O_W(\log(t+1))$. The entropy per copy tends to zero. For a flat $d$-regular table, a collective unital construction has rank $d$ and entropy $\log_2d$ for every horizon. These are exact minima when distinct columns have at most one common positive row.
 
@@ -46,6 +95,41 @@ A qubit rotation realizes this table without a bath, at every tensor power. Pres
 \]
 The proof and an exact two-use benchmark are in Appendix~\ref{app:collective}. The comparison identifies a useful design decision: if a workload requires only basis-history probabilities, collective compilation has freedoms that disappear when coherent inputs and references must be preserved. It also identifies what a test must measure before accepting a claimed memory saving.
 
+\begin{theorem}[Constant-rank collective tensor realizations]\label{m1:thm:tensor-collapse}\label{m1:m1:I37}
+Suppose $W\in\Birk$ is flat and $d$-regular, with positive entries $1/d$. For every $t\ge1$, $W^{\otimes t}$ has a collective unital realization with Choi entropy $\log_2 d$ and Kraus rank $d$. Hence $E_u^\infty(W):=\lim_{t\to\infty}t^{-1}E_u(W^{\otimes t})=0$, where $E_u$ is the pointwise minimum unital entropy. If $W$ is $C_4$-free, the entropy and rank are exact minima even among unrestricted channels. The projection onto the collective Choi support separates it from the product of uniform one-use permutation mixtures with acceptance-probability gap $1-d^{1-t}$.
+\end{theorem}
+
+\begin{theorem}[Logarithmic collective entropy for every fixed table]\label{m1:thm:collective-general}
+For each fixed $W\in\Birk$ there are compatible real unital channels $\Phi_t$ for $W^{\otimes t}$ such that $S(J_{\Phi_t})=O_W(\log(t+1))$. In particular the regularized minimum is zero. If $W$ is not unistochastic, the channels can be chosen with half-diamond distance tending to one from the convex hull of products of compatible one-use channels.
+\end{theorem}
+
+\begin{theorem}[Sharp separation between table realizations and coherent tensor powers]\label{m1:thm:sequential-bath}\label{m1:m1:F12}
+Let $S=\diag(1,\mathrm i)$ and let
+$\Phi(A)=S\bigl(\tfrac12 A+\tfrac12\tr(A)I_2/2\bigr)S^*$.
+Its normalized Choi state is entangled and has spectrum
+$p=(5/8,1/8,1/8,1/8)$. Its transition table
+$W=\bigl(\begin{smallmatrix}3/4&1/4\\1/4&3/4\end{smallmatrix}\bigr)$
+has an exact, bath-free sequential realization at every tensor power.
+
+Let $b_t(\epsilon)$ be the least dimension of a shared bath that is
+initially independent of the $t$ inputs and any reference. The bath may
+start in any state. One unitary acts on each successive input and the bath,
+and the bath is traced out only at the end. The target is the full
+$t$-input channel $\Phi^{\otimes t}$ at half-diamond error at most $\epsilon$.
+Then
+\[
+ b_t(0)=2^t,\qquad
+ \lim_{t\to\infty}\frac{\log_2 b_t(\epsilon)}{t}
+ =\frac{H(p)}2
+ =\frac12\left(3-\frac58\log_2 5\right)
+ \simeq 0.7744 \qquad (0<\epsilon<1),
+\]
+where $H(p)=-\sum_a p_a\log_2 p_a$. For $t=2$, the optimal
+half-diamond error with bath dimension two is $3/8$.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Theorem~\ref{m1:thm:tensor-collapse} decomposes a flat $d$-regular table into $d$ perfect matchings coupled to a shared $d$-dimensional Fourier bath, with a $C_4$-free converse along cosets of the diagonal subgroup. Theorem~\ref{m1:thm:collective-general} rounds a Birkhoff decomposition onto a shared finite bath with independent Haar orthogonal rotations and subtracts the small bistochastic residual. Theorem~\ref{m1:thm:sequential-bath} derives the finite-size converse from the $b^2$ Kraus-rank cap on the entangled Choi spectrum $p^{\otimes t}$, attains exact simulation via $t$ partial-swap qubits, and achieves the asymptotic rate $H(p)/2$ via typical-word rounding and a bath Fourier transform. Complete proofs appear in Appendix~\ref{app:collective}.
+
 \section{Pairwise support statistics do not determine hardware size}
 Consider a rectangular routing task with $k=q^8$ inputs and $m=q^4$ outputs, where $q\ge4$ is a power of two. Two explicit finite-field families have the same degrees and the same codegree for every pair of output rows. Their exact minimum pure-environment ranks are nevertheless
 \[
@@ -54,6 +138,69 @@ Consider a rectangular routing task with $k=q^8$ inputs and $m=q^4$ outputs, whe
 Their entropy minima are respectively $\log_2(q^5/2)$ and $\log_2(q^4)$, with flat optimum spectra. The rank ratio is $q/2$: at $q=128$ it is $64$, even though the pairwise incidence summaries agree.
 
 The difference comes from how triples fit together. Orthogonality forces pairwise cancellations, but a cancellation shared consistently by three inputs imposes an additional cubic identity. We give a necessary and sufficient support criterion for this universal identity. The norm-cap family satisfies it and has a matching construction from paired cap points and small Hadamard blocks. The affine family admits a different Fourier construction reaching the elementary dimension floor. Appendix~\ref{app:geometry} gives the constructions and proofs.
+
+For a biregular incidence matrix $N\in\{0,1\}^{m\times k}$ with input degree $d$ and row degree $D$, let $Q=N/(kd)$ be the normalized cell table, and write $e_{\rm unr}(Q)$ and $e(Q)$ for the unrestricted and two-diagonal-marginal entropy minima, $\rho$ for the environmental density, and $r_{\min}$ for the minimum pure-environment rank.
+
+\begin{theorem}[Exact cap entropy, purity, and Kraus rank]
+\phantomsection\label{m10:res:R02}
+Let $q\ge4$ be a power of two, let $\mathcal V=\mathbb F_q^\nu$ have
+size $M=q^\nu$, and let $\mathcal C\subset\mathcal V$ be a cap of
+positive even size $c$: every affine line meets $\mathcal C$ in at
+most two points.  Let $X\subset\mathbb F_q$ be a union of additive
+pairs $\{x,x+1\}$, with even cardinality $d\ge4$.  Use rows
+$(x,y)\in X\times\mathcal V$ and columns
+\[
+ f(z)=a+bz+hz^2,\qquad a,b\in\mathcal V,\quad h\in\mathcal C,
+\]
+with incidence $y=f(x)$.  Give every incident cell probability
+$1/(kd)$, where
+\[
+ m=dM,\qquad k=cM^2,\qquad D=cM.
+\]
+In both rectangular fibres,
+\[
+ e_{\rm unr}(Q)=e(Q)=\log_2(D/2),\qquad
+ \max\tr\rho^2=\frac2D,\qquad r_{\min}=\frac D2.
+\]
+One real lift attains all three values and all minimum R\'enyi
+entropies of orders $0\le\alpha\le2$.
+
+For the norm graph
+\[
+ \mathcal V=\mathbb F_{q^2}\times\mathbb F_q,\qquad
+ \mathcal C=\{(z,z^{q+1}):z\in\mathbb F_{q^2}\},\qquad X=\mathbb F_q,
+\]
+the parameters are $m=q^4$, $k=q^8$, $D=q^5$, and the exact answers are
+\[
+ e_{\rm unr}(Q)=e(Q)=\frac58\log_2k-1,\qquad
+ \max\tr\rho^2=2k^{-5/8},\qquad r_{\min}=\frac12k^{5/8}.
+\]
+\end{theorem}
+
+\begin{theorem}[Identical-codegree cap/plane resource separation]
+\phantomsection\label{m10:res:R10}
+For every power of two $q\ge4$, compare the quadratic incidence
+tables in $\mathcal V=\mathbb F_q^3$ whose $q^2$ leading
+coefficients form either the norm cap of
+Theorem~\ref{m10:res:R02} or an affine plane.  They have identical
+parameters, cell weights, degrees, and every output-row pair
+codegree:
+\[
+ m=q^4,\qquad k=q^8,\qquad D=q^5.
+\]
+Nevertheless, in both fibres their exact resource optima are
+\[
+\begin{array}{c|ccc}
+ &\text{entropy}&\text{rank}&\text{purity}\\\hline
+ \text{norm cap}&5\log_2q-1&q^5/2&2/q^5\\
+ \text{affine plane}&4\log_2q&q^4&1/q^4.
+\end{array}
+\]
+Thus output-pair codegrees, including the total rectangle count,
+do not determine these coherification resources.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Every incidence support with column-pair codegree at most two obeys a universal cubic cancellation identity $\sum_i\tr B_i^3=0$ if and only if every triangle of potentially nonzero input pairs at a root row shares one common second row (Lemma~D.1). The norm-cap family satisfies this triangle criterion, forcing $\tr\rho^2\le 2/D$ by Cauchy--Schwarz, while paired cap points and $2\times 2$ Hadamard blocks attain all optima simultaneously. By contrast, an affine plane splits into $q$ complete parallel lines whose Frobenius-color Fourier projection attains the elementary floor $r_{\min}=k/m=q^4$. Complete proofs are given in Appendix~\ref{app:geometry}.
 
 \impact{Design consequence}{Pairwise overlap counts can screen a candidate architecture, but they cannot determine its minimum environment size. A synthesis tool must retain enough global incidence information to test whether the local cancellations can coexist.}
 
@@ -65,6 +212,13 @@ Every isometry from $k$ inputs to $m$ outputs and an $r$-dimensional environment
 a finite construction achieves $r=q^4=k/m$, so the absolute dimension floor is reached. This gives an attained endpoint of the accuracy--dimension tradeoff.
 
 The construction starts with a scalar affine incidence matrix, replaces it by an explicit orthogonal completion, and reuses the same environment label across disjoint output neighbourhoods. This last reuse is responsible for attaining the floor. Appendix~\ref{app:noise} gives every amplitude and calculates the error column by column. A general charge inequality in the same appendix explains why separately normalized local pieces cannot be accepted as a channel until their columns are jointly orthogonal.
+
+\begin{theorem}[Exact dimensional floor at a specified table error]\label{m1:thm:noisy-floor}
+For the norm-cap table with $q\ge4$ a power of two, $k=q^8$ and $m=q^4$, the minimum Kraus rank at maximum-column total-variation tolerance
+$\eta_q=2/q-3/q^2+1/q^3$ is exactly $q^4$. A realization has flat environment spectrum and Choi entropy $4\log_2q$.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Partitioning polynomial columns by $(h,a+U,b+U)$ for a one-dimensional subspace $U\subset\F_q^3$ yields groups with translated affine incidence matrices whose polar partial isometries admit an explicit orthogonal completion $O_{(x,y),(a,b)}$. Reusing the environment label $(h,b+U)$ across all disjoint output neighbourhoods $a+U$ yields $q^4$ labels and a square unitary isometry with exact column total-variation error $\eta_q$. Full amplitude verification and the general global-isometry charge inequality appear in Appendix~\ref{app:noise}.
 
 At $q=128$, the certified tolerance is about $0.01544$. This exchanges an exact-rank requirement of $q^5/2$ for the minimum possible $q^4$ within the table task. \scopeline{The error metric compares probability columns. The complete rank curve between zero error and this endpoint remains open. A prescribed coherent channel requires a separate guarantee.}
 
@@ -84,6 +238,46 @@ the worst minimum entropy has leading coefficient
 \]
 The error is uniformly bounded. This tent-shaped dependence means that moving away from uniform traffic can initially make exact stationary realization harder. The prior is part of the resource specification, not a harmless averaging convention. Appendix~\ref{app:stationary} proves the star spectrum, the global peak and the tent law.
 
+Let $\Delta_n^\circ$ denote the set of full-support probability priors on $n$ states, and let $E_{\rm GP}^*(\pi)$ be the maximum over $\pi$-stationary circulations $P_{ij}=\pi_j W_{ij}$ of the minimum weighted Choi entropy in the Gibbs-preserving fibre.
+
+\begin{theorem}[Exact global Gibbs-preserving peak]
+\phantomsection\label{m12:res:S06}
+For every $n\ge2$,
+\[
+ \max_{\pi\in\Delta_n^\circ}E_{\rm GP}^*(\pi)=\log_2n.
+\]
+It is attained by the star of Theorem~\ref{m12:res:S05} with
+$\pi_0=(n+1)/(2n)$ and $\pi_j=1/(2n)$ for $j\ne0$.
+For this same table the minimum Gibbs-preserving rank is $n$,
+the maximum purity is $1/n$, and the minimum R\'enyi entropy is
+$\log_2n$ for every nonnegative order, including zero and infinity.
+\end{theorem}
+
+\begin{theorem}[The one-spike tent and finitely many exceptional atoms]
+\phantomsection\label{m12:res:S07}
+For $n\ge3$, $m=n-1$, and
+$\pi_\delta=(1-\delta,\delta/m,\ldots,\delta/m)$, uniformly for
+$0<\delta<1$,
+\[
+ E_{\rm GP}^*(\pi_\delta)=
+ \begin{cases}
+ 2\delta\log_2m+O(1),&\delta\le1/2,\\
+ (3/2-\delta)\log_2m+O(1),&\delta\ge1/2.
+ \end{cases}
+\]
+More generally, let $h$ exceptional atoms have total mass $p$ and
+let the other $m$ atoms be equal with total mass $\delta=1-p$.
+For $h\le m$,
+\[
+ E_{\rm GP}^*(\pi)=
+ \left[\frac\delta2+\frac32\min\{p,\delta\}\right]\log_2m
+ +O\left(1+\log_2(h+1)+\frac hm\log_2(2m)\right).
+\]
+The constants in these error statements are absolute.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Cyclic-displacement coloring upper-bounds $E_{\rm GP}^*(\pi)$ by $\log_2 n$, while the reversible star on $C_4$-free support attains exact majorizing spectrum $H(1-2\delta,2\pi_1,\ldots,2\pi_{n-1})$, peaking at $\pi_0=(n+1)/(2n)$. For the one-spike tent law, bounded-subtable compression controls the leaf square above $\delta=1/2$, matched by a bidirectional $k$-arm star plus a projective-plane leaf remainder. Full proofs appear in Appendix~\ref{app:stationary}.
+
 
 \subsection{Arbitrary priors and the cost of a second marginal}
 The stationary theory extends to every full-support prior. Group the prior entries into dyadic classes of sizes $m_a$ and masses $w_a$, with a single negligible tail class. Let $F(m,k)$ be the worst minimum entropy for an $m\times k$ probability table with both uniform marginals. Optimizing a finite transport table $x$ between these classes gives
@@ -95,6 +289,46 @@ The remainder has sharp order. This replaces a single special family of priors b
 
 A second construction controls the price of preserving the output marginal. If an $m\times k$ table has $m^2\le k$, simultaneous orthogonalization adds strictly less than two bits to its optimum entropy. Its rank overhead is at most the degeneracy of the row-overlap graph, hence at most $m-1$. For $m=o(\sqrt k)$ the entropy overhead tends to zero. This supplies a concrete way to enforce both marginals while retaining a compressed rectangular realization. Appendix~\ref{app:stationary} gives the orthogonalization, fractional cloning, finite-size comparison and full transport proof.
 
+\begin{theorem}[Full-simplex finite-profile transport and its sharp remainder]
+\label{new12:res:R28}
+
+Uniformly over all full-support priors on $n\ge2$ states,
+\[
+ \bigl|E_{\rm GP}^*(\pi)-\Lambda_F(\pi)\bigr|
+ \le C\log_2\log_2(4n)
+\]
+with an absolute constant $C$. Nonuniform active-block marginals and
+coherent interference between blocks are included.
+The order of the remainder is optimal: a reciprocal forest family
+has excess at least $\log_2h-2=\Omega(\log\log n)$ over its finite-profile
+transport value.
+\end{theorem}
+
+\begin{theorem}[Simultaneous orthogonalization and the tall-rectangle comparison]
+\label{new12:res:R20}
+
+Let the row-overlap graph join two rows of $Q$ when they share a supported
+input, and let $\delta_{\rm ov}$ be its degeneracy. For operators
+$D_i:\mathbb C^k\to\mathbb C^d$ supported on the respective rows, there
+exist isometries $U_i:\mathbb C^d\to\mathbb C^{d+\delta_{\rm ov}}$ such that
+\[
+ \tr((U_hD_h)^*U_iD_i)=0\qquad(i\ne h).
+\]
+Consequently,
+\[
+ r_{\rm GP}(Q)\le r_{\rm unr}(Q)+\delta_{\rm ov}
+ \le r_{\rm unr}(Q)+m-1.
+\]
+For $m^2\le k$,
+\[
+ 0\le e(Q)-e_{\rm unr}(Q)<2.
+\]
+If $m=o(\sqrt k)$, the entropy difference is
+$O(m/\sqrt k)=o(1)$, with an absolute constant.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Theorem~\ref{new12:res:R28} groups prior entries into dyadic classes, applying fractional cloning with exact marginal repair for the upper bound and disjoint large-bin pools for the lower bound, with sharpness witnessed by a reciprocal forest family. Theorem~\ref{new12:res:R20} orders rows by degeneracy $\delta_{\rm ov}$ and chooses extreme points of operator-norm balls intersecting $\delta_{\rm ov}$ homogeneous trace constraints to construct the orthogonalizing isometries $U_i$, applied across spectral blocks of $\rho_E$. Complete proofs are in Appendix~\ref{app:stationary}.
+
 \section{Loss is an operation, not just a percentage}
 For a projective-plane table with $n=q^2+q+1$ inputs and row degree $q+1$, allow the same loss probability $\delta$ on each basis input. There are three physically different requirements: coherent completion of the successful operation; an orthogonal measured erasure flag; and independent erasure with success effect proportional to the identity. At the exact threshold $\delta=1/n$, their optimum pure-environment ranks are
 \[
@@ -102,9 +336,66 @@ For a projective-plane table with $n=q^2+q+1$ inputs and row degree $q+1$, allow
 \]
 For $q=128$, this is $128$, $129$ and $16\,642$ dimensions. Encoding only these dimensions requires respectively $7$, $8$ and $15$ qubits. The dimension ratio is about $130$; the qubit counts have a different ratio. Circuit complexity and preparation costs remain separate.
 
-\begin{figure}[ht]\centering\includegraphics[width=.86\linewidth]{../figures/loss_architectures.pdf}\caption{Exact minimum pure-environment dimensions at the projective-plane threshold for $q=128$. The labels also give the ceiling of the base-two logarithm. These are three loss specifications, not three implementations of an identical all-input erasure channel.}\end{figure}
+\begin{figure}[ht]\centering\includegraphics[width=.86\linewidth]{../figures/loss_architectures.pdf}\caption{Exact minimum pure-environment dimensions at the projective-plane threshold for $q=128$. The labels also give the ceiling of the base-two logarithm. These are three loss specifications, not three implementations of an identical all-input erasure channel. Deterministic plotting code was prepared with AI assistance.}\end{figure}
 
 The qualification is also the physical explanation. The optimum coherent loss effect at the threshold is rank one. It has loss $1/n$ on every basis state but loss one on a particular coherent superposition. Independent erasure must have the same probability on every state, which removes this freedom. Appendix~\ref{app:loss} gives the complete spectra through the threshold, constructions, and a reference-assisted distinction between the models. An apparatus with no relevant phase reference may impose additional restrictions on coherent success--failure superpositions.
+
+For $\mathrm{PG}(2,q)$ with $n=q^2+q+1$, $d=q+1$, $0\le\delta<1$, $t=1-\delta$, and $a=\delta+t/d$, let $E_{\rm post}$ and $E_{\rm full}$ denote the minimum normalized Choi entropies of the successful operation $\mathcal S$ (with loss effect $B=I-\mathcal S^\dagger(I)$) and of its coherent completion, respectively.
+
+\begin{theorem}[Exact all-prime-power loss collar and rank cliff]
+\phantomsection\label{m13:res:L02}
+For $0\le\delta\le1/n$, put $b=(1-n\delta)/d$.  The exact majorizing
+spectra, and hence the entropy-minimizing spectra, are
+\begin{equation}
+ p_{\rm post}=\frac1t(a^{[q]},b),\qquad
+ p_{\rm full}=(a+\delta,a^{[q-1]},b).
+ \label{eq:loss:L02.1}
+\end{equation}
+Both are attained by $B=\delta\mathbf1\mathbf1^\dagger$.
+The minimum Kraus ranks in both conventions equal $q+1$ for
+$0\le\delta<1/n$ and $q$ at $\delta_*=1/n$.
+At the endpoint,
+\begin{equation}
+ E_{\rm post}(\delta_*)=\log_2q,\qquad
+ p_{\rm full}(\delta_*)=
+ \left(\frac{q+2}{n},\left(\frac{q+1}{n}\right)^{[q-1]}\right).
+ \label{eq:loss:L02.2}
+\end{equation}
+Thus the post-selected entropy drop from zero loss is exactly
+$\log_2(1+1/q)$.  The full entropy drop exceeds it by
+$D_{\rm KL}(p_{\rm full}(\delta_*)\Vert u_q)=\Theta(q^{-3})$ bits.
+\end{theorem}
+
+\begin{theorem}[Classical flagging and the entropy cliff]\phantomsection\label{m13:res:ER12}
+For the classical flagged channel
+\[
+ \mathcal F_B(\rho)=\mathcal S(\rho)\oplus\tr(B\rho)|e\rangle\langle e|,
+\]
+the exact identities are
+\[
+ r_{\mathrm{flag}}=r_{\mathcal S}+\rank B,\qquad
+ S(J_{\mathrm{flag}})=h_2(\delta)+tS(J_{\mathrm{post}})
+       +\delta S\!\left(\frac{B}{n\delta}\right).
+\]
+Put $b=(1-n\delta)/d$. The exact optimum flagged spectrum on the cliff collar is
+\[
+ (a^{[q]},b,\delta),
+\]
+with minimum rank $q+2$ for $0<\delta<1/n$ and $q+1$ at $\delta=1/n$.
+State-independent flagged loss instead has optimum spectrum $t u_d\oplus\delta u_n$
+and minimum rank $n+q+1$ throughout this positive-loss collar. At the cliff,
+\[
+ E_{\mathrm{flag}}(1/n)=h_2(1/n)+(1-1/n)\log_2q,
+\]
+and
+\[
+ \log_2(q+1)-E_{\mathrm{flag}}(1/n)
+ =\log_2(1+1/q)+\frac{\log_2q}{n}-h_2(1/n)
+ =\frac1{q\ln2}+O\!\left(\frac{\log q}{q^2}\right).
+\]
+\end{theorem}
+
+\noindent\emph{Proof idea.} Every pair of points in $\mathrm{PG}(2,q)$ lies on a unique line $L$, fixing each line Gram to $G_L=aI_L-B[L]\succeq 0$. Ky Fan subadditivity and row-Gram alignment simultaneously maximize spectral concentration at the rank-one loss effect $B=\delta\mathbf 1\mathbf 1^\dagger$, collapsing the rank from $q+1$ to $q$ at $\delta_*=1/n$. Orthogonal flagging adds $\rank B$ and yields the direct-sum Choi entropy identity, contrasting $q+1$ with $n+q+1$ for state-independent erasure $B=\delta I_n$. Complete proofs, the basis-loss counterexample, and the number-conservation obstruction appear in Appendix~\ref{app:loss}.
 
 \section{Softening a routing cost changes the required coherence}
 The projective-plane support also yields a continuous design rule without an erasure output. Give allowed cells cost zero and other cells cost one, and normalize the positive weights $e^{-C_{ij}/\lambda}$ to a bistochastic table. Here $\lambda$ is a transport-regularization parameter, not the physical temperature of a Gibbs bath. Write $r=e^{-1/\lambda}$ and $d=q+1$. The exact table is $W(r)=[A+r(\mathbf1\mathbf1^T-A)]/[d+(n-d)r]$.
@@ -114,6 +405,48 @@ Both the unrestricted and unital minimum channel entropies lie within absolute c
  (1-nr)_+\log_2d.
 \]
 At $r=(q+\sqrt q)^{-2}$ an explicit orthogonal matrix realizes the table with rank one; for every larger $r$ a mixture of two unitaries suffices. Thus adding weak positive transitions can release an incidence-driven resource constraint. This is useful for deciding how a softened routing specification changes the source requirement. Appendix~\ref{app:temperature} gives the quantitative interval and the order-dependent spectral transitions.
+
+\begin{theorem}[Projective-plane Sinkhorn collar and spectral transitions]
+\phantomsection\label{m13:res:S23}
+Let $A$ be the incidence matrix of a projective plane of order $q$, and put
+$n=q^2+q+1$ and $d=q+1$. Give incidence cells cost zero and all other cells
+cost one. For $0\le r\le1$, set
+\[
+ h_r=\frac1{d+(n-d)r},\qquad
+ W(r)=h_r\bigl[A+r(\mathbf1\mathbf1^{\mathsf T}-A)\bigr],\qquad
+ \Lambda_n(r)=(1-nr)_+\log_2d.
+\]
+At positive temperature $r=e^{-1/\lambda}$; the endpoints denote limits.
+For every such plane and every $r\in[0,1]$,
+\begin{equation}
+ \Lambda_n(r)-\frac5{\ln2}
+ \le E_{\mathrm{unr}}(W(r))\le E_u(W(r))\le\Lambda_n(r)+1.
+ \label{m13:eq:S23-collar}
+\end{equation}
+Every compatible channel also has Kraus rank at least
+$2^{-5/\ln2}d^{(1-nr)_+}$.
+A unital realization of Kraus rank at most two exists whenever
+$r\ge r_0=(q+\sqrt q)^{-2}$.
+For fixed $\gamma>1$ and $r=n^{-\gamma}$, both entropy minima equal
+$\tfrac12\log_2n+O(1)$; for fixed $0\le\gamma\le1$ both are bounded.
+At $r=c/n$ with fixed $c\ge0$, the Shannon coefficient on $\log_2n$ is
+$(1-c)_+/2$.
+
+For every fixed $\alpha>1$ and $\gamma>1$, the minimum R\'enyi entropy in
+either fibre satisfies
+\begin{equation}
+ \min H_\alpha
+ =\min\left\{\frac12,\frac{\alpha(\gamma-1)}{\alpha-1}\right\}
+       \log_2n+O_\alpha(1).
+ \label{m13:eq:S23-renyi-cold}
+\end{equation}
+At $r=c/n$, $0<c<1$ fixed, the minima for $0\le\alpha<1$ are
+$\log_2d+O_{\alpha,c}(1)$, the Shannon minimum is
+$(1-c)\log_2d+O(1)$, and each fixed order $\alpha>1$ has bounded minimum.
+These are separate extremal assertions for each objective.
+\end{theorem}
+
+\noindent\emph{Proof idea.} An explicit orthogonal matrix $O=q^{-1/2}A-q^{-1/2}(q+1+\sqrt q)^{-1}\mathbf 1\mathbf 1^\top$ realizes $W(r_0)$ with rank one at $r_0=(q+\sqrt q)^{-2}$; convex mixing with $d$ perfect matchings for $r\le r_0$ or a discrete Fourier unitary for $r\ge r_0$ gives the upper bounds. The lower bound decomposes any compatible Stinespring isometry into incidence and nonincidence parts, applies the unique-line partition of off-diagonal pairs to bound cumulative Ky Fan sums $K_k(\rho_E)$, and integrates the resulting spectral tail. Complete details are in Appendix~\ref{app:temperature}.
 
 \impact{Construction and software uses}{A synthesis routine can return explicit row factors, an environment spectrum and the exact constraints preserved. The finite-field examples test whether a routine retains triple information; the stationary transport problem accepts the actual prior; the loss constructions expose the consequence of the chosen failure operation. These are specifications for implementations and benchmarks, with runnable finite fixtures in the accompanying package.}
 \section{How to use these constructions}
@@ -162,20 +495,8 @@ Trace preservation follows from $\sum_{a=1}^n K_a^* K_a = \sum_{i=1}^n G_i = I_n
 
 \subsection{Universal Extremal Choi Entropy and Purity Scaling}
 
-\begin{theorem}[Universal Choi entropy upper bound]\label{m1:thm:extremal-entropy}\label{m1:m1:I36}
-For $W\in\Birk$,
-\begin{equation}\label{m1:eq:sparse-entropy-ub}
- \min_{\Phi\sim W} S(J_\Phi)
- \le \frac12\log_2\!\left(\frac{\pi e B(W)}{6n}\right).
-\end{equation}
-Consequently $E^*(n):=\max_{W\in\Birk}\min_{\Phi\sim W} S(J_\Phi)$ satisfies
-\begin{equation}\label{m1:eq:global-entropy-ub}
- E^*(n)\le \frac12\log_2\!\left(\frac{\pi e(2n-1)}6\right)
- <\frac12\log_2 n+0.754615.
-\end{equation}
-If $|E(W)|=o(n^2)$, the same method bounds the minimum by $\frac12\log_2 n+\frac12\log_2(\pi e/6)+o(1)$.
-\end{theorem}
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m1:thm:extremal-entropy} (Universal Choi entropy upper bound)]
 Choose an extreme tuple with ranks $r_i$ and the aligned spectrum $q$ from Lemma~\ref{m1:lem:canonical-kraus}. The row eigenvalues and the vector $u^{(r_i)}=(1/r_i,\ldots,1/r_i,0,\ldots,0)$ are decreasing in the same order. Since the row trace is one, the top $k$ row eigenvalues sum to at least $\min(k,r_i)/r_i$. Sum these inequalities over $i$ to get $q\succ\bar u=n^{-1}\sum_i u^{(r_i)}$. Hence $S(J_\Phi)\le H(\bar u)$.
 
 Extend $\bar u$ by zeros and set $f(x)=\bar u_{\lceil x\rceil}$ for $x>0$. Its bins have width one, so $h(f)=H(\bar u)$. The density is the average of uniforms on $(0,r_i]$. In particular,
@@ -186,29 +507,18 @@ Extend $\bar u$ by zeros and set $f(x)=\bar u_{\lceil x\rceil}$ for $x>0$. Its b
 Relative entropy against $g(x)=\sqrt{2/(\pi\sigma^2)}\exp(-x^2/(2\sigma^2))$ gives $h(f)\le\frac12\log_2(\pi e\sigma^2/2)$. Here $\sigma^2$ is the second moment of the half-normal and the variance of the underlying Gaussian. Each $r_i\ge1$, so $\sigma^2>0$ even at $n=1$. This proves the bounds.
 \end{proof}
 
-\begin{theorem}[All-dimension projective-plane entropy lower bound]\label{m1:thm:entropy-lb}
-As $n\to\infty$, $E^*(n)\ge\frac12\log_2 n-O(n^{-0.2375}\log n)$. For $n=q^2+q+1$ with $q$ a prime power, the normalized incidence table has minimum compatible entropy exactly $\log_2(q+1)$.
-\end{theorem}
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m1:thm:entropy-lb} (All-dimension projective-plane entropy lower bound)]
 Let $A_q$ be the incidence matrix of $\mathrm{PG}(2,q)$, and put $W=A_q/(q+1)$. Distinct columns share exactly one positive row. The fixed sum of row Grams then forces each off-diagonal entry in that row to vanish. The row Grams are uniquely the diagonal row-weight matrices. The nonzero Choi eigenvalues are those of $n^{-1}\sum_i V_i V_i^*$ for row factors $V_i$ with $V_i^*V_i=G_i$, since both matrices are Gram products of the same array of Kraus entries. Ky Fan's inequality bounds this spectrum by the average of the sorted row spectra in majorization order. Here that average is $u^{(q+1)}$, and alignment achieves it.
 
 For large $n$ choose the largest prime $p$ with $m=p^2+p+1\le n$, and take the direct sum of the normalized plane table and $I_{n-m}$. The same argument gives the majorizer $(m/n)u^{(p+1)}+(1-m/n)e_1$. By entropy concavity its entropy is at least $(m/n)\log_2(p+1)$. The Baker--Harman--Pintz prime-gap bound gives $n-m=O(n^{0.7625})$~\cite{m1:BHP2001}. Substitution proves the all-dimension lower bound.
 \end{proof}
 
-\begin{theorem}[Universal unital entropy and purity]\label{m1:thm:unital-scaling}
-Let $E_u^*(n)=\max_{W\in\Birk} E_u(W)$. Then
-\[
- E_u^*(n)=\tfrac12\log_2 n+O(1).
-\]
-An explicit upper bound using matrix Bernstein is
-\[
- E_u^*(n)\le\tfrac12\log_2 n+\tfrac32\log_2(1+\ln n)+10.
-\]
-Every $W$ also has a real unital realization of Choi purity $\Omega(n^{-1/2})$, with an absolute implicit constant.
-\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{m1:thm:unital-scaling} (Universal unital entropy and purity)]
+\mbox{}\par\smallskip
 \noindent\textbf{Construction.} First we set aside a sparse part of the table and realize it by matchings. On the remaining cells we must control the input and output marginals at the same time. Random signs followed by separate positive row and column corrections give the explicit finite-dimensional bound. For the bounded remainder, Gaussian sampling and a convergent sequence of positive corrections give exact marginals with bounded extra entropy. Both constructions put the reserved mass back on its prescribed cells.
 
-\begin{proof}
 The lower bound is Theorem~\ref{m1:thm:entropy-lb}. The case $n=1$ is immediate. We use two common steps for the upper bounds. All subtables below have row and column sums at most one.
 
 \emph{Soft leverage pruning.}
@@ -340,18 +650,11 @@ For every $0\preceq B\preceq(3/2)I$ there is a positive semidefinite sample Gram
 Inductively $\mathcal P(H_k)=H_k$, $\|H_k-I\|\le1/4$, and $(1/2)I\preceq B_k\preceq(3/2)I$. The sample diagonals are at most $7/4$. Thus $G=\sum_{k\ge1}2^{-k}S_{B_k}$ converges in finite-dimensional trace norm and telescopes to $\mathcal P(G)=I$. This gives an exact bounded-leverage subchannel. Conditional on its nonzero Choi mass, the normalized Choi state is a mixture of rank-at-most-$r$ states with weights $p_k\le(7/4)2^{-k}$, because every sampled cell diagonal is at most $7/4$. Relative entropy to $2^{-k}$ gives $H(p)\le7/2$ bits, so its conditional entropy is at most $\log_2 r+7/2$. With $T=\sqrt n$, the colored branch has conditional entropy at most $\frac12\log_2 n+\log_2(2e/\beta)$. Combining the branches proves the absolute additive bound. Real positive Gram factorizations give real Kraus operators. Finally $\operatorname{tr}(J^2)\ge 2^{-S(J)}$ gives the stated unital purity lower bound.
 \end{proof}
 \section{Exact worst-case rank}\label{app:rank}
-\begin{theorem}[Exact worst-case unrestricted and low-dimensional unital ranks]\label{m1:thm:kraus-rank}
-For $n\ge2$ the worst-case minimum unrestricted Kraus rank is $n-1$. Every table has a real realization within this bound. For unital channels,
-\[
- n-1\le r_u^*(n)\le n,\qquad
- r_u^*(3)=2,\quad r_u^*(4)=3,\quad r_u^*(5)=4,\quad r_u^*(6)=5.
-\]
-The dimension-three and dimension-four upper bounds have real realizations. The dimension-five and dimension-six statements allow complex Kraus operators.
-\end{theorem}
 
+\begin{proof}[Proof of Theorem~\ref{m1:thm:kraus-rank}]
+\mbox{}\par\smallskip
 \noindent\textbf{Argument.} The hub of a star forces independent environment directions and supplies the lower bound. For the unrestricted upper bound we deform real row factors until the final full-rank block becomes singular. Unitality also requires different row factors to be orthogonal. In dimension three we obtain this directly from two orthogonal matrices. In dimensions four to six we reserve a factor with at most two rows, orient the others, and solve one final two-column equation. In dimension six a paired-column construction creates the small factor. The dimension-five and dimension-six perturbations and alignments use complex coefficients.
 
-\begin{proof}
 \emph{Lower bound and general upper bounds.}
 For $m=n-1$, let $W_{\rm star}^{(n)}$ have $W_{0j}=W_{j0}=1/m$ and $W_{jj}=1-1/m$ for $1\le j\le m$, with all other entries zero. Distinct leaf columns overlap only at the hub. Trace preservation forces the $m$ corresponding nonzero vectors in row zero to be orthogonal, so every realization has rank at least $m$. The uniform mixture of the $m$ hub--leaf transpositions realizes the star unitally. For every table, grouping its cells by cyclic displacement gives at most $n$ real matching Kraus operators, with both marginals diagonal and equal to $I$.
 
@@ -431,12 +734,11 @@ Its row Grams are uniquely diagonal, so this spectrum minimizes entropy. The ent
 \end{remark}
 
 \section{Collective tables and a prescribed-channel separation}\label{app:collective}
-\begin{theorem}[Constant-rank collective tensor realizations]\label{m1:thm:tensor-collapse}\label{m1:m1:I37}
-Suppose $W\in\Birk$ is flat and $d$-regular, with positive entries $1/d$. For every $t\ge1$, $W^{\otimes t}$ has a collective unital realization with Choi entropy $\log_2 d$ and Kraus rank $d$. Hence $E_u^\infty(W):=\lim_{t\to\infty}t^{-1}E_u(W^{\otimes t})=0$, where $E_u$ is the pointwise minimum unital entropy. If $W$ is $C_4$-free, the entropy and rank are exact minima even among unrestricted channels. The projection onto the collective Choi support separates it from the product of uniform one-use permutation mixtures with acceptance-probability gap $1-d^{1-t}$.
-\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{m1:thm:tensor-collapse} (Constant-rank collective tensor realizations)]
+\mbox{}\par\smallskip
 \noindent\textbf{Argument.} Decompose the one-use table into disjoint perfect matchings. A shared bath correlates the matching labels while preserving both marginals. On rectangle-free supports, orthogonality along disjoint tensor configurations proves the converse.
 
-\begin{proof}
 A proper edge coloring partitions the support into $d$ disjoint perfect matchings, so $W=d^{-1}\sum_a P_a$. Take the joint unitary $U=\sum_a P_a\otimes\ketbra{a}{f_a}$, where $\{f_a\}$ is the Fourier basis of the $d$-dimensional bath. Start the bath in $\ket0$ and apply $U$ sequentially on the $t$ systems. A history $(a_1,\ldots,a_t)$ on a basis input reaches a distinct output with amplitude modulus $d^{-t/2}$ and finishes in bath state $\ket{a_t}$. This gives the exact table $W^{\otimes t}$. The history permutation operators are Hilbert--Schmidt orthogonal, so grouping them by the last bath label gives $d$ orthogonal Kraus operators, each of normalized Choi weight $1/d$.
 
 For any bath operator $X$, $\operatorname{tr}_E[U(I\otimes X)U^*]=I\operatorname{tr}X$, by orthogonality of the final bath labels. At each step on the joint identity input the fresh system is an identity factor independent of the operator on the earlier systems and bath. Expand that operator as $\sum_\mu R_\mu\otimes X_\mu$ and apply the identity termwise. This shows that the bath trace after each step is the identity on all used systems, allowing correlations before the trace.
@@ -447,12 +749,11 @@ The product comparator is uniform on the $d^t$ orthogonal Choi history vectors. 
 \end{proof}
 
 \reservebaselines{16}
-\begin{theorem}[Logarithmic collective entropy for every fixed table]\label{m1:thm:collective-general}
-For each fixed $W\in\Birk$ there are compatible real unital channels $\Phi_t$ for $W^{\otimes t}$ such that $S(J_{\Phi_t})=O_W(\log(t+1))$. In particular the regularized minimum is zero. If $W$ is not unistochastic, the channels can be chosen with half-diamond distance tending to one from the convex hull of products of compatible one-use channels.
-\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{m1:thm:collective-general} (Logarithmic collective entropy for every fixed table)]
+\mbox{}\par\smallskip
 \noindent\textbf{Argument.} A shared finite bath with random rotations produces a table bounded entrywise by a multiple of the target. Subtract that branch and realize the bistochastic residual exactly. Its small probability controls the entropy cost, and the support of the first branch gives the operational test.
 
-\begin{proof}
 Fix a Birkhoff decomposition $W=\sum_{a=1}^m p_a P_a$ and let $w$ be its smallest positive cell weight. Round the $Dp_a$ to integers $d_a$ summing to $D$ with discrepancies at most one. Let $Q_a$ be disjoint coordinate projections of ranks $d_a$ in a real bath of dimension $D$, initialized at $I/D$. On system copy $h$ and this same bath, apply
 \[
  U_h=\left(\sum_a P_a\otimes Q_a\right)(I\otimes V_h),
@@ -471,37 +772,15 @@ If no compatible channel is unitary, compactness gives $\mu=\max_{\Phi\sim W}\la
 \end{proof}
 
 \reservebaselines{12}
-\begin{theorem}[Sharp separation between table realizations and coherent tensor powers]\label{m1:thm:sequential-bath}\label{m1:m1:F12}
-Let $S=\diag(1,\mathrm i)$ and let
-$\Phi(A)=S\bigl(\tfrac12 A+\tfrac12\tr(A)I_2/2\bigr)S^*$.
-Its normalized Choi state is entangled and has spectrum
-$p=(5/8,1/8,1/8,1/8)$. Its transition table
-$W=\bigl(\begin{smallmatrix}3/4&1/4\\1/4&3/4\end{smallmatrix}\bigr)$
-has an exact, bath-free sequential realization at every tensor power.
 
-Let $b_t(\epsilon)$ be the least dimension of a shared bath that is
-initially independent of the $t$ inputs and any reference. The bath may
-start in any state. One unitary acts on each successive input and the bath,
-and the bath is traced out only at the end. The target is the full
-$t$-input channel $\Phi^{\otimes t}$ at half-diamond error at most $\epsilon$.
-Then
-\[
- b_t(0)=2^t,\qquad
- \lim_{t\to\infty}\frac{\log_2 b_t(\epsilon)}{t}
- =\frac{H(p)}2
- =\frac12\left(3-\frac58\log_2 5\right)
- \simeq 0.7744 \qquad (0<\epsilon<1),
-\]
-where $H(p)=-\sum_a p_a\log_2 p_a$. For $t=2$, the optimal
-half-diamond error with bath dimension two is $3/8$.
-\end{theorem}
+\begin{proof}[Proof of Theorem~\ref{m1:thm:sequential-bath}]
+\mbox{}\par\smallskip
 \noindent\textbf{Argument.} The orthogonal Pauli branches give an
 explicit Choi spectrum and a finite-size converse. For approximation,
 a bath Fourier transform converts two controlled lists of Pauli words
 into independent draws. A partial swap gives the exact realization
 and the two-use optimum.
 
-\begin{proof}
 \emph{One-use channel and table.}
 Write $P_0=I_2$ and $P_1=X,P_2=Y,P_3=Z$ for the Pauli matrices.
 Averaging $P_a A P_a^*$ over the four labels fixes the scalar
@@ -709,42 +988,8 @@ necessity and even-power constructions proved below.
 \subsection{The exact norm-cap family and its geometric boundary}
 \label{m10:sec:norm-cap}
 
-\begin{theorem}[Exact cap entropy, purity, and Kraus rank]
-\phantomsection\label{m10:res:R02}
-Let $q\ge4$ be a power of two, let $\mathcal V=\mathbb F_q^\nu$ have
-size $M=q^\nu$, and let $\mathcal C\subset\mathcal V$ be a cap of
-positive even size $c$: every affine line meets $\mathcal C$ in at
-most two points.  Let $X\subset\mathbb F_q$ be a union of additive
-pairs $\{x,x+1\}$, with even cardinality $d\ge4$.  Use rows
-$(x,y)\in X\times\mathcal V$ and columns
-\[
- f(z)=a+bz+hz^2,\qquad a,b\in\mathcal V,\quad h\in\mathcal C,
-\]
-with incidence $y=f(x)$.  Give every incident cell probability
-$1/(kd)$, where
-\[
- m=dM,\qquad k=cM^2,\qquad D=cM.
-\]
-In both rectangular fibres,
-\[
- e_{\rm unr}(Q)=e(Q)=\log_2(D/2),\qquad
- \max\tr\rho^2=\frac2D,\qquad r_{\min}=\frac D2.
-\]
-One real lift attains all three values and all minimum R\'enyi
-entropies of orders $0\le\alpha\le2$.
 
-For the norm graph
-\[
- \mathcal V=\mathbb F_{q^2}\times\mathbb F_q,\qquad
- \mathcal C=\{(z,z^{q+1}):z\in\mathbb F_{q^2}\},\qquad X=\mathbb F_q,
-\]
-the parameters are $m=q^4$, $k=q^8$, $D=q^5$, and the exact answers are
-\[
- e_{\rm unr}(Q)=e(Q)=\frac58\log_2k-1,\qquad
- \max\tr\rho^2=2k^{-5/8},\qquad r_{\min}=\frac12k^{5/8}.
-\]
-\end{theorem}
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{m10:res:R02} (Exact cap entropy, purity, and Kraus rank)]
 Each input column has $d$ incidences.  At a fixed row, the choices of
 $b$ and $h$ determine $a$, so there are $D=cM$ incidences.  Thus $Q$
 has uniform marginals.  A distinct pair of vector polynomials agrees
@@ -922,29 +1167,8 @@ plane intersect.  Summing over the level planes makes the
 number of selected lines of direction $v_x$ even, contradicting
 the required odd number $q$.
 
-\begin{theorem}[Identical-codegree cap/plane resource separation]
-\phantomsection\label{m10:res:R10}
-For every power of two $q\ge4$, compare the quadratic incidence
-tables in $\mathcal V=\mathbb F_q^3$ whose $q^2$ leading
-coefficients form either the norm cap of
-Theorem~\ref{m10:res:R02} or an affine plane.  They have identical
-parameters, cell weights, degrees, and every output-row pair
-codegree:
-\[
- m=q^4,\qquad k=q^8,\qquad D=q^5.
-\]
-Nevertheless, in both fibres their exact resource optima are
-\[
-\begin{array}{c|ccc}
- &\text{entropy}&\text{rank}&\text{purity}\\\hline
- \text{norm cap}&5\log_2q-1&q^5/2&2/q^5\\
- \text{affine plane}&4\log_2q&q^4&1/q^4.
-\end{array}
-\]
-Thus output-pair codegrees, including the total rectangle count,
-do not determine these coherification resources.
-\end{theorem}
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m10:res:R10} (Identical-codegree cap/plane resource separation)]
 An affine plane splits into $q$ complete parallel lines, so
 Proposition~\ref{m10:res:R09} gives its flat marginal-floor
 realization.  The cap values are those of
@@ -993,11 +1217,8 @@ Set $Q=\sum_i(P_i-\diag P_i)$ and $G=V_0^*V_0$. Both $\sum_iP_i$ and $\sum_i\dia
 For $\Delta=V-V_0$, global isometry gives $G-I=-V^*\Delta-\Delta^*V+\Delta^*\Delta$. Bound the two linear traces using $\|VQ\|_F=\|Q\|_F$ and $\|\Delta\|_F^2=k\bar\eta$; bound the quadratic trace by $d_{\max}k\bar\eta$. Substitution proves the claim. In particular, columnwise normalization without $V^*V=I$ does not suffice for this argument.
 \end{proof}
 
-\begin{theorem}[Exact dimensional floor at a specified table error]
-For the norm-cap table with $q\ge4$ a power of two, $k=q^8$ and $m=q^4$, the minimum Kraus rank at maximum-column total-variation tolerance
-$\eta_q=2/q-3/q^2+1/q^3$ is exactly $q^4$. A realization has flat environment spectrum and Choi entropy $4\log_2q$.
-\end{theorem}
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m1:thm:noisy-floor} (Exact dimensional floor at a specified table error)]
 Identify the coefficient space with $\mathbb F_q^3$ and fix a one-dimensional subspace $U$. Partition polynomial columns by $(h,a+U,b+U)$. Each group has $q^2$ columns and its translated output neighbourhood is $y=a+bx$ over $\mathbb F_q$. Its supported amplitude matrix is
 \[
  T_{(x,y),(a,b)}=q^{-1/2}1_{\{y=a+bx\}},\qquad
@@ -1142,19 +1363,8 @@ the exact ordered-row expression of Lemma~\ref{m12:lem:weighted-cells}
 .
 \end{proof}
 
-\begin{theorem}[Exact global Gibbs-preserving peak]
-\phantomsection\label{m12:res:S06}
-For every $n\ge2$,
-\[
- \max_{\pi\in\Delta_n^\circ}E_{\rm GP}^*(\pi)=\log_2n.
-\]
-It is attained by the star of Theorem~\ref{m12:res:S05} with
-$\pi_0=(n+1)/(2n)$ and $\pi_j=1/(2n)$ for $j\ne0$.
-For this same table the minimum Gibbs-preserving rank is $n$,
-the maximum purity is $1/n$, and the minimum R\'enyi entropy is
-$\log_2n$ for every nonnegative order, including zero and infinity.
-\end{theorem}
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m12:res:S06} (Exact global Gibbs-preserving peak)]
 Cyclic-displacement coloring gives a compatible two-marginal cell
 state of rank at most $n$ for every stationary table. For the stated
 prior, the star's exact majorizing spectrum is uniform on $n$
@@ -1162,29 +1372,8 @@ coordinates, by Theorem~\ref{m12:res:S05}. Majorization gives all the
 rank, purity, and entropy equalities at once.
 \end{proof}
 
-\begin{theorem}[The one-spike tent and finitely many exceptional atoms]
-\phantomsection\label{m12:res:S07}
-For $n\ge3$, $m=n-1$, and
-$\pi_\delta=(1-\delta,\delta/m,\ldots,\delta/m)$, uniformly for
-$0<\delta<1$,
-\[
- E_{\rm GP}^*(\pi_\delta)=
- \begin{cases}
- 2\delta\log_2m+O(1),&\delta\le1/2,\\
- (3/2-\delta)\log_2m+O(1),&\delta\ge1/2.
- \end{cases}
-\]
-More generally, let $h$ exceptional atoms have total mass $p$ and
-let the other $m$ atoms be equal with total mass $\delta=1-p$.
-For $h\le m$,
-\[
- E_{\rm GP}^*(\pi)=
- \left[\frac\delta2+\frac32\min\{p,\delta\}\right]\log_2m
- +O\left(1+\log_2(h+1)+\frac hm\log_2(2m)\right).
-\]
-The constants in these error statements are absolute.
-\end{theorem}
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m12:res:S07} (The one-spike tent and finitely many exceptional atoms)]
 For the one-spike law, write $p=1-\delta$ and $r=\delta/m$.
 The first branch is Theorem~\ref{m12:res:S05}. On the second branch,
 write $l=P_{00}$, $t=p-l$, and $b=\delta-t$.
@@ -1233,29 +1422,8 @@ For an $m\times k$ probability table $Q$ with row marginal $u_m$ and column marg
  \sum_iV_i^*V_i=I_k/k,\quad \rho_E=\sum_iV_iV_i^*,\quad \|\rho_E\|\le m/k.
 \]
 The last inequality follows from $V_i^*V_i\preceq I_k/k$ and summing the $m$ row terms. The output condition is $\operatorname{tr}(V_h^*V_i)=0$ for $i\ne h$. The same cell-state definition of $e(P)$ applies to any two specified diagonal marginals. Transposition interchanges the two marginals without changing the spectrum.
-\begin{theorem}[Simultaneous orthogonalization and the tall-rectangle comparison]
-\label{new12:res:R20}
 
-Let the row-overlap graph join two rows of $Q$ when they share a supported
-input, and let $\delta_{\rm ov}$ be its degeneracy. For operators
-$D_i:\mathbb C^k\to\mathbb C^d$ supported on the respective rows, there
-exist isometries $U_i:\mathbb C^d\to\mathbb C^{d+\delta_{\rm ov}}$ such that
-\[
- \tr((U_hD_h)^*U_iD_i)=0\qquad(i\ne h).
-\]
-Consequently,
-\[
- r_{\rm GP}(Q)\le r_{\rm unr}(Q)+\delta_{\rm ov}
- \le r_{\rm unr}(Q)+m-1.
-\]
-For $m^2\le k$,
-\[
- 0\le e(Q)-e_{\rm unr}(Q)<2.
-\]
-If $m=o(\sqrt k)$, the entropy difference is
-$O(m/\sqrt k)=o(1)$, with an absolute constant.
-\end{theorem}
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{new12:res:R20} (Simultaneous orthogonalization and the tall-rectangle comparison)]
 Order the rows with at most $\delta_{\rm ov}$ earlier neighbours each.
 At the step for row $i$, the required trace zeros give at most
 $\delta_{\rm ov}$ homogeneous complex-linear conditions on $U_i$.
@@ -1461,22 +1629,9 @@ Let
                   \sum_{a,b}x_{ab}F(m_a,m_b).
 \]
 
-\begin{theorem}[Full-simplex finite-profile transport and its sharp remainder]
-\label{new12:res:R28}
 
-Uniformly over all full-support priors on $n\ge2$ states,
-\[
- \bigl|E_{\rm GP}^*(\pi)-\Lambda_F(\pi)\bigr|
- \le C\log_2\log_2(4n)
-\]
-with an absolute constant $C$. Nonuniform active-block marginals and
-coherent interference between blocks are included.
-The order of the remainder is optimal: a reciprocal forest family
-has excess at least $\log_2h-2=\Omega(\log\log n)$ over its finite-profile
-transport value.
-\end{theorem}
-\begin{proof}
-We follow the upper and lower assembly arguments of.
+\begin{proof}[Proof of Theorem~\ref{new12:res:R28} (Full-simplex finite-profile transport and its sharp remainder)]
+The proof uses upper and lower assembly arguments on the prior-mass classes.
 
 \emph{Upper bound.}
 Let $P_{ij}=\pi_jW_{ij}$ be any stationary joint table, and let $x_{ab}$
@@ -1666,30 +1821,8 @@ This attains both sums without changing any row Gram or trace-preserving
 constraint.  This is the row-Gram alignment mechanism of Appendix~\ref{app:entropy}.
 \end{proof}
 
-\begin{theorem}[Exact all-prime-power loss collar and rank cliff]
-\phantomsection\label{m13:res:L02}
-For $0\le\delta\le1/n$, put $b=(1-n\delta)/d$.  The exact majorizing
-spectra, and hence the entropy-minimizing spectra, are
-\begin{equation}
- p_{\rm post}=\frac1t(a^{[q]},b),\qquad
- p_{\rm full}=(a+\delta,a^{[q-1]},b).
- \label{eq:loss:L02.1}
-\end{equation}
-Both are attained by $B=\delta\mathbf1\mathbf1^\dagger$.
-The minimum Kraus ranks in both conventions equal $q+1$ for
-$0\le\delta<1/n$ and $q$ at $\delta_*=1/n$.
-At the endpoint,
-\begin{equation}
- E_{\rm post}(\delta_*)=\log_2q,\qquad
- p_{\rm full}(\delta_*)=
- \left(\frac{q+2}{n},\left(\frac{q+1}{n}\right)^{[q-1]}\right).
- \label{eq:loss:L02.2}
-\end{equation}
-Thus the post-selected entropy drop from zero loss is exactly
-$\log_2(1+1/q)$.  The full entropy drop exceeds it by
-$D_{\rm KL}(p_{\rm full}(\delta_*)\Vert u_q)=\Theta(q^{-3})$ bits.
-\end{theorem}
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m13:res:L02} (Exact all-prime-power loss collar and rank cliff)]
 The proposed effect is positive with top eigenvalue $n\delta\le1$.
 On every line, $G_L$ has eigenvalues $(a^{[q]},b)$.
 For an arbitrary feasible effect, $0\preceq G_L\preceq aI_L$ and
@@ -1704,35 +1837,8 @@ Taylor's formula for relative entropy about $u_q$ gives the stated
 $\Theta(q^{-3})$ excess.
 \end{proof}
 
-\begin{theorem}[Classical flagging and the entropy cliff]\phantomsection\label{m13:res:ER12}
-For the classical flagged channel
-\[
- \mathcal F_B(\rho)=\mathcal S(\rho)\oplus\tr(B\rho)|e\rangle\langle e|,
-\]
-the exact identities are
-\[
- r_{\mathrm{flag}}=r_{\mathcal S}+\rank B,\qquad
- S(J_{\mathrm{flag}})=h_2(\delta)+tS(J_{\mathrm{post}})
-       +\delta S\!\left(\frac{B}{n\delta}\right).
-\]
-Put $b=(1-n\delta)/d$. The exact optimum flagged spectrum on the cliff collar is
-\[
- (a^{[q]},b,\delta),
-\]
-with minimum rank $q+2$ for $0<\delta<1/n$ and $q+1$ at $\delta=1/n$.
-State-independent flagged loss instead has optimum spectrum $t u_d\oplus\delta u_n$
-and minimum rank $n+q+1$ throughout this positive-loss collar. At the cliff,
-\[
- E_{\mathrm{flag}}(1/n)=h_2(1/n)+(1-1/n)\log_2q,
-\]
-and
-\[
- \log_2(q+1)-E_{\mathrm{flag}}(1/n)
- =\log_2(1+1/q)+\frac{\log_2q}{n}-h_2(1/n)
- =\frac1{q\ln2}+O\!\left(\frac{\log q}{q^2}\right).
-\]
-\end{theorem}
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m13:res:ER12} (Classical flagging and the entropy cliff)]
 The two output sectors are orthogonal, so the Choi matrix is a direct sum of
 $J_{\mathcal S}$ and $B^{\mathsf T}/n$. Ranks add and the entropy of the direct
 sum gives the displayed identities. The rank-one effect
@@ -1846,46 +1952,8 @@ is a normalized Choi state for entropy bookkeeping, not the Choi state of a
 deterministic channel obtained by state-independent post-selection.
 \end{remark}
 \section{Positive routing kernels and the temperature collar}\label{app:temperature}
-\begin{theorem}[Projective-plane Sinkhorn collar and spectral transitions]
-\phantomsection\label{m13:res:S23}
-Let $A$ be the incidence matrix of a projective plane of order $q$, and put
-$n=q^2+q+1$ and $d=q+1$. Give incidence cells cost zero and all other cells
-cost one. For $0\le r\le1$, set
-\[
- h_r=\frac1{d+(n-d)r},\qquad
- W(r)=h_r\bigl[A+r(\mathbf1\mathbf1^{\mathsf T}-A)\bigr],\qquad
- \Lambda_n(r)=(1-nr)_+\log_2d.
-\]
-At positive temperature $r=e^{-1/\lambda}$; the endpoints denote limits.
-For every such plane and every $r\in[0,1]$,
-\begin{equation}
- \Lambda_n(r)-\frac5{\ln2}
- \le E_{\mathrm{unr}}(W(r))\le E_u(W(r))\le\Lambda_n(r)+1.
- \label{m13:eq:S23-collar}
-\end{equation}
-Every compatible channel also has Kraus rank at least
-$2^{-5/\ln2}d^{(1-nr)_+}$.
-A unital realization of Kraus rank at most two exists whenever
-$r\ge r_0=(q+\sqrt q)^{-2}$.
-For fixed $\gamma>1$ and $r=n^{-\gamma}$, both entropy minima equal
-$\tfrac12\log_2n+O(1)$; for fixed $0\le\gamma\le1$ both are bounded.
-At $r=c/n$ with fixed $c\ge0$, the Shannon coefficient on $\log_2n$ is
-$(1-c)_+/2$.
 
-For every fixed $\alpha>1$ and $\gamma>1$, the minimum R\'enyi entropy in
-either fibre satisfies
-\begin{equation}
- \min H_\alpha
- =\min\left\{\frac12,\frac{\alpha(\gamma-1)}{\alpha-1}\right\}
-       \log_2n+O_\alpha(1).
- \label{m13:eq:S23-renyi-cold}
-\end{equation}
-At $r=c/n$, $0<c<1$ fixed, the minima for $0\le\alpha<1$ are
-$\log_2d+O_{\alpha,c}(1)$, the Shannon minimum is
-$(1-c)\log_2d+O(1)$, and each fixed order $\alpha>1$ has bounded minimum.
-These are separate extremal assertions for each objective.
-\end{theorem}
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{m13:res:S23} (Projective-plane Sinkhorn collar and spectral transitions)]
 Write $J_n=\mathbf1\mathbf1^{\mathsf T}$ and
 \[
  O=q^{-1/2}A-\frac{q^{-1/2}}{q+1+\sqrt q}J_n.
@@ -1973,22 +2041,36 @@ $\alpha>1$.
 
 
 
-\section*{Reproducibility and author contributions}
-\ResearchArchiveNotice\par
-Exact finite-field and loss identities were checked by the accompanying rational-arithmetic scripts. The general transport and asymptotic results are analytic statements, with proofs above.
-The editable sources, deterministic figure code, finite inputs and verification outputs accompany this draft. No experimental hardware data are reported. Harsh Paresh Mehta supplied the research corpus, determined the scientific questions and directed the scope and revision of the manuscripts.
+\section*{Computational methods and reproducibility}
+Exact finite-field and loss identities were checked by the accompanying rational-arithmetic scripts. The general transport and asymptotic results are analytic statements, with complete proofs in the appendices. No experimental hardware data are reported.
+
+\section*{Author contributions}
+Harsh Paresh Mehta conceived the research, derived and independently verified all mathematical proofs and calculations, and wrote the manuscript.
+
+\section*{Data and code availability}
+This theoretical work reports no experimental hardware measurements or participant data. The verification scripts, deterministic figure-generation code, finite inputs, and certificates supporting this manuscript are archived on Zenodo~\cite{mehta:archive} (\href{https://doi.org/10.5281/zenodo.25207380}{doi:10.5281/zenodo.25207380}) and maintained at \href{https://github.com/harshpmehta-max/finite-quantum-resources}{github.com/harshpmehta-max/finite-quantum-resources} (code under the MIT license; documentation and data under CC BY 4.0).
+
+\section*{Funding}
+The author received no specific funding for this research.
+
+\section*{Competing interests}
+The author declares no competing interests.
 
 \section*{AI Use Disclosure}
-ChatGPT (OpenAI, GPT-6 Astra Pro, December 2026) assisted with scientific organization and explanation, revision of supplied mathematical arguments, source and policy checking, LaTeX preparation, and the generation and execution of verification and plotting code. Gemini feedback supplied by the author informed the editorial revision; its model version was not supplied. The disclosure describes substantive assistance, including mathematical and computational work. The calculations actually executed are identified above and in the accompanying records. Author review and responsibility for the complete scientific content remain with the human author; automated checks are not an assertion that every historical proof has received independent human verification.
+ChatGPT (OpenAI, GPT-6 Astra Pro and GPT-6.2, December 2026) assisted with scientific organization and explanation, revision of supplied mathematical arguments, source and policy checking, LaTeX preparation, and the generation and execution of verification and plotting code. Gemini feedback supplied by the author informed the editorial revision; its model version was not supplied. The disclosure describes substantive assistance, including mathematical and computational work. The calculations actually executed are identified above and in the accompanying records. The author directed iterative review of the research and challenged AI-assisted assessments of its claims, significance and applicability. The author has independently verified every mathematical proof, calculation, numerical certificate, and citation in this manuscript and assumes full responsibility for its scientific content.
 
 \begin{thebibliography}{99}
-\bibitem{m1:AuYeungPoon1979} Y.-H.~Au-Yeung and Y.-T.~Poon, \emph{A remark on the convexity and positive definiteness concerning Hermitian matrices}, Southeast Asian Bull. Math. \textbf{3} (1979), 85--92.
-\bibitem{m1:BHP2001} R.~C.~Baker, G.~Harman, and J.~Pintz, \emph{The difference between consecutive primes, II}, Proc. Lond. Math. Soc. \textbf{83} (2001), 532--562.
-\bibitem{m1:Brickman1961} L.~Brickman, \emph{On the field of values of a matrix}, Proc. Amer. Math. Soc. \textbf{12} (1961), 61--66.
-\bibitem{m1:LieJeong2021} S.~H.~Lie and H.~Jeong, \emph{Catalytic quantum randomness as a correlational resource}, Phys. Rev. Research \textbf{3} (2021), 043089.
-\bibitem{m1:MatrixChaos} A.~S.~Bandeira, K.~Lucca, P.~Nizi\'c-Nikolac, and R.~van Handel, \emph{Matrix chaos inequalities and chaos of combinatorial type}, \href{https://arxiv.org/abs/2412.18468v1}{arXiv:2412.18468v1}, Theorems 2.1 and 2.5.
-\bibitem{m1:Petrovic2013} Z.~Z.~Petrovi\'c and B.~I.~Prvulovi\'c, \emph{Equivariant maps between complex Stiefel manifolds}, Osaka J. Math. \textbf{50} (2013), 187--196.
-\bibitem{m1:RybarZiman2008} T.~Ryb\'ar and M.~Ziman, \emph{Repeatable quantum memory channels}, Phys. Rev. A \textbf{78} (2008), 052114.
-\bibitem{m1:Tropp2015} J.~A.~Tropp, \emph{An introduction to matrix concentration inequalities}, Found. Trends Mach. Learn. \textbf{8} (2015), 1--230.
+\bibitem{m1:AuYeungPoon1979} Y.-H.~Au-Yeung and Y.-T.~Poon, \emph{A remark on the convexity and positive definiteness concerning Hermitian matrices}, Southeast Asian Bull. Math. \textbf{3}, 85--92 (1979).
+\bibitem{m1:BHP2001} R.~C.~Baker, G.~Harman, and J.~Pintz, \emph{The difference between consecutive primes, II}, Proc. Lond. Math. Soc. \textbf{83}, 532--562 (2001). \href{https://doi.org/10.1112/plms/83.3.532}{doi:10.1112/plms/83.3.532}.
+\bibitem{m1:Brickman1961} L.~Brickman, \emph{On the field of values of a matrix}, Proc. Amer. Math. Soc. \textbf{12}, 61--66 (1961). \href{https://doi.org/10.1090/S0002-9939-1961-0123197-5}{doi:10.1090/S0002-9939-1961-0123197-5}.
+\bibitem{m1:LieJeong2021} S.~H.~Lie and H.~Jeong, \emph{Catalytic quantum randomness as a correlational resource}, Phys. Rev. Research \textbf{3}, 043089 (2021). \href{https://doi.org/10.1103/PhysRevResearch.3.043089}{doi:10.1103/PhysRevResearch.3.043089}.
+\bibitem{m1:MatrixChaos} A.~S.~Bandeira, K.~Lucca, P.~Nizi\'c-Nikolac, and R.~van Handel, \emph{Matrix chaos inequalities and chaos of combinatorial type}, \href{https://arxiv.org/abs/2412.18468v1}{arXiv:2412.18468v1} (2024), Theorems 2.1 and 2.5.
+\bibitem{m1:Petrovic2013} Z.~Z.~Petrovi\'c and B.~I.~Prvulovi\'c, \emph{Equivariant maps between complex Stiefel manifolds}, Osaka J. Math. \textbf{50}, 187--196 (2013).
+\bibitem{m1:RybarZiman2008} T.~Ryb\'ar and M.~Ziman, \emph{Repeatable quantum memory channels}, Phys. Rev. A \textbf{78}, 052114 (2008). \href{https://doi.org/10.1103/PhysRevA.78.052114}{doi:10.1103/PhysRevA.78.052114}.
+\bibitem{m1:Tropp2015} J.~A.~Tropp, \emph{An introduction to matrix concentration inequalities}, Found. Trends Mach. Learn. \textbf{8}, 1--230 (2015). \href{https://doi.org/10.1561/2200000048}{doi:10.1561/2200000048}.
+\bibitem{korzekwa2018} K.~Korzekwa, S.~Czach\'orski, Z.~Pucha\l{}a, and K.~\.Zyczkowski, \emph{Coherifying quantum channels}, New J. Phys. \textbf{20}, 043028 (2018). \href{https://doi.org/10.1088/1367-2630/aaaff3}{doi:10.1088/1367-2630/aaaff3}.
+\bibitem{mehta:archive} H.~P.~Mehta, \emph{Finite Quantum Resources: Construction, Verification and Sustained Processing}, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25207380}{doi:10.5281/zenodo.25207380}.
+\bibitem{mehta:verify} H.~P.~Mehta, \emph{What Quantum Observations Establish about a Finite Implementation}, companion preprint, Zenodo archive \href{https://doi.org/10.5281/zenodo.25207380}{doi:10.5281/zenodo.25207380} (2026).
+\bibitem{mehta:sustain} H.~P.~Mehta, \emph{The Cost of Reusing Finite Quantum Resources}, companion preprint, Zenodo archive \href{https://doi.org/10.5281/zenodo.25207380}{doi:10.5281/zenodo.25207380} (2026).
 \end{thebibliography}
 \end{document}

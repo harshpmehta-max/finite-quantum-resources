@@ -1,8 +1,8 @@
 \input{common}
-\newcommand{\runningtitle}{Sustain · Repeated finite resources}
+\newcommand{\runningtitle}{The Cost of Reusing Finite Quantum Resources}
 \begin{document}
 
-\papertitle{Paper III · Sustain}{The Cost of Reusing Finite Quantum Resources}{Repeated quantum processing requires resources for retaining information, reaching it through local interactions, preparing control programs and restoring auxiliary systems. We study these obligations for closed finite baths and strictly energy-conserving thermal implementations. Starting from the established unrestricted memory characterization, we give a sharp universal fixed-error threshold and a specialized local construction with matching exponential-in-depth-squared memory excess. An explicit four-qubit line realizes two adaptive Pauli-channel calls in six matching layers. Arithmetic classifies exactly reusable digital eigenprograms, while return and reset results distinguish a small entropy gain from a genuinely reusable auxiliary system. Complete thermal-shell compatibility yields an explicit dimension-independent error floor and a physical comparator with identical populations and retained coherences. Exact beta-swap calibration, a matched balanced-exchange bath law and shrinking-intensity sequential bounds show several distinct accuracy costs. A common-shell test excludes multi-round records that pass separate scalar consistency checks. Each result identifies its initialization, interaction, error and limit conventions, with the selected constructions and proofs included locally.}
+\papertitle{}{The Cost of Reusing Finite Quantum Resources}{Repeated quantum processing requires resources for retaining information, reaching it through local interactions, preparing control programs and restoring auxiliary systems. We study these obligations for closed finite baths and strictly energy-conserving thermal implementations. Starting from the established unrestricted memory characterization, we give a sharp universal fixed-error threshold and a specialized local construction with matching exponential-in-depth-squared memory excess. An explicit four-qubit line realizes two adaptive Pauli-channel calls in six matching layers. Arithmetic classifies exactly reusable digital eigenprograms, while return and reset results distinguish a small entropy gain from a genuinely reusable auxiliary system. Complete thermal-shell compatibility yields an explicit dimension-independent error floor and a physical comparator with identical populations and retained coherences. Exact beta-swap calibration, a matched balanced-exchange bath law and shrinking-intensity sequential bounds show several distinct accuracy costs. A common-shell test excludes multi-round records that pass separate scalar consistency checks. Each result identifies its initialization, interaction, error and limit conventions, with the selected constructions and proofs included locally.}
 
 \section{Repeated operation creates a different resource problem}
 
@@ -10,6 +10,12 @@ The common design principle is to include the finite auxiliary resource in the s
 A successful single gate does not determine how long a closed processor can keep operating. A channel can transfer information into its auxiliary system on each use. If that information is never removed, the retained system must have enough capacity for the whole sequence. Local gates constrain how rapidly that capacity can be reached. Returning a designated register does not necessarily remove information from retired registers. A thermal initializer further ties the available spectrum to the bath Hamiltonian.
 
 This paper makes those distinctions quantitative. Its audience includes researchers designing channel simulators, reusable quantum control, finite thermal machines and architectures with restricted interfaces. The results give resource laws, explicit finite circuits and thermal constructions with the relevant initialization and replacement costs counted.
+
+\paragraph*{Relationship to earlier work.}
+Repeatable memory channels~\cite{rybar2008} address the realization of a channel on successive individual inputs. Our error test instead controls the entire process, including correlations with references and between rounds. Douglas~\cite{douglas} establishes the unrestricted closed-device rate and its initial-entropy tradeoff; the vanishing-error rate, two-budget argument and exact-extension comparison in Appendix~\ref{app:memory} are treated as shared foundations. The fixed-error refinement and the specialized local-depth construction are the distinct repeated-use questions addressed here.
+
+\paragraph*{Related work in companion preprints.}
+Companion preprints separate collective table realization from a prescribed full channel~\cite{mehta:construct} and develop resource-distance and observational certificates~\cite{mehta:verify}. In particular, Appendix~\ref{app:weyl-summary} below summarizes the 36-level irrational-Weyl support-leakage bound whose complete step-by-step derivation is given in Ref.~\cite{mehta:verify} (Appendix~G); the additional results proved here are the transfer to an arbitrary physical bath, the local causal-cone converse, and the matching scheduled adaptive construction.
 
 \subsection{The repeated-use contract}
 At horizon $t$, one finite bath starts independently of every input and reference. Round $j$ applies a predetermined unitary to the current input and that bath, releases the output, and keeps the bath. All retained seeds, routing registers, flags and scratch space count. A static test compares the full input--output channel with $\Phi^{\otimes t}$ in half diamond norm. An adaptive test may choose the next input coherently using a retained reference and earlier outputs. Its error is half strategy distance.
@@ -25,6 +31,16 @@ Douglas gives the closed repeated-use resource characterization and its two entr
 
 The fixed-error question is different. For \emph{every} finite square channel and $0<\epsilon<1/2$, the ordinary limiting rate still equals $(H+\Irr)/2$, statically and adaptively. The universal threshold cannot be extended past one half without extra channel assumptions. A tagged replacement channel already has a strictly smaller achievable rate at error exactly $1/2$. Appendix~\ref{app:memory} gives the spectral-splitting converse and the explicit allocation construction.
 
+\begin{theorem}[Unrestricted repeated-use baseline, after Douglas]\label{m4:thm:F01}
+The static and adaptive vanishing-error dimension rates are $(H+\Irr)/2$. The converse uses the two budgets in Appendix~\ref{app:memory}; adaptive achievability is the closed repeated-use characterization in~\cite{douglas}, with all clocks, seeds, workspace and retained registers charged. The exact variational representation is justified by the local repair and minimax argument in Appendix~\ref{app:memory}.
+\end{theorem}
+
+\begin{theorem}[Universal fixed-error threshold]\label{m4:thm:F02}
+For every $0<\epsilon<1/2$, the ordinary limits of $t^{-1}\log_2 b_t(\epsilon)$ and its adaptive version equal $(H+\Irr)/2$. The universal interval is sharp: a tagged replacer has a strictly smaller achievable rate at $\epsilon=1/2$.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Theorem~\ref{m4:thm:F01} combines two entropy budgets on the same initial bath spectrum—one from $t$-round gain telescoping and one from a purified complementary-entropy probe—with a dimension-independent Choi-extension repair and Sion's minimax theorem. Theorem~\ref{m4:thm:F02} upgrades the converse to any fixed $0<\epsilon<1/2$ by splitting off the top $2^{ta}$ bath eigenvalues and applying the entropy accumulation theorem to an occasional-tomography test on the remaining spectral tail, while a tagged replacement channel attains a strictly smaller adaptive rate at $\epsilon=1/2$. Complete proofs are in Appendix~\ref{app:memory}.
+
 \impact{Operational meaning}{Permitting a small fixed overall failure probability does not automatically save a positive fraction of asymptotic memory. In contrast, allowing error at the universal threshold can change the optimum. A per-call error and an error for the entire sequence are different budgets.}
 
 \section{Local depth buys access to memory}
@@ -39,9 +55,27 @@ Extra local depth gives a quantitatively controlled approach to the unrestricted
 
 The proof has three parts with distinct physical roles: a support-leakage estimate detects the irrational relations in finite matrix sectors; a spectral-cut argument transfers that obstruction to arbitrary mixed initial baths; and a scheduled two-bank construction achieves the matching order without selecting a seed separately for each tester. All three appear locally in Appendix~\ref{app:locality}.
 
+\begin{theorem}[Local memory excess of the irrational Weyl channel]\label{m3:thm:F08}
+For the rank-sixteen channel \(\Phi_\omega:M_{36}\to M_{36}\) specified in Appendix~\ref{app:weyl-masks}, there are positive constants \(c_1,c_2,C_1,C_2\) such that, at every sufficiently large fixed matching depth \(d\),
+\[
+ c_1e^{-C_1d^2}\le R_d(\Phi_\omega)-H(\Phi_\omega)/2
+ \le R_d^{\rm ad}(\Phi_\omega)-H(\Phi_\omega)/2
+ \le C_2e^{-c_2d^2}.
+\]
+Consequently the minimum depth achieving excess at most \(\xi\) is of order \(\sqrt{\ln(1/\xi)}\) as \(\xi\downarrow0\), for either error criterion.
+\end{theorem}
+
+\noindent\emph{Proof idea.} On a 2D nearest-neighbour grid, a depth-$d$ causal cone accesses at most $s_d\le 2^{C(d+1)^2}$ bath dimensions; data processing on the cone and a direct spectral-cut leakage inequality transfer the $\ell_b(P)\ge c'b^{-4/5}$ support bound to arbitrary mixed initial baths, giving the lower bound $c_1 e^{-C_1 d^2}$. The matching adaptive upper bound interleaves a finite collar completion of $\Phi_\omega$ across two alternating storage banks scrambled by a single counted random Clifford program. Complete proof in Appendix~\ref{app:locality}.
+
 
 \subsection{A four-qubit construction for two complete uses}
 For every qubit Pauli channel there is an explicit circuit on the line $S-B_0-T_1-T_2$: three bath qubits, seven neighbouring two-qubit gates, six matching layers in total, and no intermediate measurement. Each call occupies three layers. The same bath serves both inputs, and the resulting two-use process is exact even against an adaptive tester. Appendix~\ref{app:pauli} specifies its initial mixed state and every gate, including deterministic probability endpoints.
+
+\begin{proposition}[Two adaptive uses in six matching layers]\label{new3:prop:E09}
+For any Pauli law \(p\) in the order \(I,X,Y,Z\), a bath of three qubits realizes two independent adaptive uses exactly. It uses seven two-qubit gates, six matching layers and no intermediate measurement.
+\end{proposition}
+
+\noindent\emph{Proof idea.} Conditioning on the initial classical pair $(a,m)$ on $B_0,T_1$ with a nonorthogonal conditional program $u_m$ on $T_2$, round~1 executes $Z^m X^a$ and moves $u_m$ to $T_1$; round~2 applies an $XX$-pulse, a controlled refresh unitary $\mathcal U(B_0,T_1)$, and a final controlled-$Z$ so that the orthogonal output bath labels reproduce the exact Pauli law conditionally for any adaptive tester. Complete proof in Appendix~\ref{app:pauli}.
 
 This is a finite circuit-design benchmark alongside the asymptotic depth law. It can be simulated directly and compiled to a chosen processor. Its layer count treats an arbitrary continuous two-qubit unitary as elementary; native-gate decomposition, bath preparation and device errors must be accounted for in a hardware implementation.
 
@@ -60,6 +94,14 @@ For every fixed algebraic unit phase outside the exact class, the optimal local 
 \]
 as the number of calls grows. The lower bound includes arbitrary program amplitudes; the upper bound uses a true eigenstate of a finite local reflection product. Its program dimension and workspace are counted. Appendix~\ref{app:arithmetic} proves the classification and the matched order.
 
+\begin{theorem}[Arithmetic classification of reusable finite programs]\label{m3:thm:F09}
+A finite circuit implements \(\Ad_{D_z}\) exactly with a finite quantum program if and only if \(z\) is algebraic, integral over \(\mathbb Z[1/2]\), and every algebraic conjugate has modulus one. In this case one fixed program suffices at all horizons. For every other fixed algebraic unit phase, the optimal depth at fixed full-process tolerance \(0<\epsilon<1\) is \(\Theta_z(\sqrt{\ln\ln t})\) as \(t\to\infty\), with constants allowed to depend on the fixed tolerance. The lower bound holds for static tests and the constructive upper bound for adaptive tests. In particular \(z=(3+4i)/5\) has this matching depth law.
+\end{theorem}
+
+\noindent\emph{Proof idea.} A Bell-probe test on a depth-$d$ Clifford+T cone bounds $|\det(zI-T)|$ in terms of the one-use deficit; taking the norm polynomial over $\mathbb Q(\zeta_8)$ yields an integer polynomial whose nonvanishing at $z$ outside the exact class forces $\delta_d\ge \exp[-\exp(C_z(d+1)^2)]$ and hence $d=\Omega_z(\sqrt{\ln\ln t})$. Conversely, exact synthesis constructs a dyadic orthogonal reflection product via Salez's tree-eigenvalue theorem and Giles--Selinger synthesis, while general algebraic phases are matched at depth $O_z(\sqrt{\ln\ln t})$ by localized rational half-line sections and dyadic Gram reflections. Complete proof in Appendix~\ref{app:arithmetic}.
+
+The impossibility of a fixed finite deterministic processor implementing all unitary channels by varying its program alone is established by Nielsen and Chuang~\cite{nielsen1997}. The question here is different: the finite circuit and program may depend on the target phase. Exact synthesis uses Giles--Selinger~\cite{m3:gs}, with the program supplied in the specified initial state. The result is a target-specific arithmetic classification and depth law, not universal programmable control or an exact clean-state preparation theorem.
+
 \impact{Control design}{The arithmetic criterion decides whether the specified operation has a finite exactly reusable eigenprogram. It also identifies when accuracy across a growing number of calls demands growing depth.}\scopeline{The counted eigenprogram may have arbitrary initial amplitudes. Exact preparation from clean Clifford+T states is a separate requirement. The asymptotic constants depend on the target phase.}
 
 \section{Returning a bath is stronger than keeping its entropy low}
@@ -69,21 +111,109 @@ On the qutrit Werner--Holevo depolarizing ray
 \]
 the irreversibility becomes zero at $\eta=1/9$, whereas exact universal catalytic return first becomes possible at $\eta=1/2$. The interval between them is therefore a concrete regime where entropy-efficient implementation and genuine return have different answers. Appendix~\ref{app:return} proves the one-use boundaries and the corresponding obstruction for exact finite-horizon universal return.
 
+\paragraph*{Return and equilibrium in the literature.}
+Lie and Jeong~\cite{lie2021} characterize catalytic randomness through the partial transpose and distinguish catalytic from general factorizable channels. Lie et al.~\cite{lie2026} further separate catalytic channels from equilibrium-preserving implementations. The tracial boundary on the Werner--Holevo family is due to Haagerup--Musat~\cite{m5:hm}, and the mixed-unitary geometry is studied by Mendl--Wolf~\cite{mendl2009}. We use these established comparisons to locate the zero-irreversibility and return conditions. The result here distinguishes the thresholds in the stated finite-bath model and gives the finite-horizon terminal-return and stationary-faithful implications; it does not claim that the qualitative distinction between equilibration and catalysis is new.
+
 Stationarity also matters. If the same unitary is repeated with a faithful finite initial bath, and the bath returns after $t$ repetitions for every repeated input state, then its prefix marginal is already independent of arbitrary independently selected inputs. The proof uses a common fixed algebra and a finite-dimensional isometry argument. It excludes interpreting a hidden unoccupied clock or a change of gates between rounds as an instance of this stationary theorem.
 
 For open operation, resets must enter the accounting. If a live bath of dimension $b$ and state $\sigma$ is supplemented by an independent fresh bank of dimension $d_F$ and state $\xi$, the two finite-horizon entropy budgets contain $\log_2d_F-S(\xi)$ and $\log_2d_F+S(\xi)$ respectively. The signs differ because one experiment measures entropy capacity and the other measures complementary information. Appendix~\ref{app:reset} includes the continuity terms and terminal-return tolerance. Replacing a used register can restore the designated live bath while exporting information into the retired supply; calling only the marginal entropy change a reset cost misses that resource.
+
+\begin{theorem}[Different boundaries for zero gain and universal return]\label{m4:thm:wh-boundaries}
+The irreversibility is zero exactly when $\eta\ge1/9$. A finite exact universally returning one-use catalyst exists exactly when $\eta\ge1/2$. Exact universal terminal return at any finite horizon also requires $\eta\ge1/2$.
+\end{theorem}
+
+\begin{theorem}[Stationary faithful return]\label{m4:thm:stationary-return}
+Let $T_\rho(h)=\Tr_S U(\rho\otimes h)U^*$, with the same unitary $U$ each round and finite $\sigma>0$. If $T_\rho^t(\sigma)=\sigma$ for every system density $\rho$, then at every prefix the bath marginal is independent of all independently chosen system inputs, and terminal return holds universally.
+\end{theorem}
+
+\begin{proposition}[Universal throughput inequalities with counted resets]\label{m5:prop:I34}
+Let \(K=\min\{\log_2 b,S(\sigma)+f_b(\delta_{\rm ret}/2)\}\), \(B=\max_\rho[S(\rho)-S(\Phi(\rho))]\), and \(f_d(x)=h_2(y)+y\log_2(d-1)\), \(y=\min(x,1-1/d)\), \(f_1=0\). For the counted independent fresh bank \((d_F,\xi)\), \(K-S(\sigma)+\log_2d_F-S(\xi)\ge\max\{t\Delta_e,tB-f_{n^t}(e)\}\) and \(K+S(\sigma)+\log_2d_F+S(\xi)\ge tH-f_{n^{2t}}(e)\).
+\end{proposition}
+
+\noindent\emph{Proof idea.} Theorem~\ref{m4:thm:wh-boundaries} pairs the Haagerup--Musat tracial antisymmetry bound ($w\le 25/27\iff\eta\ge 1/9$) and spectral-cut rounding with partial-transpose unitarity for universal return ($w\le 2/3\iff\eta\ge 1/2$). Theorem~\ref{m4:thm:stationary-return} shows that faithful repeated return induces a common adjoint fixed algebra and compact group of surjective trace-norm isometries that collapse by the parallelogram identity. Proposition~\ref{m5:prop:I34} defers discards across the fresh bank and applies subadditivity and Araki--Lieb to the two probes. Complete proofs are in Appendices~\ref{app:return} and~\ref{app:reset}.
 
 \begin{figure}[ht]\centering\includegraphics[width=\linewidth]{../figures/return_and_depth.pdf}\caption{Left: exact noise boundaries for zero irreversibility and one-use universal catalytic return on the specified ray. Right: the proved logarithmic order of the specialized local memory excess. The envelope drawing is schematic; its plotted constants are not calibrated resource estimates. Deterministic plotting code with AI assistance produces both panels.}\end{figure}
 \section{Strict energy conservation changes the accuracy cost}
 A thermal implementation starts in a finite Gibbs state and uses a unitary commuting with total energy. Checking population balance is insufficient. Coherences with the same energy gap must arise from common operator blocks that satisfy all row and column unitarity equations. Appendix~\ref{app:thermal} gives the exact finite shell compatibility criterion, including the common-block requirement.
 
+\begin{theorem}[Exact Full-Bohr shell compatibility]
+\phantomsection\label{m8:res:E04}
+Fix a finite system Hamiltonian and a target channel specified by its
+full Choi matrix.  It has a realization of the form
+\eqref{m8:e8:thermal-model} if and only if there exist finitely many bath
+energies \(e\), positive integer multiplicities \(g_e\), and maps
+\[
+F_{ab,e}:\mathbb C^{g_e}\longrightarrow
+\mathbb C^{g_{e+E_b-E_a}},
+\]
+where an absent energy space has dimension zero, with the following
+two properties:
+\begin{enumerate}
+\item For every total energy \(\mathcal E\), the block matrix
+\begin{equation}
+U_{\mathcal E}
+=\bigl[F_{ab,\mathcal E-E_b}\bigr]_{a,b}
+\label{m8:e8:shell-unitary}
+\end{equation}
+is unitary between the corresponding input and output direct sums.
+\item For every equal-shift pair,
+\begin{equation}
+\Gamma^{(\Delta)}_{(ik),(jl)}
+=\frac1{Z_B}\sum_e e^{-\beta e}
+\Tr(F_{jl,e}^\dagger F_{ik,e}),
+\qquad
+Z_B=\sum_e g_e e^{-\beta e},
+\label{m8:e8:shell-weighted-gram}
+\end{equation}
+and all unequal-shift entries of the target Choi matrix vanish.
+\end{enumerate}
+This is an operator-lifting criterion.  Independent feasibility of the
+scalar positive semidefinite matrices \(\Gamma^{(\Delta)}\) does not
+replace the common shell-unitarity requirement.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Decomposing the finite bath Hamiltonian $H_B$ into energy eigenspaces splits $[U,H_S\otimes I+I\otimes H_B]=0$ into total-energy shell unitaries $U_{\mathcal E}$ whose block Gram products yield every equal-shift Choi entry $\Gamma^{(\Delta)}$. Complete proof in Appendix~\ref{app:thermal}.
+
+
+\paragraph*{Thermal context.}
+The time-translation mode decomposition and bounds of Lostaglio et al.~\cite{lostaglio2015} establish the importance of coherence transfers under thermal operations. The related work of \'Cwikli\'nski and Studzi\'nski~\cite{cwiklinski2026} studies the compatibility of simultaneously optimized transfers, including certified covariant Gibbs-preserving examples. The shell equations below require one common energy-preserving unitary at a specified finite spectrum, not independent optimizations of each coefficient. The qutrit separation gives a numerical lower bound for a particular target and an explicit physical comparator. Scharlau and Mueller~\cite{scharlau2018} establish finite-heat-bath limitations for state transitions; the balanced-exchange and beta-swap results below concern full-channel accuracy and optimize bath dimension in the stated thermal-operation model.
 
 \subsection{A thermal error floor that a larger bath cannot remove}
-Consider the qutrit channel $Q_0$ with Kraus operators $(E_{00}-E_{22})/\sqrt2$, $(E_{10}+E_{21})/\sqrt2$ and $(E_{01}+E_{12})/\sqrt2$, where $E_{ij}=|i\rangle\langle j|$ and the system Hamiltonian is zero. Every energy-conserving implementation with a finite Gibbs bath obeys
+Consider the following Landau--Streater-type qutrit channel~\cite{landau1993}, $Q_0$, with Kraus operators $(E_{00}-E_{22})/\sqrt2$, $(E_{10}+E_{21})/\sqrt2$ and $(E_{01}+E_{12})/\sqrt2$, where $E_{ij}=|i\rangle\langle j|$ and the system Hamiltonian is zero. Every energy-conserving implementation with a finite Gibbs bath obeys
 \[
  \tfrac12\|\Psi-Q_0\|_\diamond\ge1/1764.
 \]
 The floor is independent of bath dimension. A six-dimensional signed-permutation dilation implements another channel with exactly the same populations and coherences retained in place, but different coherence transfers. Thus measuring the transferred coherences distinguishes two targets that the restricted observations cannot separate. Appendix~\ref{app:ls} gives the explicit comparator, channel-entry witness and the positive-temperature generalization. The numerical floor is a certified lower bound, not an optimized constant.
+
+\begin{theorem}[Bath-dimension-uniform Full-Bohr separation]
+\label{ls:res:E05}
+
+For fixed \(x=e^{-\beta\Omega}\in(0,1]\), define
+\begin{equation}
+C_{\rm LS}(x)=3+x+x^{-1}+\sqrt{x}+x^{-1/2}.
+\label{ls:e8:cls}
+\end{equation}
+Every finite-Gibbs-bath thermal operation \(\Psi\) with the exact
+Hamiltonian and energy-conservation model
+\eqref{ls:e8:x-domain} and \eqref{m8:e8:thermal-model} satisfies
+\begin{align}
+\Tr[(I-P_x)J_\Psi]
+&\ge\frac{1}{36C_{\rm LS}(x)^2},
+\label{ls:e8:ls-leakage-floor}\\
+d_\diamond(\Psi,Q_\Omega)
+:=\frac12\|\Psi-Q_\Omega\|_\diamond
+&\ge\frac{1}{36C_{\rm LS}(x)^2}.
+\label{ls:e8:ls-diamond-floor}
+\end{align}
+At the degenerate point \(\Omega=0\), hence \(x=1\), this gives
+\begin{equation}
+d_\diamond(\Psi,Q_0)\ge\frac1{1764}.
+\label{ls:e8:ls-degenerate-floor}
+\end{equation}
+The constants are certified lower bounds, not asserted optima.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Projecting the energy-conserving unitary onto the three orthogonal Kraus operators of $Q_\Omega$ translates Choi support leakage $\ell_{\rm Choi}$ into a weighted unitary defect $\delta_U\le 6\sqrt{\ell_{\rm Choi}}$, which yields contradictory upper and lower bounds on $\tau(R^\dagger R)$ for $R=B_0^\dagger B_-$ unless $\ell_{\rm Choi}\ge [36 C_{\rm LS}(x)^2]^{-1}$. Complete proof and the six-dimensional signed-permutation comparator are in Appendix~\ref{app:ls}.
 
 \subsection{A finite bath for a specified accuracy}
 
@@ -101,6 +231,39 @@ At $R=2$ and tolerance $1/100$, the lower bound is $2^{99}/100$ dimensions and t
 
 For a second exact calibration, the qubit beta-swap at gap $E$ has minimum error $(1-z)z^{s-1}/(1-z^s)$ with $z=e^{-\beta E}$ and bath dimension $s$. A nondegenerate finite ladder attains it (Appendix~\ref{app:betaswap}). At $z=1/2$, $e_s=1/(2^s-1)$: seven bath levels already give error $1/127$. This contrasts two physically specified thermal tasks whose accuracy costs have different orders.
 
+\begin{theorem}[Matched single-use finite-Gibbs-bath memory law]
+\phantomsection\label{m8:res:ER08}
+For the fixed target \eqref{m8:eq:e8-exchange-target}, let
+$s_{\rm thermal}(\epsilon)$ be the least total dimension of a finite
+Gibbs bath at inverse temperature $\beta$ for which a unitary commuting
+with $H_S\otimes I+I\otimes H_B$ induces a channel at half-diamond
+distance at most $\epsilon$ from $\Phi_*$.  With fixed integer $R>1$
+and $\beta\Delta=\ln R$,
+\begin{equation}
+ \ln s_{\rm thermal}(\epsilon)
+ =\frac{\ln R}{\epsilon}
+   +O_R\!\left(\ln\frac1\epsilon\right)
+ \qquad(\epsilon\downarrow0).
+ \label{m8:eq:e8-exchange-memory-law}
+\end{equation}
+In particular,
+$\lim_{\epsilon\downarrow0}\epsilon\ln
+s_{\rm thermal}(\epsilon)=\ln R$.
+\end{theorem}
+
+\begin{theorem}[Qubit beta-swap profile]\label{m8:thm:betaswap}
+Let $H_S=\operatorname{diag}(0,E)$, $z=e^{-\beta E}\in(0,1)$, and let $\Phi_\beta$ destroy coherences and have transition table
+\[
+ W_\beta=\begin{pmatrix}1-z&1\\z&0\end{pmatrix}.
+\]
+Among energy-conserving implementations with a Gibbs bath of dimension at most $s\ge1$, the exact minimum half-diamond error is
+\[
+ e_s=\frac{(1-z)z^{s-1}}{1-z^s}.
+\]
+\end{theorem}
+
+\noindent\emph{Proof idea.} For Theorem~\ref{m8:res:ER08}, unitarity on each energy shell bounds upward transition mass by $1-\TV(w,T_\Delta w)$, forcing $s\ge (1-L\epsilon)R^L$, while a geometric multiplicity ladder $1,R,\ldots,R^{L-1}$ attains exact error $1/L$ at dimension $(R^L-1)/(R-1)$. For Theorem~\ref{m8:thm:betaswap}, partitioning any finite bath into maximal $E$-ladders lower-bounds the top-level Gibbs weight by $e_s$, attained by a single nondegenerate $s$-level ladder. Complete proofs are in Appendix~\ref{app:thermal}.
+
 \section{Near-deterministic thermal processing has a singular limit}
 For a ground state and a $D$-fold excited band at gap $\ln D/\beta$, let $\Phi$ exchange the two bands and let $\mathcal M$ preserve and pinch them. At horizon $t$ the target is $(a_{t,\epsilon}\Phi+(1-a_{t,\epsilon})\mathcal M)^{\otimes t}$. Suppose, for each fixed tolerance, $t(1-a_{t,\epsilon})\to\lambda_\epsilon$ and $\lambda_\epsilon$ is between fixed positive multiples of $\epsilon^\alpha$.
 
@@ -111,6 +274,16 @@ The static and adaptive dimension rates both have order
 Appendix~\ref{app:shrinking} gives the finite-register construction and an endpoint comparison proving the lower bound. The horizon limit is taken on each tolerance row before sending $\epsilon$ to zero. The statement gives an order, not an exact universal coefficient. At fixed positive intensity, the unrestricted optimal small-error order remains a separate open question.
 
 The implication is that rare nonexchange events can change the memory budget of a repeated thermal task. Their frequency must be specified jointly with the horizon and accuracy. Replacing a triangular family by a fixed one-use channel can erase precisely the effect under study.
+
+\begin{theorem}[Shrinking intensity]\label{m9:thm:F07}
+Fix \(\alpha=\alpha_{\rm Pois}>0\), \(0<c_-\le c_+<\infty\). For each fixed tolerance assume \(t(1-a_{t,\epsilon})\to\lambda_\epsilon\), where \(c_-\epsilon^\alpha\le\lambda_\epsilon\le c_+\epsilon^\alpha\). As \(\epsilon\downarrow0\), each of the static and adaptive rates is
+\[
+ \Theta_{\alpha,c_-,c_+}\!\left(\log_2 D\,\epsilon^{-\min(\alpha,1)}\right).
+\]
+The horizon limit is taken separately on each row. The order constants can be chosen independently of \(D\ge2\) after the displayed factor. Lemma~\ref{m9:lem:translate} proves the endpoint converse used here. The separate adaptive upper bound is the finite-register construction of Lemma~\ref{m9:lem:finiteL}.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Comparing the triangular family to its all-switch endpoint comb and applying the equal-Gibbs-weight shell-translation converse gives the lower order $\log_2 D\,\epsilon^{-\min(\alpha,1)}$; a finite-register conserving comb of height $L(M-1)$ with sector-to-channel reduction matches the order adaptively. Complete proof in Appendix~\ref{app:shrinking}.
 
 
 \subsection{A joint record can reject a scalar model}
@@ -128,12 +301,8 @@ For a finite square channel define
  \Irr=\inf_{K\text{ finite exact}}\max_\rho g_K(\rho).
 \]
 Set $d_e=\sup_\rho\inf_{K:\,d_\diamond(\Phi_K,\Phi)\le e}g_K(\rho)$, where all initial bath states are independent of the input.
-\begin{theorem}[Unrestricted repeated-use baseline, after Douglas]\label{m4:thm:F01}
-The static and adaptive vanishing-error dimension rates are $(H+\Irr)/2$. The converse uses the two budgets below; adaptive achievability is the closed repeated-use characterization in~\cite{douglas}, with all clocks, seeds, workspace and retained registers charged. The exact variational representation is justified by the local repair and minimax argument below.
-\end{theorem}
-\begin{theorem}[Universal fixed-error threshold]\label{m4:thm:F02}
-For every $0<\epsilon<1/2$, the ordinary limits of $t^{-1}\log_2 b_t(\epsilon)$ and its adaptive version equal $(H+\Irr)/2$. The universal interval is sharp: a tagged replacer has a strictly smaller achievable rate at $\epsilon=1/2$.
-\end{theorem}
+The proof of Theorem~\ref{m4:thm:F01} follows from Lemmas~\ref{m4:lem:S04}--\ref{m4:lem:S02} and Proposition~\ref{m4:prop:S03} below. The proof of Theorem~\ref{m4:thm:F02} combines Lemma~\ref{m4:lem:S10}, the fixed-error converse immediately following it, and Example~\ref{m4:ex:X01}.
+
 \begin{lemma}[Two entropy budgets for one initial spectrum]\label{m4:lem:S04}
 Let \(s_0=S(\sigma_B)\) and suppose a \(t\)-round circuit has full-product error at most \(e\). Then \(td_e\le\log_2 b-s_0\) and, for sufficiently small \(e\),
 \[
@@ -206,15 +375,7 @@ For \(4\mid t\), choose with equal probability \(k=t/2\) or \(k=t\) pure slots a
 
 \section{A matched local depth--memory construction}\label{app:locality}\label{m3:sec:weyl}
 The bath lies on a square nearest-neighbour grid of qubits, with a fixed-size leaf interface. Each layer is a matching of two-qubit gates. Depth is fixed before $t\to\infty$. Here the elementary gates may have arbitrary exact continuous angles. Define $R_d$ and $R_d^{\rm ad}$ by the vanishing-error dimension rates under that depth restriction.
-\begin{theorem}[Local memory excess of the irrational Weyl channel]\label{m3:thm:F08}
-For the rank-sixteen channel \(\Phi_\omega:M_{36}\to M_{36}\) specified below, there are positive constants \(c_1,c_2,C_1,C_2\) such that, at every sufficiently large fixed matching depth \(d\),
-\[
- c_1e^{-C_1d^2}\le R_d(\Phi_\omega)-H(\Phi_\omega)/2
- \le R_d^{\rm ad}(\Phi_\omega)-H(\Phi_\omega)/2
- \le C_2e^{-c_2d^2}.
-\]
-Consequently the minimum depth achieving excess at most \(\xi\) is of order \(\sqrt{\ln(1/\xi)}\) as \(\xi\downarrow0\), for either error criterion.
-\end{theorem}
+\paragraph*{Proof of Theorem~\ref{m3:thm:F08} (Local memory excess of the irrational Weyl channel).}
 The lower bound follows from Proposition~\ref{m3:prop:I13} and Lemma~\ref{m3:lem:S15}. The proof of the upper bound concludes after Lemma~\ref{m3:lem:banks}. It uses the specific block masks of \(\Phi_\omega\), rather than a general adaptive compilation theorem.
 \begin{proposition}[Entropy price of a bounded causal cone]\label{m3:prop:I13}
 Let \(s_d\) bound the bath Hilbert dimension accessible in one depth-\(d\) causal cone. For nonempty exact dimension-bounded dilation classes put
@@ -230,7 +391,7 @@ Separate the current interaction on its cone \(C\) from the final bath-only evol
 \]
 by data processing on \(C\). The irreversibility experiment in the two-probe converse therefore charges at least the gain of the local dilation. At fixed \(s_d\), compactness allows passage from vanishing one-slot error to the exact local infimum at the chosen probe. The complementary-entropy probe uses the same initial bath entropy with opposite sign. Adding gives the displayed bound. A radius-\(O(d+1)\) ball has \(O((d+1)^2)\) qubit sites. The support estimate follows from Lemma~\ref{m3:lem:S15}.
 \end{proof}
-\begin{lemma}[Direct spectral-cut leakage bound]\label{m3:lem:S15}
+\begin{lemma}[Direct spectral-cut leakage bound]\label{m3:lem:S05}\label{m3:lem:S15}
 Fix any Choi support projector \(P\) and define \(L(\Psi)=\operatorname{tr}[(I-P)J_\Psi]\). Let
 \[
  \ell_b(P)=\inf_{1\le r\le b,\ V\in U(nr)}L(\Psi_{V,I_r/r}).
@@ -268,7 +429,7 @@ All cuts are finite matrix sectors of dimension at most \(b\). This proves the f
  v_b(\Phi_\omega)\ge c^2b^{-8/5}/(4\ln2),\qquad
  R_d-H/2\ge c^2 s_d^{-8/5}/(8\ln2).
 \]
-\subsection{Sixteen signal labels and a finite instrument}
+\subsection{Sixteen signal labels and a finite instrument}\label{app:weyl-masks}
 Index the nine-cycle by \(i\pmod9\); \(Be_{i+1}\) has \(i\)th component \(1\), \(B_{i+1,i}=-1\), other entries zero. Put \(\omega=\exp(2\pi i(\sqrt5-1)/2)\) and \(Re_i=e_{i+1}\). On a position \((x,h)\in\mathbb Z^9\times\mathbb Z\), let
 \[
  w_i|x,h\rangle=\omega^{e_i^TBx/2}|x+e_i,h\rangle,\quad
@@ -427,72 +588,19 @@ The rounding of \(b_0\) contributes \(O_N(b)=o(t)\). For large fixed \(N\), \(h>
 \begin{proof}[Conclusion of Theorem~\ref{m3:thm:F08}]
 With \(m=\lfloor((d-C_1)/C_0)^2\rfloor\) fixed, the bank overhead per use vanishes in the horizon limit and \(1/N=2^{-m}\). This gives the adaptive upper bound. The static cone converse and support estimate above give the lower bound even for arbitrary mixed, rank-deficient initial bath states. Static tests are among the adaptive tests. Taking the depth required by each side of the two inequalities gives the asserted order in \(\xi\).
 \end{proof}
-\subsection{The support leakage estimate used in the converse}
-Use a nine-cycle to organize the covariances.
-Indices are in $\mathbb Z/9$. Put $\alpha=(\sqrt5-1)/2$, $\omega=e^{2\pi i\alpha}$,
-$B_{i,i+1}=1$, $B_{i+1,i}=-1$, all other entries zero. Use canonical group-trace
-unitaries satisfying $w_iw_j=\omega^{B_{ij}}w_jw_i$ and
-$Tw_iT^*=\zeta_iw_{i+1}$, with $\zeta_8=\omega$ and other $\zeta_i=1$.
-For example take the twisted group algebra of $\mathbb Z^9$ and its crossed product by
-the trace-preserving cyclic signed-phase automorphism. Nontrivial shift powers
-have trace zero, as do nonzero base-lattice monomials.
+\subsection{Summary of the support-leakage converse}\label{app:weyl-summary}
+The local causal-cone converse in Proposition~\ref{m3:prop:I13} and Lemma~\ref{m3:lem:S05} relies on the polynomial support-leakage lower bound $\ell_b(P)\ge c' b^{-4/5}$ for the 36-level, rank-sixteen irrational-Weyl target $\Phi_\omega$. The full step-by-step derivation of this bound (together with its matching Fibonacci rational-approximant upper construction in the flat-bath accuracy problem) is established in our companion preprint~\cite{mehta:verify} (Appendix~G). To keep the present manuscript mathematically self-contained without duplicating that derivation verbatim, we summarize the four steps of the argument here.
 
-For $ad=bc$ use the unitary $2^{-1/2}\left(\begin{smallmatrix}a&b\\d^*&-c^*\end{smallmatrix}\right)$.
-Make one block for each of the nine covariances. For even $i$ use
-$Tw_i=\zeta_i w_{i+1}T$. For odd $i$ use $T^*w_{i+1}=w_iT^*$.
-Make four blocks for the seed relations at $(0,1),(1,3),(0,3),(0,4)$.
-For $v=T,w_0,w_1,w_3,w_4$ use the five blocks
-$2^{-1/2}\left(\begin{smallmatrix}v&I\\I&-v^*\end{smallmatrix}\right)$.
-The target comes from this block-diagonal unitary in the tracial algebra.
-There are eighteen blocks and no singleton. Modulo scalar phases its bath entries
-are $I,T,T^*$, one orientation at every $w_i$, and the other orientation at
-$0,1,3,4$. These sixteen labels are trace-orthogonal; their scalar system masks
-have disjoint nonempty supports. The normalized Choi state has rank sixteen.
+\begin{enumerate}
+\item \emph{Block-diagonal tracial target and orthogonal mask span.} Over $\ZZ/9$ with golden-angle phase $\omega=\exp(2\pi\ii(\sqrt5-1)/2)$ and skew nine-cycle adjacency matrix $B$ ($B_{i,i+1}=1$, $B_{i+1,i}=-1$), the crossed-product tracial algebra generated by $w_0,\ldots,w_8$ and the shift $T$ satisfies $w_iw_j=\omega^{B_{ij}}w_jw_i$ and $Tw_iT^*=\zeta_i w_{i+1}$ ($\zeta_8=\omega$, otherwise $1$). Assembling eighteen $2\times 2$ relation blocks (nine covariances, four seed pairs $(0,1),(1,3),(0,3),(0,4)$, and five adjoint blocks for $T,w_0,w_1,w_3,w_4$) produces a 36-level unitary whose sixteen trace-orthogonal bath labels occupy disjoint scalar system masks, giving Choi rank sixteen.
+\item \emph{Projection onto the mask span and unitary-defect propagation.} Given any normalized flat-bath comparison $\Psi$ of dimension $s$ with Choi support leakage $e=\tr[(I-P)J_\Psi]$, orthogonally projecting its bath-block array onto the sixteen-mask span incurs squared normalized Hilbert--Schmidt residual exactly $36e$. Writing $Y_v$ for the averaged slot operator on mask $v$ (with $\|Y_v\|_{\rm op}\le\sqrt2$), row-unitarity defects $D_v=Y_vY_v^*-I$ obey $D_a+D_b=O_2(\sqrt e)$ along every relation row. Coupling the five adjoint blocks with a doubly-tested seed row forces $D_1=O_2(\sqrt e)$, which propagates across all covariance rows so every defect is $O_2(\sqrt e)$.
+\item \emph{Polar rounding and ten-generator alternating relations.} Rounding singular values to unity and applying a right polar gauge from $Y_1$ identifies all adjoint pairs and recovers all thirteen defining relations up to $O_2(\sqrt e)$. Conjugating the four seeds by $T$ yields approximate commutation relations for the ten-tuple $(w_0,\ldots,w_8,T^9)$ governed by the invertible alternating matrix $A=\left(\begin{smallmatrix}B&-\mathbf1\\\mathbf1^\top&0\end{smallmatrix}\right)$.
+\item \emph{Golden-angle spectral separation and trace counting.} On the $s^2$-dimensional operator space $M_s$, conjugating ordered unitary words with integer exponents $x\in[0,H)^{10}$ matches the ideal eigenphases $\omega^{(Ax)_j}$ up to $O(H\sqrt e)$ in normalized 2-norm. Because $\alpha=(\sqrt5-1)/2$ is badly approximable, distinct tuples $Ax$ occupy spectral windows separated by $\gtrsim H^{-1}$ in each coordinate; sequential projection onto the ten windows retains constant probability at scale $H=\lfloor c e^{-1/4}\rfloor$ for small $c>0$. Summing the resulting distinguishable positive effects against the identity on $M_s$ yields $s^2\gtrsim H^{10}$, i.e., $e\ge c' s^{-4/5}$ (and rules out $e=0$ at finite $s$). For complete constants and verification of each step, see Ref.~\cite{mehta:verify}, Appendix~G.
+\end{enumerate}
 
-For stability take an arbitrary joint-unitary comparison at half-diamond error $e$.
-Project its array of bath blocks orthogonally, in the system indices, onto the mask span.
-The sum of squared normalized bath Hilbert--Schmidt residuals is at most $36e$:
-it is 36 times the approximant's normalized Choi mass outside the target support.
-On each projected slot write $cY_v$ for its mask coefficient and unknown common bath
-operator. Averaging the scaled original slots gives $\|Y_v\|_{\rm op}\le\sqrt2$.
-Thus each block row inner product differs from its prescribed unitary row inner
-product by $O(\sqrt e)$ in normalized $2$-norm. All constants are independent
-of the bath size. Write $D_v=Y_vY_v^*-I$. Each row containing $a,b$ imposes
-$D_a+D_b=O_2(\sqrt e)$.
-
-Each of the five adjoint tests gives $D_v,D_{v^*}=-D_1+O_2(\sqrt e)$.
-A seed row with two tested labels therefore gives $D_1=O_2(\sqrt e)$.
-Every remaining label occurs with a tested $T$ or $T^*$ label in a covariance
-row. Hence all defects are $O_2(\sqrt e)$. Singular-value rounding costs this
-same order since $|x-1|\le|x^2-1|$ for $x\ge0$.
-Right-gauge every slot by the polar adjoint for $Y_1$. The anchor now rounds
-to $I$ and orthogonality in each adjoint block identifies its two rounded
-labels as adjoints up to $O_2(\sqrt e)$. Untested vertices occur in one
-orientation throughout, so the underlying rounded $w_i$ is well-defined.
-The remaining row orthogonalities recover all thirteen relations to this error.
-
-Conjugation translates the four seeds to every nonzero difference up to sign.
-The nine rounded generators and $T^9$ satisfy the ten-direction alternating
-relations with form
-\[
- A=\begin{pmatrix}B&-\mathbf1\\\mathbf1^\top&0\end{pmatrix}.
-\]
-The kernel of $B$ consists of constants and the border pairs them nontrivially.
-For completeness, on the $s^2$-dimensional space $M_s$, a conjugation applied
-to an ordered unitary word with exponents $x\in[0,H)^{10}\cap\mathbb Z^{10}$ has
-residual $O(H\sqrt e)$ for its ideal eigenphase $\omega^{(Ax)_j}$.
-Different tuples $Ax$ differ in an integer coordinate of size $O(H)$.
-Bad approximability of the golden angle gives phase windows separated by
-$\gtrsim 1/H$ in each coordinate. Projecting onto each correct window loses
-$O(H^2\sqrt e)$ in vector norm. Ten successive projections retain a fixed
-success probability for $H=\lfloor c e^{-1/4}\rfloor$ and small $c$.
-Their distinguishable outcome effects sum to at most the identity of $M_s$.
-Taking traces gives $s^2\gtrsim H^{10}$.
 \subsection{An explicit two-use Pauli circuit}\label{app:pauli}
-\begin{proposition}[Two adaptive uses in six matching layers]\label{new3:prop:E09}
-For any Pauli law \(p\) in the order \(I,X,Y,Z\), a bath of three qubits realizes two independent adaptive uses exactly. It uses seven two-qubit gates, six matching layers and no intermediate measurement.
-\end{proposition}
-\begin{proof}
+
+\begin{proof}[Proof of Proposition~\ref{new3:prop:E09} (Two adaptive uses in six matching layers)]
 Identify label \((a,b)\in\{0,1\}^2\) with conjugation by \(Z^bX^a\). Denote its probability by \(p_{ab}\), in the listed order \(00,10,11,01\). Put \(s=p_{10}+p_{11}\), and \(c_j=\sqrt{\Pr(b=0\mid a=j)}\), \(d_j=\sqrt{\Pr(b=1\mid a=j)}\); an unused conditional row may be arbitrary. Let
 \[
  V_j=\begin{pmatrix}c_j&d_j\\-d_j&c_j\end{pmatrix},\qquad
@@ -533,9 +641,7 @@ For \(s=0\) or \(1\) only one value of \(e\) ever contributes. The formulas rema
 
 \section{Reusable digital eigenprograms}\label{app:arithmetic}
 Write \(D_z=\operatorname{diag}(1,z)\), \(|z|=1\). A program is prepared independently of all inputs and its entire Hilbert space counts toward memory. The processor, including controlled operations, is a circuit over elementary Clifford+T gates. Depth includes routing, synthesis scratch and reversible cleanup. For an eigenprogram the processor returns the same program decoupled from the system. This convention permits arbitrary initial amplitudes. The proof below gives the exact and approximate finite constructions.
-\begin{theorem}[Arithmetic classification of reusable finite programs]\label{m3:thm:F09}
-A finite circuit implements \(\Ad_{D_z}\) exactly with a finite quantum program if and only if \(z\) is algebraic, integral over \(\mathbb Z[1/2]\), and every algebraic conjugate has modulus one. In this case one fixed program suffices at all horizons. For every other fixed algebraic unit phase, the optimal depth at fixed full-process tolerance \(0<\epsilon<1\) is \(\Theta_z(\sqrt{\ln\ln t})\) as \(t\to\infty\), with constants allowed to depend on the fixed tolerance. The lower bound holds for static tests and the constructive upper bound for adaptive tests. In particular \(z=(3+4i)/5\) has this matching depth law.
-\end{theorem}
+\paragraph*{Proof of Theorem~\ref{m3:thm:F09} (Arithmetic classification of reusable finite programs).}
 A successful one-use processor constrains the value at \(z\) of an integer polynomial. In the other direction an eigenvector of a finite, locally implementable reflection product supplies a reusable program.
 \subsection{Finite processors and exact phase programming}
 \begin{lemma}[Contraction determinant of a discrete processor]\label{m3:lem:det}
@@ -637,7 +743,7 @@ Let \(b\ge2\) clear the common denominators of every \(X_N\) entry. Round the en
 
 Choose a fixed positive dyadic \(\tau\) small enough that \((1-\kappa/2)^2/(1-\tau)=s_0<1\). To form a Gram factor of \(I-K_N^2\), first approximate \(\sqrt{(1-\tau)I-K_N^2}\) by a polynomial \(A_N\) in \(K_N^2\) of a fixed degree \(k\), with dyadic coefficients. The binomial expansion of \(\sqrt{1-z}\) on \(|z|\le s_0\) has tail bounded by \(s_0^{k+1}/(1-s_0)\), since its coefficients have modulus at most one. Approximate the resulting finitely many real coefficients to make extra uniform error at most \(s_0^k\), using \(\|K_N\|\le1\). Thus \(A_N\) is real symmetric dyadic with norm error at most \(C s_0^k\). The residual \(E_N=I-K_N^2-A_N^2\) differs from \(\tau I\) in operator norm by at most \(C' s_0^k\). Its row has at most \(C''(k+1)^2\) possible nonzero entries since the address grid is two-dimensional with fixed internal dimension and propagation radii bounded by a constant times \(k+1\). The absolute off-diagonal row sum is bounded by \(C''(k+1)^2 C's_0^k\), so choosing one sufficiently large \(k\) makes \(E_N\) strictly diagonally dominant and positive-diagonal, uniformly in \(N\).
 
-Decompose \(E_N\) into dyadic Gram rows locally exactly as in Lemma \ref{m3:lem:exact}. For each unordered neighboring pair there are at most four rows, each supported on the pair; anchor these at its smaller address and use its finitely many offset types. The remaining diagonal terms use at most four rows on each site. The coefficient values and their chosen four-square representations belong to a fixed finite list because every computation involved fixed-radius walks on a grid with finitely many local types. Allocate unused rows as zeros. Stacking \(K_N\), \(A_N\) and all these rows gives a real dyadic isometry \(V_N\), with each column supported within a constant-radius neighborhood of its input address in the padded output grid. The first block of \(V_N\) is \(K_N\). With \(J\) the isometry onto this first block, the product of the reflections about the two images has exact eigenphase \(\exp(\pm 2i\arccos y'_N)\) when \(y'_N\) is the positive eigenvalue within \(O(r^N+b^{-N})\) of \(y\). Select the sign appropriate for the target.
+Decompose \(E_N\) into dyadic Gram rows locally exactly as in Lemma~\ref{m3:lem:dyadicgram}. For each unordered neighboring pair there are at most four rows, each supported on the pair; anchor these at its smaller address and use its finitely many offset types. The remaining diagonal terms use at most four rows on each site. The coefficient values and their chosen four-square representations belong to a fixed finite list because every computation involved fixed-radius walks on a grid with finitely many local types. Allocate unused rows as zeros. Stacking \(K_N\), \(A_N\) and all these rows gives a real dyadic isometry \(V_N\), with each column supported within a constant-radius neighborhood of its input address in the padded output grid. The first block of \(V_N\) is \(K_N\). With \(J\) the isometry onto this first block, the product of the reflections about the two images has exact eigenphase \(\exp(\pm 2i\arccos y'_N)\) when \(y'_N\) is the positive eigenvalue within \(O(r^N+b^{-N})\) of \(y\). Select the sign appropriate for the target.
 
 Here is an implementation of these reflections whose depth depends on address length rather than grid size. It suffices to implement \(I-2V_NV_N^\top\) and \(I-2JJ^\top\) because their product has the same sign and the latter is a fixed internal-label test. The columns of \(V_N\) are orthonormal. Color their centers by internal index and both coordinate residues modulo a power of two \(L>2R_0+2\), where \(R_0\) exceeds their fixed support radius. For each of the constant many colors, perform the product of the reflections in its columns. After a fixed modular displacement of each coordinate, the center of that color is at the middle of its \(L\times L\) tile; each column is supported within that tile including at physical boundaries (the modular displacement is a relabeling, with unused wrap terms zero). For sufficiently large \(N\) the tiling is exact because \(L\mid N\). Thus these operations are direct sums over the tile address of fixed-size real dyadic unitaries \(I-2 v_c v_c^\top\). Use a finite selection of the matrices determined by boundary tests on the tile high bits and the current color. Bulk tiles share one fixed unitary. Padding words in the local fiber are fixed. Implement the resulting finite table of controlled unitaries by exact Giles--Selinger synthesis since all entries are dyadic. Uncompute tile-boundary indicators, modular displacement and coherent system-control fans. Repeat for each constant color. Every address operation is a fixed-constant increment or boundary equality, achievable on a square of \(O(m)\) qubits in \(O(\sqrt m)\) local matching layers as in the finite-walk construction. There are two \(m\)-bit address registers and fixed local labels; one extra clean synthesis ancilla, compare/carry/fanout workspace and routes together take \(O_z(m)\) qubits. A single system-facing control is brought from the leaf and restored. The conservative total gate count is \(O_z(t m^{3/2})\). The predetermined logical operations require only the grid size, the fixed target data and its fixed finite boundary types.
 
@@ -658,10 +764,8 @@ Integrality over $\mathbb Z[1/2]$ is equivalent to $a$ being a power of two, by 
 \end{proof}
 \section{Return promises and stationary faithful reuse}\label{app:return}
 Consider $\Phi_\eta$ as defined in the main text and its antisymmetric Choi mass $w=1-2\eta/3$.
-\begin{theorem}[Different boundaries for zero gain and universal return]
-The irreversibility is zero exactly when $\eta\ge1/9$. A finite exact universally returning one-use catalyst exists exactly when $\eta\ge1/2$. Exact universal terminal return at any finite horizon also requires $\eta\ge1/2$.
-\end{theorem}
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m4:thm:wh-boundaries} (Different boundaries for zero gain and universal return)]
 The qutrit tracial antisymmetry estimate of Haagerup--Musat gives $w\le25/27$ for normalized matrix factorizations and their closure~\cite{m5:hm}. The mixed-bath spectral rounding lemma below identifies zero irreversibility with that closure. Therefore $\eta\ge1/9$ is necessary for zero gain. At $\eta=1/9$, the unitary $F-2|\Omega_3\rangle\langle\Omega_3|$ with flat qutrit bath realizes the channel: $F|\Omega_3\rangle=|\Omega_3\rangle$, and direct contraction gives $\eta=1-2|z-1|^2/9$ for $F+(z-1)|\Omega_3\rangle\langle\Omega_3|$. Weighted direct sums with depolarization cover larger $\eta$.
 
 For universal return, run flat inputs through an exact finite-horizon simulator. Each bath entropy increment is nonnegative, and their sum is zero. Equality in relative entropy gives $U_j(I/3\otimes p_{j-1})U_j^*=I/3\otimes p_j$. Align the intermediate spectra by bath gauges. Every aligned gate preserves each occupied spectral sector. On such a flat sector, universal terminal return is equivalent to unitarity of $L=(U_t\cdots U_1)^{T_{S^t}}=U_t^{T_{S_t}}\cdots U_1^{T_{S_1}}$. Each factor has mean squared singular value one. Multiplicativity of determinant and arithmetic--geometric mean force each factor to be unitary. The same criterion is sufficient for every prefix.
@@ -692,23 +796,18 @@ For arbitrary square channels \(0\le\Irr\le H\), with \(\Irr\ge\log_2n-S(\Phi(I/
 \begin{proof}
 Apply Lemma~\ref{m4:lem:S05} to an approximant at error \(e\) with \(\gamma\) replaced by \((\gamma-e)_+\), then let \(e\downarrow0\). Flat approximants have gain at most zero on every input. The maximally mixed input has nonnegative gain by subadditivity for any realization, giving both the characterization and the last lower bound. A pure Stinespring bath gives the upper bound. An exact finite weighted tracial direct sum and a limit of normalized matrix algebras need not give the same attainment statement.
 \end{proof}
-\begin{theorem}[Stationary faithful return]
-Let $T_\rho(h)=\Tr_S U(\rho\otimes h)U^*$, with the same unitary $U$ each round and finite $\sigma>0$. If $T_\rho^t(\sigma)=\sigma$ for every system density $\rho$, then at every prefix the bath marginal is independent of all independently chosen system inputs, and terminal return holds universally.
-\end{theorem}
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m4:thm:stationary-return} (Stationary faithful return)]
 For faithful $\rho$, the Kraus span of $T_\rho$ is the span of the system entries of $U$; changing $\rho$ makes an invertible change of input columns. Thus the length-$t$ product span is common. Put $P_\rho=T_\rho^t$. Its adjoint is unital and has the faithful invariant state $\sigma$. If $P_\rho^*(a)=a$, the positive Schwarz defects for $a^*a$ and $aa^*$ have zero $\sigma$-expectation, hence vanish. The Stinespring equality implies commutation with every Kraus operator and adjoint. Conversely that commutation implies a fixed point. Therefore the adjoint fixed algebra $\mathcal A$ is common to all faithful $\rho$.
 
 The Schr\"odinger fixed space is $\mathcal A\sigma$: it is contained in the fixed space by commutation, and their dimensions agree because a map and its adjoint have equal nullities at eigenvalue one. On the Hermitian part of this space every $T_\rho$ is a surjective trace-norm isometry, since $T_\rho^t=I$ there and every step contracts trace norm. The group of these linear isometries is compact; averaging an inner product makes it orthogonal. The midpoint of two faithful inputs induces the midpoint of the two corresponding isometries and is also an isometry. The parallelogram identity forces them to coincide. Continuity includes singular inputs. Starting from $\sigma$, each sequence therefore has the same prefix marginal. Product operators span the joint input operator space, proving the universal marginal assertion.
 \end{proof}
 \section{Fresh supply and reset accounting}\label{app:reset}
-\begin{proposition}[Universal throughput inequalities with counted resets]\label{m5:prop:I34}
-Let \(K=\min\{\log_2 b,S(\sigma)+f_b(\delta_{\rm ret}/2)\}\), \(B=\max_\rho[S(\rho)-S(\Phi(\rho))]\), and \(f_d(x)=h_2(y)+y\log_2(d-1)\), \(y=\min(x,1-1/d)\), \(f_1=0\). For the counted independent fresh bank \((d_F,\xi)\), \(K-S(\sigma)+\log_2d_F-S(\xi)\ge\max\{t\Delta_e,tB-f_{n^t}(e)\}\) and \(K+S(\sigma)+\log_2d_F+S(\xi)\ge tH-f_{n^{2t}}(e)\).
-\end{proposition}
-\begin{proof}
+
+\begin{proof}[Proof of Proposition~\ref{m5:prop:I34} (Universal throughput inequalities with counted resets)]
 In the finite-slot model let \(b,\sigma\) be live bath size and initial state, \(F,\xi\) an independent fresh supply of total dimension \(d_F\) and density \(\xi\), and count every retired slot, flag and environment. In the deferred-discard bound the supply may be internally correlated if the whole bank is supplied at the start. Replacements by independent states are required for the local reset-charge bounds below. Let \(e\) be full-product half error, \(r=\delta_{\rm ret}/2\) for the live subsystem, and
 \[
- f_d(x)=h_2(y)+y\log_2(d-1),\quad y=\min(x,1-1/d),\qquad f_1=0,\qquad
- K=\min\{\log_2 b,S(\sigma)+f_b(r)\}.
+ f_d(x)=h_2(y)+y\log_2(d-1),\; y=\min(x,1-1/d),\; f_1=0,\; K=\min\{\log_2 b,S(\sigma)+f_b(r)\}.
 \]
 Without a return promise take \(K=\log_2 b\). Define \(\Delta_e(\Phi)=\sup_\rho\inf_{d_\diamond(\Psi_U,\Phi)\le e}g_U(\rho)\) over all finite physical dilations with independent initialized bath. Also \(B(\Phi)=\max_\rho[S(\rho)-S(\Phi(\rho))]\) and \(H(\Phi)=\max_\rho S(\Phi^c(\rho))\). Then
 \[
@@ -866,43 +965,9 @@ space of shift-\(\Delta\) operators gives
 \eqref{m8:e8:gibbs-polarization}.
 \end{proof}
 
-\begin{theorem}[Exact Full-Bohr shell compatibility]
-\phantomsection\label{m8:res:E04}
-Fix a finite system Hamiltonian and a target channel specified by its
-full Choi matrix.  It has a realization of the form
-\eqref{m8:e8:thermal-model} if and only if there exist finitely many bath
-energies \(e\), positive integer multiplicities \(g_e\), and maps
-\[
-F_{ab,e}:\mathbb C^{g_e}\longrightarrow
-\mathbb C^{g_{e+E_b-E_a}},
-\]
-where an absent energy space has dimension zero, with the following
-two properties:
-\begin{enumerate}
-\item For every total energy \(\mathcal E\), the block matrix
-\begin{equation}
-U_{\mathcal E}
-=\bigl[F_{ab,\mathcal E-E_b}\bigr]_{a,b}
-\label{m8:e8:shell-unitary}
-\end{equation}
-is unitary between the corresponding input and output direct sums.
-\item For every equal-shift pair,
-\begin{equation}
-\Gamma^{(\Delta)}_{(ik),(jl)}
-=\frac1{Z_B}\sum_e e^{-\beta e}
-\Tr(F_{jl,e}^\dagger F_{ik,e}),
-\qquad
-Z_B=\sum_e g_e e^{-\beta e},
-\label{m8:e8:shell-weighted-gram}
-\end{equation}
-and all unequal-shift entries of the target Choi matrix vanish.
-\end{enumerate}
-This is an operator-lifting criterion.  Independent feasibility of the
-scalar positive semidefinite matrices \(\Gamma^{(\Delta)}\) does not
-replace the common shell-unitarity requirement.
-\end{theorem}
 
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m8:res:E04} (Exact Full-Bohr shell compatibility)]
 For a physical realization, decompose the bath into its eigenspaces.
 Lemma~\ref{m8:res:E01} gives the displayed domains and codomains of
 \(F_{ab,e}\).  Energy conservation makes \(U\) a direct sum of the
@@ -1129,35 +1194,9 @@ states is an admissible input in the diamond norm, giving the second
 inequality.
 \end{proof}
 
-\begin{theorem}[Bath-dimension-uniform Full-Bohr separation]
-\label{ls:res:E05}
 
-For fixed \(x=e^{-\beta\Omega}\in(0,1]\), define
-\begin{equation}
-C_{\rm LS}(x)=3+x+x^{-1}+\sqrt{x}+x^{-1/2}.
-\label{ls:e8:cls}
-\end{equation}
-Every finite-Gibbs-bath thermal operation \(\Psi\) with the exact
-Hamiltonian and energy-conservation model
-\eqref{ls:e8:x-domain} and \eqref{m8:e8:thermal-model} satisfies
-\begin{align}
-\Tr[(I-P_x)J_\Psi]
-&\ge\frac{1}{36C_{\rm LS}(x)^2},
-\label{ls:e8:ls-leakage-floor}\\
-d_\diamond(\Psi,Q_\Omega)
-:=\frac12\|\Psi-Q_\Omega\|_\diamond
-&\ge\frac{1}{36C_{\rm LS}(x)^2}.
-\label{ls:e8:ls-diamond-floor}
-\end{align}
-At the degenerate point \(\Omega=0\), hence \(x=1\), this gives
-\begin{equation}
-d_\diamond(\Psi,Q_0)\ge\frac1{1764}.
-\label{ls:e8:ls-degenerate-floor}
-\end{equation}
-The constants are certified lower bounds, not asserted optima.
-\end{theorem}
 
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{ls:res:E05} (Bath-dimension-uniform Full-Bohr separation)]
 Combine the two estimates in Lemma~\ref{ls:res:E07}.  Their coefficients
 sum to
 \[
@@ -1496,27 +1535,9 @@ multiplicities proves \eqref{m8:eq:e8-exchange-ladder-dimension}
 .
 \end{proof}
 
-\begin{theorem}[Matched single-use finite-Gibbs-bath memory law]
-\phantomsection\label{m8:res:ER08}
-For the fixed target \eqref{m8:eq:e8-exchange-target}, let
-$s_{\rm thermal}(\epsilon)$ be the least total dimension of a finite
-Gibbs bath at inverse temperature $\beta$ for which a unitary commuting
-with $H_S\otimes I+I\otimes H_B$ induces a channel at half-diamond
-distance at most $\epsilon$ from $\Phi_*$.  With fixed integer $R>1$
-and $\beta\Delta=\ln R$,
-\begin{equation}
- \ln s_{\rm thermal}(\epsilon)
- =\frac{\ln R}{\epsilon}
-   +O_R\!\left(\ln\frac1\epsilon\right)
- \qquad(\epsilon\downarrow0).
- \label{m8:eq:e8-exchange-memory-law}
-\end{equation}
-In particular,
-$\lim_{\epsilon\downarrow0}\epsilon\ln
-s_{\rm thermal}(\epsilon)=\ln R$.
-\end{theorem}
 
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m8:res:ER08} (Matched single-use finite-Gibbs-bath memory law)]
 For sufficiently small positive $\epsilon$, take
 $L=\lfloor1/\epsilon\rfloor-1$ in
 \eqref{m8:eq:e8-exchange-dimension-converse}.  Since
@@ -1545,17 +1566,8 @@ about a work budget, gate count, or sequential reuse is part of
 Theorem~\ref{m8:res:ER08}.
 
 \subsection{Exact finite-bath beta-swap calibration}\label{app:betaswap}
-\begin{theorem}[Qubit beta-swap profile]
-Let $H_S=\operatorname{diag}(0,E)$, $z=e^{-\beta E}\in(0,1)$, and let $\Phi_\beta$ destroy coherences and have transition table
-\[
- W_\beta=\begin{pmatrix}1-z&1\\z&0\end{pmatrix}.
-\]
-Among energy-conserving implementations with a Gibbs bath of dimension at most $s\ge1$, the exact minimum half-diamond error is
-\[
- e_s=\frac{(1-z)z^{s-1}}{1-z^s}.
-\]
-\end{theorem}
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m8:thm:betaswap} (Qubit beta-swap profile)]
 Partition an arbitrary finite bath spectrum into maximal contiguous $E$-ladders. A component with levels $h_0+jE$, $0\le j\le K$, multiplicities $g_j\ge1$, and dimension $r=\sum_jg_j$ has top-level Gibbs fraction
 \[
  \frac{g_Kz^K}{\sum_{j=0}^K g_jz^j}\ge
@@ -1577,13 +1589,6 @@ Let $P_0=|0\rangle\langle0|$, $P=I-P_0$ with $\rank P=D\ge2$, $E=(\ln D)/\beta$,
  \Phi(X)=\langle0|X|0\rangle P/D+\Tr(PX)P_0,\qquad
  \mathcal M(X)=PXP+P_0XP_0,\qquad \Phi_a=a\Phi+(1-a)\mathcal M.
 \] The bath is one finite Gibbs system; every round conserves total energy. Write $\mathcal R_\beta$ and $\mathcal R_\beta^{\rm ad}$ for the static and adaptive horizon-first dimension rates.
-\begin{theorem}[Shrinking intensity]\label{m9:thm:F07}
-Fix \(\alpha=\alpha_{\rm Pois}>0\), \(0<c_-\le c_+<\infty\). For each fixed tolerance assume \(t(1-a_{t,\epsilon})\to\lambda_\epsilon\), where \(c_-\epsilon^\alpha\le\lambda_\epsilon\le c_+\epsilon^\alpha\). As \(\epsilon\downarrow0\), each of the static and adaptive rates is
-\[
- \Theta_{\alpha,c_-,c_+}\!\left(\log_2 D\,\epsilon^{-\min(\alpha,1)}\right).
-\]
-The horizon limit is taken separately on each row. The order constants can be chosen independently of \(D\ge2\) after the displayed factor. Lemma~\ref{m9:lem:translate} proves the endpoint converse used here. The separate adaptive upper bound is the finite-register construction of Lemma~\ref{m9:lem:finiteL}.
-\end{theorem}
 Shift the bath ground energy to zero. Write \(g(h)=\dim B_h\), set it to zero at absent energies, and put \(p_h=g(h)e^{-\beta h}/Z_B\).
 \begin{lemma}[Shell-rank test for excitation counts]\label{m9:lem:shell}
 On the all-ground input, a measured final excitation count in \(K\subseteq\{0,\ldots,t\}\) has probability at most
@@ -1685,21 +1690,43 @@ An exact two-slot table with heights \(0,\ldots,7\), \(g_h=D^h,\ p_h=1/8\), sati
 At the six interior heights assign mass \(1/2\) to each of the two outcomes obeying \(a\oplus b=sr\) for each setting pair. At zero use independent outcomes, with \(a=0\) surely if \(s=0\), else fair; the same rule relates \(b\) to \(r\). At seven take \(a\) fair for \(s=0\) and \(a=1\) surely for \(s=1\), independently of \(b\) which follows the same rule for \(r\). Each conditional table sums to one. Its marginals coincide with a conserving half exchange on paired levels and identity at the unpaired boundary; they depend only on the setting on their own side. Assign initial and final heights \(u-a+s\) and \(u+r-b\). Those marginal transitions preserve the joint equilibrium, so the prefix and reversed-suffix parent sums recover the same uniform Gibbs roots. The four signed correlations have CHSH value four on each interior shell; the bottom and top have scores \(1,-1\), respectively. The average is three. Regroup the linear score by its four forward inputs; coefficients have absolute value one so a worst-word TV perturbation \(\delta\) changes the score by at most \(8\delta\). Apply Corollary~\ref{new9:cor:chsh}. This witnesses a nonphysical table; the unconditional product target itself has a scalar factorization.
 \end{proof}
 
-\section*{Reproducibility and author contributions}
-\ResearchArchiveNotice\par
-The small Pauli process was checked on explicit probability fixtures, including deterministic endpoints. Thermal comparator and beta-swap identities were checked independently in the accompanying finite calculations. These checks supplement the analytic proofs and do not constitute hardware experiments.
-The editable sources, deterministic figure code, finite inputs and verification outputs accompany this draft. No experimental hardware data are reported. Harsh Paresh Mehta supplied the research corpus, determined the scientific questions and directed the scope and revision of the manuscripts.
+\section*{Computational methods and reproducibility}
+The small Pauli process was checked on explicit probability fixtures, including deterministic endpoints. Thermal comparator and beta-swap identities were checked independently in the accompanying finite calculations. These checks supplement the analytic proofs and do not constitute hardware experiments. No experimental hardware data are reported.
+
+\section*{Author contributions}
+Harsh Paresh Mehta conceived the research, derived and independently verified all mathematical proofs and calculations, and wrote the manuscript.
+
+\section*{Data and code availability}
+This theoretical work reports no experimental hardware measurements or participant data. The verification scripts, deterministic figure-generation code, finite inputs, and certificates supporting this manuscript are archived on Zenodo~\cite{mehta:archive} (\href{https://doi.org/10.5281/zenodo.25207380}{doi:10.5281/zenodo.25207380}) and maintained at \href{https://github.com/harshpmehta-max/finite-quantum-resources}{github.com/harshpmehta-max/finite-quantum-resources} (code under the MIT license; documentation and data under CC BY 4.0).
+
+\section*{Funding}
+The author received no specific funding for this research.
+
+\section*{Competing interests}
+The author declares no competing interests.
 
 \section*{AI Use Disclosure}
-ChatGPT (OpenAI, GPT-6 Astra Pro, December 2026) assisted with scientific organization and explanation, revision of supplied mathematical arguments, source and policy checking, LaTeX preparation, and the generation and execution of verification and plotting code. Gemini feedback supplied by the author informed the editorial revision; its model version was not supplied. The disclosure describes substantive assistance, including mathematical and computational work. The calculations actually executed are identified above and in the accompanying records. Author review and responsibility for the complete scientific content remain with the human author; automated checks are not an assertion that every historical proof has received independent human verification.
+ChatGPT (OpenAI, GPT-6 Astra Pro and GPT-6.2, December 2026) assisted with scientific organization and explanation, revision of supplied mathematical arguments, source and policy checking, LaTeX preparation, and the generation and execution of verification and plotting code. Gemini feedback supplied by the author informed the editorial revision; its model version was not supplied. The disclosure describes substantive assistance, including mathematical and computational work. The calculations actually executed are identified above and in the accompanying records. The author directed iterative review of the research and challenged AI-assisted assessments of its claims, significance and applicability. The author has independently verified every mathematical proof, calculation, numerical certificate, and citation in this manuscript and assumes full responsibility for its scientific content.
 
 \begin{thebibliography}{99}
-\bibitem{douglas} S. Douglas, \emph{Bath dimension and initial entropy for closed repeated use of a quantum channel}, arXiv:2609.18267 (2026), version 1.
-\bibitem{m3:gs} B.~Giles and P.~Selinger, \emph{Exact synthesis of multiqubit Clifford+T circuits}, Phys.~Rev.~A \textbf{87}, 032332, \href{https://doi.org/10.1103/PhysRevA.87.032332}{doi:10.1103/PhysRevA.87.032332}.
-\bibitem{m3:salez} J.~Salez, \emph{Every totally real algebraic integer is a tree eigenvalue}, J.~Combin. Theory Ser.~B, \href{https://doi.org/10.1016/j.jctb.2014.09.001}{doi:10.1016/j.jctb.2014.09.001}.
-\bibitem{m4:eat} F. Dupuis, O. Fawzi and R. Renner, \emph{Entropy accumulation}, Commun. Math. Phys. \textbf{379}, 867--913 (2020), Theorem 4.4, doi:10.1007/s00220-020-03839-5; arXiv:1607.01796.
-\bibitem{m4:sion} M. Sion, \emph{On general minimax theorems}, Pacific J. Math. \textbf{8}, 171--176 (1958), doi:10.2140/pjm.1958.8.171.
-\bibitem{m4:winter} A. Winter, \emph{Tight uniform continuity bounds for quantum entropies: conditional entropy, relative entropy distance and energy constraints}, Commun. Math. Phys. \textbf{347}, 291--313 (2016), doi:10.1007/s00220-016-2609-8; arXiv:1507.07775.
-\bibitem{m5:hm} U. Haagerup and M. Musat, \emph{An asymptotic property of factorizable completely positive maps and the Connes embedding problem}, Comm. Math. Phys. 338, 721--752.
+\bibitem{douglas} S.~Douglas, \emph{Bath dimension and initial entropy for closed repeated use of a quantum channel}, \href{https://arxiv.org/abs/2609.18267v1}{arXiv:2609.18267v1} (2026).
+\bibitem{m3:gs} B.~Giles and P.~Selinger, \emph{Exact synthesis of multiqubit Clifford+T circuits}, Phys. Rev. A \textbf{87}, 032332 (2013). \href{https://doi.org/10.1103/PhysRevA.87.032332}{doi:10.1103/PhysRevA.87.032332}.
+\bibitem{m3:salez} J.~Salez, \emph{Every totally real algebraic integer is a tree eigenvalue}, J. Combin. Theory Ser. B \textbf{111}, 249--256 (2015). \href{https://doi.org/10.1016/j.jctb.2014.09.001}{doi:10.1016/j.jctb.2014.09.001}.
+\bibitem{m4:eat} F.~Dupuis, O.~Fawzi, and R.~Renner, \emph{Entropy accumulation}, Commun. Math. Phys. \textbf{379}, 867--913 (2020), Theorem 4.4. \href{https://doi.org/10.1007/s00220-020-03839-5}{doi:10.1007/s00220-020-03839-5}; \href{https://arxiv.org/abs/1607.01796}{arXiv:1607.01796}.
+\bibitem{m4:sion} M.~Sion, \emph{On general minimax theorems}, Pacific J. Math. \textbf{8}, 171--176 (1958). \href{https://doi.org/10.2140/pjm.1958.8.171}{doi:10.2140/pjm.1958.8.171}.
+\bibitem{m4:winter} A.~Winter, \emph{Tight uniform continuity bounds for quantum entropies: conditional entropy, relative entropy distance and energy constraints}, Commun. Math. Phys. \textbf{347}, 291--313 (2016). \href{https://doi.org/10.1007/s00220-016-2609-8}{doi:10.1007/s00220-016-2609-8}; \href{https://arxiv.org/abs/1507.07775}{arXiv:1507.07775}.
+\bibitem{m5:hm} U.~Haagerup and M.~Musat, \emph{An asymptotic property of factorizable completely positive maps and the Connes embedding problem}, Commun. Math. Phys. \textbf{338}, 721--752 (2015). \href{https://doi.org/10.1007/s00220-015-2325-9}{doi:10.1007/s00220-015-2325-9}.
+\bibitem{rybar2008} T.~Ryb\'ar and M.~Ziman, \emph{Repeatable quantum memory channels}, Phys. Rev. A \textbf{78}, 052114 (2008). \href{https://doi.org/10.1103/PhysRevA.78.052114}{doi:10.1103/PhysRevA.78.052114}.
+\bibitem{nielsen1997} M.~A.~Nielsen and I.~L.~Chuang, \emph{Programmable quantum gate arrays}, Phys. Rev. Lett. \textbf{79}, 321--324 (1997). \href{https://doi.org/10.1103/PhysRevLett.79.321}{doi:10.1103/PhysRevLett.79.321}.
+\bibitem{lie2021} S.~H.~Lie and H.~Jeong, \emph{Catalytic quantum randomness as a correlational resource}, Phys. Rev. Research \textbf{3}, 043089 (2021). \href{https://doi.org/10.1103/PhysRevResearch.3.043089}{doi:10.1103/PhysRevResearch.3.043089}.
+\bibitem{lie2026} S.~H.~Lie, J.~Son, P.~Boes, N.~H.~Y.~Ng, and H.~Wilming, \emph{Thermal operations from informational equilibrium}, Phys. Rev. Lett. \textbf{137}, 030403 (2026). \href{https://doi.org/10.1103/lm3h-c5f5}{doi:10.1103/lm3h-c5f5}.
+\bibitem{mendl2009} C.~B.~Mendl and M.~M.~Wolf, \emph{Unital quantum channels: Convex structure and revivals of Birkhoff's theorem}, Commun. Math. Phys. \textbf{289}, 1057--1086 (2009). \href{https://doi.org/10.1007/s00220-009-0824-2}{doi:10.1007/s00220-009-0824-2}.
+\bibitem{lostaglio2015} M.~Lostaglio, K.~Korzekwa, D.~Jennings, and T.~Rudolph, \emph{Quantum coherence, time-translation symmetry, and thermodynamics}, Phys. Rev. X \textbf{5}, 021001 (2015). \href{https://doi.org/10.1103/PhysRevX.5.021001}{doi:10.1103/PhysRevX.5.021001}.
+\bibitem{cwiklinski2026} P.~\'Cwikli\'nski and M.~Studzi\'nski, \emph{Limitations on joint coherence transfer in quantum thermodynamics}, preprint (2026). \href{https://arxiv.org/abs/2608.11872}{arXiv:2608.11872}.
+\bibitem{scharlau2018} J.~Scharlau and M.~P.~Mueller, \emph{Quantum Horn's lemma, finite heat baths, and the third law of thermodynamics}, Quantum \textbf{2}, 54 (2018). \href{https://doi.org/10.22331/q-2018-02-22-54}{doi:10.22331/q-2018-02-22-54}.
+\bibitem{landau1993} L.~J.~Landau and R.~F.~Streater, \emph{On Birkhoff's theorem for doubly stochastic completely positive maps of matrix algebras}, Linear Algebra Appl. \textbf{193}, 107--127 (1993). \href{https://doi.org/10.1016/0024-3795(93)90274-R}{doi:10.1016/0024-3795(93)90274-R}.
+\bibitem{mehta:archive} H.~P.~Mehta, \emph{Finite Quantum Resources: Construction, Verification and Sustained Processing}, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25207380}{doi:10.5281/zenodo.25207380}.
+\bibitem{mehta:construct} H.~P.~Mehta, \emph{Designing Quantum Processes with Finite Sources}, companion preprint, Zenodo archive \href{https://doi.org/10.5281/zenodo.25207380}{doi:10.5281/zenodo.25207380} (2026).
+\bibitem{mehta:verify} H.~P.~Mehta, \emph{What Quantum Observations Establish about a Finite Implementation}, companion preprint, Zenodo archive \href{https://doi.org/10.5281/zenodo.25207380}{doi:10.5281/zenodo.25207380} (2026).
 \end{thebibliography}
 \end{document}

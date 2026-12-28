@@ -1,12 +1,27 @@
 cff-version: 1.2.0
-message: "Please cite the relevant paper for scientific claims and this version of the research package for reused code, data or source material."
-type: dataset
-title: "Finite Quantum Resources: Construction, Verification and Sustained Processing"
-version: "1.0.0"
+message: "If you use this benchmark suite, verification package, or theoretical results, please cite the relevant standalone paper and this repository release."
+type: software
+title: "Finite Quantum Resources: Construction, Verification, and Sustained Processing"
+version: "2.0.0"
+date-released: "2026-12-29"
+doi: "10.5281/zenodo.25207380"
+url: "https://github.com/harshpmehta-max/finite-quantum-resources"
+repository-code: "https://github.com/harshpmehta-max/finite-quantum-resources"
 authors:
   - family-names: "Mehta"
     given-names: "Harsh Paresh"
     orcid: "https://orcid.org/0009-0002-6027-9982"
+    affiliation: "Independent Researcher, Sydney, Australia"
+    email: "harshpmehta@gmail.com"
 license:
   - MIT
   - CC-BY-4.0
+keywords:
+  - quantum information
+  - quantum channels
+  - finite quantum resources
+  - quantum verification
+  - quantum thermodynamics
+  - coherification
+  - unitary correlation matrices
+  - benchmarks

@@ -1,8 +1,8 @@
 \input{common}
-\newcommand{\runningtitle}{Finite resources · Scientific overview}
+\newcommand{\runningtitle}{Finite Resources in Quantum Processing: Reader's Guide}
 \begin{document}
 
-\papertitle{Master scientific overview}{Finite Resources in Quantum Processing:\\What Can Be Built, Verified, and Reused?}{A quantum device has finite auxiliary memory, restricted interactions and a specified way of preparing, returning or discarding its environment. Including those resources in the problem produces design opportunities that a transition table or channel rank alone cannot identify. This overview connects constructive compression, observation-based resource tests and repeated-use operation through twelve scientific messages and concrete examples. It explains when global support structure reduces an implementation, how small experiments can exclude a source model, why reusable control depends on arithmetic, and how energy conservation changes accuracy costs. A shared resource glossary and practical decision table connect the mathematics to channel synthesis, verification software, finite circuits and thermal architectures. The intended readers are quantum-information researchers, experimentalists, engineers and mathematicians entering a neighbouring area. Three companion papers provide selected local proofs and executable checks. A catalogue preserves the wider mathematical programme and its individually stated conditions. The examples establish theoretical constructions and test specifications; they do not report experimental hardware demonstrations.}
+\papertitle{Reader's Guide · Public Overview (Zenodo v2.0 / OSF)}{Finite Resources in Quantum Processing:\\What Can Be Built, Verified, and Reused?}{A quantum device has finite auxiliary memory, restricted interactions and a specified way of preparing, returning or discarding its environment. Including those resources in the problem produces design opportunities that a transition table or channel rank alone cannot identify. This overview connects constructive compression, observation-based resource tests and repeated-use operation through twelve scientific messages and concrete examples. It explains when global support structure reduces an implementation, how small experiments can exclude a source model, why reusable control depends on arithmetic, and how energy conservation changes accuracy costs. A shared resource glossary and practical decision table connect the mathematics to channel synthesis, verification software, finite circuits and thermal architectures. The intended readers are quantum-information researchers, experimentalists, engineers and mathematicians entering a neighbouring area. Three companion papers provide selected local proofs and executable checks. A catalogue preserves the wider mathematical programme and its individually stated conditions. The examples establish theoretical constructions and test specifications; they do not report experimental hardware demonstrations.}
 
 \section{The scientific question}
 A quantum operation is often specified as a mathematical map. To implement it, a device must realize that map using an actual auxiliary system: prepared in an allowed state, coupled by allowed interactions and either retained, returned or discarded. Once that system is finite, several questions that look similar become different.
@@ -12,6 +12,11 @@ How small can an implementation be if only its routing probabilities are fixed? 
 The programme gives exact answers to selected instances and broad laws for several families. Its contribution is a set of mathematical design and verification tools for finite quantum processing. The results identify which resource savings are possible, which specifications make them possible, and which measurements could establish them. Explicit finite constructions and tests make several of these laws directly usable as software benchmarks and experiment designs.
 
 \impact{Central impact}{Finite auxiliary systems can be designed rather than treated as unspecified reservoirs. Their capacity, initialization, access, return and conservation constraints can be put into the same quantitative question as the target operation.}
+
+\paragraph*{Scientific context.}
+The programme connects several established research directions rather than introducing finite auxiliary systems as a new subject. Coherification of prescribed stochastic transitions was developed by Korzekwa et al.~\cite{korzekwa2018}; mixed-environment simulation and optimal dephasing were studied in Refs.~\cite{terhal1999,boes2018}. Unitary correlations and finite versus infinite ancillary realizability form a separate operator-algebraic problem~\cite{musat2020}. The unrestricted repeated-use memory rate is attributed to Douglas~\cite{douglas}, while catalytic return and equilibrium preservation have their own established framework~\cite{lie2021,lie2026}. Thermal coherence constraints~\cite{lostaglio2015} and finite heat-bath limitations~\cite{scharlau2018} motivate a further set of physical questions.
+
+The contribution emphasized here is quantitative: the companion papers examine how the optimum, the available constructions, and the evidence needed to verify them change when the required information and the physical resource model change. The examples and implications synthesize this particular research programme. They are not intended as a comprehensive review of all quantum resource theory, nor do the comparisons establish priority for every supporting result. Each companion paper positions its selected contributions against the relevant literature.
 
 \subsection{A way into the work}
 \begin{center}\begin{tabular}{@{}p{.17\linewidth}p{.37\linewidth}p{.38\linewidth}@{}}\toprule
@@ -236,16 +241,38 @@ Several research frontiers remain concrete. The dense seven-port unital rank is 
 The programme's scientific value is already visible in its completed comparisons: finite quantum processing admits nontrivial constructive savings, those savings depend strongly on what must be preserved, and the same mathematics can specify how to verify them and what it costs to sustain them. That is the basis for further hardware and algorithmic work.
 
 
-\section*{Author contributions and AI Use Disclosure}
-Harsh Paresh Mehta supplied the research corpus and directed the scientific scope, impact priorities and revision. ChatGPT (OpenAI, GPT-6 Astra Pro, December 2026) assisted with scientific organization, explanatory writing, source and policy checks, mathematical and computational checks, LaTeX and deterministic plotting code. Author-supplied Gemini feedback informed the revision; its model version was not supplied. Human scientific responsibility remains with the author. The companion package records the calculations actually executed; this overview does not assert independent human verification of every historical result.
+\section*{Author contributions}
+Harsh Paresh Mehta supplied the research corpus, independently verified all proofs and calculations, and directed the scientific scope, impact priorities, and revision.
+
+\section*{Data availability}
+This theoretical work reports no experimental hardware measurements or participant data. The finite inputs, computed certificates, verification outputs, source mathematics, and complete 457-entry result catalogue are preserved in the versioned research archive~\cite{mehta:archive}, \href{https://doi.org/10.5281/zenodo.25207380}{doi:10.5281/zenodo.25207380}.
+
+\section*{Code availability}
+The verification scripts, installable Python package (\texttt{fqr}), and deterministic figure-generation code are maintained at \href{https://github.com/harshpmehta-max/finite-quantum-resources}{github.com/harshpmehta-max/finite-quantum-resources} and archived in Ref.~\cite{mehta:archive}. Original code is under the MIT license; original papers, documentation and research data are under CC BY 4.0.
+
+\section*{Funding}
+The author received no specific funding for this research.
+
+\section*{Competing interests}
+The author declares no competing interests.
+
+\section*{AI Use Disclosure}
+ChatGPT (OpenAI, GPT-6 Astra Pro and GPT-6.2, December 2026) assisted with scientific organization, explanatory writing, source and policy checks, mathematical and computational checks, LaTeX and deterministic plotting code. Author-supplied Gemini feedback informed the revision; its model version was not supplied. The companion package records the calculations actually executed. The author directed iterative review of the research and challenged AI-assisted assessments of its claims, significance and applicability. The author has independently verified every mathematical proof, calculation, numerical certificate, and citation in this manuscript and assumes full responsibility for its scientific content.
 
 \begin{thebibliography}{99}
-\bibitem{catalogue} H. P. Mehta, \emph{Mathematical Evidence Catalogue: 55 Families and 457 Inventory Entries}, accompanying source and status catalogue (12 December 2026).
-\bibitem{construct} H. P. Mehta, \emph{Construct: Designing Quantum Processes with Finite Sources}, accompanying research draft (12 December 2026).
-\bibitem{douglas} S. Douglas, \emph{Bath dimension and initial entropy for closed repeated use of a quantum channel}, arXiv:2609.18267 (2026), version 1.
-\bibitem{sustain} H. P. Mehta, \emph{Sustain: The Cost of Reusing Finite Quantum Resources}, accompanying research draft (12 December 2026).
-\bibitem{verify} H. P. Mehta, \emph{Verify: What Quantum Observations Establish about a Finite Implementation}, accompanying research draft (12 December 2026).
+\bibitem{catalogue} H.~P.~Mehta, \emph{Mathematical Evidence Catalogue: 55 Families and 457 Inventory Entries}, in the research archive~\cite{mehta:archive} (2026).
+\bibitem{construct} H.~P.~Mehta, \emph{Designing Quantum Processes with Finite Sources}, standalone preprint (2026); archived in Ref.~\cite{mehta:archive}.
+\bibitem{douglas} S.~Douglas, \emph{Bath dimension and initial entropy for closed repeated use of a quantum channel}, \href{https://arxiv.org/abs/2609.18267v1}{arXiv:2609.18267v1} (2026).
+\bibitem{sustain} H.~P.~Mehta, \emph{The Cost of Reusing Finite Quantum Resources}, standalone preprint (2026); archived in Ref.~\cite{mehta:archive}.
+\bibitem{verify} H.~P.~Mehta, \emph{What Quantum Observations Establish about a Finite Implementation}, standalone preprint (2026); archived in Ref.~\cite{mehta:archive}.
+\bibitem{korzekwa2018} K.~Korzekwa, S.~Czach\'orski, Z.~Pucha\l{}a, and K.~\.Zyczkowski, \emph{Coherifying quantum channels}, New J. Phys. \textbf{20}, 043028 (2018). \href{https://doi.org/10.1088/1367-2630/aaaff3}{doi:10.1088/1367-2630/aaaff3}.
+\bibitem{terhal1999} B.~M.~Terhal, I.~L.~Chuang, D.~P.~DiVincenzo, M.~Grassl, and J.~A.~Smolin, \emph{Simulating quantum operations with mixed environments}, Phys. Rev. A \textbf{60}, 881 (1999). \href{https://doi.org/10.1103/PhysRevA.60.881}{doi:10.1103/PhysRevA.60.881}.
+\bibitem{boes2018} P.~Boes, H.~Wilming, R.~Gallego, and J.~Eisert, \emph{Catalytic quantum randomness}, Phys. Rev. X \textbf{8}, 041016 (2018); erratum, Phys. Rev. X \textbf{10}, 029901 (2020). \href{https://doi.org/10.1103/PhysRevX.8.041016}{doi:10.1103/PhysRevX.8.041016}; erratum \href{https://doi.org/10.1103/PhysRevX.10.029901}{doi:10.1103/PhysRevX.10.029901}.
+\bibitem{musat2020} M.~Musat and M.~R\o{}rdam, \emph{Non-closure of quantum correlation matrices and factorizable channels that require infinite dimensional ancilla} (with an appendix by N.~Ozawa), Commun. Math. Phys. \textbf{375}, 1761--1776 (2020). \href{https://doi.org/10.1007/s00220-019-03449-w}{doi:10.1007/s00220-019-03449-w}.
+\bibitem{lie2021} S.~H.~Lie and H.~Jeong, \emph{Catalytic quantum randomness as a correlational resource}, Phys. Rev. Research \textbf{3}, 043089 (2021). \href{https://doi.org/10.1103/PhysRevResearch.3.043089}{\nolinkurl{doi:10.1103/PhysRevResearch.3.043089}}.
+\bibitem{lie2026} S.~H.~Lie, J.~Son, P.~Boes, N.~H.~Y.~Ng, and H.~Wilming, \emph{Thermal operations from informational equilibrium}, Phys. Rev. Lett. \textbf{137}, 030403 (2026). \href{https://doi.org/10.1103/lm3h-c5f5}{doi:10.1103/lm3h-c5f5}.
+\bibitem{lostaglio2015} M.~Lostaglio, K.~Korzekwa, D.~Jennings, and T.~Rudolph, \emph{Quantum coherence, time-translation symmetry, and thermodynamics}, Phys. Rev. X \textbf{5}, 021001 (2015). \href{https://doi.org/10.1103/PhysRevX.5.021001}{doi:10.1103/PhysRevX.5.021001}.
+\bibitem{scharlau2018} J.~Scharlau and M.~P.~Mueller, \emph{Quantum Horn's lemma, finite heat baths, and the third law of thermodynamics}, Quantum \textbf{2}, 54 (2018). \href{https://doi.org/10.22331/q-2018-02-22-54}{doi:10.22331/q-2018-02-22-54}.
+\bibitem{mehta:archive} H.~P.~Mehta, \emph{Finite Quantum Resources: Construction, Verification and Sustained Processing}, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25207380}{doi:10.5281/zenodo.25207380}.
 \end{thebibliography}
-\section*{Research materials}
-\ResearchArchiveNotice
 \end{document}

@@ -1,9 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\pdfmapfile{+lm.map}
-\pdfmapfile{+cm.map}
-\pdfmapfile{+symbols.map}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[margin=23mm,headheight=14pt]{geometry}
 \usepackage{graphicx,booktabs,array,longtable,multicol}
@@ -18,7 +15,7 @@
 \definecolor{accent}{HTML}{007C83}
 \definecolor{pale}{HTML}{EDF5F5}
 \hypersetup{pdfauthor={Harsh Paresh Mehta},pdfcreator={LaTeX}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}\runningtitle}\fancyhead[R]{\small Scientific draft}\fancyfoot[C]{\small\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}\runningtitle}\fancyhead[R]{\small\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0.25pt}
 \titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
 \titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{.65em}{}
@@ -64,7 +61,7 @@
 \newcommand{\R}{\mathcal R_\beta}\newcommand{\Rad}{\mathcal R_\beta^{\rm ad}}\newcommand{\ad}{\mathrm{ad}}
 \newcommand{\reservebaselines}[1]{}
 \newcommand{\impact}[2]{\par\smallskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{\color{accent}#1}\quad #2}}\par\smallskip}
-\newcommand{\papertitle}[3]{\thispagestyle{plain}{\color{accent}\large\sffamily #1\par}\vspace{5pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{8pt}{\large Harsh Paresh Mehta\quad{\small\href{https://orcid.org/0009-0002-6027-9982}{ORCID: 0009-0002-6027-9982}}\par}\vspace{3pt}{\small 12 December 2026\quad|\quad Research draft 1.2\par}\vspace{10pt}\begin{abstract}\noindent #3\end{abstract}\vspace{3pt}}
+\newcommand{\papertitle}[3]{\thispagestyle{plain}\ifx&#1&\else{\color{accent}\large\sffamily #1\par}\vspace{5pt}\fi{\color{ink}\LARGE\bfseries #2\par}\vspace{8pt}{\large Harsh Paresh Mehta\quad{\small\href{https://orcid.org/0009-0002-6027-9982}{ORCID: 0009-0002-6027-9982}}\par}\vspace{2pt}{\small Independent Researcher, Sydney, Australia\par}{\small Correspondence: \href{mailto:harshpmehta@gmail.com}{harshpmehta@gmail.com}\par}\vspace{3pt}{\small 29 December 2026\par}\vspace{10pt}\begin{abstract}\noindent #3\end{abstract}\vspace{3pt}}
 \newcommand{\scopeline}[1]{\par\smallskip\noindent\textbf{Model and scope.} #1\par\smallskip}
 \newcommand{\proofstart}{\clearpage\appendix\small\setlength{\parskip}{3pt}\section*{Mathematical appendices}\addcontentsline{toc}{section}{Mathematical appendices}\noindent The appendices state the precise models and give the proofs used in the main text. References to standard external theorems are identified where they enter.\par\medskip}
 

@@ -1,8 +1,8 @@
 \input{common}
-\newcommand{\runningtitle}{Verify · Finite-resource evidence}
+\newcommand{\runningtitle}{What Quantum Observations Establish about a Finite Implementation}
 \begin{document}
 
-\papertitle{Paper II · Verify}{What Quantum Observations Establish about a Finite Implementation}{An observed quantum behaviour supports a resource claim only relative to a specified implementation and measurement model. We connect auxiliary dimension, operational error, unitary correlations and finite observation budgets. Exact size--error laws calibrate flat baths, while an explicit neighborhood of depolarization admits a common finite implementation. A four-coordinate representation theorem and a sharp eight-overlap threshold delimit what correlation measurements can distinguish from classical phase mixtures. A minimax formula converts witnesses into channel-distance certificates, including a closed-form six-port visibility floor. Two complete statistical tests illustrate different measurement costs: a five-level protocol excludes flat bath dimension at most two using 396 independent calls, while a specified three-level channel has an exact cap-thirteen threshold of 364,448 calls. Their comparison classes and ideal preparation and readout assumptions are explicit. Retention rules, projection classifications and physical finite-moment examples identify further limits and uses of incomplete evidence. The paper provides test specifications, constructions, local proofs and reproducible finite certificates for evaluating finite-resource claims.}
+\papertitle{}{What Quantum Observations Establish about a Finite Implementation}{An observed quantum behaviour supports a resource claim only relative to a specified implementation and measurement model. We connect auxiliary dimension, operational error, unitary correlations and finite observation budgets. Exact size--error laws calibrate flat baths, while an explicit neighborhood of depolarization admits a common finite implementation. A four-coordinate representation theorem and a sharp eight-overlap threshold delimit what correlation measurements can distinguish from classical phase mixtures. A minimax formula converts witnesses into channel-distance certificates, including a closed-form six-port visibility floor. Two complete statistical tests illustrate different measurement costs: a five-level protocol excludes flat bath dimension at most two using 396 independent calls, while a specified three-level channel has an exact cap-thirteen threshold of 364,448 calls. Their comparison classes and ideal preparation and readout assumptions are explicit. Retention rules, projection classifications and physical finite-moment examples identify further limits and uses of incomplete evidence. The paper provides test specifications, constructions, local proofs and reproducible finite certificates for evaluating finite-resource claims.}
 
 \section{The claim is part of the experiment}
 
@@ -12,6 +12,14 @@ A device can reproduce observed frequencies while implementing a different opera
 Here the central question is: \emph{what can the available observations establish about a finite implementation?} We develop three kinds of answer. Resource benchmarks determine the best accuracy a specified auxiliary source can attain. Correlation theorems identify what measurements can distinguish a phase mixture from a more general tracial implementation. Exact finite tests and analytic certificates turn those distinctions into reproducible decisions.
 
 \impact{Who can use this}{Channel experimentalists obtain reference targets and sample budgets. Quantum-network researchers obtain loss-aware witness rules. Optimization researchers obtain exact physical examples against which to test moment or semidefinite relaxations.}
+
+\paragraph*{Relationship to earlier work.}
+Mixed-environment implementations were studied by Terhal et al.~\cite{terhal1999}, including dimension obstructions for qubit channels. Boes et al.~\cite{boes2018} establish the optimal square-root dimension for exact dephasing, with catalytic return. We credit that zero-error benchmark (and the standard SWAP construction for exact depolarization); Appendix~\ref{app:flat} supplies the full half-diamond size--error calibration for these two targets, including nonuniform initial spectra in the specified regime. Watrous~\cite{watrous2009} established the mixed-unitary neighborhood of complete depolarization. Our construction quantifies a half-diamond radius, gives a uniform equal-weight ensemble and counts a common normalized matrix bath, rather than claiming the qualitative interior phenomenon as new.
+
+Unitary moment geometry builds on Dykema and Juschenko~\cite{m2:DykemaJuschenko2011}, whose four-coordinate question and explicit visibility example motivate Appendices~\ref{app:correlations} and~\ref{app:boundary}. The distinctions between matrix moments, finite-dimensional tracial realizations and general finite von Neumann algebras are essential; see Mori~\cite{m2:Mori2024} and Musat--R\o{}rdam~\cite{musat2020}. The contribution developed here is the specific four-unitary coupling with disjoint spectral marginals, the minimum-overlap threshold, quantitative finite-size and operational-distance laws, and exact statistical decisions for explicitly defined null classes.
+
+\paragraph*{Related work in companion preprints.}
+Companion preprints study constructive channel design for prescribed tables and loss models~\cite{mehta:construct} and repeated-use resource accounting~\cite{mehta:sustain}. The definitive proof of the 36-level irrational-Weyl support obstruction is presented here in Appendix~\ref{app:weylverify}; Ref.~\cite{mehta:sustain} cites this obstruction to derive a separate locality-dependent repeated-use memory converse.
 
 \subsection{The comparison classes}
 A normalized matrix bath of dimension $s$ starts in $I_s/s$, interacts by an arbitrary joint unitary, and is discarded. Let $\mathcal F_s$ be the resulting channels and let
@@ -45,8 +53,56 @@ A second benchmark shows why Choi rank alone is insufficient. An explicit channe
 \]
 in the flat-bath model. The proof encodes irrational Weyl relations, derives a dimension bound from their approximate simultaneous eigenphases, and constructs rational models with matching error. Appendix~\ref{app:weylverify} includes the target and both sides. The result is a warning against inferring flat-bath size from a small Kraus description; it also supplies a demanding positive benchmark for approximation algorithms.
 
+\begin{theorem}[Exact matrix-bath floors]\label{m2:thm:exact-floors}\label{m2:m2:E04}
+Let $\Delta_n(X)=\diag(X)$ and $\mathcal D_n(X)=\tr(X)I_n/n$. For $\Phi=\Delta_n,\mathcal D_n$ let $R=n,n^2$, respectively. For all $n,s\ge1$ and $0\le\varepsilon<1$,
+\[
+ d_s(\Phi)=(1-s^2/R)_+,\qquad
+ s_\Phi(\varepsilon)=\left\lceil\sqrt{R(1-\varepsilon)}\right\rceil.
+\]
+For $k$ parallel copies the bath log-dimension per use is
+\[
+ k^{-1}\log_2\left\lceil\sqrt{R^k(1-\varepsilon)}\right\rceil.
+\]
+At fixed $\varepsilon<1$ this converges to $(\log_2 R)/2$. At zero error depolarization has exact additivity in log-dimension.
+\end{theorem}
+
+\begin{theorem}[Spectral obstruction and exact fixed-spectrum floors]\label{m2:thm:nonuniform-bath}
+Let $\sigma$ have eigenvalues $\lambda_b$, and let $q$ have $s$ copies of each $\lambda_b/s$. With eigenvalue lists sorted in decreasing order and padded by zeros as needed, every target $\Phi$ satisfies
+\[
+ d_\sigma(\Phi)\ge
+ \max_{1\le j\le\min(n^2,s^2)}
+ \left(\sum_{\ell=1}^j q_\ell^\downarrow-\sum_{\ell=1}^j\lambda_\ell^\downarrow(J_\Phi)\right)_+.
+\]
+For $\Phi\in\{\Delta_n,\mathcal D_n\}$ and $R\ge s^2$, equality holds and
+\[
+ d_\sigma(\Phi)=1-\sum_{b=1}^s\min(\lambda_b,s/R).
+\]
+At $R=s^2$ this is $\tfrac12\|\sigma-I_s/s\|_1$.
+\end{theorem}
+
+\begin{theorem}[Irrational-Weyl bath growth]\label{m2:thm:weyl-growth}The channel specified in Appendix~\ref{app:weylverify} acts on $M_{36}$, has Choi rank sixteen and obeys $s_\Phi(\epsilon)=\Theta(\epsilon^{-5/4})$.\end{theorem}
+
+\noindent\emph{Proof idea.} For Theorem~\ref{m2:thm:exact-floors}, any channel in $\mathcal F_s$ has at most $s^2$ Kraus operators, yielding the rank lower bound on $J_\Phi$, while Fourier-controlled Weyl unitaries $U=\diag(V_a)(F_s\otimes I_n)\diag(T_b)$ attain it for every $n,s$. Theorem~\ref{m2:thm:nonuniform-bath} combines output-bath twirling with Ky Fan top-$j$ convexity and the same Weyl--Fourier construction. Theorem~\ref{m2:thm:weyl-growth} constructs a 36-level block-diagonal channel from 18 relation blocks encoding irrational golden-angle Weyl relations, derives $s^2\gtrsim H^{10}$ from simultaneous spectral-window projections, and matches it with Fibonacci rational approximant bundles. Complete proofs are given in Appendices~\ref{app:flat} and~\ref{app:weylverify}.
+
 \subsection{A certified neighborhood with a common finite implementation}
 There is also a robust positive benchmark. Every Hermiticity-preserving, unital, trace-preserving affine perturbation within half-diamond radius $1/(1056n^2)$ of complete depolarization is an equal mixture of $32n^2(n^2-1)$ unitaries and has a normalized flat bath of dimension $128n(n^2-1)$. The construction is explicit and works uniformly throughout that neighborhood. Any full completely positive ball in the same affine space has radius at most $1/n^2$, so the dimension exponent in the radius is sharp, although the constants are not. Appendix~\ref{app:ball} gives the elementary blocks, coefficient estimate and exact assembly. This supplies a guaranteed feasible region for synthesis and for checking numerical feasibility claims.
+
+\begin{theorem}[Explicit depolarizing ball]\label{m2:t:depolarizing-ball}\label{m2:m2:E05}
+Let $d=n^2-1$ and let $\Delta$ be Hermiticity-preserving with
+$\Delta(I)=0$ and $\tr(\Delta(X))=0$ for every $X$. Set
+$\delta(\Delta)=\frac12\|\Delta\|_\diamond$. If
+\[
+ \delta(\Delta)\le r(n):=\frac{1}{1056n^2},
+\]
+then $\D+\Delta$ is an average of exactly $m(n)=32n^2d$ unitary
+conjugations with equal weights, counting repetitions, and belongs to
+$\mathcal F_{m_{\rm flat}}$ for $m_{\rm flat}=128nd$.
+Every full ball centered at $\D$ in this affine space consisting of
+completely positive
+maps has half-diamond radius at most $1/n^2$.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Each rank-one traceless perturbation is decomposed into four conjugates of a balanced diagonal sign matrix and implemented in $16n^2$ unitary slots. A Gaussian basis estimate via Sudakov--Fernique comparison and the diamond dual SDP bounds the required coefficient sum, while lifting the core channel to $M_{2n}$ yields a common flat bath of dimension $128nd$. Complete details are in Appendix~\ref{app:ball}.
 
 \section{When overlaps can demonstrate a nonclassical resource}
 Every tracial four-unitary Gram has a scalar-phase representation. The representation can simultaneously preserve the spectral laws of two disjoint relative pairs. Thus four-coordinate overlap data alone cannot separate scalar phase mixtures from the full tracial correlation class. An explicit coupling proves this statement and produces a finite weighted representation for the Gram (Appendix~\ref{app:correlations}).
@@ -54,6 +110,23 @@ Every tracial four-unitary Gram has a scalar-phase representation. The represent
 Across arbitrary measurement graphs, seven or fewer measured overlaps cannot produce a separating objective between these classes. Eight can. The positive example uses six Pauli-derived unitaries and an eight-edge score whose scalar value has a strictly positive lower bound while its matrix value is zero. This is a threshold in \emph{which overlaps are available}. It is not a claim that eight experimental shots suffice, or that every set of eight overlaps is informative.
 
 For experiment design, the theorem eliminates measurement configurations that cannot answer the proposed question before data are collected. The explicit eight-edge witness supplies a configuration that can. Statistical estimation and calibration still have to resolve its gap.
+
+\begin{theorem}[Four-unitary moment representation]\label{m2:thm:four-coupling}
+Every tracial quadruple $(u_1,u_2,u_3,u_4)$ has a scalar random-phase
+representation of its Gram matrix that simultaneously preserves the spectral
+laws of $u_1^*u_2$ and $u_3^*u_4$. Consequently
+\[
+              \mathcal C_4=\mathcal F_4^{\mathrm{mom}}=\mathcal G_4.
+\]
+For the Gram matrix alone a finite weighted abelian realization suffices.
+This answers the four-coordinate question of \cite[Remark 2.12]{m2:DykemaJuschenko2011}.
+\end{theorem}
+
+\begin{theorem}[Sharp minimum number of measured overlaps]\label{m2:thm:eight-overlap}
+Every projection of $\mathcal G_n$ onto a graph with at most seven edges belongs to the corresponding projection of $\mathcal C_n$. There is an eight-edge objective separating even a normalized finite-matrix unitary Gram from $\mathcal C_n$.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Theorem~\ref{m2:thm:four-coupling} groups $(u_1,u_2,u_3,u_4)$ into two relative-phase pairs and couples their spectral laws so that the conditional mean of a single random phase supplies all four cross moments. Theorem~\ref{m2:thm:eight-overlap} combines the forbidden-minor graph characterization of Eisenberg-Nagy, Laurent, and Varvitsiotis (every graph with at most seven edges is a minor of $T\boxtimes K_2$) with conditional gluing along tree edges for the seven-edge impossibility, and exhibits an explicit six-Pauli eight-edge quadratic witness with strictly positive scalar lower bound. Complete proofs appear in Appendix~\ref{app:correlations}.
 
 \begin{figure}[ht]\centering\includegraphics[width=\linewidth]{../figures/overlaps_and_retention.pdf}\caption{Left and middle: deleting the highlighted edge from the explicit eight-overlap witness leaves a seven-edge layout with a classical representation. The eight-edge Pauli construction separates. Right: the sufficient missing-mean disk threshold for common retention, with the witness ratio fixed. This curve is a conservative inference rule, not the optimal masking attack. All panels were produced by deterministic plotting code with AI assistance; equations and finite graph data specify their content.}\end{figure}
 \section{Classical realizability and finite hardware realizability can differ}
@@ -71,6 +144,33 @@ Approaching this endpoint costs a quantifiable number of bath levels:
 \]
 This is a logarithmic exponent, not a claim of uniform constant-factor square-root bounds. Appendix~\ref{app:boundary} provides the four atoms, the equality argument and the Diophantine lower and upper estimates. The physical point is that an allowed probability distribution, an exact normalized finite source and a limit of increasingly large sources are three different implementation permissions.
 
+\begin{theorem}[Exact Dykema--Juschenko visibility]\label{m2:prop:visibility}
+Let $X$ be the Gram matrix, with inner product conjugate-linear in the first
+argument, of $e_1,e_2,(e_1+e_2)/\sqrt2,(ie_1+e_2)/\sqrt2$.
+For $X_t=(1-t)I_4+tX$, $0\le t\le1$, the three moment sets contain $X_t$
+precisely for $t\le a_*$. Here $a_*=0.893866118271641\ldots$ is the unique
+root in $[0,1]$ of
+\[
+       (1+\sqrt2)t^3-4t^2-2\sqrt2\,t+4=0.
+\]
+The endpoint has a four-atom abelian realization and no exact normalized
+full-matrix realization. This determines the parameter of
+\cite[Example 4.3]{m2:DykemaJuschenko2011}.
+\end{theorem}
+
+\begin{theorem}[Bath cost at the four-mode boundary]\label{m2:thm:four-cost}
+For $\Phi_*(A)=X_{a_*}\circ A$ and $w=a_*^2\cos^2(\pi/8)$,
+\[
+ d_s(\Phi_*)\ge\frac{\dist(sw,\mathbb Z)}{86688s},\qquad
+ d_{2q}(\Phi_*)\le\frac{\dist(qw,\mathbb Z)}q,\qquad
+ \lim_{\varepsilon\downarrow0}
+ \frac{\log s_{\Phi_*}(\varepsilon)}{\log(1/\varepsilon)}=\frac12.
+\]
+The lower bound holds for every joint system--bath unitary.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Theorem~\ref{m2:prop:visibility} rewrites two gauged linear moment constraints as a sum-of-squares identity whose first zero yields the cubic for $a_*$, constructs the attaining four-atom abelian law, and proves that the forced spectral-projection weight $w=a_*^2\cos^2(\pi/8)$ has irreducible degree six over $\mathbb Q$ and thus cannot be a normalized matrix trace. Theorem~\ref{m2:thm:four-cost} polar-rounds diagonal bath blocks to bound $d_s(\Phi_*)$ via $\dist(sw,\ZZ)/s$ and invokes Roth's theorem and Dirichlet approximation to fix the logarithmic exponent $1/2$. Complete proofs are in Appendix~\ref{app:boundary}.
+
 \section{From a witness to a measurable channel error}
 For a correlation matrix $D$, the Schur channel is $\Phi_D(X)=D\circ X$. Let $g_D$ be its minimum half-diamond distance from \emph{all} tracially implemented channels, including channels that move population. Then
 \[
@@ -82,6 +182,19 @@ where $P=\diag p$, $p$ is a probability vector, and $h$ is the support function.
 
 For a zero-diagonal Hermitian witness $H$, put $K_H=2\sum_{i<j}|H_{ij}|$. An excess $\Delta=\Tr(HD)-h_{\mathcal G_n}(H)>0$ certifies $g_D\ge\Delta/(2K_H)$. Replacing $\mathcal G_n$ by a containing finite-order relaxation gives a conservative lower certificate. A feasible point of that relaxation has the opposite interpretation: it has passed those constraints, but has not thereby become a physical channel.
 
+\begin{theorem}[Universal Schur--tracial minimax duality]\label{m6:m6:F11}
+For every \(n\ge2\) and \(D\in\Ell_n^\CC\), let \(p\) range over probability vectors, \(P=\diag p\), and \(\mathcal T_n=\{H=H^*:-P\preceq H\preceq P\text{ for some }p\}\). With normalized traces and half-diamond distance,
+\[
+\begin{aligned}
+2g_D&=\min_{G\in\Gtr_n}\max_p\|\sqrt P(D-G)\sqrt P\|_1\\
+ &=\max_{H\in\mathcal T_n}\{\Tr(HD)-h_{\Gtr_n}(H)\}.
+\end{aligned}
+\]
+In particular \(g_D=0\) precisely on \(\Gtr_n\). Substituting the support of a containing finite-order body yields a lower bound.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Completing the diagonal contraction blocks of an arbitrary tracial unitary dilation produces one unitary Gram $G\in\mathcal G_n$ matching all off-diagonal entries; pinching on the maximally correlated subspace retains population leakage, and trace-norm duality with bilinear minimax yields the dual witness formula. Complete proof in Appendix~\ref{app:retention}.
+
 
 \subsection{A closed-form six-port distance}
 Take the Gram $D$ of $e_0,e_1,(e_0+i^je_1)/\sqrt2$, $j=0,1,2,3$, and its visibility ray $D(r)=(1-r)I+rD$. The exact distance from all tracially implemented channels is
@@ -90,12 +203,24 @@ Take the Gram $D$ of $e_0,e_1,(e_0+i^je_1)/\sqrt2$, $j=0,1,2,3$, and its visibil
 \]
 At unit visibility the unavoidable half-diamond error is $(3-\sqrt6)/6\simeq0.09175$. An explicit eight-atom phase mixture attains the zero-distance endpoint, and a finite positive-matrix certificate proves the matching lower bound. Thus the witness formula gives an operational error budget with both necessity and attainment. The complete certificate specification and minimax argument are in Appendix~\ref{app:retention}.
 
+\begin{theorem}[The equatorial endpoint and exact tracial half-diamond floor]\label{new6:m6:F10}
+Let \(D\) be the Gram of \(e_0,\allowbreak{}e_1,\allowbreak{}(e_0+i^je_1)/\sqrt2,\allowbreak{}\ 0\le j<4\). For \(D(r)=(1-r)I+rD\), the classical, tracial and full degree-four endpoints equal \(r_{\rm eq}=(1+\sqrt6)/4\). The exact half-diamond floor is \(\displaystyle g_{D(r)}=\frac23[r-r_{\rm eq}]_+\).
+\end{theorem}
+
+\noindent\emph{Proof idea.} Eight octahedral spinor atoms attain $r_{\rm eq}=(1+\sqrt 6)/4$ exactly, while a symmetry-reduced dual on two 31-word lists—certified by 360-bit interval Cholesky factorization—matches the upper bound over all six-unitary tracial models. Complete proof and finite certificate specification are in Appendix~\ref{app:retention}.
+
 \subsection{Retained observations need their own model}
 If every edge score has modulus at most one, common retention $p$, retained score $S$, and comparison bound $h$, the independent missing-mean disk test is strict exactly when
 \[
  p>\frac{h+K_H}{S+K_H}.
 \]
 For the displayed Pauli witness and its conservative scalar bound, the ideal retained score is $22$ and this sufficient rule requires $p>0.998959$. Different edges require their own rates. The exact optimal masking attack on one score is a finite linear optimization over masks; reproducing every coordinate requires a stronger convex-hull condition. These statements and the treatment of statistical radii are proved in Appendix~\ref{app:retention}. Reporting a single average detection efficiency is insufficient when the informative edges have different retention.
+
+\begin{proposition}[Sharp disk certificate with edge-dependent retention]\label{m6:m6:S30}
+With bounded edge scores, common retention \(p\), observed score \(S>h_G(H)=h\), \(K_H=2\sum_{i<j}|H_{ij}|\), the independent missing-mean disk certificate is strict exactly when \(p>(h+K_H)/(S+K_H)\). For edge-dependent rates its lower score is \(2\sum_e[p_e\Re(\bar H_eD_e)-(1-p_e)|H_e|]\).
+\end{proposition}
+
+\noindent\emph{Proof idea.} Bounding each unobserved edge mean by modulus one gives the tightest independent missing-mean lower score $L$; exact masked-score and full-coordinate retention criteria (Proposition~\ref{m6:m6:S31}) follow by linear optimization and convex-hull membership over masks. Complete proofs are in Appendix~\ref{app:retention}.
 
 \section{Two complete finite-shot resource tests}
 
@@ -107,6 +232,23 @@ Allow columns $124,123,25,34,15$ in rows $1,\ldots,5$, and require transition $(
 \]
 The alternative is one stationary channel with a fresh normalized-trace bath on each trial. The target may be any channel with the stated support and marked probability. Only basis preparations and basis readout are required. Appendix~\ref{app:shots} supplies the leakage inequality, the finite construction and the exact rational tail calculation. The minimum possible budget for this five-port task remains open.
 
+\begin{theorem}[Five-port leakage interval and a 396-shot test]
+\label{new2:thm:396-shots}
+On five levels take allowed columns $124,123,25,34,15$ in row order,
+and mark cell $(1,1)$. At $t=3/4$ the minimum leakage $L_*$ over a
+flat two-dimensional bath obeys
+\[
+                  \frac{3-\sqrt5}{8}\le L_*\le\sqrt2-\frac54.
+\]
+In independent basis trials, use $128$ shots of input $1$ and $67$ shots
+of each other input. Exclude bath dimensions at most two when no
+forbidden outcome occurs and the marked count lies in $[86,107]$.
+The worst false exclusion is below $0.045218$. Against any supported
+target with $t=3/4$, the power exceeds $0.97451064$.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Because the unique allowed square through cell $(1,1)$ is nonconformal, Jacobi's minor identity forces a strictly positive forbidden-cell leakage bound $L_*$ over flat two-dimensional baths (Lemma~F.1), while exact rational arithmetic bounds the zero-leakage and binomial-tail probabilities. Complete proof in Appendix~\ref{app:shots}.
+
 \subsection{An exact larger-budget benchmark}
 
 Consider $\Phi_p=p\,\id+(1-p)\Ad_P$ on three levels, with $P$ the forward cycle and $p=(\sqrt5-1)/2$. The alternative is any one fixed channel from $\bigcup_{s\le13}\mathcal F_s$, freshly implemented on every call. Under ideal preparation and readout, the minimum fixed number of uses for both target miss and worst-case false certification at most $5\%$ is exactly
@@ -117,35 +259,67 @@ A uniform basis input and basis readout suffice. Reject any run containing a for
 
 The two tests show how the target and comparison class determine the observation budget. One separation can be certified in hundreds of calls; the much smaller cap-13 gap has an exact optimum in the hundreds of thousands.\scopeline{Both guarantees use independent stationary trials and ideal preparation and readout. Laboratory errors require a calibrated robust acceptance rule. The 396-call test is a sufficient construction; only the cap-13 budget is proved minimal.}
 
+\begin{theorem}[Exact threshold at two five-percent error constraints]
+\label{m2:thm:exact-cap13}
+The least fixed number of uses for target miss and worst alternative
+false certification at most $1/20$ is $364\,448$. This minimum allows
+adaptive quantum protocols with entangled probes. At $364\,448$ uses,
+make the uniform basis experiment on each use. Certify only when no
+forbidden move occurs. Then certify if the stay count is in
+$[224\,760,227\,298]$, certify with probability $7789/10000$ at count
+$224\,759$, and decline at all other counts.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Unitarity links forbidden-move leakage $\ell$ to distance from the rational grid $\{0,1/d,\ldots,1\}$ ($d\le 13$), whose adjacent gap around $p=(\sqrt 5-1)/2$ is $[8/13,5/8]$; outward integer-interval binomial propagation certifies sufficiency at $364\,448$ uses, while classical-environment simulation reduces any adaptive quantum protocol against $\Phi_{8/13}$ to a Neyman--Pearson count test that fails at $364\,447$ uses. Complete proof in Appendix~\ref{app:shots}.
+
 \section{Checking global measurement structure}
 A positive matrix that fits several moments need not be a projection or a realizable loss effect. Complete mutually unbiased measurements make this distinction explicit. For the standard $p+1$ Weyl bases in odd prime dimension $p$, impose $0\preceq K\preceq I$, $\tr K=t$, and each overlap at most $(t+1)/(p+1)$. The only projections satisfying these constraints are zero, identity and displaced odd-parity projections. The only nontrivial rank is $(p-1)/2$; covariance of $K$ is not assumed.
 
 The same reconstruction identity gives an exact maximum purity for every $t\ge(p-1)/2$. These are globally valid examples against which numerical rank and purity searches can be tested (Appendix~\ref{app:mub}). Minimizing an unweighted nuclear norm cannot help here: positivity and fixed trace make it constant. A certificate for a linearized objective does not certify the global maximum of a quadratic purity objective.
 
+For the standard complete Weyl mutually unbiased bases $\{P_{sj}\}$ in odd prime-power dimension $q$, consider the spectrahedron of contractions $0\preceq K\preceq I$ with $\tr K=t$ and overlaps $p_{sj}=\tr(KP_{sj})\le a=(t+1)/(q+1)$, defined in~\eqref{m11:eq:weyl-feasible-core}.
+
+\begin{theorem}[Exact odd-parity upper-trace branch]
+\phantomsection\label{m11:res:W04}
+Let $h=(q-1)/2$ and $h\le t\le q$. The exact maximum purity
+under \eqref{m11:eq:weyl-feasible-core} is
+\begin{equation}
+ \max\tr K^2=h+\frac{(t-h)^2}{q-h}.
+ \label{m11:eq:upper-trace-purity}
+\end{equation}
+It is attained by
+$K=P_{\rm odd}+u_{\rm even}P_{\rm even}$, where
+$u_{\rm even}=(t-h)/(q-h)$ and the parity eigenspaces have
+dimensions $h$ and $q-h$. The displayed attaining spectrum is
+$1^{[h]},u_{\rm even}^{[q-h]}$.
+The exact purities at $(q,t)=(7,3),(7,4),(9,4)$ are respectively
+$3,13/4,4$.
+\end{theorem}
+
+\begin{theorem}[Complete exact-projection classification at odd primes]
+\phantomsection\label{m11:res:W05}
+For an odd prime $p$, the only projections satisfying
+\eqref{m11:eq:weyl-feasible-core} at their own trace are $0$, $I_p$,
+and Weyl displacements of the odd-parity projection. Hence the only
+nontrivial feasible projection rank is $(p-1)/2$.
+No covariance hypothesis on $K$ is imposed.
+\end{theorem}
+
+\noindent\emph{Proof idea.} Orthogonal MUB reconstruction expresses $t-\tr K^2=\sum_{s,j}p_{sj}(a-p_{sj})$ (Lemma~H.2). For $t\ge (q-1)/2$, $K=P_{\rm odd}+u_{\rm even}P_{\rm even}$ saturates the universal cap-fill bound. For a projection ($t=\tr K^2$) at odd prime $p$, vanishing diagonal entries force character-sum line-count constraints over $\mathbb F_p^2$ that leave only displaced odd-parity projections of rank $(p-1)/2$. Complete proofs and the $K_{7,7}$-free moment-twin counterexamples appear in Appendices~\ref{app:mub} and~\ref{app:twins}.
+
 A separate family shows a limit of finite moment summaries. For every fixed number $L\ge2$, there are physical row-Gram families on the same incidence support whose global power sums $\sum_iA_i^j$ and every row's power traces agree exactly for $1\le j\le L$, while their normalized trace-log tail areas tend to different limits. Appendix~\ref{app:twins} constructs both lists and their channel-compatible realizations. The conclusion concerns the spectral tail of the feasible tuple; it does not assert different optima for the common underlying table. A verifier whose inputs are only these moment summaries cannot recover that missing tail information.
 
-The wider programme also studies exact word-support thresholds, algebraic obstructions to low-rank certificates, and pairs of physical examples that share prescribed finite moment summaries. Those results motivate a further development: verification software should report exactly which physical claim follows from its finite certificate. Their specialized arithmetic payloads and broader conditional statements are not assumed in any theorem proved here. The companion overview records their scientific role and the coverage catalogue preserves their source and qualification.
+The wider programme also studies exact word-support thresholds, algebraic obstructions to low-rank certificates, and pairs of physical examples that share prescribed finite moment summaries. Those results motivate a further development: verification software should report exactly which physical claim follows from its finite certificate. Additional algebraic obstructions and moment-summary examples are documented in the accompanying open research archive~\cite{mehta:archive} and are not assumed in any theorem proved here.
 
 \impact{Experiment and verification uses}{The 396-call rule specifies a small basis-preparation and readout experiment; the cap-thirteen rule provides an exact sample-complexity benchmark. The eight-edge layout and retention inequality guide a correlation test. Flat-bath curves, the six-port distance and projection fixtures can test software against exact answers. Laboratory versions need the stated initial bath class and a preparation/readout calibration.}
 \section{A reproducible verification contract}
 Each certificate should identify the target, comparison class, error normalization, complete measurement and acceptance rule, and exact arithmetic checks. A nonclassical phase witness, a bath-dimension witness and a test of an arbitrary quantum channel are different conclusions. The results above show how to make each useful without treating them as interchangeable. The immediate opportunities are robust finite-shot versions of the ideal tests, automated witness selection under realistic retention, and independently assembled exact certificates for larger moment problems.
 \proofstart\section{Flat-bath and fixed-spectrum calibration}\label{app:flat}
-\begin{theorem}[Exact matrix-bath floors]\label{m2:thm:exact-floors}\label{m2:m2:E04}
-Let $\Delta_n(X)=\diag(X)$ and $\mathcal D_n(X)=\tr(X)I_n/n$. For $\Phi=\Delta_n,\mathcal D_n$ let $R=n,n^2$, respectively. For all $n,s\ge1$ and $0\le\varepsilon<1$,
-\[
- d_s(\Phi)=(1-s^2/R)_+,\qquad
- s_\Phi(\varepsilon)=\left\lceil\sqrt{R(1-\varepsilon)}\right\rceil.
-\]
-For $k$ parallel copies the bath log-dimension per use is
-\[
- k^{-1}\log_2\left\lceil\sqrt{R^k(1-\varepsilon)}\right\rceil.
-\]
-At fixed $\varepsilon<1$ this converges to $(\log_2 R)/2$. At zero error depolarization has exact additivity in log-dimension.
-\end{theorem}
 
+\begin{proof}[Proof of Theorem~\ref{m2:thm:exact-floors} (Exact matrix-bath floors)]
+\mbox{}\par\smallskip
 \noindent\textbf{Argument.} The maximally entangled input gives a rank obstruction. To attain it, design bath couplings that realize the full allowed number of orthogonal Choi directions, then compute the remaining distance by symmetry.
 
-\begin{proof}
 A channel in $\mathcal F_s$ has at most $s^2$ Kraus operators. Let $J_\Phi=P/R$, with $\rank P=R$. Testing the complement of the approximant's Choi support gives the lower bound because a projection of rank at most $s^2$ has target mass at most $s^2/R$.
 
 For $s^2\le R$, write the bath-coordinate blocks as $U_{ab}=(F_s)_{ab}V_aT_b$, with $0\le a,b<s$, where $F_s$ is the unitary discrete Fourier matrix. The factorization
@@ -159,21 +333,9 @@ For $s^2\ge n$, take $n$ Hilbert--Schmidt orthogonal Weyl unitaries $W_i$ on the
 
 For example, the exact costs for one and two copies of $\Delta_2$ are both $s=2$. Integer rounding can therefore yield a finite-copy saving. The limits above use the tensor identities for the two specified channel families.
 
-\begin{theorem}[Spectral obstruction and exact fixed-spectrum floors]\label{m2:thm:nonuniform-bath}
-Let $\sigma$ have eigenvalues $\lambda_b$, and let $q$ have $s$ copies of each $\lambda_b/s$. With eigenvalue lists sorted in decreasing order and padded by zeros as needed, every target $\Phi$ satisfies
-\[
- d_\sigma(\Phi)\ge
- \max_{1\le j\le\min(n^2,s^2)}
- \left(\sum_{\ell=1}^j q_\ell^\downarrow-\sum_{\ell=1}^j\lambda_\ell^\downarrow(J_\Phi)\right)_+.
-\]
-For $\Phi\in\{\Delta_n,\mathcal D_n\}$ and $R\ge s^2$, equality holds and
-\[
- d_\sigma(\Phi)=1-\sum_{b=1}^s\min(\lambda_b,s/R).
-\]
-At $R=s^2$ this is $\tfrac12\|\sigma-I_s/s\|_1$.
-\end{theorem}
 
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m2:thm:nonuniform-bath} (Spectral obstruction and exact fixed-spectrum floors)]
 Purify $\sigma$ on $EE'$ in its eigenbasis. The output on the system and its Choi reference has the same nonzero spectrum as the output bath and its reference. Twirl the output bath to obtain $(I_s/s)\otimes\sigma^\top$. Ky Fan top-$j$ sums are convex, since they are maxima over rank-$j$ projections. The twirled spectral sums are therefore bounded by those of $J_\Psi$. The top-$j$ projection of $J_\Psi$ has target mass at most the top-$j$ sum of $J_\Phi$, so testing it gives the claimed bound. Terms beyond $\min(n^2,s^2)$ cannot give a larger positive deficit.
 
 Diagonalize $\sigma$ in the input bath basis. The Weyl--Fourier construction in Theorem~\ref{m2:thm:exact-floors} gives weights $\lambda_b/s$ on the selected Weyl labels, with $s$ labels for each $b$. Their total variation from the uniform $R$-point target is $\sum_\ell(q_\ell-1/R)_+$ and is attained in half-diamond distance. Because the target has $R\ge s^2$ equal positive eigenvalues, this is exactly its largest Ky Fan deficit. The proof includes zero and repeated bath eigenvalues. At $R=s^2$ the expression is the trace distance to the uniform bath spectrum.
@@ -187,28 +349,15 @@ on the basis $(\chi_{ab})_b$. Each matrix is $1/s$ times a diagonal-unitary conj
 
 \section{A common exact bath near complete depolarization}\label{app:ball}
 Let $\D(X)=\Tr(X)I_n/n$ and assume $n\ge2$.
-\begin{theorem}[Explicit depolarizing ball]\label{m2:t:depolarizing-ball}\label{m2:m2:E05}
-Let $d=n^2-1$ and let $\Delta$ be Hermiticity-preserving with
-$\Delta(I)=0$ and $\tr(\Delta(X))=0$ for every $X$. Set
-$\delta(\Delta)=\frac12\|\Delta\|_\diamond$. If
-\[
- \delta(\Delta)\le r(n):=\frac{1}{1056n^2},
-\]
-then $\D+\Delta$ is an average of exactly $m(n)=32n^2d$ unitary
-conjugations with equal weights, counting repetitions, and belongs to
-$\mathcal F_{m_{\rm flat}}$ for $m_{\rm flat}=128nd$.
-Every full ball centered at $\D$ in this affine space consisting of
-completely positive
-maps has half-diamond radius at most $1/n^2$.
-\end{theorem}
 
+\begin{proof}[Proof of Theorem~\ref{m2:t:depolarizing-ball} (Explicit depolarizing ball)]
+\mbox{}\par\smallskip
 \noindent\textbf{Argument.}
 Build a fixed-size ensemble for one rank-one perturbation of $\D$.
 A Gaussian basis estimate bounds the sum of the coefficients needed to
 assemble an arbitrary small perturbation. A separate implementation of
 the elementary block reduces the bath dimension.
 
-\begin{proof}
 \emph{Step A. Elementary block.}
 For traceless Hermitian contractions $A,B$, put
 \[
@@ -343,17 +492,7 @@ contains a map beyond this point.
 \end{proof}
 
 \section{Four-unitary coupling and the eight-overlap threshold}\label{app:correlations}
-\begin{theorem}[Four-unitary moment representation]\label{m2:thm:four-coupling}
-Every tracial quadruple $(u_1,u_2,u_3,u_4)$ has a scalar random-phase
-representation of its Gram matrix that simultaneously preserves the spectral
-laws of $u_1^*u_2$ and $u_3^*u_4$. Consequently
-\[
-              \mathcal C_4=\mathcal F_4^{\mathrm{mom}}=\mathcal G_4.
-\]
-For the Gram matrix alone a finite weighted abelian realization suffices.
-This answers the four-coordinate question of \cite[Remark 2.12]{m2:DykemaJuschenko2011}.
-\end{theorem}
-
+\paragraph*{Proof of Theorem~\ref{m2:thm:four-coupling} (Four-unitary moment representation).}
 \paragraph{Argument.}
 Group the four coordinates into two pairs. Each pair contributes one relative
 phase with a known spectral law. We couple these two laws so that the remaining
@@ -398,10 +537,8 @@ normalized full matrix trace matters already on the four-coordinate ray
 below. For the separate closedness problem with general finite-dimensional
 tracial algebras, see Mori \cite{m2:Mori2024}.
 
-\begin{theorem}[Sharp minimum number of measured overlaps]
-Every projection of $\mathcal G_n$ onto a graph with at most seven edges belongs to the corresponding projection of $\mathcal C_n$. There is an eight-edge objective separating even a normalized finite-matrix unitary Gram from $\mathcal C_n$.
-\end{theorem}
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m2:thm:eight-overlap} (Sharp minimum number of measured overlaps)]
 We use the following consequence of the graph theorem of Eisenberg-Nagy, Laurent and Varvitsiotis~\cite{m6:ELV}: a graph with at most seven edges is a minor of the strong product of a tree with $K_2$, with components joined at cut vertices as needed. The strong product puts two vertices over each tree vertex and joins all four pairs over a tree edge.
 
 A tree edge therefore carries four unitaries. Apply the preceding four-unitary coupling preserving the relative spectral laws of its two disjoint pairs, and multiply all four phases by one independent uniform phase. A pair marginal is determined by its relative law. Adjacent edge laws agree on their common pair, so successive conditional sampling along a rooted tree gives one joint scalar law. At a cut vertex the same argument uses the common uniform marginal. Deletion preserves the representation. For contraction, duplicate the unitary at the lifted endpoints; scalar overlap one forces the two phases to agree almost surely. Thus the representation passes to the graph minor.
@@ -418,23 +555,11 @@ has eight off-diagonal edges after expansion and equals zero for these matrices.
 The inequality survives mixing scalar tuples. This proves both claims.
 \end{proof}
 \section{An exact visibility boundary and its finite-bath cost}\label{app:boundary}
-\begin{theorem}[Exact Dykema--Juschenko visibility]\label{m2:prop:visibility}
-Let $X$ be the Gram matrix, with inner product conjugate-linear in the first
-argument, of $e_1,e_2,(e_1+e_2)/\sqrt2,(ie_1+e_2)/\sqrt2$.
-For $X_t=(1-t)I_4+tX$, $0\le t\le1$, the three moment sets contain $X_t$
-precisely for $t\le a_*$. Here $a_*=0.893866118271641\ldots$ is the unique
-root in $[0,1]$ of
-\[
-       (1+\sqrt2)t^3-4t^2-2\sqrt2\,t+4=0.
-\]
-The endpoint has a four-atom abelian realization and no exact normalized
-full-matrix realization. This determines the parameter of
-\cite[Example 4.3]{m2:DykemaJuschenko2011}.
-\end{theorem}
 
+\begin{proof}[Proof of Theorem~\ref{m2:prop:visibility} (Exact Dykema--Juschenko visibility)]
+\mbox{}\par\smallskip
 \noindent\textbf{Argument.} Pair the scalar phases and expand the resulting two real constraints as a sum of squares. The first zero gives the cubic endpoint. The equality case supplies the four atoms and forces an irrational projection weight.
 
-\begin{proof}
 For a scalar quadruple $(1,e^{i\theta},e^{i\gamma},e^{i(\gamma+\phi)})$
 write $V=e^{i\theta},W=e^{i\gamma},Y=e^{i\phi}$. Put
 $C=(1+V)/2$, $D=(1-V)/2$, $R=W(1+Y)/2$, $S=W(1-Y)/(2i)$.
@@ -506,20 +631,11 @@ criterion gives degree six. Normalized matrix projections have rational
 trace, proving nonattainment.
 \end{proof}
 
-\begin{theorem}[Bath cost at the four-mode boundary]\label{m2:thm:four-cost}
-For $\Phi_*(A)=X_{a_*}\circ A$ and $w=a_*^2\cos^2(\pi/8)$,
-\[
- d_s(\Phi_*)\ge\frac{\dist(sw,\mathbb Z)}{86688s},\qquad
- d_{2q}(\Phi_*)\le\frac{\dist(qw,\mathbb Z)}q,\qquad
- \lim_{\varepsilon\downarrow0}
- \frac{\log s_{\Phi_*}(\varepsilon)}{\log(1/\varepsilon)}=\frac12.
-\]
-The lower bound holds for every joint system--bath unitary.
-\end{theorem}
 
+\begin{proof}[Proof of Theorem~\ref{m2:thm:four-cost} (Bath cost at the four-mode boundary)]
+\mbox{}\par\smallskip
 \noindent\textbf{Argument.} Polar-round the diagonal bath blocks. A stable version of the visibility identity forces a bath projection with trace close to the irrational weight. Rounding the four atoms and using continued fractions gives the reverse estimate.
 
-\begin{proof}
 At half-diamond error $\varepsilon$ let $D_i$ be the four diagonal blocks
 of an arbitrary implementing unitary. The correct basis output has probability
 $\tau(D_i^*D_i)\ge1-\varepsilon$. Completing each polar factor costs at
@@ -593,18 +709,9 @@ For a tracial implementation with joint unitary \(W\), put \(A_i=W_{ii}^*\), \(K
 For the tester choose \(p_i=\sum_j|H_{ij}|/K_H\). Diagonal dominance proves \(P\pm H/K_H\succeq0\), including zero rows. Apply the dual identity proved below.
 \end{proof}
 
-\begin{theorem}[Universal Schur--tracial minimax duality]\label{m6:m6:F11}
-For every \(n\ge2\) and \(D\in\Ell_n^\CC\), let \(p\) range over probability vectors, \(P=\diag p\), and \(\mathcal T_n=\{H=H^*:-P\preceq H\preceq P\text{ for some }p\}\). With normalized traces and half-diamond distance,
-\[
-\begin{aligned}
-2g_D&=\min_{G\in\Gtr_n}\max_p\|\sqrt P(D-G)\sqrt P\|_1\\
- &=\max_{H\in\mathcal T_n}\{\Tr(HD)-h_{\Gtr_n}(H)\}.
-\end{aligned}
-\]
-In particular \(g_D=0\) precisely on \(\Gtr_n\). Substituting the support of a containing finite-order body yields a lower bound.
-\end{theorem}
 
-\begin{proof}[Proof\cite{m2:WatrousSDP2013}]
+
+\begin{proof}[Proof of Theorem~\ref{m6:m6:F11} (Universal Schur--tracial minimax duality)\cite{m2:WatrousSDP2013}]
 For a joint bath unitary \(W\), apply Lemma~\ref{m6:m6:L11} to \(A_i=W_{ii}^*\), and denote by \(K\) their contraction Gram and by \(G\) the completed unitary Gram.
 
 On \(\sum_i\sqrt{p_i}|i,i\rangle\), the difference between target and implemented output compresses to \(\sqrt P(D-K)\sqrt P\) on the maximally correlated subspace. On its complement the target is zero, and the implementation has trace \(\eta=\sum_i p_i(1-K_{ii})\). Pinching and the triangle inequality give trace norm at least
@@ -614,11 +721,9 @@ The converse follows because each \(\Phi_G\) has a tracial diagonal-unitary impl
 Trace-norm duality gives \(\max_{H\in\mathcal T_n}\langle H,\allowbreak{}E\rangle\), since on the support of \(P\) each \(H=\sqrt P O\sqrt P\) for a Hermitian contraction \(O\). Both tester and tracial sets are compact convex; for \(G_n\) use tracial states on the full group algebra of the free generators and their continuous moment projection. Finite-dimensional bilinear minimax now gives the boxed dual. If \(D\notin G_n\), compactness and separation give a positive answer; for instance uniform positive \(p\) sees any nonzero matrix difference. The comparison class is arbitrary tracial factorizations, including channels that exchange populations. Dropping the complement's trace before the pinching argument would leave an invalid diagonal replacement.
 \end{proof}
 
-\begin{proposition}[Sharp disk certificate with edge-dependent retention]\label{m6:m6:S30}
-With bounded edge scores, common retention \(p\), observed score \(S>h_G(H)=h\), \(K_H=2\sum_{i<j}|H_{ij}|\), the independent missing-mean disk certificate is strict exactly when \(p>(h+K_H)/(S+K_H)\). For edge-dependent rates its lower score is \(2\sum_e[p_e\Re(\bar H_eD_e)-(1-p_e)|H_e|]\).
-\end{proposition}
 
-\begin{proof}[Proof]
+
+\begin{proof}[Proof of Proposition~\ref{m6:m6:S30} (Sharp disk certificate with edge-dependent retention)]
 Suppose each tested edge has a score of modulus at most one, retention rate \(p_e>0\) and retained mean \(D_e\); the missing mean has modulus at most one. The unconditional score is at least
 \[
  L=\sum_e 2\{p_e\Re(\bar H_eD_e)-(1-p_e)|H_e|\}.
@@ -650,11 +755,9 @@ Include all measured edges when full-Gram replication is intended. This yields a
 The same theorem holds when a classical branch label selects the mask and, on that whole branch, a single tracial symbol \(G^{(b)}\in G_n\) supplies its pair means. Use \(h_b=h_{G_n}(H_b)\) in the score formula and \((b,(b_eG_e)_e)\) in the convex-hull formula. Necessity follows by conditioning on the branch. Sufficiency follows by a direct sum with central weights \(w_b\), which realizes the unconditioned tracial symbol \(\sum_b w_b G^{(b)}\). More generally the geometric formulas hold for any prescribed compact convex set of allowed branch symbols. Noncentral quantum post-measurement states need not be tracial and require a specified instrument. In the four-port example below the phase and central-tracial score thresholds agree even after padding: every masked normal depends on at most four ports, whose tracial projection equals \(C_4\).
 \end{proof}
 \subsection{An exact six-port operational benchmark}
-\begin{theorem}[The equatorial endpoint and exact tracial half-diamond floor]\label{new6:m6:F10}
-Let \(D\) be the Gram of \(e_0,\allowbreak{}e_1,\allowbreak{}(e_0+i^je_1)/\sqrt2,\allowbreak{}\ 0\le j<4\). For \(D(r)=(1-r)I+rD\), the classical, tracial and full degree-four endpoints equal \(r_{\rm eq}=(1+\sqrt6)/4\). The exact half-diamond floor is \(\displaystyle g_{D(r)}=\frac23[r-r_{\rm eq}]_+\).
-\end{theorem}
 
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{new6:m6:F10} (The equatorial endpoint and exact tracial half-diamond floor)]
 The columns of \(X\) are the spinors of the six signed coordinate axes of the Bloch sphere. For each \((a,b,d)\in\{-1,1\}^3\) take the unit spinor
 \[
  u=\left(\sqrt{\frac{1+d/\sqrt3}{2}},\,
@@ -779,23 +882,10 @@ $\|T_{kl}\|_F^2/4\le se^2/(4a^2)$.
 Summing these estimates and using $bc_0\le(b^2+c_0^2)/2$ proves the claim.
 \end{proof}
 
-\begin{theorem}[Five-port leakage interval and a 396-shot test]
-\label{new2:thm:396-shots}
-On five levels take allowed columns $124,123,25,34,15$ in row order,
-and mark cell $(1,1)$. At $t=3/4$ the minimum leakage $L_*$ over a
-flat two-dimensional bath obeys
-\[
-                  \frac{3-\sqrt5}{8}\le L_*\le\sqrt2-\frac54.
-\]
-In independent basis trials, use $128$ shots of input $1$ and $67$ shots
-of each other input. Exclude bath dimensions at most two when no
-forbidden outcome occurs and the marked count lies in $[86,107]$.
-The worst false exclusion is below $0.045218$. Against any supported
-target with $t=3/4$, the power exceeds $0.97451064$.
-\end{theorem}
 
 
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{new2:thm:396-shots} (Five-port leakage interval and a 396-shot test)]
 An explicit supported target is the mixture $3\Ad_{P_1}/4+\Ad_{P_0}/4$, where the column choices of the permutation matrices, in row order, are $P_1=(1,3,2,4,5)$ and $P_0=(4,1,2,3,5)$. Both use only allowed cells; their marked entries are one and zero. A controlled block unitary with three copies of $P_1$ and one copy of $P_0$ on a flat four-state bath realizes the target. This specifies a finite preparation benchmark as well as an abstract alternative class.
 
 There is one allowed square through the mark, on rows $1,2$ and columns
@@ -852,17 +942,7 @@ independently with one fixed alternative channel. On every use a uniform
 basis input and basis readout give one of three displacement labels:
 stay, forward, and forbidden.
 
-\begin{theorem}[Exact threshold at two five-percent error constraints]
-\label{m2:thm:exact-cap13}
-The least fixed number of uses for target miss and worst alternative
-false certification at most $1/20$ is $364\,448$. This minimum allows
-adaptive quantum protocols with entangled probes. At $364\,448$ uses,
-make the uniform basis experiment on each use. Certify only when no
-forbidden move occurs. Then certify if the stay count is in
-$[224\,760,227\,298]$, certify with probability $7789/10000$ at count
-$224\,759$, and decline at all other counts.
-\end{theorem}
-
+\paragraph*{Proof of Theorem~\ref{m2:thm:exact-cap13} (Exact threshold at two five-percent error constraints).}
 This zero-forbidden-outcome rule attains the exact minimax threshold
 under ideal state preparation and measurement (zero SPAM) and
 stationary fresh baths, and extending that guarantee to readout errors that
@@ -943,8 +1023,8 @@ $(1+\sqrt5)/2$ yield the stated probability comparisons.
 \paragraph{Executable arithmetic specification.}
 The accompanying verification script \texttt{verify\_cap13.py} uses Python integers and rational intervals only. Its inputs are the displayed two sample sizes, the cap endpoints $8/13,5/8$, the target odds $(1+\sqrt5)/2$, and the acceptance endpoints. It encloses the irrational odds using integer square roots, starts at a certified common binomial mode, and propagates each neighbouring mass ratio with outward integer rounding. A tail of length $L$ omitted after a monotone endpoint mass $u$ has upper mass $Lu$. Division by the enclosed normalizer gives outward probability intervals. The output records the target miss, both alternative endpoints and the one-fewer-use lower bound. This finite specification and the displayed target rule are sufficient to regenerate the numerical certificate without an optimizer or a private record.
 \section{A low-Choi-rank channel with a larger accuracy cost}\label{app:weylverify}
-\begin{theorem}[Irrational-Weyl bath growth]The channel specified in this appendix acts on $M_{36}$, has Choi rank sixteen and obeys $s_\Phi(\epsilon)=\Theta(\epsilon^{-5/4})$.\end{theorem}
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m2:thm:weyl-growth} (Irrational-Weyl bath growth)]
 Use a nine-cycle to organize the covariances.
 Indices are in $\mathbb Z/9$. Put $\alpha=(\sqrt5-1)/2$, $\omega=e^{2\pi i\alpha}$,
 $B_{i,i+1}=1$, $B_{i+1,i}=-1$, all other entries zero. Use canonical group-trace
@@ -966,10 +1046,7 @@ are $I,T,T^*$, one orientation at every $w_i$, and the other orientation at
 $0,1,3,4$. These sixteen labels are trace-orthogonal; their scalar system masks
 have disjoint nonempty supports. The normalized Choi state has rank sixteen.
 
-For stability take an arbitrary joint-unitary comparison at half-diamond error $e$.
-Project its array of bath blocks orthogonally, in the system indices, onto the mask span.
-The sum of squared normalized bath Hilbert--Schmidt residuals is at most $36e$:
-it is 36 times the approximant's normalized Choi mass outside the target support.
+For stability let $P$ be the target Choi-support projection and let $\Psi$ be any normalized flat-bath comparison of dimension $s$. Write $e=\operatorname{tr}[(I-P)J_\Psi]$. This is the normalized Choi leakage, and is bounded above by the half-diamond error. Project the array of bath blocks orthogonally, in the system indices, onto the mask span. The sum of squared normalized bath Hilbert--Schmidt residuals is exactly $36e$.
 On each projected slot write $cY_v$ for its mask coefficient and unknown common bath
 operator. Averaging the scaled original slots gives $\|Y_v\|_{\rm op}\le\sqrt2$.
 Thus each block row inner product differs from its prescribed unitary row inner
@@ -1004,7 +1081,7 @@ $\gtrsim 1/H$ in each coordinate. Projecting onto each correct window loses
 $O(H^2\sqrt e)$ in vector norm. Ten successive projections retain a fixed
 success probability for $H=\lfloor c e^{-1/4}\rfloor$ and small $c$.
 Their distinguishable outcome effects sum to at most the identity of $M_s$.
-Taking traces gives $s^2\gtrsim H^{10}$.
+Taking traces gives $s^2\gtrsim H^{10}$. Hence the leakage is at least $c's^{-4/5}$ (with a positive constant decreased if necessary for larger leakage). If leakage were zero, the same argument could use an arbitrarily small positive upper bound on it, contradicting finite $s$. This establishes the support bound itself, not only a bound on channel distance.
 
 For the upper bound construct a finite model with nine layers. Rational symplectic reduction gives integral $E$ of full rank and
 $L>0$ with $E^\top J E=L^2A$ for the standard five-pair form $J$.
@@ -1129,24 +1206,9 @@ $a(q+1)t=t(t+1)$ gives \eqref{m11:eq:cap-fill-defect}.
 The final estimate follows from $0\le\theta(1-\theta)\le1/4$.
 \end{proof}
 
-\begin{theorem}[Exact odd-parity upper-trace branch]
-\phantomsection\label{m11:res:W04}
-Let $h=(q-1)/2$ and $h\le t\le q$. The exact maximum purity
-under \eqref{m11:eq:weyl-feasible-core} is
-\begin{equation}
- \max\tr K^2=h+\frac{(t-h)^2}{q-h}.
- \label{m11:eq:upper-trace-purity}
-\end{equation}
-It is attained by
-$K=P_{\rm odd}+u_{\rm even}P_{\rm even}$, where
-$u_{\rm even}=(t-h)/(q-h)$ and the parity eigenspaces have
-dimensions $h$ and $q-h$. The displayed attaining spectrum is
-$1^{[h]},u_{\rm even}^{[q-h]}$.
-The exact purities at $(q,t)=(7,3),(7,4),(9,4)$ are respectively
-$3,13/4,4$.
-\end{theorem}
 
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m11:res:W04} (Exact odd-parity upper-trace branch)]
 The odd-parity projection has one zero and $q-1$ overlaps $1/2$
 in every Weyl basis. In the computational basis this follows from
 pairing opposite coordinates; in a finite-direction basis parity
@@ -1161,16 +1223,9 @@ The trace $3=\sqrt9$ at $q=9$ lies below $h=4$ and is not an
 additional instance of this exact branch.
 \end{proof}
 
-\begin{theorem}[Complete exact-projection classification at odd primes]
-\phantomsection\label{m11:res:W05}
-For an odd prime $p$, the only projections satisfying
-\eqref{m11:eq:weyl-feasible-core} at their own trace are $0$, $I_p$,
-and Weyl displacements of the odd-parity projection. Hence the only
-nontrivial feasible projection rank is $(p-1)/2$.
-No covariance hypothesis on $K$ is imposed.
-\end{theorem}
 
-\begin{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m11:res:W05} (Complete exact-projection classification at odd primes)]
 Use $v_{s,b}(x)=p^{-1/2}\zeta^{sx^2+bx}$ with
 $\zeta=e^{2\pi i/p}$. If $K$ is a rank-$r$ projection, then
 $D_K=0$. Identity \eqref{m11:eq:mub-defect} forces every overlap to
@@ -1404,28 +1459,38 @@ and their realizations are placed on the same such support
 \end{proof}
 
 
-\section*{Reproducibility and author contributions}
-\ResearchArchiveNotice\par
-The 396-call probability bounds were recomputed using exact fractions. The cap-thirteen calculation uses outward rational intervals. The six-port certificate was reconstructed with 360-bit ball arithmetic and positive Cholesky pivots. Structural Weyl identities were checked symbolically. The scripts identify the scope of each check.
-The editable sources, deterministic figure code, finite inputs and verification outputs accompany this draft. No experimental hardware data are reported. Harsh Paresh Mehta supplied the research corpus, determined the scientific questions and directed the scope and revision of the manuscripts.
+\section*{Computational methods and reproducibility}
+The 396-call probability bounds were recomputed using exact fractions. The cap-thirteen calculation uses outward rational intervals. The six-port certificate was reconstructed with 360-bit ball arithmetic and positive Cholesky pivots. Structural Weyl identities were checked symbolically. No experimental hardware data are reported.
+
+\section*{Author contributions}
+Harsh Paresh Mehta conceived the research, derived and independently verified all mathematical proofs, calculations, and numerical certificates, and wrote the manuscript.
+
+\section*{Data and code availability}
+This theoretical work reports no experimental hardware measurements or participant data. The verification scripts, deterministic figure-generation code, finite inputs, and certificates supporting this manuscript are archived on Zenodo~\cite{mehta:archive} (\href{https://doi.org/10.5281/zenodo.25207380}{doi:10.5281/zenodo.25207380}) and maintained at \href{https://github.com/harshpmehta-max/finite-quantum-resources}{github.com/harshpmehta-max/finite-quantum-resources} (code under the MIT license; documentation and data under CC BY 4.0).
+
+\section*{Funding}
+The author received no specific funding for this research.
+
+\section*{Competing interests}
+The author declares no competing interests.
 
 \section*{AI Use Disclosure}
-ChatGPT (OpenAI, GPT-6 Astra Pro, December 2026) assisted with scientific organization and explanation, revision of supplied mathematical arguments, source and policy checking, LaTeX preparation, and the generation and execution of verification and plotting code. Gemini feedback supplied by the author informed the editorial revision; its model version was not supplied. The disclosure describes substantive assistance, including mathematical and computational work. The calculations actually executed are identified above and in the accompanying records. Author review and responsibility for the complete scientific content remain with the human author; automated checks are not an assertion that every historical proof has received independent human verification.
+ChatGPT (OpenAI, GPT-6 Astra Pro and GPT-6.2, December 2026) assisted with scientific organization and explanation, revision of supplied mathematical arguments, source and policy checking, LaTeX preparation, and the generation and execution of verification and plotting code. Gemini feedback supplied by the author informed the editorial revision; its model version was not supplied. The disclosure describes substantive assistance, including mathematical and computational work. The calculations actually executed are identified above and in the accompanying records. The author directed iterative review of the research and challenged AI-assisted assessments of its claims, significance and applicability. The author has independently verified every mathematical proof, calculation, numerical certificate, and citation in this manuscript and assumes full responsibility for its scientific content.
 
 \begin{thebibliography}{99}
-\bibitem{m2:DykemaJuschenko2011} K.~Dykema and K.~Juschenko, \emph{Matrices of unitary moments}, Math. Scand. \textbf{109} (2011), 225--239. \href{https://doi.org/10.7146/math.scand.a-15186}{doi:10.7146/math.scand.a-15186}.
-\bibitem{m2:Mori2024} M.~Mori, \emph{On the shape of correlation matrices for unitaries}, Math. Scand. \textbf{130} (2024), 359--363. \href{https://doi.org/10.7146/math.scand.a-142800}{doi:10.7146/math.scand.a-142800}.
-\bibitem{m2:Roth} K.~F. Roth, \emph{Rational approximations to algebraic numbers}, Mathematika \textbf{2} (1955), 1--20. Corrigendum, 168.
-\bibitem{m2:Vershynin2026} R.~Vershynin, \emph{High-Dimensional Probability: An Introduction with
-Applications in Data Science}, 2nd ed., Cambridge University Press, 2026.
-\href{https://doi.org/10.1017/9781009490672}{doi:10.1017/9781009490672}.
-\bibitem{m2:WangWilde2019} X.~Wang and M.~M.~Wilde,
-\emph{Resource theory of asymmetric distinguishability for quantum channels},
-Phys. Rev. Research \textbf{1} (2019), 033169.
-\href{https://doi.org/10.1103/PhysRevResearch.1.033169}{doi:10.1103/PhysRevResearch.1.033169}.
-\bibitem{m2:WatrousSDP2013} J.~Watrous, \emph{Simpler semidefinite programs for completely bounded
-norms}, Chicago J. Theoret. Comput. Sci. (2013), Article 8.
-\href{https://doi.org/10.4086/cjtcs.2013.008}{doi:10.4086/cjtcs.2013.008}.
-\bibitem{m6:ELV} M. Eisenberg-Nagy, M. Laurent and A. Varvitsiotis, Forbidden minor characterizations for low-rank optimal solutions to semidefinite programs over the elliptope, \emph{J. Combin. Theory Ser. B} 108 (2014), 40--80. \href{https://arxiv.org/abs/1205.2040}{arXiv:1205.2040}.
+\bibitem{m2:DykemaJuschenko2011} K.~Dykema and K.~Juschenko, \emph{Matrices of unitary moments}, Math. Scand. \textbf{109}, 225--239 (2011). \href{https://doi.org/10.7146/math.scand.a-15186}{doi:10.7146/math.scand.a-15186}.
+\bibitem{m2:Mori2024} M.~Mori, \emph{On the shape of correlation matrices for unitaries}, Math. Scand. \textbf{130}, 359--363 (2024). \href{https://doi.org/10.7146/math.scand.a-142800}{doi:10.7146/math.scand.a-142800}.
+\bibitem{m2:Roth} K.~F.~Roth, \emph{Rational approximations to algebraic numbers}, Mathematika \textbf{2}, 1--20 (1955); Corrigendum, 168. \href{https://doi.org/10.1112/S0025579300000644}{doi:10.1112/S0025579300000644}.
+\bibitem{m2:Vershynin2026} R.~Vershynin, \emph{High-Dimensional Probability: An Introduction with Applications in Data Science}, 2nd ed., Cambridge University Press (2026). \href{https://doi.org/10.1017/9781009490672}{doi:10.1017/9781009490672}.
+\bibitem{m2:WangWilde2019} X.~Wang and M.~M.~Wilde, \emph{Resource theory of asymmetric distinguishability for quantum channels}, Phys. Rev. Research \textbf{1}, 033169 (2019). \href{https://doi.org/10.1103/PhysRevResearch.1.033169}{doi:10.1103/PhysRevResearch.1.033169}.
+\bibitem{m2:WatrousSDP2013} J.~Watrous, \emph{Simpler semidefinite programs for completely bounded norms}, Chicago J. Theoret. Comput. Sci. (2013), Article 8. \href{https://doi.org/10.4086/cjtcs.2013.008}{doi:10.4086/cjtcs.2013.008}.
+\bibitem{m6:ELV} M.~Eisenberg-Nagy, M.~Laurent, and A.~Varvitsiotis, \emph{Forbidden minor characterizations for low-rank optimal solutions to semidefinite programs over the elliptope}, J. Combin. Theory Ser. B \textbf{108}, 40--80 (2014). \href{https://doi.org/10.1016/j.jctb.2014.02.011}{doi:10.1016/j.jctb.2014.02.011}; \href{https://arxiv.org/abs/1205.2040}{arXiv:1205.2040}.
+\bibitem{terhal1999} B.~M.~Terhal, I.~L.~Chuang, D.~P.~DiVincenzo, M.~Grassl, and J.~A.~Smolin, \emph{Simulating quantum operations with mixed environments}, Phys. Rev. A \textbf{60}, 881 (1999). \href{https://doi.org/10.1103/PhysRevA.60.881}{doi:10.1103/PhysRevA.60.881}.
+\bibitem{boes2018} P.~Boes, H.~Wilming, R.~Gallego, and J.~Eisert, \emph{Catalytic quantum randomness}, Phys. Rev. X \textbf{8}, 041016 (2018); erratum, Phys. Rev. X \textbf{10}, 029901 (2020). \href{https://doi.org/10.1103/PhysRevX.8.041016}{doi:10.1103/PhysRevX.8.041016}; erratum \href{https://doi.org/10.1103/PhysRevX.10.029901}{doi:10.1103/PhysRevX.10.029901}.
+\bibitem{watrous2009} J.~Watrous, \emph{Mixing doubly stochastic quantum channels with the completely depolarizing channel}, Quantum Inf. Comput. \textbf{9}, 406--413 (2009). \href{https://arxiv.org/abs/0807.2668}{arXiv:0807.2668}.
+\bibitem{musat2020} M.~Musat and M.~R\o{}rdam, \emph{Non-closure of quantum correlation matrices and factorizable channels that require infinite dimensional ancilla} (with an appendix by N.~Ozawa), Commun. Math. Phys. \textbf{375}, 1761--1776 (2020). \href{https://doi.org/10.1007/s00220-019-03449-w}{doi:10.1007/s00220-019-03449-w}.
+\bibitem{mehta:archive} H.~P.~Mehta, \emph{Finite Quantum Resources: Construction, Verification and Sustained Processing}, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25207380}{doi:10.5281/zenodo.25207380}.
+\bibitem{mehta:construct} H.~P.~Mehta, \emph{Designing Quantum Processes with Finite Sources}, companion preprint, Zenodo archive \href{https://doi.org/10.5281/zenodo.25207380}{doi:10.5281/zenodo.25207380} (2026).
+\bibitem{mehta:sustain} H.~P.~Mehta, \emph{The Cost of Reusing Finite Quantum Resources}, companion preprint, Zenodo archive \href{https://doi.org/10.5281/zenodo.25207380}{doi:10.5281/zenodo.25207380} (2026).
 \end{thebibliography}
 \end{document}
